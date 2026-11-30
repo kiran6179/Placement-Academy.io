@@ -62,13 +62,20 @@ p { font-size:28px; line-height:1.35; margin:0; }
 html,body{margin:0;height:100%;background:#111;overflow:hidden}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
-#deck>section{position:absolute;inset:0;box-sizing:border-box;display:none;overflow:hidden}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;overflow:hidden}
+#deck>section:not(.on){display:none!important}
 #deck>section.on{display:flex}
 #deck aside{display:none!important}
+:where(#deck) :where(h1,h2,h3,h4,h5,h6,p,figure,blockquote){margin:0}
 *{box-sizing:border-box}
 .bar{position:fixed;bottom:10px;right:10px;display:flex;gap:8px;z-index:9}
 .bar button{font:600 15px system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
-.bar span{font:600 14px system-ui,sans-serif;color:#fff;align-self:center;padding:0 6px;text-shadow:0 1px 3px #000}</style><div id="stage"><div id="deck"><section id="cover" class="dark" data-transition="fade">
+.bar span{font:600 14px system-ui,sans-serif;color:#fff;align-self:center;padding:8px 12px;border-radius:999px;background:rgba(17,17,17,.7)}
+.xi{display:inline-block;width:32px;height:32px;flex:none;line-height:0}.xi svg{width:100%;height:100%;display:block}
+x-shape{display:inline-block;width:48px;height:24px;background:currentColor;flex:none;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+iframe.xe{border:0;background:transparent;display:block}
+[data-build-in]{transition:opacity .35s,transform .35s}[data-build-in]:not(.visible){opacity:0;transform:scale(.85)}
+img.logo-ph{width:auto!important;height:120px;object-fit:contain}</style><div id="stage"><div id="deck"><section id="cover" class="dark" data-transition="fade">
 <div class="spacer"></div>
 <p class="eyebrow">Industry readiness · Final year</p>
 <h1>November 2026<br>in the news</h1>
@@ -330,10 +337,11 @@ html,body{margin:0;height:100%;background:#111;overflow:hidden}
 </section>
 </div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+k+')';}
-function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'));}
+function key(x,j){var b=x.getAttribute('data-build-in');if(b===null)return 1000+j;var m=b.match(/\d+/);return m?+m[0]:0;}
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment,[data-build-in]')).map(function(x,j){x._k=key(x,j);return x;});}
 function show(j){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,j));S[i].classList.add('on');n.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
-function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){f[0].classList.add('visible');return;}if(i<S.length-1)show(i+1);}
-function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){f[f.length-1].classList.remove('visible');return;}show(i-1);}
+function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){var k=Math.min.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.add('visible')});return;}if(i<S.length-1)show(i+1);}
+function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){var k=Math.max.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.remove('visible')});return;}show(i-1);}
 document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
 document.getElementById('fs').onclick=function(){var e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen());};
 addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
