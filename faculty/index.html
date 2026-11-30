@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../logo.jpg"></head><body><script>
 (function(){
   function h(s){var x=0x811c9dc5;var b=new TextEncoder().encode(s);for(var i=0;i<b.length;i++){x^=b[i];x=Math.imul(x,0x01000193)>>>0;}return ("0000000"+x.toString(16)).slice(-8);}
-  var OK=[],FAC="00738047",s=null;
+  var OK=[],FAC=["00738047", "c4d4b2ea"],s=null;
   try{s=JSON.parse(localStorage.getItem("pa-session")||"null");}catch(e){}
-  var hk=s&&s.k?h("ihmss-pa-2026"+s.k):"", fac=hk===FAC;
+  var hk=s&&s.k?h("ihmss-pa-2026"+s.k):"", fac=FAC.indexOf(hk)>-1;
   if(!s||!s.k||(!fac&&(true||OK.indexOf(hk)<0))){location.replace("../index.html");return;}
   document.documentElement.classList.add(fac?"is-fac":"is-stu");
   function out(){try{localStorage.removeItem("pa-session");}catch(e){}location.replace("../index.html");}
