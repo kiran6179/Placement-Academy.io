@@ -1,0 +1,142 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Regional Cuisine Challenge</title>
+<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one question card at a time, same family as the Reservation Desk Challenge; round institute seal, progress rail and 30-second timer on top. */
+:root{
+  --bg:#F5F1E8; --surface:#FFFDF8; --ink:#16282E; --muted:#56646A; --line:#E2D9C6;
+  --brand:#14303A; --brand-ink:#F3EDE2; --accent:#8A5D1E; --accent-soft:#F1E4CC;
+  --good:#1F6B4A; --good-soft:#DDEFE5; --bad:#9B2C2C; --bad-soft:#F6E0DD;
+  --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1E23; --surface:#172B32; --ink:#ECE6DA; --muted:#A9B9BA; --line:#2A434B;
+  --brand:#1F3F4A; --brand-ink:#F3EDE2; --accent:#E0B062; --accent-soft:#3A3020;
+  --good:#7BD3A6; --good-soft:#163B2C; --bad:#F29C93; --bad-soft:#40211F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1E23; --surface:#172B32; --ink:#ECE6DA; --muted:#A9B9BA; --line:#2A434B;
+  --brand:#1F3F4A; --brand-ink:#F3EDE2; --accent:#E0B062; --accent-soft:#3A3020;
+  --good:#7BD3A6; --good-soft:#163B2C; --bad:#F29C93; --bad-soft:#40211F; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:60px;height:60px;border-radius:50%;background:#ffffff;border:2px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft);overflow:hidden;display:grid;place-items:center;flex:none}
+.brand .logo img{display:block;width:84%;height:84%;object-fit:contain}
+.brand .bn{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand .bn b{font-size:15px}
+.brand .bn span{font-size:13px;color:var(--muted)}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+.rail{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.timer{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent);min-width:64px;text-align:center}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.q{font-size:20px;font-weight:600;margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start;min-height:52px}
+.opt b{font-weight:700;color:var(--accent);min-width:18px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:10px;padding:14px 16px;font-size:16px}
+.fb.ok{background:var(--good-soft);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{display:block;margin-bottom:4px}
+.btn{font:inherit;font-weight:700;padding:14px 20px;border-radius:10px;border:0;background:var(--brand);color:var(--brand-ink);cursor:pointer;min-height:52px}
+.end{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:88px;font-weight:700;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600;margin:0}
+.topics{width:100%;text-align:left;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.trow .tb{grid-column:1/-1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.trow .tb i{display:block;height:100%;background:var(--good)}
+.trow.weak .tb i{background:var(--bad)}
+.trow span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:700}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.review div{padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+.review .x{color:var(--bad);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+footer{font-size:13px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo"><img src="assets/favicon.png" alt="IHM Shri Shakti logo" width="60" height="60"></span><span class="bn"><b>IHM Shri Shakti</b><span>Shri Shakti Institute of Hotel Management</span></span></div>
+    <span class="eyebrow">Unit 4 · Regional Indian Cuisine</span>
+    <h1>Regional Cuisine Challenge</h1>
+    <div class="rail"><div class="bar"><i id="bar"></i></div><span class="count" id="count">1 / 40</span></div>
+    <div class="meta"><span class="score" id="score">Score: 0</span><span class="timer" id="timer" aria-live="off">0:30</span></div>
+  </header>
+  <main id="stage" class="card" aria-live="polite"></main>
+  <footer>Indian Culinary Arts (BHA301) · B.Sc. HHA<br>Prepared by Dr. Kiran Mayi Audina</footer>
+</div>
+
+<script>
+const Q=[{"t":"Kashmir","y":"Apr 2026 (Wazwan)","q":"In a traditional Kashmiri Wazwan, which dish is served last?","o":["Gushtaba","Aab gosht","Yakhni","Kabargah"],"a":0,"e":"Gushtaba – large pounded-mutton balls in white curd gravy – is the final dish of the Wazwan. Aab gosht, yakhni and kabargah are served earlier."},{"t":"Kashmir","y":"","q":"Which ingredient gives Kashmiri rogan josh and rista their deep red colour?","o":["Saffron (kesar) strands","Kokum (dried mangosteen rind)","Mawal (cockscomb flower)","Tamarind (dried pulp)"],"a":2,"e":"Mawal, the dried cockscomb flower, gives the red colour along with Kashmiri chilli. Saffron is used for aroma in pulaos and sweets."},{"t":"Punjab","y":"Nov 2024 (Punjabi equipment)","q":"Which Punjabi equipment is a clay oven fired with charcoal, used for naan and tikka?","o":["Bhatti","Tandoor","Mahi tawa","Kadhai"],"a":1,"e":"The tandoor is a clay oven heated with charcoal. A bhatti is an open coal grill, a mahi tawa is a large griddle and a kadhai is a deep frying pan."},{"t":"Punjab","y":"","q":"Rau di kheer, made for Lohri, is rice cooked slowly in:","o":["sugarcane juice","jaggery water","fresh buffalo milk","coconut milk"],"a":0,"e":"Rau di kheer is rice simmered in fresh sugarcane juice – a winter Lohri speciality of Punjab."},{"t":"Himachal Pradesh","y":"","q":"Madra, a must-have dish of the Himachali dham, is:","o":["kidney beans in tomato gravy","black gram cooked overnight","chickpeas cooked in curd","mixed dal with ghee"],"a":2,"e":"Madra is chickpeas (or rajma) cooked in curd with whole spices and ghee. It is served at the dham, the community feast cooked by hereditary cooks called botis."},{"t":"Himachal Pradesh","y":"","q":"Siddu, a Himachali speciality, is best described as a:","o":["fried black-gram kachori","rice cake baked inside a leaf","flat maize bread on tawa","steamed stuffed wheat bun"],"a":3,"e":"Siddu is a yeast-leavened wheat bun stuffed with walnut or poppy-seed paste and steamed. The fried black-gram kachori is babru."},{"t":"Rajasthan","y":"","q":"Ker sangri, a Rajasthani classic, is made from:","o":["dried lotus stem and green peas","dried desert berries and beans","sun-dried lentil nuggets","gram-flour dumplings in curd"],"a":1,"e":"Ker (a desert berry) and sangri (a desert bean) are dried and stored – a result of the scarcity of fresh vegetables. Gram-flour dumplings in curd are gatte."},{"t":"Rajasthan","y":"Nov 2025 (Rajasthani sweets)","q":"Ghevar, the honeycomb-textured Rajasthani sweet, is especially made for:","o":["Onam and Vishu in Kerala","Lohri and Baisakhi","Teej and Raksha Bandhan","Pongal and Ugadi"],"a":2,"e":"Ghevar – batter poured into hot ghee in a ring mould and soaked in syrup – is the sweet of the monsoon festivals Teej and Raksha Bandhan."},{"t":"Awadh","y":"","q":"In Awadhi cooking, dhungar means:","o":["smoking food with charcoal and ghee","slow cooking in a pot sealed with dough","tenderising meat with raw papaya","tempering whole spices in hot ghee"],"a":0,"e":"Dhungar: a live coal is placed in a small bowl inside the dish, ghee is poured on it and the lid is closed. Dum is sealed slow cooking; galawat is tenderising."},{"t":"Awadh","y":"","q":"Which Awadhi vessel is pear-shaped with a narrow mouth, ideal for dum cooking?","o":["Lagan","Degchi","Pateela","Kadhai"],"a":1,"e":"The degchi (deg) has a heavy base and narrow mouth that seals easily for dum. A lagan is wide and shallow; a pateela is a straight-sided pot."},{"t":"Gujarat","y":"","q":"Which Gujarati dish is traditionally cooked for Uttarayan (Makar Sankranti)?","o":["Dhokla","Shrikhand","Khandvi","Oondhiyu"],"a":3,"e":"Oondhiyu – winter vegetables and methi muthia slow-cooked, traditionally upside-down in an earthen pot – is the Uttarayan dish."},{"t":"Gujarat","y":"","q":"In Gujarati cuisine, the word farsan refers to:","o":["sweet milk-based desserts with meals","savoury snacks served with meals","spiced buttermilk drinks","pickles and dry chutneys"],"a":1,"e":"Farsan are savoury snacks such as dhokla, khandvi, fafda and muthia, served as part of the Gujarati thali."},{"t":"Maharashtra","y":"Apr 2026 (Maharashtrian cuisine)","q":"Goda masala, used in amti and masale bhaat, is best described as a:","o":["dark, hot roasted blend","red-chilli coastal fish blend","sweet, aromatic spice blend","green chilli and garlic paste"],"a":2,"e":"Goda masala is mildly sweet and aromatic. Kala masala is dark and hot, Malvani masala is the coastal red blend and thecha is a green chilli–garlic paste."},{"t":"Maharashtra","y":"","q":"In a Maharashtrian kitchen, the pata–varvanta is a:","o":["curved blade fixed to the floor","sieve for making puran","steamer for ukadiche modak","grinding stone with roller"],"a":3,"e":"Pata–varvanta is the flat grinding stone and stone roller used for masalas and chutneys. The curved floor blade is the vili."},{"t":"Goa","y":"","q":"The Goan dish vindaloo gets its name from the Portuguese:","o":["caldo verde","sarrabulho","carne de porco","vinha d’alhos"],"a":3,"e":"Vinha d’alhos means wine (or vinegar) and garlic – the base of the hot–sour Goan vindaloo."},{"t":"Goa","y":"","q":"In Goa, kuswar is:","o":["a liquor of cashew apple","the Christmas sweet platter","a rice cake fermented with toddy","a sour and hot fish curry"],"a":1,"e":"Kuswar is the platter of Christmas sweets – bebinca, dodol, kulkul, neureos and perad. Feni is the liquor, sanna the rice cake and ambot tik the fish curry."},{"t":"Madhya Pradesh","y":"","q":"Poha–jalebi is the famous breakfast of:","o":["Lucknow (Awadh)","Surat (Gujarat)","Patna (Bihar)","Indore (Malwa)"],"a":3,"e":"Indori poha – steamed flattened rice with sev and jeeravan masala – is eaten with hot jalebi across the Malwa region."},{"t":"Madhya Pradesh","y":"","q":"Bhutte ka kees, a Malwa street food, is made from:","o":["steamed rice-flour rolls","fried yam tossed in masala","wheat balls baked in embers","grated corn cooked in milk"],"a":3,"e":"Bhutte ka kees is grated fresh corn cooked with milk and spices. Fried yam in masala is garadu; wheat balls in embers are bafla or baati."},{"t":"Chhattisgarh","y":"","q":"Chhattisgarh is known as the:","o":["Spice Garden of India","Wheat Basket of the North","Rice Bowl of Central India","Millet Storehouse of the Deccan"],"a":2,"e":"Chhattisgarh’s plains grow so much rice that it is called the Rice Bowl of Central India; rice and rice flour are the base of its food."},{"t":"Chhattisgarh","y":"","q":"Fara, muthia and bafauri of Chhattisgarh are all:","o":["fried sweets","steamed snacks","roasted breads","fermented drinks"],"a":1,"e":"Fara and muthia are steamed rice-flour rolls and dumplings; bafauri are steamed chana dal dumplings – all oil-light steamed snacks."},{"t":"Andhra & Hyderabad","y":"Nov 2025 (Baghara baingan)","q":"Baghara baingan is a Hyderabadi dish of small brinjals in a gravy of:","o":["cashew, cream, saffron and kewra","peanut, sesame, coconut and tamarind","tomato, butter, cream and dried fenugreek","mustard paste, turmeric and chilli"],"a":1,"e":"Baghara baingan uses a roasted peanut–sesame–coconut paste soured with tamarind and finished with a tempering (baghar). It is served with biryani."},{"t":"Andhra & Hyderabad","y":"Nov 2025 (Pachadi)","q":"In Andhra cuisine, gongura is:","o":["sour sorrel leaves","raw mango pickle","a roasted spice powder","a tamarind stew"],"a":0,"e":"Gongura (sorrel leaves) gives Andhra food its famous sourness – in gongura pachadi and gongura mamsam. Avakaya is mango pickle, podi a spice powder and pulusu a tamarind stew."},{"t":"Kerala","y":"","q":"In a Kerala sadya, the banana leaf is placed with its narrow tip pointing:","o":["to the guest’s left","to the guest’s right","away from the guest","towards the guest"],"a":0,"e":"The sadya leaf is laid with the narrow end to the guest’s left; the items are then served in a fixed order and place."},{"t":"Kerala","y":"","q":"Meen moilee, from Syrian Christian cooking in Kerala, is:","o":["fish roasted inside banana leaf","fish stewed in coconut milk","fried fish in red masala","fish curry with kudampuli"],"a":1,"e":"Meen moilee is a mild fish stew in coconut milk with turmeric. Fish roasted in banana leaf is pollichathu."},{"t":"Karnataka","y":"","q":"The name bisi bele bath literally means:","o":["hot lentil rice","sour tamarind rice","sweet coconut rice","curd rice dish"],"a":0,"e":"Bisi = hot, bele = lentil, bath = rice: rice and toor dal cooked with vegetables, tamarind and a special spice powder."},{"t":"Karnataka","y":"","q":"Pandi curry with kadambuttu is a speciality of:","o":["Udupi (Matha)","Mangalore (Bunt)","Dharwad (North)","Coorg (Kodava)"],"a":3,"e":"Pandi curry (pork soured with kachampuli) with kadambuttu (steamed rice balls) is the signature of the Kodava community of Coorg."},{"t":"Tamil Nadu & Chettinad","y":"Apr 2026 (Lucknowi vs Chettinad)","q":"Chettinad cuisine is the cooking of which community?","o":["Iyengar Brahmins","Syrian Christians","Nattukottai Chettiars","Bunt landlord families"],"a":2,"e":"The Nattukottai Chettiars of Karaikudi were traders and bankers to Burma and South-East Asia; their spicy, aromatic cooking is Chettinad cuisine."},{"t":"Tamil Nadu & Chettinad","y":"","q":"Kalpasi, a key Chettinad spice, is:","o":["dried kapok flower bud","dried kokum (mangosteen) rind","black rock salt (kala namak)","stone flower, a dried lichen"],"a":3,"e":"Kalpasi (stone flower) is a lichen that gives Chettinad masala its earthy aroma. Dried kapok bud is marathi mokku."},{"t":"Bengal","y":"Nov 2025 (Bengali terms)","q":"In Bengali cooking, bhapa means:","o":["steaming, often in mustard paste","slow frying till masala darkens","mashing with mustard oil and chilli","cooking vegetables dry in own juices"],"a":0,"e":"Bhapa is steaming (bhapa ilish, bhapa doi). Kosha is slow frying, bhorta is mashing and chorchori is cooking vegetables dry in their own juices."},{"t":"Bengal","y":"","q":"Panch phoron, the Bengali tempering, is a blend of:","o":["five ground spices","five dried chillies","five whole spices","five dry pulses"],"a":2,"e":"Panch phoron is five whole seeds – cumin, fennel, fenugreek, nigella and mustard (or radhuni) – crackled in hot oil."},{"t":"Bihar","y":"","q":"Litti, eaten with chokha in Bihar, is stuffed with:","o":["spiced sattu (roasted gram flour)","spiced mashed potato and green peas","sweet khoya with dry fruits","paneer and green chillies"],"a":0,"e":"Litti are wheat balls stuffed with spiced sattu, roasted on fire and dipped in ghee; chokha is a mash of roasted brinjal, potato and tomato."},{"t":"Bihar","y":"","q":"Thekua is prepared as prasad mainly for:","o":["Chhath Puja","Durga Puja","Makar Sankranti","Saraswati Puja"],"a":0,"e":"Thekua, a fried wheat–jaggery cookie, is the main offering of Chhath Puja in Bihar and Jharkhand."},{"t":"Jharkhand","y":"","q":"Dhuska of Jharkhand is a:","o":["steamed rice dumpling with dal","curry of wild monsoon mushrooms","rice beer fermented with ranu tablets","deep-fried rice and lentil disc"],"a":3,"e":"Dhuska is a fried disc of ground rice and chana/urad dal, eaten with ghugni. Rugra is the mushroom and handia the rice beer."},{"t":"Jharkhand","y":"","q":"Rugra, eaten in the monsoon in Jharkhand, is a:","o":["forest leafy green","bamboo shoot","wild mushroom","small river fish"],"a":2,"e":"Rugra is a wild puffball mushroom found in sal forests in the monsoon, cooked with onion, garlic and chilli."},{"t":"Odisha","y":"","q":"Dalma, served in the Jagannath temple and Odia homes, is:","o":["rice soaked in water","baked cottage cheese sweet","dal cooked with vegetables","vegetables cooked with no oil"],"a":2,"e":"Dalma is toor dal cooked with vegetables and tempered with panch phutana. Pakhala is water rice, chhena poda the baked sweet and santula the light vegetables."},{"t":"Odisha","y":"","q":"Odia panch phutana is mustard, cumin, fenugreek, fennel and:","o":["ajwain (carom)","cloves (laung)","kalonji (nigella)","black cardamom (badi)"],"a":2,"e":"Panch phutana: mustard, cumin, fenugreek, fennel and kalonji (nigella) – used whole in tempering."},{"t":"Assam","y":"Nov 2024 (North-East cuisine)","q":"A traditional Assamese meal begins with khar and ends with:","o":["pitika","tenga","laru","jolpan"],"a":1,"e":"An Assamese meal begins with khar (alkaline dish) and ends with tenga (sour dish, such as masor tenga)."},{"t":"Assam","y":"","q":"Khar gets its alkaline taste from:","o":["lime made from crushed sea shells","baking soda added late","fermented bamboo shoot juice","ash of sun-dried banana peel"],"a":3,"e":"Kola khar is water filtered through the ash of sun-dried banana peel; it gives khar dishes their alkaline taste."},{"t":"North-East","y":"","q":"Ngari, the base of Manipuri cooking, is:","o":["fermented soybean","fermented fish","fermented bamboo","chilli paste"],"a":1,"e":"Ngari is fermented fish. Fermented soybean is hawaijar and fermented bamboo shoot is soibum."},{"t":"North-East","y":"","q":"Jadoh, a Khasi dish of Meghalaya, is:","o":["red rice cooked with pork","pork salad with onion, chilli","spicy dried fish soup","fermented soybean paste"],"a":0,"e":"Jadoh is red rice cooked with pork and spices. Dohkhlieh is the pork salad, nakham bitchi the Garo dried-fish soup and tungrymbai the soybean paste."}];
+const L="ABCD",SECS=30;let i=0,score=0,missed=[],timedOut=0,tick=null,endAt=0;
+const $=id=>document.getElementById(id), stage=$("stage");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function rail(){$("bar").style.width=(i/Q.length*100)+"%";$("count").textContent=Math.min(i+1,Q.length)+" / "+Q.length;$("score").textContent="Score: "+score}
+function face(s){$("timer").textContent="0:"+String(s).padStart(2,"0");$("timer").classList.toggle("low",s<=10)}
+function startTimer(){stopTimer();endAt=Date.now()+SECS*1000;face(SECS);$("timer").hidden=false;
+  tick=setInterval(()=>{const s=Math.max(0,Math.ceil((endAt-Date.now())/1000));face(s);if(s<=0){stopTimer();pick(-1)}},200)}
+function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+function show(){
+  rail();const it=Q[i];
+  stage.className="card";
+  stage.innerHTML=`<span class="tag">${esc(it.t)}${it.y?" · Past paper":""}</span><p class="q">${esc(it.q)}</p>
+  <div class="opts">${it.o.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));
+  startTimer();
+}
+function pick(k){
+  const it=Q[i]; if(stage.querySelector(".opt:disabled")) return;
+  stopTimer();
+  const ok=k===it.a;
+  stage.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const n=+b.dataset.k;if(n===it.a)b.classList.add("right");else if(n===k)b.classList.add("wrong")});
+  if(ok)score++;else missed.push(i);
+  if(k<0)timedOut++;
+  const head=ok?"Correct.":(k<0?"Time’s up. Answer: "+L[it.a]+".":"Not quite. Answer: "+L[it.a]+".");
+  $("after").innerHTML=`<div class="fb ${ok?"ok":"no"}"><strong>${head}</strong>${esc(it.e)}</div>`;
+  const nb=document.createElement("button");nb.className="btn";nb.id="next";nb.textContent=i<Q.length-1?"Next question":"See my score";
+  nb.style.marginTop="14px";nb.style.width="100%";nb.onclick=()=>{i++;i<Q.length?show():end()};
+  $("after").appendChild(nb);$("score").textContent="Score: "+score;nb.focus({preventScroll:true});
+}
+function end(){
+  stopTimer();$("timer").hidden=true;
+  $("bar").style.width="100%";$("count").textContent=Q.length+" / "+Q.length;$("score").textContent="Score: "+score;
+  const pct=score/Q.length;
+  const v=pct>=.85?"Ready for the regional cuisine paper. Excellent work.":pct>=.6?"Good. Review the ones you missed.":"Revisit Unit 4 and try again.";
+  const tp=[];Q.forEach((q,n)=>{let r=tp.find(x=>x.t===q.t);if(!r){r={t:q.t,g:0,of:0};tp.push(r)}r.of++;if(!missed.includes(n))r.g++});
+  stage.className="card end";
+  stage.innerHTML=`<span class="tag">Your result</span><div class="big">${score}/${Q.length}</div><p class="verdict">${v}</p>
+  <p style="margin:0;color:var(--muted);font-size:15px">${Math.round(pct*100)}% · ${missed.length-timedOut} wrong · ${timedOut} timed out</p>
+  <div class="topics"><span class="eyebrow">State by state</span>${tp.map(r=>`<div class="trow${r.g/r.of<.5?" weak":""}"><span>${esc(r.t)}</span><span>${r.g}/${r.of}</span><div class="tb"><i style="width:${Math.round(r.g/r.of*100)}%"></i></div></div>`).join("")}</div>
+  ${missed.length?`<div class="review"><span class="eyebrow">Review these</span>${missed.map(n=>`<div><span class="x">${n+1}.</span> ${esc(Q[n].q)}<br><b>${esc(Q[n].o[Q[n].a])}</b></div>`).join("")}</div>`:""}
+  <p style="margin:0;color:var(--muted);font-size:15px">Show this screen to your teacher.</p>
+  <div class="row"><button class="btn" id="again">Try again</button></div>`;
+  $("again").onclick=()=>{i=0;score=0;missed=[];timedOut=0;show()};
+  window.scrollTo(0,0);
+}
+show();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

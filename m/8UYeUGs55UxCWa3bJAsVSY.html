@@ -1,0 +1,488 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Self-Intro Studio</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one phone-width column (student app) with a role switch on top; faculty view widens to list + detail */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#18242f; --muted:#5d6b78; --line:#dde3e9;
+  --accent:#1f5f6b; --accent-ink:#ffffff; --brass:#a8742a; --brass-soft:#f5ead8;
+  --ok:#1f7a4d; --ok-soft:#e1f2e8; --warn:#9a5b00; --warn-soft:#fbeed6; --info:#2a5d9a; --info-soft:#e3ecf8; --bad:#b03a2e;
+  --display:"Outfit",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11181e; --surface:#1a232b; --ink:#e8eef2; --muted:#9aa8b4; --line:#2c3843;
+  --accent:#5fb3c0; --accent-ink:#0d1a1e; --brass:#d9a95c; --brass-soft:#3a2f1e;
+  --ok:#6fcf9b; --ok-soft:#1d3428; --warn:#e9b45e; --warn-soft:#3a2d17; --info:#86b4ec; --info-soft:#1c2b3e; --bad:#ef8a7e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11181e; --surface:#1a232b; --ink:#e8eef2; --muted:#9aa8b4; --line:#2c3843;
+  --accent:#5fb3c0; --accent-ink:#0d1a1e; --brass:#d9a95c; --brass-soft:#3a2f1e;
+  --ok:#6fcf9b; --ok-soft:#1d3428; --warn:#e9b45e; --warn-soft:#3a2d17; --info:#86b4ec; --info-soft:#1c2b3e; --bad:#ef8a7e; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap.wide{max-width:1040px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:1.5rem}h2{font-size:1.15rem}h3{font-size:1rem}
+p{margin:0}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.demo{font-size:.8rem;color:var(--muted);background:var(--brass-soft);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.stack{display:grid;gap:14px}
+label{font-weight:600;font-size:.9rem}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea{min-height:72px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.brass{background:var(--brass);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.s-draft{background:var(--line);color:var(--muted)}
+.s-submitted{background:var(--info-soft);color:var(--info)}
+.s-changes{background:var(--warn-soft);color:var(--warn)}
+.s-approved{background:var(--ok-soft);color:var(--ok)}
+.steps{display:flex;gap:4px;font-size:.72rem;color:var(--muted)}
+.steps span{flex:1;text-align:center;padding-top:6px;border-top:3px solid var(--line)}
+.steps span.on{border-color:var(--accent);color:var(--ink);font-weight:600}
+.part{border-left:3px solid var(--brass);padding-left:12px;display:grid;gap:6px}
+.part .hint{font-size:.85rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed var(--brass);background:var(--brass-soft);color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.meter{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.meter b{font-family:var(--display);font-size:1.1rem}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.88rem}
+.checks li::before{content:"○ ";color:var(--muted)}
+.checks li.ok::before{content:"✓ ";color:var(--ok);font-weight:700}
+.note{background:var(--warn-soft);border-radius:8px;padding:12px;font-size:.9rem}
+.note.ok{background:var(--ok-soft)}
+.prompter{font-family:var(--display);font-size:1.15rem;line-height:1.6;background:var(--bg);border-radius:8px;padding:14px;max-height:260px;overflow:auto}
+.rec{width:84px;height:84px;border-radius:50%;border:0;background:var(--bad);color:#fff;font:inherit;font-weight:700;cursor:pointer;justify-self:center}
+.rec.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--bad) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.rec.on{animation:none}}
+.takes{display:grid;gap:8px}
+.take{display:grid;gap:6px;border:1px solid var(--line);border-radius:8px;padding:10px}
+audio{width:100%}
+.fac{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.fac{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:6px}
+.list button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;color:var(--ink);cursor:pointer}
+.list button[aria-current="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.list small{color:var(--muted);display:block}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:.75rem;color:var(--muted)}
+.tally b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.script{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font-size:.95rem}
+.hist{font-size:.85rem;color:var(--muted);display:grid;gap:4px}
+.muted{color:var(--muted);font-size:.85rem}
+.helper{background:var(--bg);border:1px dashed var(--brass);border-radius:8px;padding:10px;display:grid;gap:6px}
+.helper select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px}
+.helper input[type=text]{background:var(--surface)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:6px}
+.know{display:grid;gap:8px}
+.know h4{font-family:var(--display,"Outfit"),sans-serif;margin:6px 0 0;font-size:.95rem}
+.addown{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.addown .btn{padding:8px 14px}
+.proof{border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:6px;background:var(--surface)}
+.proof label{font-weight:500;font-size:.85rem}
+.linkbtn{border:0;background:none;color:var(--bad);font:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline}
+.swap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.85rem}
+.swap div{background:var(--surface);padding:6px 8px}
+.swap .sh{font-weight:600;background:var(--bg)}
+.swap .no{color:var(--bad);text-decoration:line-through}
+.swap .yes{color:var(--ok)}
+.know select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px}
+.adj{display:grid;gap:8px}
+.adj details{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface)}
+.adj summary{font-weight:600;cursor:pointer}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.word{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px;font:inherit;color:var(--ink);display:grid;gap:2px;cursor:pointer}
+.word span{font-size:.78rem;color:var(--muted)}
+.word.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.word:disabled{opacity:.4;cursor:not-allowed}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--brass-soft);color:var(--ink)}
+.timer{font-family:var(--display);font-size:1.6rem;text-align:center;font-variant-numeric:tabular-nums;margin:0}
+.long{color:var(--bad);font-weight:600}
+.ready{border-radius:8px;padding:12px;background:var(--bg);display:grid;gap:6px}
+.ready.yes{background:var(--ok-soft)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.score .opts{display:flex;gap:4px}
+.score .opts button{width:40px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.score .opts button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* phone-friendly tap targets */
+.btn,.seg button,select,.linkbtn{min-height:40px}
+.chip{min-height:40px;padding:8px 12px;display:inline-flex;align-items:center}
+summary{padding-block:9px}
+input[type=text],textarea,select{font-size:16px}
+input[type=file]{width:100%;min-height:44px;font-size:15px}
+</style>
+
+<div class="wrap" id="wrap">
+  <div class="top">
+    <div class="brand"><small>First-year module · Interview prep</small><h1>Self-Intro Studio</h1></div>
+    <div class="row"><div class="seg" id="seg" role="group" aria-label="View as">
+      <button id="asStudent" aria-pressed="true">Student</button>
+      <button id="asFaculty" aria-pressed="false">Faculty</button>
+    </div><button class="btn ghost" id="signout" hidden style="padding:6px 12px">Sign out</button></div>
+  </div>
+  <p class="demo">Prototype. Sign in by choosing a batch and typing any 4 digits: you become a new student in that batch. To see the teacher view, choose <b>Faculty (test login)</b> and type <b>0001</b>. In the real app, only students on your class lists can sign in, and their names come from the list. Everything here stays in this browser only.<br><button class="btn ghost" id="restart" style="margin-top:8px;padding:6px 12px">Start over (clear everything)</button></p>
+  <main id="app"></main>
+</div>
+
+<script>
+const PARTS=[
+ {k:"greet",t:"1. Greeting",h:"Greet the panel politely.",s:["Good morning, sir / ma'am.","Good afternoon, everyone.","Thank you for this opportunity."]},
+ {k:"about",t:"2. About me",h:"Your name, where you are from, why you chose hotel management. Use the clues below if you are stuck.",s:["My name is …","I am from …","I chose hotel management because …"]},
+ {k:"know",t:"3. Knowledge (K)",h:"What are you learning in class? Subjects, departments, practicals.",s:["In class, I am learning the basics of front office, housekeeping, F&B service and food production.","In our practicals, I have learned how to lay a table and fold napkins.","I know the basic hygiene and grooming standards expected in hotels."]},
+ {k:"skill",t:"4. Skills (S)",h:"What can you do? Give one small example from home, school, college, a family function or a hobby.",s:["I can speak English and …","I am good at teamwork. During our college event I …","At family functions, I help welcome and look after the guests."]},
+ {k:"achv",t:"5. Achievements (optional)",h:"Anything you are proud of from school or your past: awards, sports, competitions, certificates, NCC/NSS, music, dance, or helping in a family business.",s:["In school, I won … in …","I was a member of NCC / NSS, where I learned discipline and teamwork.","I have been learning … (music / dance / a sport) for … years.","I help in my family's … business, where I talk to customers every day."]},
+ {k:"att",t:"6. Attitude (A)",h:"Your strengths, with proof, and one thing you are working on. Use the two guided steps below, then edit the lines.",s:["I am punctual and disciplined.","I am always willing to learn.","I stay calm and smile even under pressure."]},
+ {k:"goal",t:"7. My goal (optional)",h:"What do you want to become? What do you hope to learn? The clues in part 2 can fill this in for you.",s:["I chose hotel management because I enjoy meeting people and making them happy.","Through my internship, I wish to see how a real hotel works and learn from experienced staff.","My dream is to work with a leading hotel brand."]},
+ {k:"close",t:"8. Closing",h:"End with thanks.",s:["That is all about me. Thank you.","Thank you for listening to me.","I look forward to learning from your team. Thank you."]}
+];
+const ADJ=[
+ {g:"Warm & friendly",w:[["Friendly","Easy to talk to. Makes people feel welcome."],["Cheerful","Happy and positive most of the time."],["Polite","Speaks and behaves with good manners."],["Caring","Thinks about what others need."],["Approachable","People feel free to come and ask you things."],["Helpful","Likes to help others, even without being asked."]]},
+ {g:"Hardworking & reliable",w:[["Punctual","Always on time."],["Disciplined","Follows rules and good routines."],["Hardworking","Puts full effort into every task."],["Reliable","People can depend on you."],["Responsible","Takes care of your duties and owns your mistakes."],["Sincere","Honest and serious about your work."]]},
+ {g:"Calm & patient",w:[["Calm","Stays relaxed, even when things get busy."],["Patient","Waits and listens without getting upset."],["Composed","Keeps control of your feelings under pressure."],["Understanding","Sees things from the other person's side."],["Good listener","Gives full attention when others speak."]]},
+ {g:"Confident & a leader",w:[["Confident","Believes in yourself and your abilities."],["Proactive","Does what is needed before being told."],["Organised","Plans well and keeps things in order."],["Team player","Works well with others to reach a goal."],["Leader","Guides and encourages the people around you."],["Decisive","Makes clear choices quickly."]]},
+ {g:"Eager to learn & flexible",w:[["Curious","Loves to ask questions and learn new things."],["Adaptable","Adjusts easily when plans change."],["Open-minded","Accepts new ideas and different people."],["Quick learner","Picks up new skills fast."],["Willing","Ready to try any task given to you."],["Determined","Keeps going and does not give up."]]},
+ {g:"Creative & well-presented",w:[["Creative","Thinks of new and different ideas."],["Detail-oriented","Notices small things that others miss."],["Well-groomed","Always neat, clean and presentable."],["Resourceful","Finds a way to solve problems with what you have."],["Enthusiastic","Shows energy and interest in what you do."]]}
+];
+var REASONS=[
+ ["I love meeting new people","I love meeting new people and making them feel welcome."],
+ ["I enjoy cooking at home","I enjoy cooking at home and trying new dishes."],
+ ["I like hosting guests at family functions","I enjoy looking after guests at our family functions."],
+ ["My family inspired me","someone in my family inspired me to choose this field."],
+ ["I like travelling and new places","I like travelling and learning about new places and cultures."],
+ ["I want a job that can take me abroad","I want a career that can take me to different countries."],
+ ["I like teamwork and staying active","I like working in a team and staying active, not sitting at a desk all day."],
+ ["Food and travel shows got me interested","watching food and travel shows made me curious about this industry."],
+ ["I want to start my own business one day","I want to learn how to run a business so I can start my own one day."]
+];
+var GOALS=[
+ ["Front office manager","My dream is to become a front office manager."],
+ ["Chef","My dream is to become a chef and lead a kitchen."],
+ ["F&B / restaurant manager","My dream is to become a food and beverage manager."],
+ ["Housekeeping manager","My dream is to become a housekeeping manager."],
+ ["Event planner","My dream is to become an event planner."],
+ ["Hotel general manager","My dream is to one day become the general manager of a hotel."],
+ ["Own a restaurant or café","My dream is to open my own restaurant or café."],
+ ["Work on a cruise ship","My dream is to work on an international cruise ship."],
+ ["Work abroad with a big hotel brand","My dream is to work abroad with an international hotel brand."],
+ ["Not sure yet, want to explore","I am still exploring, and I want to learn about every department before I choose."]
+];
+function aboutOpts(list,ph,sel){return '<option value="">'+ph+'</option>'+list.map(function(x,i){return '<option value="'+i+'"'+(String(sel)===String(i)?' selected':'')+'>'+x[0]+'</option>'}).join("")+'<option value="other"'+(sel==="other"?' selected':'')+'>My own answer (I will type it)</option>'}
+function aboutHelperHTML(s){var a=s.aboutPick||{};function e(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ return '<div class="helper"><p class="hint"><b>Need help?</b> Fill in the clues and tap "Write it for me". You can change the lines afterwards.</p>'+
+ '<label for="ab-name">My name</label><input type="text" id="ab-name" value="'+e(a.name||s.nameHint||"")+'" placeholder="e.g. Priya Sharma">'+
+ '<label for="ab-place">Where I am from</label><div class="row2"><input type="text" id="ab-place" value="'+e(a.place||"")+'" placeholder="Place, e.g. Hubballi"><select id="ab-type">'+["a city","a town","a village"].map(function(t){return '<option'+(a.type===t?' selected':'')+'>'+t+'</option>'}).join("")+'</select></div><input type="text" id="ab-state" value="'+e(a.state||"")+'" placeholder="State, e.g. Karnataka">'+
+ '<label for="ab-why">Why I chose hotel management</label><select id="ab-why">'+aboutOpts(REASONS,"Choose a reason…",a.why)+'</select>'+
+ '<input type="text" id="ab-why-own"'+(a.why==="other"?'':' hidden')+' value="'+e(a.whyOwn||"")+'" placeholder="Your own reason, e.g. I love making tea for guests at home">'+
+ '<label for="ab-goal">What I want to become</label><select id="ab-goal">'+aboutOpts(GOALS,"Choose a goal…",a.goal)+'</select>'+
+ '<input type="text" id="ab-goal-own"'+(a.goal==="other"?'':' hidden')+' value="'+e(a.goalOwn||"")+'" placeholder="Your own goal, e.g. a bakery owner">'+
+ '<button class="btn ghost" id="ab-go" type="button">Write it for me</button><span class="hint" id="ab-msg"></span></div>';
+}
+function wireAboutHelper(s){var go=document.getElementById("ab-go");if(!go)return;
+ ["why","goal"].forEach(function(f){var sel=document.getElementById("ab-"+f);sel.addEventListener("change",function(){document.getElementById("ab-"+f+"-own").hidden=sel.value!=="other"})});
+ go.onclick=function(){var g=function(id){return document.getElementById(id).value.trim()};
+  var a={name:g("ab-name"),place:g("ab-place"),type:g("ab-type"),state:g("ab-state"),why:g("ab-why"),goal:g("ab-goal"),whyOwn:g("ab-why-own"),goalOwn:g("ab-goal-own")};s.aboutPick=a;
+  if(!a.name||!a.place){document.getElementById("ab-msg").textContent="Write your name and place first.";return}
+  var t="My name is "+a.name+". I am from "+a.place+", "+a.type+(a.state?" in "+a.state:"")+". I am a first-year hotel management student.";
+  if(a.why==="other")t+=" I chose hotel management because "+(a.whyOwn?kLower(a.whyOwn)+".":"…");else if(a.why!=="")t+=" I chose hotel management because "+REASONS[+a.why][1];
+  var ab=document.getElementById("p-about");ab.value=t;ab.dispatchEvent(new Event("input"));
+  if(a.goal!==""){var gl=document.getElementById("p-goal");gl.value=a.goal==="other"?(a.goalOwn?"My dream is to become "+a.goalOwn.replace(/[.\s]+$/,"")+".":"My dream is to become …"):GOALS[+a.goal][1];gl.dispatchEvent(new Event("input"))}
+  document.getElementById("ab-msg").textContent="Done. Check parts 2 and 7 and change anything you like.";ab.focus();
+ };
+}
+var GROW=[
+ ["I get nervous speaking in front of people","I used to get nervous speaking in front of people, so I am practising on the mic every week and I feel more confident each time."],
+ ["My English is not very fluent yet","I am improving my English by reading aloud every day and speaking in English with my friends."],
+ ["I am shy with new people","I take a little time to open up with new people, so I now start conversations at college events."],
+ ["I find it hard to say no","Sometimes I say yes to too many tasks, so I now make a to-do list and plan my day."],
+ ["I worry too much about small details","I like things to be perfect, so I am learning to finish my work on time without worrying about every small detail."],
+ ["I am not very organised","I am working on being more organised by using a planner for my classes and practicals."],
+ ["I feel bad when someone corrects me","I used to feel bad when someone corrected me, but now I see feedback as a chance to improve."],
+ ["I have no hotel experience yet","I do not have hotel experience yet, so I am learning as much as I can in our practicals and I am eager to learn in my internship."]
+];
+var SWAP=[["I am lazy.","I am working on managing my time better."],["My English is bad.","I am improving my English every day."],["I am very shy.","I take time to open up, and I am practising."],["I have no experience.","I am eager to learn through my internship."],["I am weak in maths.","I am working on my maths by practising every day."]];
+var NEG=["lazy","bad","weak","useless","stupid","hopeless","worst","poor"];
+function kEsc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function kState(s){if(!s.know)s.know={words:(s.personality||[]).slice(0,3),proof:{},grow:"",hard:"",doing:""};return s.know}
+function knowHTML(s){var k=kState(s),pk=k.words;
+ var own=pk.filter(function(w){return !ADJ.some(function(g){return g.w.some(function(x){return x[0]===w})})});
+ return '<div class="know">'+
+ '<h4>Step A · My strengths</h4><p class="hint">Choose up to 3 words that are <b>really true</b> about you. For each one, write a real moment that proves it. Proof makes people believe you. You do not need hotel experience: use home, school, college, family functions or hobbies.</p>'+
+ ADJ.map(function(g){var open=g.w.some(function(w){return pk.indexOf(w[0])>-1});return '<details'+(open?' open':'')+'><summary>'+g.g+'</summary><div class="words">'+
+  g.w.map(function(x){var on=pk.indexOf(x[0])>-1;return '<button type="button" class="word'+(on?' on':'')+'" data-w="'+x[0]+'"'+(!on&&pk.length>=3?' disabled':'')+'><b>'+x[0]+'</b><span>'+x[1]+'</span></button>'}).join("")+'</div></details>'}).join("")+
+ '<div class="addown"><input type="text" id="kw-own" placeholder="Not in the list? Type your own word, e.g. Honest"'+(pk.length>=3?' disabled':'')+'><button type="button" class="btn ghost" id="kw-add"'+(pk.length>=3?' disabled':'')+'>Add</button></div>'+
+ '<p class="muted">'+pk.length+'/3 chosen</p>'+
+ pk.map(function(w){return '<div class="proof"><div class="row"><b>'+kEsc(w)+(own.indexOf(w)>-1?' <span class="muted">(your own word)</span>':'')+'</b><button type="button" class="linkbtn" data-rm="'+kEsc(w)+'">Remove</button></div>'+
+  '<label for="pf-'+kEsc(w)+'">Prove it: when did you show this? Where were you, and what did you do?</label>'+
+  '<textarea class="pf" id="pf-'+kEsc(w)+'" data-proof="'+kEsc(w)+'" placeholder="e.g. At my sister\'s wedding I welcomed guests at the gate for three hours.">'+kEsc(k.proof[w]||"")+'</textarea></div>'}).join("")+
+ '<h4>Step B · One thing I am working on <span class="muted">(optional)</span></h4>'+
+ '<p class="hint">Everyone finds something hard. On stage, say it in a <b>neutral</b> way: first what you find hard, then what you are doing to get better. Never call yourself lazy, bad or weak.</p>'+
+ '<div class="swap"><div class="sh">Don\'t say</div><div class="sh">Say instead</div>'+SWAP.map(function(x){return '<div class="no">'+x[0]+'</div><div class="yes">'+x[1]+'</div>'}).join("")+'</div>'+
+ '<label for="kg">Choose what is true for you</label><select id="kg"><option value="">Skip this</option>'+GROW.map(function(x,i){return '<option value="'+i+'"'+(String(k.grow)===String(i)?' selected':'')+'>'+x[0]+'</option>'}).join("")+'<option value="other"'+(k.grow==="other"?' selected':'')+'>Something else (write my own)</option></select>'+
+ '<div id="kg-own"'+(k.grow==="other"?'':' hidden')+' class="stack" style="margin:0"><input type="text" id="kg-hard" value="'+kEsc(k.hard)+'" placeholder="What I find hard, e.g. I speak too fast"><input type="text" id="kg-do" value="'+kEsc(k.doing)+'" placeholder="What I am doing about it, e.g. I record myself and slow down"></div>'+
+ '<p class="hint" id="kg-prev"></p>'+
+ '<button type="button" class="btn ghost" id="k-go">Write my Attitude lines</button><span class="hint" id="k-msg"></span></div>';
+}
+function kLower(t){t=String(t).trim().replace(/[.\s]+$/,"");return /^I\b/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1)}
+function kGrowLine(k){
+ if(k.grow==="other"){if(!k.hard||!k.doing)return "";var h=String(k.hard).trim().replace(/[.\s]+$/,"");return h.charAt(0).toUpperCase()+h.slice(1)+", so "+kLower(k.doing)+"."}
+ return k.grow!==""&&GROW[+k.grow]?GROW[+k.grow][1]:"";
+}
+function wireKnow(s,refresh,saveFn){var k=kState(s);var q=function(id){return document.getElementById(id)};if(!q("k-go"))return;
+ function prev(){var g=kGrowLine(k),bad=NEG.filter(function(n){return (" "+(k.hard+" "+k.doing).toLowerCase()+" ").indexOf(" "+n+" ")>-1});
+  q("kg-prev").textContent=(g?"You will say: “"+g+"”":"")+(bad.length?"  Try neutral words instead of: "+bad.join(", ")+".":"")}
+ function sync(){s.personality=k.words.slice();saveFn&&saveFn()}
+ document.querySelectorAll(".know .word").forEach(function(b){b.onclick=function(){var w=b.dataset.w,i=k.words.indexOf(w);if(i>-1)k.words.splice(i,1);else if(k.words.length<3)k.words.push(w);sync();refresh()}});
+ document.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){var i=k.words.indexOf(b.dataset.rm);if(i>-1)k.words.splice(i,1);sync();refresh()}});
+ q("kw-add").onclick=function(){var w=q("kw-own").value.trim();if(!w||k.words.length>=3||k.words.indexOf(w)>-1)return;w=w.charAt(0).toUpperCase()+w.slice(1);k.words.push(w);sync();refresh()};
+ document.querySelectorAll(".pf").forEach(function(t){t.oninput=function(){k.proof[t.dataset.proof]=t.value;saveFn&&saveFn()}});
+ q("kg").onchange=function(){k.grow=q("kg").value;q("kg-own").hidden=k.grow!=="other";prev();saveFn&&saveFn()};
+ q("kg-hard").oninput=function(){k.hard=q("kg-hard").value;prev();saveFn&&saveFn()};
+ q("kg-do").oninput=function(){k.doing=q("kg-do").value;prev();saveFn&&saveFn()};
+ prev();
+ q("k-go").onclick=function(){
+  if(!k.words.length){q("k-msg").textContent="Choose at least one strength first.";return}
+  var lines=k.words.map(function(w){var art=(typeof NOUNS!=="undefined"&&NOUNS.indexOf(w)>-1)?"a ":"";var p=(k.proof[w]||"").trim();
+   return "I am "+art+w.toLowerCase()+". For example, "+(p?kLower(p)+".":"…")});
+  var g=kGrowLine(k);if(g)lines.push(g);
+  var ta=q("p-att");ta.value=lines.join(" ");ta.dispatchEvent(new Event("input"));
+  var miss=k.words.filter(function(w){return !(k.proof[w]||"").trim()});
+  q("k-msg").textContent=miss.length?"Done. Add proof for: "+miss.join(", ")+" (replace the …).":"Done. Read it in part 6 and change anything you like.";
+  ta.focus();
+ };
+}
+function ownWords(t){
+ var samples=[];PARTS.forEach(function(p){samples=samples.concat(p.s)});
+ REASONS.forEach(function(r){samples.push(r[1])});GOALS.forEach(function(g){samples.push(g[1])});GROW.forEach(function(g){samples.push(g[1])});
+ var copied=samples.filter(function(x){return x.indexOf("…")<0&&x.length>25&&t.indexOf(x.replace(/^[a-z]/,function(c){return c}))>-1}).length;
+ var ex=(t.match(/for example,\s+[^.…]{12,}/gi)||[]).length;
+ return {copied:copied,examples:ex};
+}
+function knowSummary(s){var k=kState(s);var g=kGrowLine(k);return (k.words.length?"Strengths: "+k.words.join(", "):"")+(g?(k.words.length?" | ":"")+"Working on: "+(k.grow==="other"?k.hard:GROW[+k.grow][0]):"")}
+const NOUNS=["Good listener","Team player","Leader","Quick learner"];
+const CRIT=["Voice (clear and loud enough)","Pace and pauses","Eye contact","Confidence and body language","Content (personal, own words, real examples)"];
+const FILLERS=["um","uh","like","basically","actually","you know"];
+const QUICK=["Add one real example for your skill.","Your attitude line is too general. Say how you show it.","Shorten it. Aim for 60–90 seconds.","Say your course name in full.","Make your goal specific to hotels.","Good structure. Practise your pace and pauses."];
+const KEY="selfintro-proto-v1";
+
+function sample(){
+ const mk=(name,roll,st,parts,hist,pk)=>({name,roll,status:st,parts,history:hist||[],takes:[],practice:0,personality:pk||[]});
+ return {students:[
+  mk("Ananya R","HM101","submitted",{greet:"Good morning, ma'am.",about:"My name is Ananya. I am from Mysuru. I am a first-year student of B.Sc. Hospitality & Hotel Administration.",know:"I have learned the basics of front office and F&B service. I understand how a guest is checked in.",skill:"I can speak English and Kannada. I am good at teamwork. I helped organise our college food festival.",att:"I am punctual. For example, I have not missed a single 8 a.m. practical this semester. I am a team player. For example, I worked with five classmates to run our food festival stall.",goal:"I want to build my career in front office operations.",close:"Thank you for listening to me."},[{at:"Today 10:05",by:"Student",msg:"Submitted draft 1"}],["Punctual","Team player"]),
+  mk("Rahul M","HM102","changes",{greet:"Hello.",about:"I am Rahul from Kochi.",know:"I know hotel.",skill:"I am hard working.",att:"Good attitude.",goal:"I like hotels.",close:"Thanks."},[{at:"Today 10:02",by:"Student",msg:"Submitted draft 1"},{at:"Today 10:15",by:"Faculty",msg:"Say your course name in full. Add one real example for your skill. Make your goal specific to hotels."}]),
+  mk("Sneha P","HM103","approved",{greet:"Good afternoon, everyone.",about:"My name is Sneha Patil. I am from Belagavi. I am a first-year student of B.Sc. Hospitality & Hotel Administration.",know:"In class, I am learning the basics of front office, housekeeping and food production. I know basic hygiene and grooming standards.",achv:"In school, I was the captain of our kho-kho team, and we won the district championship.",skill:"I can communicate clearly in English, Hindi and Marathi. At my cousin's wedding, I welcomed the guests and guided them to their seats.",att:"I am calm. For example, when our kitchen practical ran late, I finished my plating without panicking. I am friendly. For example, I help new hostel students settle in.",goal:"I chose hotel management because I enjoy making people feel at home. Through my internship, I wish to learn how a real front desk works.",close:"I look forward to learning from your team. Thank you."},[{at:"Today 09:55",by:"Student",msg:"Submitted draft 1"},{at:"Today 10:10",by:"Faculty",msg:"Add one real example for your skill."},{at:"Today 10:20",by:"Student",msg:"Resubmitted draft 2"},{at:"Today 10:24",by:"Faculty",msg:"Approved. Good structure. Practise your pace and pauses."}],["Calm","Friendly"])
+ ]};
+}
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.students)S=sample();
+const BATCHES=["B.Sc 2026-29 A Batch","B.Sc 2026-29 B Batch","B.Sc 2025-28 A Batch","B.Sc 2025-28 B Batch","B.Sc 2024-27 A Batch","B.Sc 2024-27 B Batch","CCFPP 2026-27 A Batch","CCFPP 2026-27 B Batch"];
+const FAC="Faculty (test login)";
+let auth=null;try{auth=JSON.parse(localStorage.getItem(KEY+"-auth"))}catch(e){}
+const saveAuth=()=>{try{auth?localStorage.setItem(KEY+"-auth",JSON.stringify(auth)):localStorage.removeItem(KEY+"-auth")}catch(e){}};
+function renderLogin(){
+ let last="";try{last=localStorage.getItem(KEY+"-batch")||""}catch(e){}
+ $("app").innerHTML=`<div class="card" style="max-width:440px"><h2>Sign in</h2>
+ <label for="batch">1. Choose your batch</label><select id="batch" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"><option value="">Choose…</option>${BATCHES.concat([FAC]).map(b=>`<option${b===last?" selected":""}>${b}</option>`).join("")}</select>
+ <label for="pin">2. Last 4 digits of your roll number</label><input type="text" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="e.g. 3033" style="letter-spacing:.3em;font-size:20px">
+ <button class="btn" id="go">Sign in</button><p class="muted" id="e1" style="color:var(--bad)"></p>
+ <p class="muted">Example: if your roll number is 2661303033, type 3033.</p></div>`;
+ $("pin").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4)};
+ $("pin").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+ $("go").onclick=()=>{const b=$("batch").value,pin=$("pin").value;
+  if(!b){$("e1").textContent="Please choose your batch.";return}
+  if(!/^\d{4}$/.test(pin)){$("e1").textContent="Type the last 4 digits of your roll number.";return}
+  try{localStorage.setItem(KEY+"-batch",b)}catch(e){}
+  if(b===FAC){if(pin!=="0001"){$("e1").textContent="Wrong faculty test code.";return}auth={type:"faculty"};role="faculty"}
+  else{const code=(b.startsWith("CCFPP")?"CC":"BSC")+b.match(/(\d{4})-(\d{2})/)[1].slice(2)+b.match(/ ([AB]) Batch/)[1];auth={type:"student",roll:code+"-"+pin,batch:b,name:"Student "+pin};role="student"}
+  saveAuth();me=null;render();window.scrollTo(0,0)};
+}
+let role="student", me=null, sel="HM101", rec=null, chunks=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({students:S.students.map(s=>({...s,takes:[]}))}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=()=>"Today "+new Date().toTimeString().slice(0,5);
+const fullText=p=>PARTS.map(x=>(p[x.k]||"").trim()).filter(Boolean).join(" ");
+const words=t=>(t.match(/\b[\w'’-]+\b/g)||[]).length;
+const STAT={draft:["Draft","s-draft"],submitted:["Waiting for review","s-submitted"],changes:["Changes requested","s-changes"],approved:["Approved","s-approved"]};
+const pill=st=>`<span class="pill ${STAT[st][1]}">${STAT[st][0]}</span>`;
+function checks(p){
+ const t=fullText(p), w=words(t), lower=" "+t.toLowerCase()+" ";
+ const fill=FILLERS.filter(f=>lower.includes(" "+f+" "));
+ return {w,sec:Math.round(w/130*60),fill,list:[
+  ["Greeting and closing included",!!(p.greet&&p.close)],
+  ["Knowledge, Skills and Attitude all included",!!(p.know&&p.skill&&p.att)],
+  ["A goal for the internship",!!p.goal],
+  ["Length 120–220 words (about 60–90 sec)",w>=120&&w<=220],
+  ["No filler words ("+FILLERS.slice(0,3).join(", ")+"…)",fill.length===0],
+  ["All sample lines finished (no … left)",!!t&&!t.includes("…")],
+  ["Mostly your own words (3 or fewer sample lines copied exactly)",!!t&&ownWords(t).copied<=3],
+  ["At least 2 real examples from your life (\u201cFor example, …\u201d)",ownWords(t).examples>=2]
+ ]};
+}
+function checksHTML(c){return `<div class="meter"><span><b>${c.w}</b> words</span><span><b>${c.sec}</b> sec spoken (approx.)</span></div><ul class="checks">${c.list.map(([l,ok])=>`<li class="${ok?"ok":""}">${esc(l)}</li>`).join("")}</ul>`}
+
+function render(){
+ if(!auth){$("seg").hidden=true;$("signout").hidden=true;$("wrap").classList.remove("wide");renderLogin();return}
+ $("seg").hidden=auth.type!=="faculty";$("signout").hidden=false;if(auth.type!=="faculty")role="student";
+ $("asStudent").setAttribute("aria-pressed",role==="student");$("asFaculty").setAttribute("aria-pressed",role==="faculty");
+ $("wrap").classList.toggle("wide",role==="faculty");
+ role==="student"?renderStudent():renderFaculty();
+}
+
+/* ---------- STUDENT ---------- */
+function renderStudent(){
+ const app=$("app");
+ if(auth.type==="student"){me=auth.roll;if(!S.students.find(x=>x.roll===me)){S.students.push({name:auth.name,roll:me,batch:auth.batch,status:"draft",parts:{},history:[],takes:[],practice:0,personality:[]});save()}}
+ else if(!me||!S.students.find(x=>x.roll===me)){if(!S.students.find(x=>x.roll==="HM104"))S.students.push({name:"You (new student)",roll:"HM104",status:"draft",parts:{},history:[],takes:[],practice:0,personality:[]});me="HM104"}
+ const s=S.students.find(x=>x.roll===me);
+ const stepIdx={draft:0,submitted:1,changes:2,approved:3}[s.status];
+ const head=`<div class="card"><div class="row" style="justify-content:space-between"><div><h2>${esc(s.name)}</h2><span class="muted">${esc((s.batch?s.batch+" · ":"")+s.roll)}</span></div>${pill(s.status)}</div>
+  <div class="steps">${["Write","Review","Revise","Practise"].map((x,i)=>`<span class="${i<=stepIdx?"on":""}">${x}</span>`).join("")}</div>
+  ${auth.type==="faculty"?`<div class="row"><label for="who" class="muted" style="font-weight:500">Viewing as</label><select id="who" style="font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">${S.students.map(x=>`<option value="${esc(x.roll)}"${x.roll===me?" selected":""}>${esc(x.name)} · ${esc(STAT[x.status][0])}</option>`).join("")}</select></div>`:""}</div>`;
+ let body="";
+ const lastFac=[...s.history].reverse().find(h=>h.by==="Faculty");
+ if(s.status==="approved") body=practiceHTML(s,lastFac);
+ else if(s.status==="submitted") body=`<div class="card"><h2>Sent to your teacher</h2><p>Your draft is waiting for review. You will see the comments here. While you wait, read it aloud once.</p><div class="script">${esc(fullText(s.parts))}</div><p class="muted">Want to change something before your teacher reads it?</p><button class="btn ghost" id="withdraw">Take it back and edit</button><p class="muted">Testing? Switch to Faculty at the top to review this draft.</p></div>`;
+ else body=builderHTML(s,lastFac);
+ app.innerHTML=`<div class="stack">${head}${body}</div>`;
+ if($("who"))$("who").onchange=e=>{me=e.target.value;render()};
+ if(s.status==="submitted")$("withdraw").onclick=()=>{s.status=s.history.some(h=>h.by==="Faculty")?"changes":"draft";s.history.push({at:now(),by:"Student",msg:"Took the draft back to edit"});save();render()};
+ if(s.status==="draft"||s.status==="changes")wireBuilder(s);
+ if(s.status==="approved")wirePractice(s);
+}
+function builderHTML(s,lastFac){
+ return `${s.status==="changes"&&lastFac?`<div class="note"><b>Your teacher says:</b> ${esc(lastFac.msg)}<br><span class="muted">Edit your intro below and resubmit.</span></div>`:""}
+ <div class="card"><h2>Build your self-introduction</h2><p class="muted">Write in your own words. Tap a sample line to add it, then change it to fit you. Simple English is perfect.</p>
+ ${PARTS.map(p=>`<div class="part"><label for="p-${p.k}">${p.t}</label><span class="hint">${p.h}</span>
+  <div class="chips">${p.s.map((x,i)=>`<button class="chip" data-k="${p.k}" data-i="${i}">+ ${esc(x)}</button>`).join("")}</div>
+  ${p.k==="att"?knowHTML(s):""}${p.k==="about"?aboutHelperHTML(s):""}<textarea id="p-${p.k}">${esc(s.parts[p.k]||"")}</textarea></div>`).join("")}
+ </div>
+ <div class="card"><h3>Self-check</h3><div id="chk"></div>
+ <button class="btn brass" id="submit">${s.status==="changes"?"Resubmit to teacher":"Submit to teacher"}</button><span class="muted" id="subHint"></span></div>`;
+}
+function wireBuilder(s){
+ s.nameHint=s.name&&!/^You /.test(s.name)?s.name:"";wireAboutHelper(s);
+ wireKnow(s,()=>{PARTS.forEach(p=>s.parts[p.k]=$("p-"+p.k).value);save();const y=window.scrollY;render();window.scrollTo(0,y)},save);
+ const upd=()=>{PARTS.forEach(p=>s.parts[p.k]=$("p-"+p.k).value);const c=checks(s.parts);$("chk").innerHTML=checksHTML(c);
+  const ready=!!(s.parts.greet&&s.parts.about&&s.parts.know&&s.parts.skill&&s.parts.att&&s.parts.close);
+  $("submit").disabled=!ready;$("subHint").textContent=ready?"":"Fill in every part to submit. Only Achievements and My goal are optional.";save()};
+ PARTS.forEach(p=>$("p-"+p.k).addEventListener("input",upd));
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const ta=$("p-"+b.dataset.k);const line=PARTS.find(p=>p.k===b.dataset.k).s[b.dataset.i];ta.value=(ta.value.trim()+" "+line).trim();upd();ta.focus()});
+ $("submit").onclick=()=>{const n=s.history.filter(h=>h.by==="Student").length+1;s.history.push({at:now(),by:"Student",msg:(n>1?"Resubmitted draft ":"Submitted draft ")+n});s.status="submitted";save();render()};
+ upd();
+}
+function practiceHTML(s,lastFac){
+ return `<div class="note ok"><b>Approved.</b> ${esc(lastFac?lastFac.msg:"")}</div>${s.stage?`<div class="card"><h2>Your stage score: ${s.stage.total} / 15</h2>${s.stage.tip?`<p><b>Tip for next time:</b> ${esc(s.stage.tip)}</p>`:""}</div>`:""}
+ <div class="card"><h2>Practise until it feels natural</h2><p class="muted">Read from the screen at first. Record, listen, and record again. Try to look at the camera more and the screen less each time.</p>
+ <div class="prompter">${esc(fullText(s.parts))}</div>
+ <div id="ready"></div>
+ <p class="timer" id="timer">0:00</p>
+ <button class="rec" id="rec" aria-label="Start recording">REC</button>
+ <p class="muted" id="recMsg" style="text-align:center">Tap REC, speak, and tap again to stop. Aim for 60–75 seconds.</p>
+ <div id="fallback" hidden class="stack"><label for="upl">Or upload a recording from your phone's voice recorder</label><input type="file" id="upl" accept="audio/*"></div>
+ <div class="row" style="justify-content:space-between"><h3>My recordings</h3><span class="pill s-approved">Practice count: <span id="pc">${s.practice}</span></span></div>
+ <div class="takes" id="takes"></div>
+ <h3>After each recording, ask yourself</h3>
+ <ul class="checks"><li>Did I speak slowly and clearly?</li><li>Did I pause between parts?</li><li>Did I sound confident and smile?</li><li>Did I avoid "um" and "uh"?</li><li>Could I say it without reading?</li></ul></div>`;
+}
+const fmt=x=>Math.floor(x/60)+":"+String(Math.round(x%60)).padStart(2,"0");
+function addTake(s,url,label,secs){
+ s.practice++;s.takes.unshift({url,label,n:s.practice,secs:Math.round(secs||0),rating:""});save();drawTakes(s);$("pc").textContent=s.practice;
+}
+function readiness(s){const t=s.takes[0];return [["At least 3 recordings",s.takes.length>=3],["Latest one is 40–75 seconds",!!t&&t.secs>=40&&t.secs<=75],["You rated the latest one \u201cConfident\u201d",!!t&&t.rating==="Confident"]]}
+function drawReady(s){const r=readiness(s),ok=r.every(x=>x[1]);if(ok&&!s.stageReady){s.stageReady=true;save()}
+ $("ready").innerHTML=`<div class="ready${ok||s.stageReady?" yes":""}"><b>${ok||s.stageReady?"You are stage ready. See you on the mic!":"Stage ready check"}</b><ul class="checks">${r.map(([l,v])=>`<li class="${v?"ok":""}">${l}</li>`).join("")}</ul></div>`}
+function drawTakes(s){
+ $("takes").innerHTML=s.takes.length?s.takes.map(t=>`<div class="take"><div class="row" style="justify-content:space-between"><b>Attempt ${t.n}</b><span class="muted">${esc(t.label)} · <span class="${t.secs>75?"long":""}">${fmt(t.secs)}${t.secs>75?" (too long)":""}</span></span></div><audio controls src="${t.url}"></audio>
+ <div class="row"><span class="muted">How did it go?</span>${["Needs work","Better","Confident"].map(r=>`<button class="chip" data-n="${t.n}" data-r="${r}" style="${t.rating===r?"font-weight:700;border-style:solid":""}">${r}</button>`).join("")}</div></div>`).join(""):`<p class="muted">No recordings yet. Your attempts will appear here so you can hear yourself improve.</p>`;
+ document.querySelectorAll("#takes [data-n]").forEach(b=>b.onclick=()=>{const t=s.takes.find(x=>x.n==b.dataset.n);t.rating=b.dataset.r;drawTakes(s)});
+ drawReady(s);
+}
+function wirePractice(s){
+ drawTakes(s);
+ const showFallback=msg=>{$("recMsg").textContent=msg;$("fallback").hidden=false};
+ $("rec").onclick=async()=>{
+  if(rec&&rec.state==="recording"){rec.stop();return}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   rec=new MediaRecorder(stream);chunks=[];const t0=Date.now();const iv=setInterval(()=>{$("timer").textContent=fmt((Date.now()-t0)/1000)},250);
+   rec.ondataavailable=e=>chunks.push(e.data);
+   rec.onstop=()=>{clearInterval(iv);stream.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));addTake(s,url,now(),(Date.now()-t0)/1000);$("rec").classList.remove("on");$("rec").textContent="REC";$("recMsg").textContent="Saved. Listen to it below, then try again."};
+   rec.start();$("rec").classList.add("on");$("rec").textContent="STOP";$("recMsg").textContent="Recording… speak now.";
+  }catch(e){showFallback("The microphone can't be used in this preview. In the real app on students' phones it records directly. For now, upload a recording below.")}
+ };
+ $("upl").onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),a=new Audio();a.preload="metadata";a.onloadedmetadata=()=>{const d=isFinite(a.duration)?a.duration:0;$("timer").textContent=fmt(d);addTake(s,url,"Uploaded",d)};a.onerror=()=>addTake(s,url,"Uploaded",0);a.src=url;e.target.value="";};
+}
+
+/* ---------- FACULTY ---------- */
+function renderFaculty(){
+ const order={submitted:0,changes:1,draft:2,approved:3};
+ const list=[...S.students].sort((a,b)=>order[a.status]-order[b.status]);
+ if(!S.students.find(x=>x.roll===sel))sel=list[0]&&list[0].roll;
+ const cnt=k=>S.students.filter(x=>x.status===k).length;
+ const s=S.students.find(x=>x.roll===sel);
+ $("app").innerHTML=`<div class="fac">
+ <div class="stack"><div class="card"><h2>Class progress</h2><div class="tally"><div><b>${cnt("draft")}</b>Writing</div><div><b>${cnt("submitted")}</b>To review</div><div><b>${cnt("changes")}</b>Revising</div><div><b>${cnt("approved")}</b>Approved</div></div></div>
+ <div class="list">${list.map(x=>`<button data-r="${esc(x.roll)}" aria-current="${x.roll===sel}"><span><b>${esc(x.name)}</b><small>${esc(x.roll)} · drafts: ${x.history.filter(h=>h.by==="Student").length} · practice: ${x.practice}${x.stageReady?" · stage ready":""}${x.stage?" · stage "+x.stage.total+"/15":""}</small></span>${pill(x.status)}</button>`).join("")}</div>
+ <button class="btn ghost" id="reset">Reset example data</button></div>
+ <div>${s?facDetail(s):""}</div></div>`;
+ document.querySelectorAll(".list button").forEach(b=>b.onclick=()=>{sel=b.dataset.r;render()});
+ $("reset").onclick=()=>{S=sample();me=null;draftScore=null;sel="HM101";save();render()};
+ if(s)wireFac(s);
+}
+function facDetail(s){
+ const c=checks(s.parts), canAct=s.status==="submitted";
+ return `<div class="card"><div class="row" style="justify-content:space-between"><div><h2>${esc(s.name)}</h2><span class="muted">${esc((s.batch?s.batch+" · ":"")+s.roll)}</span></div>${pill(s.status)}</div>
+ ${knowSummary(s)?`<h3>Strengths and growth area</h3><p>${esc(knowSummary(s))}</p>`:""}
+ <h3>Latest draft</h3>${fullText(s.parts)?`<div class="script">${PARTS.filter(p=>s.parts[p.k]).map(p=>`<b>${esc(p.t.replace(/^\d\.\s/,""))}:</b> ${esc(s.parts[p.k])}`).join("\n")}</div>`:`<p class="muted">Nothing written yet.</p>`}
+ <h3>Automatic checks</h3>${checksHTML(c)}
+ ${canAct?`<h3>Your feedback</h3><div class="chips">${QUICK.map((q,i)=>`<button class="chip" data-q="${i}">+ ${esc(q)}</button>`).join("")}</div>
+ <textarea id="fb" placeholder="Type the changes you want…"></textarea>
+ <div class="row"><button class="btn brass" id="ask">Ask to resubmit</button><button class="btn" id="ok">Approve final draft</button></div>`
+ :s.status==="approved"?stageHTML(s):`<p class="muted">${s.status==="changes"?"Waiting for the student to resubmit.":"The student has not submitted yet."}</p>`}
+ <h3>History</h3><div class="hist">${s.history.length?s.history.map(h=>`<span><b>${esc(h.at)} · ${esc(h.by)}:</b> ${esc(h.msg)}</span>`).join(""):"<span>No activity yet.</span>"}</div></div>`;
+}
+let draftScore=null;
+function stageHTML(s){
+ if(!draftScore||draftScore.roll!==s.roll)draftScore={roll:s.roll,v:s.stage?s.stage.v.slice():[0,0,0,0,0],tip:s.stage?s.stage.tip:""};
+ const tot=draftScore.v.reduce((a,b)=>a+b,0);
+ return `<p class="muted">Approved. ${s.stageReady?"The student says they are stage ready.":"Still practising in the app."}</p>
+ <h3>Stage day score</h3><p class="muted">Rate while they speak: 1 = needs work, 2 = good, 3 = excellent.</p>
+ <div class="stack">${CRIT.map((c,i)=>`<div class="score"><span>${c}</span><div class="opts">${[1,2,3].map(n=>`<button data-c="${i}" data-v="${n}" aria-pressed="${draftScore.v[i]===n}">${n}</button>`).join("")}</div></div>`).join("")}</div>
+ <div class="meter"><span><b id="tot">${tot}</b> / 15</span></div>
+ <label for="tip">One tip for next time</label><textarea id="tip" placeholder="e.g. Slow down after your name.">${esc(draftScore.tip)}</textarea>
+ <button class="btn" id="saveScore">${s.stage?"Update score":"Save score"}</button>${s.stage?`<span class="muted">Saved: ${s.stage.total}/15</span>`:""}`;
+}
+function wireFac(s){
+ if(s.status==="approved"){
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{draftScore.tip=$("tip").value;draftScore.v[b.dataset.c]=+b.dataset.v;render()});
+  $("saveScore").onclick=()=>{draftScore.tip=$("tip").value;if(draftScore.v.includes(0)){$("tip").placeholder="Rate all five areas before saving.";return}
+   const total=draftScore.v.reduce((a,b)=>a+b,0);s.stage={v:draftScore.v.slice(),tip:draftScore.tip,total};s.history.push({at:now(),by:"Faculty",msg:"Stage score "+total+"/15."+(draftScore.tip?" Tip: "+draftScore.tip:"")});save();render()};
+  return;
+ }
+ if(s.status!=="submitted")return;
+ document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const t=$("fb");t.value=(t.value.trim()+" "+QUICK[b.dataset.q]).trim()});
+ $("ask").onclick=()=>{const m=$("fb").value.trim();if(!m){$("fb").focus();$("fb").placeholder="Write at least one change before asking to resubmit.";return}s.history.push({at:now(),by:"Faculty",msg:m});s.status="changes";save();render()};
+ $("ok").onclick=()=>{const m=$("fb").value.trim();s.history.push({at:now(),by:"Faculty",msg:"Approved."+(m?" "+m:"")});s.status="approved";save();render()};
+}
+
+$("restart").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=sample();me=null;sel="HM101";draftScore=null;role="student";auth=null;saveAuth();render();window.scrollTo(0,0)};
+$("signout").onclick=()=>{auth=null;saveAuth();me=null;role="student";render();window.scrollTo(0,0)};
+$("asStudent").onclick=()=>{role="student";render()};
+$("asFaculty").onclick=()=>{role="faculty";render()};
+render();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

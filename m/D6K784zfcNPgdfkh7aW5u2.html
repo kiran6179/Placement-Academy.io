@@ -1,0 +1,343 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../logo.jpg"></head><body><title>November 2026 Current Affairs – Final Year Session</title><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&amp;display=swap"><style>section { padding:128px; background:#F7F4EE; color:#3D4A4F; font-family:'Rubik', Arial, sans-serif; display:flex; flex-direction:column; gap:40px; }
+section.dark { background:#12343B; color:#CFE0DE; }
+section.gold { background:#E2BE57; color:#12343B; }
+.head { display:flex; flex-direction:column; gap:8px; }
+.eyebrow { font-size:24px; letter-spacing:4px; text-transform:uppercase; color:#8A6A12; font-weight:600; margin:0; }
+.dark .eyebrow { color:#E2BE57; }
+.gold .eyebrow { color:#12343B; }
+h1 { font-family:'Cormorant Garamond', Georgia, serif; font-size:120px; font-weight:600; line-height:1.02; color:#F7F4EE; margin:0; }
+h2 { font-family:'Cormorant Garamond', Georgia, serif; font-size:72px; font-weight:600; line-height:1.05; color:#12343B; margin:0; }
+.dark h2 { color:#F7F4EE; }
+h3 { font-size:32px; font-weight:600; line-height:1.2; color:#12343B; margin:0; }
+.dark h3 { color:#F7F4EE; }
+p { font-size:28px; line-height:1.35; margin:0; }
+.lede { font-size:32px; color:#CFE0DE; width:1300px; }
+.gold .lede { color:#12343B; }
+.grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:32px; }
+.grid2 { display:grid; grid-template-columns:repeat(2, 1fr); gap:32px; }
+.grid4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:32px; }
+.card { background:#FDFCF9; border-top:6px solid #C9A227; padding:32px; display:flex; flex-direction:column; gap:12px; animation:rise .5s ease-out both; }
+.dark .card { background:#1B4851; border-top-color:#E2BE57; }
+.card .tag { font-size:24px; font-weight:600; color:#8A6A12; }
+.dark .card .tag { color:#E2BE57; }
+.card .txt { font-size:26px; color:#4A5568; }
+.dark .card .txt { color:#CFE0DE; }
+.card:nth-child(2) { animation-delay:.1s; }
+.card:nth-child(3) { animation-delay:.2s; }
+.card:nth-child(4) { animation-delay:.3s; }
+.card:nth-child(5) { animation-delay:.4s; }
+.card:nth-child(6) { animation-delay:.5s; }
+.big { font-family:'Cormorant Garamond', Georgia, serif; font-size:120px; font-weight:700; line-height:1; color:#12343B; margin:0; }
+.dark .big { color:#E2BE57; }
+.stat { display:flex; flex-direction:column; gap:12px; border-left:6px solid #C9A227; padding-left:28px; animation:rise .5s ease-out both; }
+.stat:nth-child(2) { animation-delay:.12s; }
+.stat:nth-child(3) { animation-delay:.24s; }
+.stat:nth-child(4) { animation-delay:.36s; }
+.stat .txt { font-size:26px; color:#4A5568; }
+.dark .stat .txt { color:#CFE0DE; }
+.cover-meta { font-size:28px; color:#CFE0DE; }
+.rule { width:160px; height:6px; background:#E2BE57; }
+.spacer { flex:1; }
+.run { width:1664px; border-collapse:collapse; }
+.run th { font-size:24px; text-transform:uppercase; letter-spacing:3px; color:#8A6A12; text-align:left; padding:14px 20px; border-bottom:3px solid #12343B; }
+.run td { font-size:28px; color:#3D4A4F; padding:18px 20px; border-bottom:1px solid #D8D2C4; }
+.run td.time { font-weight:600; color:#12343B; width:220px; }
+.qs { display:flex; flex-direction:column; gap:26px; }
+.q { font-size:32px; color:#12343B; display:flex; gap:24px; }
+.q .n { font-family:'Cormorant Garamond', Georgia, serif; font-size:44px; font-weight:700; color:#8A6A12; width:60px; line-height:0.9; }
+.dark .q { color:#F7F4EE; }
+.dark .q .n { color:#E2BE57; }
+.gold .q .n { color:#12343B; }
+.ans { font-size:28px; color:#CFE0DE; }
+.ans b { color:#E2BE57; }
+.fragment { opacity:0; transition:opacity .4s; }
+.fragment.visible { opacity:1; }
+.prompt { background:#FDFCF9; border-left:8px solid #C9A227; padding:28px 32px; display:flex; flex-direction:column; gap:10px; animation:rise .5s ease-out both; }
+.prompt:nth-child(2) { animation-delay:.12s; }
+.prompt:nth-child(3) { animation-delay:.24s; }
+.prompt .txt { font-size:28px; color:#4A5568; }
+.src { position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#6B7578; margin:0; }
+.dark .src { color:#9FBDB9; }
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+html,body{margin:0;height:100%;background:#111;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;display:none;overflow:hidden}
+#deck>section.on{display:flex}
+#deck aside{display:none!important}
+*{box-sizing:border-box}
+.bar{position:fixed;bottom:10px;right:10px;display:flex;gap:8px;z-index:9}
+.bar button{font:600 15px system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
+.bar span{font:600 14px system-ui,sans-serif;color:#fff;align-self:center;padding:0 6px;text-shadow:0 1px 3px #000}</style><div id="stage"><div id="deck"><section id="cover" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<p class="eyebrow">Industry readiness · Final year</p>
+<h1>November 2026<br>in the news</h1>
+<div class="rule"></div>
+<p class="lede">What happened from 1 to 30 November — India, the world, sport, and a separate deep-dive on hospitality and tourism.</p>
+<div class="spacer"></div>
+<p class="cover-meta">Prepared by Dr. Kiran Mayi Audina · IHM Shri Shakti · 30 November 2026</p>
+<aside>Welcome. Tell them up front: we’ll go through the month’s news for about 30 minutes, then I check what you picked up — quiz, discussion and an exit ticket. Keep a notebook open and jot down one thing per slide.</aside>
+</section>
+<section id="plan">
+<div class="head">
+<p class="eyebrow">Today’s 60 minutes</p>
+<h2>How the hour runs</h2>
+</div>
+<table class="run">
+<tr><th>Time</th><th>What we do</th><th>You will</th></tr>
+<tr><td class="time">0–5 min</td><td>Warm-up recall</td><td>Name news you already know</td></tr>
+<tr><td class="time">5–20 min</td><td>India, economy, world, sport</td><td>Note one fact per slide</td></tr>
+<tr><td class="time">20–35 min</td><td>Hospitality &amp; tourism deep-dive</td><td>Link each story to hotel operations</td></tr>
+<tr><td class="time">35–45 min</td><td>10-question quiz</td><td>Answer on paper, then self-check</td></tr>
+<tr><td class="time">45–55 min</td><td>Think like a manager</td><td>Discuss in groups, one speaker each</td></tr>
+<tr><td class="time">55–60 min</td><td>Exit ticket</td><td>Write and hand in</td></tr>
+</table>
+<aside>If you run short on time, trim the world slide and the green slide; never skip the quiz and the exit ticket — that’s where you check their responses.</aside>
+</section>
+<section id="warmup" class="gold">
+<div class="spacer"></div>
+<p class="eyebrow">Warm-up · 5 minutes</p>
+<h2>What made news this month that a hotel manager should know?</h2>
+<p class="lede">Call out anything — a hotel opening, a festival, a cricket result, a summit. I’ll write them on the board and we’ll see how many show up in the next 15 slides.</p>
+<div class="spacer"></div>
+<aside>Write their answers on the board in two columns: General and Hospitality. Come back to the board at the end of the hospitality section and tick what matched. It shows them how much they missed — or how well they read.</aside>
+</section>
+<section id="div-india" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<p class="eyebrow">Part 1</p>
+<h1>India, the economy,<br>the world and sport</h1>
+<div class="rule"></div>
+<div class="spacer"></div>
+<aside>About 15 minutes for Part 1. Keep it brisk — one or two lines per card.</aside>
+</section>
+<section id="india">
+<div class="head">
+<p class="eyebrow">India · national</p>
+<h2>Six headlines from home</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="tag">Energy</p><h3>ISA president again</h3><p class="txt">India re-elected President of the International Solar Alliance for 2026–28 — a third term in a row.</p></div>
+<div class="card"><p class="tag">Innovation</p><h3>Global Innovation Index</h3><p class="txt">India holds 38th of 139 economies. Switzerland stays No. 1.</p></div>
+<div class="card"><p class="tag">Defence</p><h3>Naseem Al Bahr</h3><p class="txt">India–Oman naval exercise off Muscat, 8–11 Nov, with INS Surat.</p></div>
+<div class="card"><p class="tag">Sport admin</p><h3>PV Sindhu elected</h3><p class="txt">Chairs the IOA Athletes’ Commission for 2026–30; Harmanpreet Singh is vice-chair.</p></div>
+<div class="card"><p class="tag">Honours</p><h3>Dr Devi Shetty</h3><p class="txt">Named Chevalier of France’s National Order of Merit.</p></div>
+<div class="card"><p class="tag">Banking</p><h3>RBI on cyber safety</h3><p class="txt">New rules (5 Nov) on cyber resilience for non-bank payment operators.</p></div>
+</div>
+<aside>Hotel link to ask: “Why does an RBI rule on payment security matter to a front office cashier?” — UPI and card payments at check-out run through these operators. Source: AffairsCloud, 11 Nov 2026; C4S daily current affairs, 12 Nov 2026.</aside>
+</section>
+<section id="economy">
+<div class="head">
+<p class="eyebrow">Economy</p>
+<h2>India is still the fastest-growing big economy</h2>
+</div>
+<div class="spacer"></div>
+<div class="grid3">
+<div class="stat"><p class="big">7.8%</p><h3>GDP growth, Apr–Jun 2026</h3><p class="txt">Q1 of 2026–27, per RBI’s October Monetary Policy Report</p></div>
+<div class="stat"><p class="big">7.9%</p><h3>ASSOCHAM’s 2026 estimate</h3><p class="txt">Calendar-year growth; 7.2% projected for 2027 (report of 12 Nov)</p></div>
+<div class="stat"><p class="big">38th</p><h3>Innovation rank</h3><p class="txt">WIPO Global Innovation Index 2026, unchanged from last year</p></div>
+</div>
+<div class="spacer"></div>
+<p class="src">Sources: RBI Monetary Policy Report, Oct 2026 · ASSOCHAM via C4S, 18 Nov 2026 · WIPO GII 2026</p>
+<aside>Ask: “When GDP grows, which hotel segment feels it first?” Expect business travel and MICE, then weddings and leisure. Strong growth plus the West Asia conflict means fuel and airfares stay a risk — good for them to mention in interviews.</aside>
+</section>
+<section id="world">
+<div class="head">
+<p class="eyebrow">World</p>
+<h2>Four stories from abroad</h2>
+</div>
+<div class="grid2">
+<div class="card"><p class="tag">18–19 Nov · Shenzhen</p><h3>APEC and a first three-way summit</h3><p class="txt">Trump, Xi and Putin met together for the first time, on nuclear arms and the wars in Ukraine and Iran. Agreements were modest.</p></div>
+<div class="card"><p class="tag">9–20 Nov · Antalya, Türkiye</p><h3>COP31 climate summit</h3><p class="txt">Billed as the “Implementation COP” — turning climate pledges into projects and finance.</p></div>
+<div class="card"><p class="tag">Health</p><h3>Ebola in eastern Congo</h3><p class="txt">The outbreak passed 12,000 cases, with fighting slowing the response.</p></div>
+<div class="card"><p class="tag">Security</p><h3>Strait of Hormuz tension</h3><p class="txt">Shipping in the Gulf remains at risk; an Indian crew member died when a vessel was hit off Oman.</p></div>
+</div>
+<aside>Hospitality angles: Ebola and Gulf tension shape travel advisories, airline routes and insurance; COP31 is why hotels are being pushed to report carbon and water use. Sources: AP/NBC on APEC 19 Nov; UNFCCC; NPR 26 Nov; Wikipedia current events, Nov 2026.</aside>
+</section>
+<section id="sports">
+<div class="head">
+<p class="eyebrow">Sport</p>
+<h2>A strong month for India</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="tag">Cricket</p><h3>ODI series won in New Zealand</h3><p class="txt">India took the five-match series (4–15 Nov), ending NZ’s home dominance.</p></div>
+<div class="card"><p class="tag">Cricket · hosting</p><h3>Big ICC events coming</h3><p class="txt">India hosts the 2029 Champions Trophy and co-hosts the 2031 World Cup with Bangladesh.</p></div>
+<div class="card"><p class="tag">Hockey</p><h3>Women’s Asian Champions Trophy</h3><p class="txt">India beat China 3–1 for a fourth title.</p></div>
+<div class="card"><p class="tag">Chess</p><h3>World Junior double</h3><p class="txt">Ethan Vaz and B. Savitha Shri both won world junior titles.</p></div>
+<div class="card"><p class="tag">Cricket · U19</p><h3>Under-19 Asia Cup</h3><p class="txt">India beat Pakistan in the final.</p></div>
+<div class="card"><p class="tag">Formula 1</p><h3>Brazilian Grand Prix</h3><p class="txt">Lando Norris won; Mercedes sealed the constructors’ title.</p></div>
+</div>
+<aside>Hospitality angle: 2029 and 2031 ICC events mean team hotels, fan travel, F&amp;B volumes and security planning in host cities — the kind of demand spike revenue managers plan for years ahead. Sources: MyKhel 16 Nov; NewsBytes 15–16 Nov; Indian Awaaz 29 Nov; AffairsCloud 11 Nov.</aside>
+</section>
+<section id="div-hosp" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<p class="eyebrow">Part 2 · our industry</p>
+<h1>Hospitality<br>&amp; tourism</h1>
+<div class="rule"></div>
+<p class="lede">For every story, ask yourself: what changes for the front office, the revenue manager or the guest?</p>
+<div class="spacer"></div>
+<aside>About 15 minutes. Slow down here — this is the section they’ll be asked about in placement interviews.</aside>
+</section>
+<section id="hotels">
+<div class="head">
+<p class="eyebrow">Hotels · deals and openings</p>
+<h2>Who opened, signed and launched</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="tag">IHCL · 20 Nov</p><h3>Taj Yelahanka, Bengaluru</h3><p class="txt">IHCL’s 400th operating hotel — a milestone for India’s largest hotel company.</p></div>
+<div class="card"><p class="tag">IHCL · 23 Nov</p><h3>SeleQtions in Bodhgaya</h3><p class="txt">A 78-key hotel; the brand’s first in this Buddhist pilgrimage destination.</p></div>
+<div class="card"><p class="tag">Wyndham · 26 Nov</p><h3>Ramada, Greater Noida</h3><p class="txt">A 120-room hotel signed for the NCR market.</p></div>
+<div class="card"><p class="tag">Marriott · 16 Nov</p><h3>Apartments by Marriott Bonvoy</h3><p class="txt">Coming to India with ELAN Group — serviced residences for long stays.</p></div>
+<div class="card"><p class="tag">Radisson · 17 Nov</p><h3>Dining-led loyalty</h3><p class="txt">A loyalty programme built around restaurants, not just room nights.</p></div>
+<div class="card"><p class="tag">Accor · 19 Nov</p><h3>Pullman in Sri Lanka</h3><p class="txt">The brand enters Sri Lanka with two hotels — next-door competition for India.</p></div>
+</div>
+<aside>Ask: “Why would a hotel company build loyalty around dining?” (F&amp;B drives repeat local visits even when rooms don’t.) “Why apartments?” (Long-stay corporate and relocation guests.) Source: BW Hotelier, 16–26 Nov 2026; eTurboNews 15–21 Nov.</aside>
+</section>
+<section id="market" style="padding:128px 128px 160px">
+<div class="head">
+<p class="eyebrow">Hotels · the numbers</p>
+<h2>Supply is coming — rates will cool</h2>
+</div>
+<div class="grid4">
+<div class="stat"><p class="big">160K+</p><h3>Branded rooms planned</h3><p class="txt">over the next five years in India</p></div>
+<div class="stat"><p class="big">72%</p><h3>Already being built</h3><p class="txt">about 116,000 of those rooms</p></div>
+<div class="stat"><p class="big">4–6%</p><h3>Room-rate growth ahead</h3><p class="txt">down from 6%+ in FY2026; budget hotels feel it most</p></div>
+<div class="stat"><p class="big">~16%</p><h3>ARR jump, Jul–Sep</h3><p class="txt">in a quarter that is usually slow</p></div>
+</div>
+<div class="card" style="animation-delay:.5s"><p class="tag">November occupancy on the books (Amadeus, as of 27 Oct)</p><p class="txt">Goa 48% · Mumbai 34% · Delhi 34% · Chennai 27% — Goa leads Indian cities; Tokyo leads Asia Pacific.</p></div>
+<p class="src">Sources: Asian Hospitality (ANI), 27 Nov 2026 · eTurboNews, 15–21 Nov 2026 · TravTalk / Amadeus, 11 Nov 2026</p>
+<aside>Revenue-metrics check: ask someone to define ARR, occupancy and RevPAR, and to explain why more supply usually slows rate growth (more rooms competing for the same guests). Ask: “Goa at 48% — why does a leisure market lead in November?” Winter season, weddings, festivals.</aside>
+</section>
+<section id="tourism">
+<div class="head">
+<p class="eyebrow">Tourism &amp; travel</p>
+<h2>Routes, rules and new experiences</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="tag">Rail · cross-border</p><h3>Janakpur–Ayodhya train</h3><p class="txt">Indian Railways approved a weekly service linking Nepal and Ayodhya.</p></div>
+<div class="card"><p class="tag">Aviation · 27 Nov</p><h3>Air India–KM Malta codeshare</h3><p class="txt">Their interline deal is upgraded to a full codeshare.</p></div>
+<div class="card"><p class="tag">Aviation · 2 Nov</p><h3>New Vietnam link</h3><p class="txt">Sun PhuQuoc Airways launched its first direct route to India.</p></div>
+<div class="card"><p class="tag">Eco-tourism · 27 Nov</p><h3>Ramnami project, Chhattisgarh</h3><p class="txt">A community eco-tourism project in Sarangarh-Bilaigarh.</p></div>
+<div class="card"><p class="tag">Regulation</p><h3>Goa tightens registration</h3><p class="txt">Beach shacks and stays in coastal zones must register with Tourism.</p></div>
+<div class="card"><p class="tag">Stays · Meghalaya</p><h3>“Living Meghalaya”</h3><p class="txt">Curated stays at three destinations; 250 more units due Dec–Feb.</p></div>
+</div>
+<aside>Also worth mentioning: Israel Tourism signed an MoU with TAAI; SKÅL India signed one with Belarus; TAAK called for stronger winter-tourism promotion; India is pushing MICE and wedding tourism for high-value foreign guests. Sources: Travel Trends Today 27 Nov; TravelBiz Monitor Nov 2026; Safari Plus 2 &amp; 18 Nov; Hotelier India 20 Nov; Travel and Tour World.</aside>
+</section>
+<section id="calendar">
+<div class="head">
+<p class="eyebrow">Events that filled hotels</p>
+<h2>November’s demand calendar</h2>
+</div>
+<table class="run">
+<tr><th>Dates</th><th>Event</th><th>Why hotels cared</th></tr>
+<tr><td class="time">8 Nov</td><td>Diwali</td><td>Family travel, gifting hampers, festive F&amp;B</td></tr>
+<tr><td class="time">17–24 Nov</td><td>Pushkar Fair, Rajasthan</td><td>Rooms near Pushkar sell out; tented camps</td></tr>
+<tr><td class="time">20–28 Nov</td><td>IFFI Goa (57th) · “Stories Without Borders”</td><td>159 films, 86 countries; delegates fill Panaji</td></tr>
+<tr><td class="time">24 Nov</td><td>Dev Deepawali, Varanasi</td><td>Peak spiritual tourism; river-view rates soar</td></tr>
+<tr><td class="time">All month</td><td>Wedding season</td><td>Banquets, room blocks, décor — hotels chase wedding revenue</td></tr>
+</table>
+<aside>IFFI: Spain was Country of Honour; Ashutosh Gowariker is festival director; Goa has been the permanent venue since 2004. Ask: “As a front office manager, what would you change on the night before Dev Deepawali?” (Overbooking control, early check-in requests, transport desk, river-view upsell.) Sources: Tusk Travel / Incredible India; IFFI & PIB; HospitalityBiz India.</aside>
+</section>
+<section id="green">
+<div class="head">
+<p class="eyebrow">Sustainability &amp; trends</p>
+<h2>The bigger picture behind the headlines</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="tag">Climate</p><h3>COP31 = implementation</h3><p class="txt">Pledges must become projects. Expect more hotel reporting on energy, water and waste.</p></div>
+<div class="card"><p class="tag">Solar</p><h3>India leads the ISA</h3><p class="txt">A third term — rooftop solar for hotels gets policy push.</p></div>
+<div class="card"><p class="tag">Water</p><h3>“Blue gold”</h3><p class="txt">Hotels are stepping up water conservation, a key November industry theme.</p></div>
+<div class="card"><p class="tag">Ethics · 27 Nov</p><h3>UN Tourism whistleblowing</h3><p class="txt">Its first channel for reporting misconduct in tourism.</p></div>
+<div class="card"><p class="tag">Revenue</p><h3>Weddings &amp; MICE</h3><p class="txt">Hotels target weddings and conferences as major revenue lines.</p></div>
+<div class="card"><p class="tag">Community</p><h3>Local, farm-grown, eco</h3><p class="txt">Eco-tourism and farm-to-table menus keep growing.</p></div>
+</div>
+<aside>Example to quote: Espire Hospitality aims for 40% of revenue from weddings within three years; Novotel Hyderabad HITEC City is prioritising MICE, weddings and F&amp;B in FY27 — both close to home. Sources: HospitalityBiz India, Nov 2026; Travel Trends Today 27 Nov; UNFCCC; AffairsCloud.</aside>
+</section>
+<section id="quiz1" class="dark" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Check your understanding · Q1–5</p>
+<h2>Write your answers — no phones</h2>
+</div>
+<div class="qs">
+<p class="q"><span class="n">1</span><span>Which hotel became IHCL’s 400th operating hotel, and in which city?</span></p>
+<p class="q"><span class="n">2</span><span>Which Indian city led November occupancy on the books, and at what level?</span></p>
+<p class="q"><span class="n">3</span><span>Where was COP31 held, and what nickname did its hosts give it?</span></p>
+<p class="q"><span class="n">4</span><span>What was the theme of the 57th IFFI in Goa?</span></p>
+<p class="q"><span class="n">5</span><span>About how many branded hotel rooms are planned in India over five years?</span></p>
+</div>
+<aside>Give 5 minutes for both quiz slides together. Students write on paper; they swap and mark a neighbour’s sheet when you reveal answers. Collect the scores — that’s your record of their responses.</aside>
+</section>
+<section id="quiz2" class="dark">
+<div class="head">
+<p class="eyebrow">Check your understanding · Q6–10</p>
+<h2>Keep going</h2>
+</div>
+<div class="qs">
+<p class="q"><span class="n">6</span><span>India was re-elected president of which international alliance?</span></p>
+<p class="q"><span class="n">7</span><span>Which IHCL brand debuted in Bodhgaya, and with how many keys?</span></p>
+<p class="q"><span class="n">8</span><span>Which two countries will co-host the 2031 Men’s Cricket World Cup?</span></p>
+<p class="q"><span class="n">9</span><span>Which hotel group brought a dining-led loyalty programme to India?</span></p>
+<p class="q"><span class="n">10</span><span>Where is Dev Deepawali celebrated, and on what date was it this year?</span></p>
+</div>
+<aside>Bonus for quick finishers: define ARR and RevPAR, and explain how 160,000 new rooms could affect them.</aside>
+</section>
+<section id="answers" class="dark">
+<div class="head">
+<p class="eyebrow">Swap sheets and mark</p>
+<h2>Answers — one click each</h2>
+</div>
+<div class="grid2">
+<div class="qs">
+<p class="ans fragment"><b>1</b>  Taj Yelahanka, Bengaluru</p>
+<p class="ans fragment"><b>2</b>  Goa, 48%</p>
+<p class="ans fragment"><b>3</b>  Antalya, Türkiye — the “Implementation COP”</p>
+<p class="ans fragment"><b>4</b>  “Stories Without Borders”</p>
+<p class="ans fragment"><b>5</b>  More than 160,000</p>
+</div>
+<div class="qs">
+<p class="ans fragment"><b>6</b>  International Solar Alliance (ISA)</p>
+<p class="ans fragment"><b>7</b>  SeleQtions, 78 keys</p>
+<p class="ans fragment"><b>8</b>  India and Bangladesh</p>
+<p class="ans fragment"><b>9</b>  Radisson</p>
+<p class="ans fragment"><b>10</b>  Varanasi, 24 November</p>
+</div>
+</div>
+<aside>Quick scoring: 9–10 well read; 6–8 good; 5 or below — set a weekly news habit (one hospitality site plus one newspaper, 10 minutes a day). Ask for a show of hands per band and note it.</aside>
+</section>
+<section id="discuss">
+<div class="head">
+<p class="eyebrow">Think like a manager · groups of 4 · 10 min</p>
+<h2>Pick one, discuss, then one person speaks for 60 seconds</h2>
+</div>
+<div class="prompt"><h3>A · Supply wave</h3><p class="txt">160,000 new rooms are coming and rate growth is slowing. You run a budget hotel in Hyderabad — what three things do you do to protect revenue?</p></div>
+<div class="prompt"><h3>B · Festival rush</h3><p class="txt">You are the front office manager at a Varanasi hotel on Dev Deepawali. List the risks at check-in and how you would handle each.</p></div>
+<div class="prompt"><h3>C · Beyond rooms</h3><p class="txt">Radisson built loyalty around dining; Marriott is entering serviced apartments. Which idea suits a city hotel near our campus, and why?</p></div>
+<aside>Assign A, B, C across groups so all three are covered. Assess the 60-second talk on: one clear point, a fact from today’s session, and confident delivery — this doubles as a communication-skills check.</aside>
+</section>
+<section id="exit" class="gold">
+<div class="head">
+<p class="eyebrow">Exit ticket · 5 minutes</p>
+<h2>Before you leave, write three lines</h2>
+</div>
+<div class="spacer"></div>
+<div class="qs">
+<p class="q"><span class="n">1</span><span>One news story from today I could mention in a hotel interview.</span></p>
+<p class="q"><span class="n">2</span><span>How that story affects hotel operations or revenue.</span></p>
+<p class="q"><span class="n">3</span><span>One thing I will start reading every week.</span></p>
+</div>
+<div class="spacer"></div>
+<p class="lede">Name and roll number on top. Hand it in at the door.</p>
+<aside>Read a few aloud next session. Line 2 shows whether they can connect news to the industry — that’s the real test of today’s session.</aside>
+</section>
+</div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+k+')';}
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'));}
+function show(j){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,j));S[i].classList.add('on');n.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){f[0].classList.add('visible');return;}if(i<S.length-1)show(i+1);}
+function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){f[f.length-1].classList.remove('visible');return;}show(i-1);}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
+document.getElementById('fs').onclick=function(){var e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen());};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev)();x0=null;});
+d.addEventListener('click',function(e){if(!e.target.closest('a'))next();});
+addEventListener('resize',fit);fit();var h=parseInt(location.hash.slice(1));show(h>0?h-1:0);})();</script></body></html>

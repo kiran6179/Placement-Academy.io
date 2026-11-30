@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations of Financial Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2433; --muted:#5d6577; --line:#e3ddd1; --paper:#fbf8f2; --card:#ffffff;
+  --accent:#0f5c57; --accent-soft:#e3efed; --gold:#b7791f; --gold-soft:#fbf1df;
+  --ok:#2f7d4a; --ok-soft:#e5f3e9; --bad:#b4423a; --bad-soft:#f8e6e4;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.25;margin:0}
+header{padding:28px 20px 0;max-width:1100px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+header h1{font-size:clamp(26px,4vw,38px);margin-top:6px}
+.by{color:var(--muted);margin-top:4px;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin-top:18px}
+nav.tabs .in{max-width:1100px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:none;background:none;border:0;padding:14px 14px 12px;font:600 14px Inter;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+nav.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:500 13.5px Inter;color:var(--ink);cursor:pointer}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.outcome{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:12px 0 20px;font-size:14.5px}
+.notes h2{font-size:24px}
+.notes h3{font-size:18px;margin:26px 0 8px;color:var(--accent)}
+.notes p{margin:8px 0}
+.notes ul,.notes ol,.ans ul{margin:6px 0 10px;padding-left:22px}
+.notes li{margin:4px 0}
+.formula{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:13.5px;background:var(--gold-soft);border-left:3px solid var(--gold);padding:9px 12px;border-radius:6px;margin:8px 0;overflow-x:auto}
+.example{border:1px dashed var(--accent);border-radius:10px;padding:14px 16px;margin:14px 0;background:#fcfefd}
+.example .lab{font-weight:600;color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.tip{background:var(--gold-soft);border-radius:10px;padding:10px 14px;margin:14px 0}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f3efe6;font-weight:600}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}.layout>*{min-width:0}
+.toc{position:sticky;top:64px;align-self:start;font-size:13.5px}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0 4px 10px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}.card{padding:16px}main{padding:18px 14px 60px}}
+/* flashcards */
+.fc-wrap{max-width:620px;margin:0 auto}
+.flip{perspective:1200px;height:300px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:var(--card);box-shadow:0 6px 20px rgba(29,36,51,.06)}
+.face.back{transform:rotateY(180deg);background:var(--accent);color:#fff;border-color:var(--accent)}
+.face .q{font-family:Fraunces,serif;font-size:22px;line-height:1.35}
+.face .a{font-size:17px}
+.face .hint{position:absolute;bottom:14px;font-size:12px;opacity:.6}
+.face .tag{position:absolute;top:14px;left:16px;font-size:12px;font-weight:600;color:var(--gold)}
+.back .tag{color:#ffe3ad}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 16px;font:600 14px Inter;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.ok{background:var(--ok-soft);border-color:#b9dcc4;color:var(--ok)}
+.btn:disabled{opacity:.45;cursor:default}
+.count{color:var(--muted);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+/* quiz */
+.qcard{margin-bottom:14px}
+.qcard .qn{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.05em}
+.qcard .qt{font-weight:600;margin:4px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:9px 12px;margin:6px 0;font:inherit;color:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{font-size:14px;color:var(--muted);margin-top:6px}
+.score{position:sticky;top:56px;z-index:3;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;margin-bottom:16px}
+.score b{font-size:20px}
+/* strategy */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.stat{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:130px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:26px;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+.sec-h{font-size:20px;margin:26px 0 10px}
+.note{font-size:13.5px;color:var(--muted)}
+/* model answers */
+.ma{margin-bottom:12px}
+.ma .mq{display:flex;gap:12px;align-items:flex-start}
+.ma .num{flex:none;background:var(--gold-soft);color:var(--gold);font-weight:700;border-radius:8px;padding:2px 9px;font-size:13px}
+.ma .mtext{font-weight:600;flex:1}
+.ans{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:none}
+.ma.open .ans{display:block}
+.ans p{margin:7px 0}
+.reveal{margin-top:10px}
+.marks{font-size:12px;color:var(--muted);white-space:nowrap}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Study kit · CO1 – CO4</div>
+  <h1>Foundations of Financial Management</h1>
+  <div class="by">Prepared by Dr. Kiran Mayi Audina</div>
+</header>
+<nav class="tabs"><div class="in" role="tablist">
+  <button role="tab" data-tab="notes" aria-selected="true">Notes</button>
+  <button role="tab" data-tab="flash">Flashcards</button>
+  <button role="tab" data-tab="test">Self test</button>
+  <button role="tab" data-tab="strategy">Exam strategy</button>
+  <button role="tab" data-tab="model">Model answers</button>
+</div></nav>
+<main>
+  <section id="notes"></section>
+  <section id="flash" class="hidden"></section>
+  <section id="test" class="hidden"></section>
+  <section id="strategy" class="hidden"></section>
+  <section id="model" class="hidden"></section>
+</main>
+<footer>Foundations of Financial Management · Prepared by Dr. Kiran Mayi Audina</footer>
+<script>
+const DATA = {
+ "title": "Foundations of Financial Management",
+ "by": "Prepared by Dr. Kiran Mayi Audina",
+ "cos": [
+  {
+   "id": "CO1",
+   "title": "Introduction to Financial Management & Forms of Business",
+   "outcome": "Explain the scope and objectives of financial management, its three core decisions, and compare the main forms of business organisation.",
+   "notes": [
+    {
+     "t": "h",
+     "x": "1.1 Meaning of Financial Management"
+    },
+    {
+     "t": "p",
+     "x": "Financial management is the planning, organising, directing and controlling of a firm's financial activities: raising funds, using them well and sharing the surplus. Simply put, it deals with **getting money, spending it wisely and dividing the profit**."
+    },
+    {
+     "t": "h",
+     "x": "1.2 Definitions"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Howard & Upton:** Financial management is the application of the planning and control function to the finance function.",
+      "**Solomon:** Financial management is concerned with the efficient use of an important economic resource, namely capital funds.",
+      "**Weston & Brigham:** Financial management is an area of financial decision-making, harmonising individual motives and enterprise goals.",
+      "**Guthmann & Dougall:** Business finance is the activity concerned with the planning, raising, controlling and administering of funds used in the business."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1.3 Scope: The Three Finance Decisions"
+    },
+    {
+     "t": "table",
+     "x": [
+      [
+       "Decision",
+       "Question it answers",
+       "Key tools",
+       "Example"
+      ],
+      [
+       "**Investment decision**",
+       "Where should funds be invested?",
+       "Capital budgeting (long-term), working capital management (short-term)",
+       "Buying a new machine; opening a new branch"
+      ],
+      [
+       "**Financing decision**",
+       "How should funds be raised?",
+       "Capital structure, cost of capital, leverage",
+       "Issue shares or borrow from a bank?"
+      ],
+      [
+       "**Dividend decision**",
+       "How much profit to distribute and how much to retain?",
+       "Dividend policy, Walter and Gordon models",
+       "Pay 40% of profit as dividend, retain 60%"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Some authors add a fourth: the **liquidity decision** (balancing current assets and current liabilities). All decisions are inter-related: an investment needs financing, and financing affects how much profit can be paid as dividend."
+    },
+    {
+     "t": "h",
+     "x": "1.4 Objectives of Financial Management"
+    },
+    {
+     "t": "p",
+     "x": "**(a) Profit maximisation:** the firm should choose actions that increase profit. It is simple and profit is a measure of efficiency, but it has serious limitations:"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Vague:** which profit? Gross, net, before or after tax, short or long term?",
+      "**Ignores time value of money:** ₹1 lakh today and ₹1 lakh after five years are treated alike.",
+      "**Ignores risk:** two projects with equal profit may carry very different risk.",
+      "**Ignores social responsibility** and the interests of other stakeholders."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**(b) Wealth maximisation (Shareholders' Wealth Maximisation, SWM):** the firm should maximise the **net present value** of its actions, which shows up as a higher **market price per share**. This is the accepted modern objective."
+    },
+    {
+     "t": "f",
+     "x": "Net Present Worth = Present value of future benefits − Initial investment"
+    },
+    {
+     "t": "p",
+     "x": "**Why wealth maximisation is superior:**"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "Based on **cash flows**, not accounting profit, so it is precise.",
+      "Considers the **time value of money** through discounting.",
+      "Considers **risk**: a higher-risk cash flow is discounted at a higher rate.",
+      "Long-term view; benefits shareholders, employees, creditors and society.",
+      "Reflected in the market value of shares, which is objective and measurable."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**Criticism:** a prescriptive idea; ignores managers' self-interest (agency problem); share prices may not always reflect true value."
+    },
+    {
+     "t": "table",
+     "x": [
+      [
+       "Basis",
+       "Profit maximisation",
+       "Wealth maximisation"
+      ],
+      [
+       "Concept",
+       "Maximise earnings",
+       "Maximise net present value / share price"
+      ],
+      [
+       "Basis",
+       "Accounting profit",
+       "Cash flows"
+      ],
+      [
+       "Time value of money",
+       "Ignored",
+       "Considered"
+      ],
+      [
+       "Risk",
+       "Ignored",
+       "Considered"
+      ],
+      [
+       "Time horizon",
+       "Short term",
+       "Long term"
+      ],
+      [
+       "Beneficiaries",
+       "Mainly owners",
+       "All stakeholders"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1.5 Forms of Business Organisation"
+    },
+    {
+     "t": "p",
+     "x": "**(a) Sole Proprietorship:** a business owned, managed and controlled by one person who takes all profit and bears all risk."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Features:** single ownership, unlimited liability, no separate legal entity, easy formation, sole control, lack of continuity.",
+      "**Merits:** easy to start and close; quick decisions; secrecy; direct motivation (all profit to owner); personal contact with customers.",
+      "**Demerits:** limited capital; unlimited liability; limited managerial skill; no continuity (ends with death or illness of owner); limited growth."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**(b) Partnership:** defined by the **Indian Partnership Act, 1932** as \"the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all\"."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Features:** minimum 2 partners, maximum 50 (Companies Rules, 2014); partnership deed; mutual agency; unlimited liability (except LLP); sharing of profits; restriction on transfer of interest.",
+      "**Merits:** easy formation; more capital and skills than proprietorship; shared risk; flexibility; quick decisions.",
+      "**Demerits:** unlimited liability; possible conflicts; limited capital; lack of continuity; mutual agency means one partner's mistake binds all.",
+      "**Types of partners:** active, sleeping, nominal, partner by estoppel, minor partner.",
+      "**LLP (Limited Liability Partnership Act, 2008):** a hybrid with separate legal entity and limited liability for partners."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**(c) Joint Stock Company:** an artificial person created by law (Companies Act, 2013) with a separate legal entity, perpetual succession and a common seal."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Features:** separate legal entity; limited liability; perpetual succession; transferability of shares (public company); separation of ownership and management; common seal.",
+      "**Merits:** large capital; limited liability attracts investors; continuity; professional management; growth and expansion; transferable shares give liquidity.",
+      "**Demerits:** complex and costly formation; heavy legal regulation; lack of secrecy; delay in decisions; conflict between owners and managers (agency problem); control by a few."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1.6 Private Limited vs Public Limited Company"
+    },
+    {
+     "t": "table",
+     "x": [
+      [
+       "Basis",
+       "Private Limited Company",
+       "Public Limited Company"
+      ],
+      [
+       "Minimum members",
+       "2",
+       "7"
+      ],
+      [
+       "Maximum members",
+       "200",
+       "No limit"
+      ],
+      [
+       "Minimum directors",
+       "2",
+       "3"
+      ],
+      [
+       "Transfer of shares",
+       "Restricted by Articles",
+       "Freely transferable"
+      ],
+      [
+       "Invitation to public",
+       "Cannot invite public to subscribe",
+       "Can issue prospectus to public"
+      ],
+      [
+       "Name ends with",
+       "\"Private Limited\"",
+       "\"Limited\""
+      ],
+      [
+       "Commencement",
+       "Can start on incorporation",
+       "Can start on incorporation (Companies Act, 2013)"
+      ],
+      [
+       "Disclosure and regulation",
+       "Fewer compliance requirements",
+       "Stricter disclosure, SEBI rules if listed"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**One Person Company (OPC):** introduced by the Companies Act, 2013; a private company with only one member."
+    },
+    {
+     "t": "h",
+     "x": "1.7 Classification of Companies"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**On the basis of incorporation:** Chartered companies (Royal Charter, e.g. East India Company), Statutory companies (special Act of Parliament, e.g. RBI, LIC), Registered companies (under the Companies Act).",
+      "**On the basis of liability:** Companies limited by shares, limited by guarantee, unlimited companies.",
+      "**On the basis of number of members:** Private, Public, One Person Company.",
+      "**On the basis of control:** Holding company and Subsidiary company.",
+      "**On the basis of ownership:** Government company (≥51% paid-up capital held by Government), Non-government company.",
+      "**On the basis of nationality:** Domestic (Indian) company and Foreign company.",
+      "**Others:** Listed and Unlisted companies; Section 8 (not-for-profit) companies; Small companies."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1.8 Franchising"
+    },
+    {
+     "t": "p",
+     "x": "A franchise is an arrangement where the **franchisor** (owner of a brand or business system) grants the **franchisee** the right to run a business under its name, in return for an initial fee and ongoing royalty."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Features:** contractual agreement; use of brand, trademark and operating system; training and support; fees and royalty; franchisor controls quality.",
+      "**Merits to franchisee:** proven business model, established brand, training, lower risk of failure, easier bank finance.",
+      "**Merits to franchisor:** rapid expansion with others' capital, royalty income, local market knowledge.",
+      "**Demerits:** high fees and royalty; less freedom for franchisee; franchisor's reputation risk from poor outlets; possible disputes.",
+      "**Examples:** McDonald's, Domino's, KFC, Apollo Pharmacy."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1.9 Co-operative Society"
+    },
+    {
+     "t": "p",
+     "x": "A voluntary association of persons who join together on the basis of equality to promote their common economic interests, registered under the **Co-operative Societies Act, 1912** (or State Acts)."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Features:** voluntary membership; minimum 10 members; one member one vote (democratic management); service motive; separate legal entity on registration; limited liability; state control.",
+      "**Types:** consumer, producer, marketing, credit, housing and farming co-operatives (e.g. Amul, IFFCO).",
+      "**Merits:** easy formation; limited liability; democratic control; elimination of middlemen; government support and tax concessions.",
+      "**Demerits:** limited capital; inefficient management; lack of motivation; excessive government regulation; conflicts among members."
+     ]
+    }
+   ],
+   "flashcards": [
+    [
+     "Define financial management (Solomon).",
+     "Financial management is concerned with the efficient use of an important economic resource, namely capital funds."
+    ],
+    [
+     "Name the three finance decisions.",
+     "Investment decision, financing decision and dividend decision."
+    ],
+    [
+     "Why is wealth maximisation preferred to profit maximisation?",
+     "It uses cash flows, considers the time value of money and risk, takes a long-term view and is reflected in share price."
+    ],
+    [
+     "Three limitations of profit maximisation.",
+     "Vague concept, ignores time value of money, ignores risk (also ignores social responsibility)."
+    ],
+    [
+     "Maximum members in a private company?",
+     "200 (excluding present and former employees who are members)."
+    ],
+    [
+     "Minimum members in a public company?",
+     "7 members and 3 directors."
+    ],
+    [
+     "Which Act governs partnerships in India?",
+     "The Indian Partnership Act, 1932."
+    ],
+    [
+     "What is 'perpetual succession'?",
+     "A company's existence continues regardless of the death, insolvency or change of its members."
+    ],
+    [
+     "What is a franchise?",
+     "A contract where the franchisor allows a franchisee to run a business under its brand and system in return for fees and royalty."
+    ],
+    [
+     "Key principle of co-operative management?",
+     "One member, one vote: democratic control regardless of shares held."
+    ],
+    [
+     "What is a Government company?",
+     "A company in which at least 51% of the paid-up share capital is held by the Central and/or State Government(s)."
+    ],
+    [
+     "What is mutual agency in partnership?",
+     "Each partner is an agent of the firm and of the other partners; one partner's acts bind all."
+    ]
+   ],
+   "mcq": [
+    [
+     "The modern objective of financial management is:",
+     [
+      "Profit maximisation",
+      "Sales maximisation",
+      "Shareholders' wealth maximisation",
+      "Cost minimisation"
+     ],
+     2,
+     "Wealth maximisation considers time value, risk and cash flows."
+    ],
+    [
+     "Which decision deals with how much profit is retained?",
+     [
+      "Investment decision",
+      "Financing decision",
+      "Dividend decision",
+      "Liquidity decision"
+     ],
+     2,
+     "The dividend decision splits profit between payout and retention."
+    ],
+    [
+     "Capital budgeting is part of the:",
+     [
+      "Financing decision",
+      "Investment decision",
+      "Dividend decision",
+      "Working capital decision only"
+     ],
+     1,
+     "Long-term investment decisions are made through capital budgeting."
+    ],
+    [
+     "Liability of a sole proprietor is:",
+     [
+      "Limited",
+      "Unlimited",
+      "Limited by guarantee",
+      "Nil"
+     ],
+     1,
+     "Personal assets of the owner can be used to pay business debts."
+    ],
+    [
+     "Maximum number of members in a private limited company is:",
+     [
+      "50",
+      "100",
+      "200",
+      "Unlimited"
+     ],
+     2,
+     "Companies Act, 2013 sets the limit at 200."
+    ],
+    [
+     "'One member, one vote' is a feature of a:",
+     [
+      "Public company",
+      "Partnership",
+      "Co-operative society",
+      "Franchise"
+     ],
+     2,
+     "Co-operatives follow democratic management."
+    ],
+    [
+     "RBI and LIC are examples of:",
+     [
+      "Chartered companies",
+      "Statutory companies",
+      "Private companies",
+      "Foreign companies"
+     ],
+     1,
+     "They were formed by special Acts of Parliament."
+    ],
+    [
+     "A major limitation of profit maximisation is that it:",
+     [
+      "Considers risk",
+      "Ignores the time value of money",
+      "Uses cash flows",
+      "Is long-term"
+     ],
+     1,
+     "It treats money received at different times as equal."
+    ]
+   ]
+  },
+  {
+   "id": "CO2",
+   "title": "Capital Budgeting, Cost of Capital & Sources of Finance",
+   "outcome": "Evaluate long-term investment proposals using traditional and modern techniques, identify sources of finance, and compute specific and weighted average cost of capital.",
+   "notes": [
+    {
+     "t": "h",
+     "x": "2.1 Capital Budgeting: Meaning"
+    },
+    {
+     "t": "p",
+     "x": "Capital budgeting is the process of evaluating and selecting **long-term investment proposals** whose benefits are spread over several years, such as buying plant and machinery, expansion, replacement or a new product line."
+    },
+    {
+     "t": "p",
+     "x": "**Charles T. Horngren:** \"Capital budgeting is long-term planning for making and financing proposed capital outlays.\""
+    },
+    {
+     "t": "h",
+     "x": "2.2 Features / Importance"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "Involves **large investment** of funds.",
+      "Benefits accrue over a **long period**; affects the future growth of the firm.",
+      "Decisions are **irreversible** or very costly to reverse.",
+      "Involves **risk and uncertainty** of future cash flows.",
+      "Exchange of current funds for future benefits.",
+      "Affects the firm's cost structure and competitive position."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**Process:** identification of proposals → screening → evaluation (using techniques) → selection → implementation → performance review (post-audit)."
+    },
+    {
+     "t": "h",
+     "x": "2.3 Techniques of Capital Budgeting"
+    },
+    {
+     "t": "table",
+     "x": [
+      [
+       "Traditional (non-discounting)",
+       "Modern (discounted cash flow)"
+      ],
+      [
+       "Payback Period (PBP)",
+       "Net Present Value (NPV)"
+      ],
+      [
+       "Accounting / Average Rate of Return (ARR)",
+       "Internal Rate of Return (IRR)"
+      ],
+      [
+       "",
+       "Profitability Index (PI)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**Cash Flow After Tax (CFAT) = Profit after tax + Depreciation.** Capital budgeting uses cash flows, not accounting profit."
+    },
+    {
+     "t": "h",
+     "x": "2.4 Payback Period"
+    },
+    {
+     "t": "p",
+     "x": "The number of years required to **recover the initial investment** from the project's cash inflows."
+    },
+    {
+     "t": "f",
+     "x": "Payback period (even cash flows) = Initial investment ÷ Annual cash inflow"
+    },
+    {
+     "t": "f",
+     "x": "Uneven cash flows: Payback = Years before full recovery + (Unrecovered amount ÷ Cash flow of next year)"
+    },
+    {
+     "t": "p",
+     "x": "**Decision rule:** accept if payback ≤ target payback; shorter payback is preferred."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Merits:** simple; emphasises liquidity; useful where risk of obsolescence is high.",
+      "**Demerits:** ignores time value of money; ignores cash flows after payback; does not measure profitability."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2.5 Accounting Rate of Return (ARR)"
+    },
+    {
+     "t": "f",
+     "x": "ARR = Average annual profit after tax ÷ Average investment × 100"
+    },
+    {
+     "t": "f",
+     "x": "Average investment = (Initial investment − Scrap value) ÷ 2 + Scrap value  [+ additional working capital]"
+    },
+    {
+     "t": "p",
+     "x": "**Decision rule:** accept if ARR ≥ minimum required rate."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Merits:** simple; uses accounting data; considers profits over the whole life.",
+      "**Demerits:** uses accounting profit, not cash flow; ignores time value of money; different ways of calculating average investment."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2.6 Net Present Value (NPV)"
+    },
+    {
+     "t": "p",
+     "x": "NPV is the difference between the **present value of cash inflows** and the **present value of cash outflows**, discounted at the firm's cost of capital (k)."
+    },
+    {
+     "t": "f",
+     "x": "NPV = Σ [CFₜ ÷ (1 + k)ᵗ] − Initial investment"
+    },
+    {
+     "t": "p",
+     "x": "**Decision rule:** accept if NPV > 0; reject if NPV < 0; among projects, choose the highest NPV."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Merits:** considers time value of money and all cash flows; consistent with wealth maximisation; NPVs are additive.",
+      "**Demerits:** requires an estimate of cost of capital; difficult to compare projects of very different sizes or lives."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2.7 Internal Rate of Return (IRR)"
+    },
+    {
+     "t": "p",
+     "x": "IRR is the discount rate at which **NPV = 0**, i.e. PV of inflows equals the initial investment. It is the project's own rate of return."
+    },
+    {
+     "t": "f",
+     "x": "IRR = L + [NPV at L ÷ (NPV at L − NPV at H)] × (H − L)"
+    },
+    {
+     "t": "p",
+     "x": "where L = lower discount rate (positive NPV), H = higher rate (negative NPV). **Decision rule:** accept if IRR > cost of capital."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Merits:** considers time value; gives a percentage that is easy to compare with cost of capital.",
+      "**Demerits:** trial-and-error calculation; may give multiple IRRs with unconventional cash flows; can conflict with NPV for mutually exclusive projects."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2.8 Profitability Index (PI)"
+    },
+    {
+     "t": "f",
+     "x": "PI = PV of cash inflows ÷ Initial investment"
+    },
+    {
+     "t": "p",
+     "x": "**Decision rule:** accept if PI > 1. Useful in **capital rationing**, ranking projects by return per rupee invested."
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: All five techniques",
+     "x": [
+      "A project costs ₹5,00,000, has a 5-year life and no scrap value. CFAT: Yr 1 ₹1,50,000; Yr 2 ₹1,75,000; Yr 3 ₹2,00,000; Yr 4 ₹1,25,000; Yr 5 ₹1,00,000. Cost of capital 10%. Depreciation is straight-line.",
+      "**Payback:** Cumulative CFAT = 1,50,000 → 3,25,000 → 5,25,000. Recovered in 2 years + (1,75,000 ÷ 2,00,000) = **2.875 years (about 2 years 10.5 months)**.",
+      "**ARR:** Depreciation = 5,00,000 ÷ 5 = ₹1,00,000 p.a. PAT = CFAT − Dep = 50,000; 75,000; 1,00,000; 25,000; 0 → Average PAT = 2,50,000 ÷ 5 = ₹50,000. Average investment = 5,00,000 ÷ 2 = ₹2,50,000. ARR = 50,000 ÷ 2,50,000 × 100 = **20%**.",
+      "**NPV at 10%:** PV factors 0.909, 0.826, 0.751, 0.683, 0.621 → PVs 1,36,350 + 1,44,550 + 1,50,200 + 85,375 + 62,100 = ₹5,78,575. NPV = 5,78,575 − 5,00,000 = **₹78,575 → Accept**.",
+      "**PI:** 5,78,575 ÷ 5,00,000 = **1.157 → Accept**.",
+      "**IRR:** At 16%, PV = ₹5,04,125 (NPV +4,125). At 17%, PV = ₹4,93,325 (NPV −6,675). IRR = 16 + [4,125 ÷ (4,125 + 6,675)] × 1 = **16.38%**, above 10% → Accept."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2.9 Sources of Finance"
+    },
+    {
+     "t": "p",
+     "x": "**Short-term sources (up to 1 year)** finance working capital:"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Cash credit:** the bank sanctions a borrowing limit against security of stock or debtors (hypothecation/pledge); interest is paid only on the amount actually used.",
+      "**Overdraft:** permission to withdraw more than the balance in a current account up to a limit; interest on the overdrawn amount; usually short and temporary.",
+      "**Bill discounting:** the firm sells a bill of exchange to a bank before maturity and receives the amount less a discount; the bank collects from the drawee on maturity.",
+      "**Short-term loans:** a fixed sum lent for a short period, repayable in lump sum or instalments, with interest on the full amount.",
+      "**Others:** trade credit, commercial paper, customer advances, factoring, certificates of deposit."
+     ]
+    },
+    {
+     "t": "table",
+     "x": [
+      [
+       "Basis",
+       "Cash credit",
+       "Overdraft"
+      ],
+      [
+       "Account",
+       "Separate cash credit account",
+       "Current account"
+      ],
+      [
+       "Security",
+       "Stock and debtors (hypothecation/pledge)",
+       "May be clean or secured"
+      ],
+      [
+       "Period",
+       "Generally up to a year, renewable",
+       "Temporary, short period"
+      ],
+      [
+       "Interest",
+       "On amount utilised",
+       "On amount overdrawn"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**Long-term sources (over 5 years)** finance fixed assets and permanent working capital:"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Equity shares:** ownership capital; dividend is not fixed; voting rights; residual claim on profit and assets. Merits: no fixed burden, permanent capital. Demerits: costliest source, dilution of control.",
+      "**Preference shares:** fixed rate of dividend; priority over equity in dividend and repayment of capital; usually no voting rights. Types: cumulative/non-cumulative, redeemable/irredeemable, convertible/non-convertible, participating.",
+      "**Debentures / Bonds:** borrowed capital acknowledged by a certificate; fixed interest; creditors, not owners; usually secured. Interest is tax-deductible, making it the cheapest source, but adds financial risk.",
+      "**Term loans:** loans from banks and financial institutions (e.g. SIDBI, IFCI) for 3–10 years, repaid in instalments, secured by fixed assets.",
+      "**Venture capital:** equity or quasi-equity finance for new, high-risk, high-growth ventures (often technology start-ups) in exchange for a stake and management support. Stages: seed, start-up, expansion, bridge/mezzanine, exit (IPO or sale).",
+      "**Retained earnings:** ploughing back of profits; internal and no flotation cost."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2.10 Cost of Capital"
+    },
+    {
+     "t": "p",
+     "x": "Cost of capital is the **minimum rate of return** a firm must earn on its investments to keep the market value of its shares unchanged. It is the **cut-off or hurdle rate** for capital budgeting."
+    },
+    {
+     "t": "p",
+     "x": "**Specific costs:**"
+    },
+    {
+     "t": "f",
+     "x": "Cost of irredeemable debt: Kd = I (1 − t) ÷ NP"
+    },
+    {
+     "t": "f",
+     "x": "Cost of redeemable debt: Kd = [I (1 − t) + (RV − NP) ÷ n] ÷ [(RV + NP) ÷ 2]"
+    },
+    {
+     "t": "f",
+     "x": "Cost of preference shares: Kp = D ÷ NP    (redeemable: [D + (RV − NP) ÷ n] ÷ [(RV + NP) ÷ 2])"
+    },
+    {
+     "t": "f",
+     "x": "Cost of equity (dividend growth / Gordon): Ke = D₁ ÷ P₀ + g"
+    },
+    {
+     "t": "f",
+     "x": "Cost of retained earnings: Kr = Ke  (adjusted for personal tax and brokerage if given)"
+    },
+    {
+     "t": "p",
+     "x": "I = annual interest, t = tax rate, NP = net proceeds, RV = redemption value, n = years to redemption, D = dividend, D₁ = expected dividend, P₀ = current market price, g = growth rate."
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: Specific cost of debt",
+     "x": [
+      "A firm issues 12% debentures of ₹100 at a net price of ₹95, redeemable at par after 5 years. Tax 30%.",
+      "Kd = [12 (1 − 0.30) + (100 − 95) ÷ 5] ÷ [(100 + 95) ÷ 2] = (8.40 + 1.00) ÷ 97.5 = **9.64%**."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2.11 Weighted Average Cost of Capital (WACC)"
+    },
+    {
+     "t": "f",
+     "x": "WACC (Ko) = Wd·Kd + Wp·Kp + We·Ke + Wr·Kr"
+    },
+    {
+     "t": "p",
+     "x": "Weights may be **book value** weights (from the balance sheet) or **market value** weights (preferred, as they reflect current conditions)."
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: WACC",
+     "x": [
+      "Capital structure: Equity ₹5,00,000 (Ke 15%), Preference ₹2,00,000 (Kp 11%), Debentures ₹3,00,000 (10% before tax). Tax 30%.",
+      "Kd after tax = 10 × (1 − 0.30) = 7%.",
+      "| Source | Amount (₹) | Weight | Cost | Weighted cost |",
+      "| Equity | 5,00,000 | 0.50 | 15% | 7.50% |",
+      "| Preference | 2,00,000 | 0.20 | 11% | 2.20% |",
+      "| Debentures | 3,00,000 | 0.30 | 7% | 2.10% |",
+      "| Total | 10,00,000 | 1.00 | | **11.80%** |"
+     ]
+    },
+    {
+     "t": "tip",
+     "x": "Case-study answers: state assumptions, show a cash flow table, apply at least two techniques, and end with a clear recommendation (accept/reject or rank)."
+    }
+   ],
+   "flashcards": [
+    [
+     "What is capital budgeting?",
+     "The process of evaluating and selecting long-term investment proposals whose benefits extend over several years."
+    ],
+    [
+     "Formula for payback period (even cash flows)?",
+     "Initial investment ÷ Annual cash inflow."
+    ],
+    [
+     "ARR formula?",
+     "Average annual profit after tax ÷ Average investment × 100."
+    ],
+    [
+     "NPV decision rule?",
+     "Accept if NPV > 0; reject if NPV < 0; choose the highest NPV among alternatives."
+    ],
+    [
+     "What is IRR?",
+     "The discount rate at which NPV equals zero (PV of inflows = initial investment)."
+    ],
+    [
+     "PI decision rule?",
+     "Accept if PI > 1. Used for ranking under capital rationing."
+    ],
+    [
+     "CFAT = ?",
+     "Profit after tax + Depreciation (and other non-cash charges)."
+    ],
+    [
+     "Cost of equity using Gordon model?",
+     "Ke = D₁ ÷ P₀ + g."
+    ],
+    [
+     "Why is debt the cheapest source?",
+     "Interest is tax-deductible and debt holders bear lower risk, so they accept a lower return."
+    ],
+    [
+     "Cash credit vs overdraft (one difference)?",
+     "Cash credit is against stock/debtors in a separate account; overdraft is a temporary excess withdrawal in a current account."
+    ],
+    [
+     "What is bill discounting?",
+     "Selling a bill of exchange to a bank before maturity for its value less a discount."
+    ],
+    [
+     "What is venture capital?",
+     "Risk capital provided to new, high-growth ventures in exchange for equity and management support."
+    ],
+    [
+     "Which weights are preferred for WACC?",
+     "Market value weights, as they reflect current costs and conditions."
+    ],
+    [
+     "Two demerits of payback period.",
+     "Ignores time value of money; ignores cash flows after the payback period."
+    ]
+   ],
+   "mcq": [
+    [
+     "Which technique ignores the time value of money?",
+     [
+      "NPV",
+      "IRR",
+      "Payback period",
+      "Profitability index"
+     ],
+     2,
+     "Payback (and ARR) are traditional, non-discounting methods."
+    ],
+    [
+     "A project is accepted under PI method when PI is:",
+     [
+      "Less than 1",
+      "Equal to 0",
+      "Greater than 1",
+      "Negative"
+     ],
+     2,
+     "PI > 1 means PV of inflows exceeds outlay."
+    ],
+    [
+     "IRR is the rate at which NPV is:",
+     [
+      "Maximum",
+      "Zero",
+      "Positive",
+      "Equal to cost of capital"
+     ],
+     1,
+     "By definition IRR makes NPV zero."
+    ],
+    [
+     "Cost: ₹2,00,000; annual CFAT ₹50,000. Payback period is:",
+     [
+      "2 years",
+      "4 years",
+      "5 years",
+      "2.5 years"
+     ],
+     1,
+     "2,00,000 ÷ 50,000 = 4 years."
+    ],
+    [
+     "After-tax cost of 10% debt at 30% tax rate is:",
+     [
+      "10%",
+      "3%",
+      "7%",
+      "13%"
+     ],
+     2,
+     "10 × (1 − 0.30) = 7%."
+    ],
+    [
+     "D₁ = ₹4, P₀ = ₹40, g = 5%. Ke is:",
+     [
+      "10%",
+      "15%",
+      "5%",
+      "9%"
+     ],
+     1,
+     "4 ÷ 40 + 0.05 = 0.15 = 15%."
+    ],
+    [
+     "Venture capital is mainly provided to:",
+     [
+      "Large established firms",
+      "Government bodies",
+      "New high-risk ventures",
+      "Co-operative societies"
+     ],
+     2,
+     "VC funds high-risk, high-growth start-ups."
+    ],
+    [
+     "Which is a short-term source of finance?",
+     [
+      "Equity shares",
+      "Debentures",
+      "Bill discounting",
+      "Term loan"
+     ],
+     2,
+     "Bill discounting meets short-term working capital needs."
+    ]
+   ]
+  },
+  {
+   "id": "CO3",
+   "title": "Working Capital Management",
+   "outcome": "Explain working capital concepts and the operating cycle, identify its determinants, compute working capital requirement, and describe cash, receivables and inventory management.",
+   "notes": [
+    {
+     "t": "h",
+     "x": "3.1 Concepts of Working Capital"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Gross working capital:** total investment in current assets (cash, debtors, bills receivable, stock, prepaid expenses, short-term investments).",
+      "**Net working capital:** current assets minus current liabilities. Positive NWC indicates a margin of safety for short-term creditors.",
+      "**Permanent (fixed) working capital:** minimum level of current assets always needed for operations.",
+      "**Temporary (variable / seasonal) working capital:** extra current assets needed during peak seasons or special needs."
+     ]
+    },
+    {
+     "t": "f",
+     "x": "Net Working Capital = Current Assets − Current Liabilities"
+    },
+    {
+     "t": "p",
+     "x": "**Gross concept** is a 'going concern' or management view (focus on financing current assets). **Net concept** is an accounting/liquidity view (focus on solvency)."
+    },
+    {
+     "t": "p",
+     "x": "**Dangers of excess working capital:** idle funds, lower profitability, poor inventory control, liberal credit and bad debts. **Dangers of inadequate working capital:** inability to pay creditors, missed discounts, stoppage of production, loss of credit standing."
+    },
+    {
+     "t": "h",
+     "x": "3.2 Operating Cycle"
+    },
+    {
+     "t": "p",
+     "x": "The operating (cash) cycle is the time taken to convert cash into raw materials → work-in-progress → finished goods → debtors → cash again."
+    },
+    {
+     "t": "f",
+     "x": "Operating cycle = RMCP + WIPCP + FGCP + DCP − CPP"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**RMCP** (raw material conversion period) = Average RM stock ÷ RM consumption per day",
+      "**WIPCP** = Average WIP ÷ Cost of production per day",
+      "**FGCP** = Average FG stock ÷ Cost of goods sold per day",
+      "**DCP** (debtors collection period) = Average debtors ÷ Credit sales per day",
+      "**CPP** (creditors payment period) = Average creditors ÷ Credit purchases per day"
+     ]
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: Operating cycle",
+     "x": [
+      "RM held 30 days, WIP 15 days, FG 30 days, debtors 60 days, creditors 30 days.",
+      "Gross operating cycle = 30 + 15 + 30 + 60 = 135 days. Net operating cycle = 135 − 30 = **105 days**."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3.3 Determinants of Working Capital"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Nature of business:** trading and service firms need less fixed capital but more working capital; utilities need little.",
+      "**Size / scale of operations.**",
+      "**Production cycle:** longer cycle means more WIP and more working capital.",
+      "**Seasonality** of demand and supply.",
+      "**Credit policy:** liberal credit to customers increases debtors.",
+      "**Credit available from suppliers** reduces working capital needed.",
+      "**Business cycle:** boom needs more; depression needs less.",
+      "**Growth and expansion plans.**",
+      "**Price level changes / inflation.**",
+      "**Operating efficiency** and inventory policy.",
+      "**Dividend policy** and availability of bank credit."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3.4 Computation of Working Capital Requirement"
+    },
+    {
+     "t": "p",
+     "x": "Estimate each current asset and current liability, then add a margin for contingencies. Debtors are often taken **at cost** (excluding profit), since profit is not a fund requirement."
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: Estimating working capital",
+     "x": [
+      "Annual production and sales 60,000 units (5,000 per month). Cost per unit: Raw material ₹40, Labour ₹15, Overheads ₹25 (total ₹80); Selling price ₹100. Raw material in stock 1 month; WIP 0.5 month (100% material, 50% labour and overheads); finished goods 1 month; debtors 2 months (at cost); suppliers give 1 month credit; wages paid 0.5 month in arrears. Add 10% contingency.",
+      "| Item | Working | ₹ |",
+      "| Raw material stock | 5,000 × 40 × 1 | 2,00,000 |",
+      "| WIP | 5,000 × 0.5 × (40 + 50% of 40) | 1,50,000 |",
+      "| Finished goods | 5,000 × 80 × 1 | 4,00,000 |",
+      "| Debtors (at cost) | 5,000 × 80 × 2 | 8,00,000 |",
+      "| **(A) Total current assets** | | **15,50,000** |",
+      "| Creditors | 5,000 × 40 × 1 | 2,00,000 |",
+      "| Outstanding wages | 5,000 × 15 × 0.5 | 37,500 |",
+      "| **(B) Total current liabilities** | | **2,37,500** |",
+      "| Net working capital (A − B) | | 13,12,500 |",
+      "| Add: 10% contingency | | 1,31,250 |",
+      "| **Working capital required** | | **14,43,750** |"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3.5 Cash Management"
+    },
+    {
+     "t": "p",
+     "x": "Cash management aims to keep **enough cash for operations** but not so much that funds lie idle."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Motives for holding cash (Keynes):** transaction, precautionary, speculative; also compensating balances.",
+      "**Tools:** cash budget (forecasting receipts and payments); speeding up collections (lockbox, electronic transfers, concentration banking); slowing down payments within credit terms (playing the float).",
+      "**Models:** Baumol model (optimum cash balance like EOQ) and Miller–Orr model (control limits for uncertain cash flows).",
+      "Invest surplus cash in marketable securities (treasury bills, commercial paper, money market funds)."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3.6 Receivables Management"
+    },
+    {
+     "t": "p",
+     "x": "Receivables arise from credit sales. The goal is to **balance extra sales from credit against the costs** of carrying debtors."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Costs:** capital cost (funds blocked), collection cost, administration cost, default cost (bad debts).",
+      "**Credit policy variables:** credit standards (who gets credit, using the 5 Cs: character, capacity, capital, collateral, conditions), credit period, cash discount, collection policy.",
+      "**Monitoring:** average collection period, ageing schedule of debtors, debtors turnover ratio.",
+      "**Factoring:** selling receivables to a factor for immediate cash."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3.7 Inventory Management"
+    },
+    {
+     "t": "p",
+     "x": "Inventory includes raw materials, WIP, finished goods and stores. The aim is to **minimise total inventory cost** while avoiding stock-outs."
+    },
+    {
+     "t": "f",
+     "x": "Economic Order Quantity (EOQ) = √(2AO ÷ C)"
+    },
+    {
+     "t": "p",
+     "x": "A = annual requirement, O = ordering cost per order, C = carrying cost per unit per year."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Stock levels:** Reorder level = Maximum usage × Maximum lead time; Minimum level; Maximum level; Safety stock.",
+      "**ABC analysis:** A items (high value, few: tight control), B items (moderate), C items (low value, many: loose control).",
+      "**Other techniques:** VED analysis, FSN analysis, Just-in-Time (JIT), perpetual inventory system."
+     ]
+    }
+   ],
+   "flashcards": [
+    [
+     "Gross working capital?",
+     "Total investment in current assets."
+    ],
+    [
+     "Net working capital?",
+     "Current assets minus current liabilities."
+    ],
+    [
+     "Operating cycle formula?",
+     "RMCP + WIPCP + FGCP + DCP − CPP."
+    ],
+    [
+     "Permanent vs temporary working capital?",
+     "Permanent: minimum level always required. Temporary: extra needed in peak seasons."
+    ],
+    [
+     "Three motives for holding cash (Keynes)?",
+     "Transaction, precautionary and speculative."
+    ],
+    [
+     "EOQ formula?",
+     "√(2AO ÷ C), where A = annual demand, O = ordering cost, C = carrying cost per unit."
+    ],
+    [
+     "What is ABC analysis?",
+     "Classifying inventory by value: A (high value, few items), B (moderate), C (low value, many items)."
+    ],
+    [
+     "5 Cs of credit?",
+     "Character, capacity, capital, collateral, conditions."
+    ],
+    [
+     "Why are debtors taken at cost in WC estimation?",
+     "Profit margin is not a fund requirement; only the cost is blocked."
+    ],
+    [
+     "Two dangers of excess working capital.",
+     "Idle funds reduce profitability; encourages liberal credit and poor inventory control."
+    ],
+    [
+     "What is an ageing schedule?",
+     "A table classifying debtors by how long they have been outstanding."
+    ],
+    [
+     "Name two cash management models.",
+     "Baumol model and Miller–Orr model."
+    ]
+   ],
+   "mcq": [
+    [
+     "Net working capital is:",
+     [
+      "Total current assets",
+      "Current assets − current liabilities",
+      "Fixed assets − current liabilities",
+      "Total assets − total liabilities"
+     ],
+     1,
+     "NWC = CA − CL."
+    ],
+    [
+     "RMCP 30, WIP 10, FG 20, DCP 40, CPP 25 days. Net operating cycle =",
+     [
+      "100 days",
+      "75 days",
+      "125 days",
+      "65 days"
+     ],
+     1,
+     "30 + 10 + 20 + 40 − 25 = 75 days."
+    ],
+    [
+     "Which motive involves holding cash for unexpected needs?",
+     [
+      "Transaction",
+      "Precautionary",
+      "Speculative",
+      "Compensating"
+     ],
+     1,
+     "Precautionary cash protects against unforeseen events."
+    ],
+    [
+     "A = 1,200 units, O = ₹50, C = ₹3. EOQ is:",
+     [
+      "100 units",
+      "200 units",
+      "400 units",
+      "300 units"
+     ],
+     1,
+     "√(2 × 1,200 × 50 ÷ 3) = √40,000 = 200."
+    ],
+    [
+     "In ABC analysis, 'A' items are:",
+     [
+      "Low value, many items",
+      "High value, few items",
+      "Moderate value",
+      "Obsolete items"
+     ],
+     1,
+     "A items need the tightest control."
+    ],
+    [
+     "Liberal credit policy will:",
+     [
+      "Reduce debtors",
+      "Increase working capital requirement",
+      "Reduce sales",
+      "Reduce bad debts"
+     ],
+     1,
+     "More credit sales increase debtors and working capital."
+    ],
+    [
+     "Seasonal working capital is also called:",
+     [
+      "Permanent WC",
+      "Gross WC",
+      "Temporary WC",
+      "Negative WC"
+     ],
+     2,
+     "It varies with seasonal demand."
+    ],
+    [
+     "Factoring relates to management of:",
+     [
+      "Inventory",
+      "Cash",
+      "Receivables",
+      "Fixed assets"
+     ],
+     2,
+     "Debts are sold to a factor."
+    ]
+   ]
+  },
+  {
+   "id": "CO4",
+   "title": "Capital Structure, Leverage & Dividend Decisions",
+   "outcome": "Compute operating, financial and combined leverage, apply EBIT–EPS analysis, explain capital structure theories, and evaluate dividend policy using Walter, Gordon and MM models.",
+   "notes": [
+    {
+     "t": "h",
+     "x": "4.1 Leverage"
+    },
+    {
+     "t": "p",
+     "x": "Leverage is the use of **fixed costs** (operating or financial) to magnify the effect of a change in sales on EBIT or EPS."
+    },
+    {
+     "t": "p",
+     "x": "**Income statement format:** Sales − Variable cost = Contribution − Fixed cost = **EBIT** − Interest = **EBT** − Tax = EAT − Preference dividend = Earnings for equity ÷ No. of shares = **EPS**."
+    },
+    {
+     "t": "f",
+     "x": "Operating Leverage (DOL) = Contribution ÷ EBIT"
+    },
+    {
+     "t": "f",
+     "x": "Financial Leverage (DFL) = EBIT ÷ EBT   (with preference shares: EBIT ÷ [EBT − Dp ÷ (1 − t)])"
+    },
+    {
+     "t": "f",
+     "x": "Combined Leverage (DCL) = DOL × DFL = Contribution ÷ EBT"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Operating leverage** measures **business risk**: the effect of fixed operating costs. A % change in sales causes a larger % change in EBIT.",
+      "**Financial leverage** measures **financial risk**: the effect of fixed interest. A % change in EBIT causes a larger % change in EPS. Also called 'trading on equity'.",
+      "**Combined leverage** measures **total risk**: the effect of a change in sales on EPS.",
+      "A firm should avoid a combination of high DOL and high DFL (very risky); a high DOL is best balanced with low DFL."
+     ]
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: Leverages",
+     "x": [
+      "Sales ₹10,00,000; variable cost 60% of sales; fixed cost ₹1,50,000; interest ₹50,000.",
+      "Contribution = 10,00,000 − 6,00,000 = ₹4,00,000. EBIT = 4,00,000 − 1,50,000 = ₹2,50,000. EBT = 2,50,000 − 50,000 = ₹2,00,000.",
+      "DOL = 4,00,000 ÷ 2,50,000 = **1.6**. DFL = 2,50,000 ÷ 2,00,000 = **1.25**. DCL = 1.6 × 1.25 = **2.0**.",
+      "Meaning: a 10% rise in sales raises EBIT by 16% and EPS by 20%."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4.2 EBIT–EPS Analysis"
+    },
+    {
+     "t": "p",
+     "x": "EBIT–EPS analysis compares alternative financing plans by showing the **EPS under each plan at different levels of EBIT**. It helps choose the capital structure that gives the highest EPS."
+    },
+    {
+     "t": "f",
+     "x": "Indifference point: (X − I₁)(1 − t) ÷ N₁ = (X − I₂)(1 − t) ÷ N₂"
+    },
+    {
+     "t": "p",
+     "x": "X = EBIT at indifference point, I = interest, N = number of equity shares. **Above the indifference point, debt financing gives higher EPS; below it, equity is better.**"
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: EBIT–EPS case",
+     "x": [
+      "A company needs ₹10,00,000. Expected EBIT ₹2,00,000; tax 30%. Plan A: all equity (1,00,000 shares of ₹10). Plan B: ₹5,00,000 equity (50,000 shares) + ₹5,00,000 10% debentures.",
+      "| | Plan A | Plan B |",
+      "| EBIT | 2,00,000 | 2,00,000 |",
+      "| Less: Interest | – | 50,000 |",
+      "| EBT | 2,00,000 | 1,50,000 |",
+      "| Less: Tax 30% | 60,000 | 45,000 |",
+      "| EAT | 1,40,000 | 1,05,000 |",
+      "| No. of shares | 1,00,000 | 50,000 |",
+      "| **EPS** | **₹1.40** | **₹2.10** |",
+      "Indifference point: X(0.7) ÷ 1,00,000 = (X − 50,000)(0.7) ÷ 50,000 → X = 2(X − 50,000) → **X = ₹1,00,000** (EPS ₹0.70 under both).",
+      "Since expected EBIT (₹2,00,000) is above the indifference point, **Plan B (debt) is recommended**."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4.3 Capital Structure"
+    },
+    {
+     "t": "p",
+     "x": "Capital structure is the **mix of long-term sources of funds**: equity, preference capital, retained earnings, debentures and long-term loans. An **optimum capital structure** minimises the overall cost of capital and maximises firm value."
+    },
+    {
+     "t": "p",
+     "x": "**Assumptions common to theories:** only debt and equity; no taxes (except MM with taxes); 100% payout; constant EBIT; no change in total assets."
+    },
+    {
+     "t": "h",
+     "x": "4.4 Net Income (NI) Approach: David Durand"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "Capital structure **is relevant**. Kd and Ke remain constant as debt increases; Kd < Ke.",
+      "Using more cheap debt **lowers Ko and raises firm value**. Optimum: maximum possible debt.",
+      "V = S + D, where S = (EBIT − I) ÷ Ke; Ko = EBIT ÷ V."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4.5 Net Operating Income (NOI) Approach: David Durand"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "Capital structure **is irrelevant**. Ko and Kd remain constant.",
+      "As debt increases, Ke **rises** to offset the benefit of cheap debt, so Ko and firm value stay the same.",
+      "V = EBIT ÷ Ko; S = V − D; Ke = (EBIT − I) ÷ S. No optimum capital structure."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4.6 Traditional Approach (Intermediate)"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "A middle path between NI and NOI. Capital structure is relevant.",
+      "**Stage 1:** moderate debt lowers Ko and raises value (Ke rises slowly).",
+      "**Stage 2:** beyond a point, Ko stays constant over a range: the **optimum capital structure**.",
+      "**Stage 3:** excessive debt raises both Ke and Kd, so Ko rises and value falls.",
+      "Ko curve is **U-shaped**."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4.7 Modigliani–Miller (MM) Hypothesis"
+    },
+    {
+     "t": "p",
+     "x": "**Without taxes (1958):** capital structure is **irrelevant**; value depends only on EBIT and business risk. Two firms identical except for leverage must have equal value; otherwise investors use **arbitrage** (home-made leverage) to restore equilibrium."
+    },
+    {
+     "t": "p",
+     "x": "**Assumptions:** perfect capital markets; no taxes; no transaction costs; investors can borrow at the same rate as firms; homogeneous risk classes; 100% payout."
+    },
+    {
+     "t": "p",
+     "x": "**With corporate taxes (1963):** interest is tax-deductible, so debt creates a tax shield. **V(levered) = V(unlevered) + t·D**; value rises with debt."
+    },
+    {
+     "t": "p",
+     "x": "**Criticism:** perfect markets do not exist; personal and corporate leverage differ; transaction costs; bankruptcy costs ignored."
+    },
+    {
+     "t": "table",
+     "x": [
+      [
+       "Approach",
+       "Relevant?",
+       "Ko as debt rises",
+       "Optimum structure"
+      ],
+      [
+       "Net Income",
+       "Yes",
+       "Falls",
+       "Maximum debt"
+      ],
+      [
+       "Net Operating Income",
+       "No",
+       "Constant",
+       "None"
+      ],
+      [
+       "Traditional",
+       "Yes",
+       "Falls, flat, then rises (U-shape)",
+       "At minimum Ko"
+      ],
+      [
+       "MM (no tax)",
+       "No",
+       "Constant (arbitrage)",
+       "None"
+      ],
+      [
+       "MM (with tax)",
+       "Yes",
+       "Falls",
+       "Maximum debt"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4.8 Dividends: Meaning and Types"
+    },
+    {
+     "t": "p",
+     "x": "A dividend is the **portion of profit distributed to shareholders** in proportion to their holding. It is declared by the board and approved at the AGM (final dividend)."
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Cash dividend:** paid in cash; most common.",
+      "**Stock dividend (bonus shares):** free shares issued by capitalising reserves.",
+      "**Interim dividend:** declared between two AGMs by the board.",
+      "**Final dividend:** declared at the AGM after year-end accounts.",
+      "**Property dividend:** paid in assets other than cash (rare).",
+      "**Scrip / bond dividend:** promissory notes or bonds to pay at a later date.",
+      "**Special / extra dividend:** one-off payment in addition to the regular dividend."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4.9 Dividend Policies in Practice"
+    },
+    {
+     "t": "ul",
+     "x": [
+      "**Stable dividend per share:** a fixed amount every year regardless of earnings; preferred by investors.",
+      "**Constant payout ratio:** a fixed percentage of earnings; dividend fluctuates with earnings.",
+      "**Stable rupee dividend plus extra dividend:** low regular dividend plus extra in good years.",
+      "**Residual dividend policy:** pay dividends only from earnings left after funding profitable investments.",
+      "**Factors affecting dividend policy:** earnings and stability, liquidity, growth needs, cost of capital, shareholders' expectations, taxation, legal restrictions, access to capital markets, inflation, control considerations."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4.10 Dividend Theories"
+    },
+    {
+     "t": "p",
+     "x": "**Relevance theories** (Walter, Gordon): dividends affect share value. **Irrelevance theory** (MM): they do not."
+    },
+    {
+     "t": "p",
+     "x": "**(a) Walter's Model:** value depends on the relationship between the firm's return on investment (r) and cost of capital (ke). Assumes all financing through retained earnings, constant r and ke, 100% payout or retention, infinite life."
+    },
+    {
+     "t": "f",
+     "x": "Walter: P = [D + (r ÷ ke)(E − D)] ÷ ke"
+    },
+    {
+     "t": "table",
+     "x": [
+      [
+       "Type of firm",
+       "Condition",
+       "Optimum payout"
+      ],
+      [
+       "Growth firm",
+       "r > ke",
+       "0% (retain all)"
+      ],
+      [
+       "Normal firm",
+       "r = ke",
+       "Irrelevant"
+      ],
+      [
+       "Declining firm",
+       "r < ke",
+       "100% (distribute all)"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: Walter",
+     "x": [
+      "EPS (E) ₹10, ke 10%, r 15% (growth firm).",
+      "Payout 0%: P = [0 + (0.15 ÷ 0.10)(10 − 0)] ÷ 0.10 = **₹150**.",
+      "Payout 50%: P = [5 + 1.5 × 5] ÷ 0.10 = **₹125**.",
+      "Payout 100%: P = 10 ÷ 0.10 = **₹100**.",
+      "Since r > ke, the price is highest at zero payout: retain all earnings."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**(b) Gordon's Model (dividend capitalisation):** investors prefer a 'bird in the hand' (current dividends) to uncertain future gains."
+    },
+    {
+     "t": "f",
+     "x": "Gordon: P₀ = E (1 − b) ÷ (ke − br),  where b = retention ratio and g = br"
+    },
+    {
+     "t": "ex",
+     "title": "Worked Example: Gordon",
+     "x": [
+      "E = ₹10, ke = 12%, r = 15%.",
+      "Retention 60%: g = 0.6 × 0.15 = 9%; D = ₹4; P = 4 ÷ (0.12 − 0.09) = **₹133.33**.",
+      "Retention 40%: g = 6%; D = ₹6; P = 6 ÷ (0.12 − 0.06) = **₹100**.",
+      "For a growth firm (r > ke), higher retention gives a higher price; conclusions match Walter."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**(c) MM Dividend Irrelevance Hypothesis:** under perfect markets and no taxes, the value of the firm depends on its **investment policy and earning power**, not on how earnings are split. Any dividend paid is offset by issuing new shares, leaving shareholder wealth unchanged."
+    },
+    {
+     "t": "f",
+     "x": "MM: P₀ = (D₁ + P₁) ÷ (1 + ke);  new shares m = [I − (E − nD₁)] ÷ P₁"
+    },
+    {
+     "t": "p",
+     "x": "**Criticism of MM:** taxes exist; flotation costs; transaction costs; information content (signalling) of dividends; uncertainty favours current dividends."
+    }
+   ],
+   "flashcards": [
+    [
+     "DOL formula?",
+     "Contribution ÷ EBIT."
+    ],
+    [
+     "DFL formula?",
+     "EBIT ÷ EBT (adjust for preference dividend if any)."
+    ],
+    [
+     "DCL formula?",
+     "DOL × DFL = Contribution ÷ EBT."
+    ],
+    [
+     "Operating leverage measures which risk?",
+     "Business (operating) risk."
+    ],
+    [
+     "What is the EBIT–EPS indifference point?",
+     "The EBIT level at which EPS is the same under two financing plans."
+    ],
+    [
+     "NI approach says capital structure is…?",
+     "Relevant: more debt lowers Ko and raises firm value."
+    ],
+    [
+     "NOI approach says capital structure is…?",
+     "Irrelevant: Ko and firm value stay constant; Ke rises with debt."
+    ],
+    [
+     "Shape of Ko curve under traditional approach?",
+     "U-shaped, with an optimum range."
+    ],
+    [
+     "MM hypothesis (no tax) mechanism?",
+     "Arbitrage by investors keeps the value of levered and unlevered firms equal."
+    ],
+    [
+     "Walter's formula?",
+     "P = [D + (r ÷ ke)(E − D)] ÷ ke."
+    ],
+    [
+     "Walter: optimum payout for a growth firm?",
+     "Zero payout (retain all) because r > ke."
+    ],
+    [
+     "Gordon's model is also called?",
+     "The 'bird in the hand' argument / dividend capitalisation model."
+    ],
+    [
+     "MM dividend theory states?",
+     "Dividend policy is irrelevant; value depends on investment policy and earnings."
+    ],
+    [
+     "What is a stock dividend?",
+     "Bonus shares issued free by capitalising reserves."
+    ]
+   ],
+   "mcq": [
+    [
+     "Contribution ₹6,00,000; EBIT ₹2,00,000. DOL is:",
+     [
+      "2",
+      "3",
+      "1.5",
+      "4"
+     ],
+     1,
+     "6,00,000 ÷ 2,00,000 = 3."
+    ],
+    [
+     "Financial leverage arises due to:",
+     [
+      "Fixed operating costs",
+      "Variable costs",
+      "Fixed interest charges",
+      "Taxes"
+     ],
+     2,
+     "Interest is a fixed financial charge."
+    ],
+    [
+     "DOL 2 and DFL 1.5; DCL is:",
+     [
+      "3.5",
+      "0.5",
+      "3",
+      "1.33"
+     ],
+     2,
+     "DCL = 2 × 1.5 = 3."
+    ],
+    [
+     "Which approach says capital structure is irrelevant?",
+     [
+      "Net Income",
+      "Traditional",
+      "Net Operating Income",
+      "Walter"
+     ],
+     2,
+     "NOI (and MM without tax) treat it as irrelevant."
+    ],
+    [
+     "According to Walter, if r < ke, the firm should:",
+     [
+      "Retain all earnings",
+      "Pay 100% dividend",
+      "Pay 50%",
+      "Issue debentures"
+     ],
+     1,
+     "A declining firm should distribute all profit."
+    ],
+    [
+     "Arbitrage is the basis of which theory?",
+     [
+      "NI",
+      "Traditional",
+      "MM",
+      "Gordon"
+     ],
+     2,
+     "MM rely on arbitrage to equalise firm values."
+    ],
+    [
+     "Bonus shares are a form of:",
+     [
+      "Cash dividend",
+      "Stock dividend",
+      "Scrip dividend",
+      "Property dividend"
+     ],
+     1,
+     "Stock dividend capitalises reserves."
+    ],
+    [
+     "Above the EBIT–EPS indifference point, the plan giving higher EPS uses:",
+     [
+      "More equity",
+      "More debt",
+      "Retained earnings only",
+      "Preference shares only"
+     ],
+     1,
+     "Leverage magnifies EPS when EBIT is high."
+    ]
+   ]
+  }
+ ],
+ "strategy": {
+  "pattern": [
+   [
+    "Part A",
+    "2 marks × 8",
+    "16",
+    "Define, state, list or one-step calculation",
+    "about 25 min (3 min each)"
+   ],
+   [
+    "Part B",
+    "6 marks × 4",
+    "24",
+    "Explain 3–4 points, distinguish, or a short problem",
+    "about 40 min (10 min each)"
+   ],
+   [
+    "Part C",
+    "15 marks × 4",
+    "60",
+    "Detailed essay or full numerical / case study",
+    "about 100 min (25 min each)"
+   ],
+   [
+    "Review",
+    "",
+    "",
+    "Check calculations, units, underlining",
+    "about 15 min"
+   ]
+  ],
+  "assumption": "Times assume a 3-hour paper of 100 marks with all questions compulsory. If your paper offers choice, spend the first 5 minutes choosing.",
+  "lengths": [
+   [
+    "2 marks",
+    "40–60 words",
+    "Definition (with author if possible) + one feature, example or formula. For a numerical: formula, substitution, answer with unit."
+   ],
+   [
+    "6 marks",
+    "150–250 words",
+    "One-line introduction, 3–4 headed points or a comparison table, short conclusion. For a numerical: formula, working table, interpretation."
+   ],
+   [
+    "15 marks",
+    "500–800 words / 3–4 pages",
+    "Introduction and definition, a diagram or table, 6–8 well-explained points or full numerical working with every step, interpretation and a clear conclusion or recommendation."
+   ]
+  ],
+  "tips": [
+   "Attempt the question you know best first to build confidence, but number answers exactly as in the paper.",
+   "Always write the **formula first**, then substitution, then answer. Method marks are given even if the final figure slips.",
+   "Present numericals in **tables** (cash flow table, PV table, WC statement, EBIT–EPS statement).",
+   "End every numerical with an **interpretation**: Accept/Reject, Plan A/B, retain/distribute.",
+   "Use comparison tables for 'distinguish' questions (Profit vs Wealth, Private vs Public, NI vs NOI, Cash credit vs Overdraft).",
+   "Underline key terms and draw simple diagrams (operating cycle, Ko curves, EBIT–EPS chart) where relevant.",
+   "Show PV factors to three decimal places and round final answers to two decimals.",
+   "Leave 2–3 lines between answers so you can add points during review."
+  ],
+  "priority": [
+   [
+    "CO1",
+    "Profit vs wealth maximisation; three finance decisions; private vs public company; features, merits and demerits of each business form; franchise and co-operatives."
+   ],
+   [
+    "CO2",
+    "Payback, ARR, NPV, IRR, PI numericals (very likely 15 marks); WACC and specific cost numericals; short vs long-term sources; venture capital."
+   ],
+   [
+    "CO3",
+    "Working capital estimation statement (very likely 15 marks); operating cycle; determinants; EOQ; cash and receivables management."
+   ],
+   [
+    "CO4",
+    "Leverage numericals; EBIT–EPS case with indifference point; NI, NOI, Traditional, MM theories; Walter and Gordon numericals; types and policies of dividend."
+   ]
+  ]
+ },
+ "model": {
+  "two": [
+   [
+    "Define financial management.",
+    "According to Solomon, \"financial management is concerned with the efficient use of an important economic resource, namely capital funds\". It covers the investment, financing and dividend decisions of a firm."
+   ],
+   [
+    "What is shareholders' wealth maximisation?",
+    "It is the objective of maximising the net present value of the firm's actions, reflected in the market price of its shares. It considers the time value of money and risk, and is based on cash flows."
+   ],
+   [
+    "Distinguish between a private and a public company (any two points).",
+    "1) A private company needs a minimum of 2 and maximum 200 members; a public company needs a minimum of 7 with no upper limit. 2) A private company restricts transfer of shares and cannot invite the public; a public company's shares are freely transferable."
+   ],
+   [
+    "What is payback period? A project costs ₹3,00,000 and gives ₹75,000 per year.",
+    "Payback period is the time required to recover the initial investment from cash inflows. Payback = 3,00,000 ÷ 75,000 = **4 years**."
+   ],
+   [
+    "What is meant by bill discounting?",
+    "Bill discounting is a short-term source of finance where a firm sells a bill of exchange to a bank before its due date and receives the bill amount less a discount. The bank collects the full amount from the drawee on maturity."
+   ],
+   [
+    "Define operating cycle.",
+    "The operating cycle is the time taken to convert cash into raw materials, WIP, finished goods, debtors and back into cash. Operating cycle = RMCP + WIPCP + FGCP + DCP − CPP."
+   ],
+   [
+    "Calculate DFL if EBIT is ₹3,00,000 and interest is ₹60,000.",
+    "EBT = 3,00,000 − 60,000 = ₹2,40,000. DFL = EBIT ÷ EBT = 3,00,000 ÷ 2,40,000 = **1.25**."
+   ],
+   [
+    "What is a stock dividend?",
+    "A stock dividend is the issue of free (bonus) shares to existing shareholders by capitalising reserves, instead of paying cash. It increases the number of shares without changing total shareholders' funds."
+   ]
+  ],
+  "six": [
+   [
+    "Explain the three finance decisions with examples.",
+    [
+     "**Introduction:** Financial management involves three inter-related decisions that together aim at maximising shareholders' wealth.",
+     "**1. Investment decision:** deciding where to invest funds. Long-term investment is decided through capital budgeting (e.g. buying a new plant); short-term investment through working capital management (e.g. stock and debtor levels). The firm invests only where return exceeds cost of capital.",
+     "**2. Financing decision:** deciding how to raise funds and in what mix of equity and debt. Debt is cheaper and gives tax benefit but increases financial risk; equity is safer but costlier. The aim is an optimum capital structure with the lowest WACC (e.g. issuing debentures vs shares).",
+     "**3. Dividend decision:** deciding how much profit to distribute and how much to retain. Retained profit finances growth, while dividends satisfy shareholders' income needs (e.g. paying 40% and retaining 60%).",
+     "**Conclusion:** The three decisions are linked: investment needs financing, and dividends depend on profit and future investment needs. A balanced approach maximises firm value."
+    ]
+   ],
+   [
+    "Calculate WACC: Equity ₹6,00,000 (Ke 14%), Preference ₹1,00,000 (Kp 10%), 12% Debentures ₹3,00,000. Tax 30%.",
+    [
+     "**Step 1: After-tax cost of debt:** Kd = 12 × (1 − 0.30) = 8.4%.",
+     "| Source | Amount (₹) | Weight | Cost | Weighted cost |",
+     "| Equity | 6,00,000 | 0.60 | 14% | 8.40% |",
+     "| Preference | 1,00,000 | 0.10 | 10% | 1.00% |",
+     "| Debentures | 3,00,000 | 0.30 | 8.4% | 2.52% |",
+     "| Total | 10,00,000 | 1.00 | | **11.92%** |",
+     "**WACC = 11.92%.** Any project earning more than 11.92% will increase shareholders' wealth; this is the firm's hurdle rate."
+    ]
+   ],
+   [
+    "Explain the determinants of working capital.",
+    [
+     "**Introduction:** The amount of working capital a firm needs depends on several internal and external factors.",
+     "**1. Nature of business:** trading and manufacturing firms need more working capital than public utilities, which sell for cash.",
+     "**2. Production cycle:** a longer manufacturing process ties up more money in work-in-progress.",
+     "**3. Credit policy:** liberal credit to customers increases debtors; credit received from suppliers reduces the need.",
+     "**4. Seasonality and business cycle:** peak seasons and boom periods need more stock and debtors.",
+     "**5. Growth, inflation and operating efficiency:** expansion and rising prices increase requirements, while efficient inventory and collection reduce them.",
+     "**Conclusion:** A firm should keep working capital at an adequate level, neither excessive (idle funds) nor inadequate (loss of liquidity)."
+    ]
+   ],
+   [
+    "Explain Walter's model of dividend policy.",
+    [
+     "**Introduction:** Prof. James E. Walter argued that dividend policy is relevant and affects the value of the firm, depending on the relationship between return on investment (r) and cost of capital (ke).",
+     "**Formula:** P = [D + (r ÷ ke)(E − D)] ÷ ke, where P = market price, D = DPS, E = EPS.",
+     "**Assumptions:** all investment financed by retained earnings; r and ke are constant; earnings are either fully paid or reinvested; constant EPS and DPS; infinite life.",
+     "**Implications:** Growth firm (r > ke): zero payout maximises price. Normal firm (r = ke): payout is irrelevant. Declining firm (r < ke): 100% payout maximises price.",
+     "**Criticism:** r and ke are not constant in reality; ignores external financing; ignores risk.",
+     "**Conclusion:** Walter's model gives a simple rule linking payout to profitability of reinvestment."
+    ]
+   ]
+  ],
+  "fifteen": [
+   [
+    "A project costs ₹5,00,000 with a 5-year life and no scrap value. CFAT: ₹1,50,000, ₹1,75,000, ₹2,00,000, ₹1,25,000 and ₹1,00,000. Depreciation is straight-line and cost of capital is 10%. Calculate (a) Payback period (b) ARR (c) NPV (d) Profitability Index (e) IRR, and advise.",
+    [
+     "**Introduction:** Capital budgeting techniques help evaluate long-term investment proposals. Traditional methods (payback, ARR) ignore the time value of money; modern methods (NPV, PI, IRR) consider it.",
+     "**(a) Payback period**",
+     "| Year | CFAT (₹) | Cumulative CFAT (₹) |",
+     "| 1 | 1,50,000 | 1,50,000 |",
+     "| 2 | 1,75,000 | 3,25,000 |",
+     "| 3 | 2,00,000 | 5,25,000 |",
+     "| 4 | 1,25,000 | 6,50,000 |",
+     "| 5 | 1,00,000 | 7,50,000 |",
+     "After 2 years, ₹1,75,000 remains to be recovered. Payback = 2 + 1,75,000 ÷ 2,00,000 = **2.875 years**.",
+     "**(b) ARR:** Depreciation = 5,00,000 ÷ 5 = ₹1,00,000. Profit after tax = CFAT − Depreciation = 50,000; 75,000; 1,00,000; 25,000; 0. Total = 2,50,000; Average = ₹50,000. Average investment = 5,00,000 ÷ 2 = ₹2,50,000. ARR = 50,000 ÷ 2,50,000 × 100 = **20%**.",
+     "**(c) NPV at 10%** (PV at 16% and 17% also shown, for IRR)",
+     "| Year | CFAT (₹) | PVF @10% | PV (₹) | PVF @16% | PV (₹) | PVF @17% | PV (₹) |",
+     "| 1 | 1,50,000 | 0.909 | 1,36,350 | 0.862 | 1,29,300 | 0.855 | 1,28,250 |",
+     "| 2 | 1,75,000 | 0.826 | 1,44,550 | 0.743 | 1,30,025 | 0.731 | 1,27,925 |",
+     "| 3 | 2,00,000 | 0.751 | 1,50,200 | 0.641 | 1,28,200 | 0.624 | 1,24,800 |",
+     "| 4 | 1,25,000 | 0.683 | 85,375 | 0.552 | 69,000 | 0.534 | 66,750 |",
+     "| 5 | 1,00,000 | 0.621 | 62,100 | 0.476 | 47,600 | 0.456 | 45,600 |",
+     "| Total PV | | | 5,78,575 | | 5,04,125 | | 4,93,325 |",
+     "NPV = 5,78,575 − 5,00,000 = **₹78,575**.",
+     "**(d) PI** = 5,78,575 ÷ 5,00,000 = **1.157**.",
+     "**(e) IRR:** NPV at 16% = +4,125; at 17% = −6,675. IRR = 16 + [4,125 ÷ (4,125 + 6,675)] × (17 − 16) = 16 + 0.38 = **16.38%**.",
+     "**Advice:** NPV is positive, PI exceeds 1, and IRR (16.38%) exceeds the cost of capital (10%). Payback of under 3 years and ARR of 20% are also attractive. **The project should be accepted.**"
+    ]
+   ],
+   [
+    "Estimate the working capital requirement: production and sales 60,000 units p.a. Cost per unit: material ₹40, labour ₹15, overheads ₹25; selling price ₹100. Raw material stock 1 month; WIP 0.5 month (fully complete for material, 50% for labour and overheads); finished goods 1 month; debtors 2 months; creditors 1 month; wages paid 0.5 month in arrears. Add 10% for contingencies. Also explain the operating cycle concept.",
+    [
+     "**Introduction:** Working capital is the fund needed for day-to-day operations. Requirement = estimated current assets − current liabilities + contingency margin. Debtors are valued at cost.",
+     "**Monthly production = 60,000 ÷ 12 = 5,000 units. Cost per unit = ₹80.**",
+     "| Particulars | Working | ₹ |",
+     "| **Current assets** | | |",
+     "| Raw material stock | 5,000 × 40 × 1 | 2,00,000 |",
+     "| WIP: material | 5,000 × 40 × 0.5 | 1,00,000 |",
+     "| WIP: labour and overheads | 5,000 × 40 × 50% × 0.5 | 50,000 |",
+     "| Finished goods | 5,000 × 80 × 1 | 4,00,000 |",
+     "| Debtors (at cost) | 5,000 × 80 × 2 | 8,00,000 |",
+     "| Total current assets (A) | | 15,50,000 |",
+     "| **Current liabilities** | | |",
+     "| Creditors for material | 5,000 × 40 × 1 | 2,00,000 |",
+     "| Outstanding wages | 5,000 × 15 × 0.5 | 37,500 |",
+     "| Total current liabilities (B) | | 2,37,500 |",
+     "| Net working capital (A − B) | | 13,12,500 |",
+     "| Add: 10% contingency | | 1,31,250 |",
+     "| **Working capital required** | | **14,43,750** |",
+     "**Operating cycle:** the time from purchase of raw materials to collection of cash from customers: Cash → Raw material → WIP → Finished goods → Debtors → Cash. Operating cycle = RMCP + WIPCP + FGCP + DCP − CPP. Here: 1 + 0.5 + 1 + 2 − 1 = **3.5 months**.",
+     "The longer the operating cycle, the larger the working capital needed. A firm can reduce it by faster production, tighter stock control, quicker collection and longer supplier credit.",
+     "**Conclusion:** The firm needs ₹14,43,750 of working capital, to be financed partly by long-term funds (permanent part) and partly by short-term bank credit (temporary part)."
+    ]
+   ],
+   [
+    "A company needs ₹10,00,000 for expansion. Expected EBIT is ₹2,00,000; tax 30%. Plan A: all equity shares of ₹10. Plan B: 50% equity shares of ₹10 and 50% 10% debentures. Compute EPS under both plans, find the indifference point, and explain the significance of EBIT–EPS analysis.",
+    [
+     "**Introduction:** EBIT–EPS analysis shows the effect of different financing plans on EPS and helps choose the plan that maximises EPS.",
+     "| Particulars | Plan A (₹) | Plan B (₹) |",
+     "| EBIT | 2,00,000 | 2,00,000 |",
+     "| Less: Interest @10% on 5,00,000 | – | 50,000 |",
+     "| EBT | 2,00,000 | 1,50,000 |",
+     "| Less: Tax @30% | 60,000 | 45,000 |",
+     "| EAT | 1,40,000 | 1,05,000 |",
+     "| No. of equity shares | 1,00,000 | 50,000 |",
+     "| **EPS** | **1.40** | **2.10** |",
+     "**Indifference point:** (X − 0)(1 − 0.3) ÷ 1,00,000 = (X − 50,000)(1 − 0.3) ÷ 50,000 → 50,000X = 1,00,000X − 5,00,00,00,000 → **X = ₹1,00,000**. At this EBIT, EPS = 1,00,000 × 0.7 ÷ 1,00,000 = ₹0.70 under both plans.",
+     "**Interpretation:** expected EBIT (₹2,00,000) is above the indifference point, so Plan B gives higher EPS (₹2.10 vs ₹1.40) because of favourable financial leverage (trading on equity). **Plan B is recommended**, provided the firm can bear the financial risk.",
+     "**Significance of EBIT–EPS analysis:**",
+     "1. Helps select the financing plan that maximises EPS.",
+     "2. Shows the indifference point, below which equity is safer and above which debt is better.",
+     "3. Shows the effect of financial leverage on shareholders' earnings.",
+     "4. Helps in designing the capital structure.",
+     "**Limitations:** ignores risk and the effect of leverage on share price and Ke; assumes EBIT is known; maximising EPS is not the same as maximising wealth.",
+     "**Conclusion:** EBIT–EPS analysis is a useful first test of financing plans and should be used along with risk and cost of capital analysis."
+    ]
+   ],
+   [
+    "Explain the theories of capital structure: NI approach, NOI approach, Traditional approach and MM hypothesis.",
+    [
+     "**Introduction:** Capital structure is the mix of debt and equity in long-term funds. Theories try to explain whether this mix affects the cost of capital (Ko) and firm value (V). Common assumptions: only debt and equity, no taxes, 100% payout, constant EBIT.",
+     "**1. Net Income (NI) approach (David Durand):** capital structure is relevant. Kd and Ke stay constant and Kd < Ke. As cheap debt replaces equity, Ko falls and V rises. Optimum: as much debt as possible. V = S + D, where S = (EBIT − I) ÷ Ke.",
+     "**2. Net Operating Income (NOI) approach (Durand):** capital structure is irrelevant. Ko and Kd stay constant. Any benefit of cheap debt is exactly offset by a rise in Ke because equity becomes riskier. V = EBIT ÷ Ko. No optimum capital structure.",
+     "**3. Traditional approach:** a middle path. Up to a point, debt lowers Ko and raises V (Ke rises only slightly). Over a moderate range, Ko is at its minimum: the optimum capital structure. Beyond that, both Ke and Kd rise sharply, Ko rises and V falls. Ko curve is U-shaped.",
+     "**4. Modigliani–Miller hypothesis:** (a) **Without taxes (1958):** value is independent of capital structure. If two identical firms differ in value only due to leverage, investors sell shares of the overvalued firm and buy the undervalued one using personal borrowing (home-made leverage). This **arbitrage** restores equal values. Assumptions: perfect markets, no taxes, no transaction costs, equal borrowing rates, same risk class. (b) **With corporate taxes (1963):** interest gives a tax shield, so V(L) = V(U) + tD; value rises with debt.",
+     "| Approach | Relevance | Ko as debt rises | Optimum |",
+     "| NI | Relevant | Falls | Maximum debt |",
+     "| NOI | Irrelevant | Constant | None |",
+     "| Traditional | Relevant | U-shaped | At minimum Ko |",
+     "| MM (no tax) | Irrelevant | Constant | None |",
+     "| MM (with tax) | Relevant | Falls | Maximum debt |",
+     "**Criticism of MM:** markets are not perfect; personal and corporate leverage are not perfect substitutes; transaction and bankruptcy costs exist.",
+     "**Conclusion:** In practice, firms follow a balanced view close to the traditional approach, using moderate debt for its tax benefit while avoiding excessive financial risk.",
+     "**Tip:** draw Ke, Kd and Ko curves against leverage for each approach to earn full marks."
+    ]
+   ]
+  ]
+ }
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function lines(arr){ // paragraphs, with consecutive "|" lines as a table; "1. " lines as ol
+  let out="", rows=[], li=[];
+  const flushT=()=>{ if(!rows.length) return; out+='<div class="tw"><table>'+rows.map((r,i)=>{const c=r.split("|").slice(1,-1).map(x=>x.trim());return "<tr>"+c.map(x=>i?`<td>${md(x)}</td>`:`<th>${md(x)}</th>`).join("")+"</tr>"}).join("")+"</table></div>"; rows=[]; };
+  const flushL=()=>{ if(!li.length) return; out+="<ol>"+li.map(x=>`<li>${md(x)}</li>`).join("")+"</ol>"; li=[]; };
+  for(const l of arr){
+    if(l.trim().startsWith("|")){flushL(); rows.push(l.trim().endsWith("|")?l.trim():l.trim()+" |");}
+    else if(/^\d+\.\s/.test(l)){flushT(); li.push(l.replace(/^\d+\.\s/,""));}
+    else {flushT(); flushL(); out+=`<p>${md(l)}</p>`;}
+  }
+  flushT(); flushL(); return out;
+}
+function block(b){
+  switch(b.t){
+    case "h": return `<h3 id="${slug(b.x)}">${md(b.x)}</h3>`;
+    case "p": return `<p>${md(b.x)}</p>`;
+    case "ul": return "<ul>"+b.x.map(i=>`<li>${md(i)}</li>`).join("")+"</ul>";
+    case "ol": return "<ol>"+b.x.map(i=>`<li>${md(i)}</li>`).join("")+"</ol>";
+    case "f": return `<div class="formula">${md(b.x)}</div>`;
+    case "tip": return `<div class="tip"><b>Exam tip:</b> ${md(b.x)}</div>`;
+    case "table": return '<div class="tw"><table>'+b.x.map((r,i)=>"<tr>"+r.map(c=>i?`<td>${md(c)}</td>`:`<th>${md(c)}</th>`).join("")+"</tr>").join("")+"</table></div>";
+    case "ex": return `<div class="example"><div class="lab">${md(b.title)}</div>${lines(b.x)}</div>`;
+  }
+  return "";
+}
+const slug = s => "s-"+s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+function pills(el, items, cur, cb){
+  el.innerHTML = items.map(([k,l])=>`<button class="pill ${k===cur?"on":""}" data-k="${k}">${l}</button>`).join("");
+  el.onclick = e => { const k=e.target.dataset.k; if(k) cb(k); };
+}
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem("ffm_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("ffm_"+k,JSON.stringify(v))}catch(e){}}};
+
+/* NOTES */
+let noteCO = store.get("noteCO","CO1");
+function renderNotes(){
+  const co = DATA.cos.find(c=>c.id===noteCO);
+  const sec = $("#notes");
+  sec.innerHTML = `<div class="pills" id="np"></div><div class="layout"><aside class="toc" id="toc"></aside><article class="card notes"><div class="eyebrow">${co.id}</div><h2>${md(co.title)}</h2><div class="outcome"><b>Course outcome:</b> ${md(co.outcome)}</div>${co.notes.map(block).join("")}</article></div>`;
+  pills($("#np"), DATA.cos.map(c=>[c.id,c.id+" · "+c.title.split(/[,&]/)[0].trim()]), noteCO, k=>{noteCO=k;store.set("noteCO",k);renderNotes();window.scrollTo({top:0})});
+  $("#toc").innerHTML = co.notes.filter(b=>b.t==="h").map(b=>`<a href="#${slug(b.x)}" data-t="${slug(b.x)}">${md(b.x)}</a>`).join("");
+  $("#toc").onclick = e => { const t=e.target.closest("a"); if(!t) return; e.preventDefault(); document.getElementById(t.dataset.t).scrollIntoView({behavior:"smooth",block:"start"}); };
+}
+
+/* FLASHCARDS */
+let fcCO="ALL", deck=[], fi=0, known=new Set(), showCard=null;
+function buildDeck(){ deck=[]; DATA.cos.forEach(c=>{ if(fcCO==="ALL"||fcCO===c.id) c.flashcards.forEach((q,i)=>deck.push({co:c.id,q:q[0],a:q[1],k:c.id+"-"+i})); }); fi=0; }
+function renderFlash(){
+  const sec=$("#flash");
+  sec.innerHTML = `<div class="pills" id="fp"></div><div class="fc-wrap"><div class="flip" id="card"><div class="inner"><div class="face"><span class="tag"></span><div class="q"></div><span class="hint">Tap the card to flip</span></div><div class="face back"><span class="tag"></span><div class="a"></div><span class="hint">Tap to flip back</span></div></div></div>
+  <div class="ctrl"><button class="btn" id="prev">← Prev</button><span class="count" id="cnt"></span><button class="btn pri" id="next">Next →</button></div>
+  <div class="ctrl"><button class="btn" id="shuf">Shuffle</button><button class="btn ok" id="know">I know this ✓</button><button class="btn" id="reset">Reset progress</button></div>
+  <div class="bar"><i id="kb"></i></div><p class="note" id="kt" style="text-align:center"></p></div>`;
+  pills($("#fp"), [["ALL","All COs"],...DATA.cos.map(c=>[c.id,c.id])], fcCO, k=>{fcCO=k;buildDeck();renderFlash();});
+  const show=()=>{ const c=deck[fi]; $("#card").classList.remove("on");
+    setTimeout(()=>{ document.querySelectorAll("#card .tag").forEach(t=>t.textContent=c.co+(known.has(c.k)?" · known":"")); $("#card .q").innerHTML=md(c.q); $("#card .a").innerHTML=md(c.a); },150);
+    $("#cnt").textContent=`Card ${fi+1} of ${deck.length}`; $("#prev").disabled=fi===0; $("#next").disabled=fi===deck.length-1;
+    const kn=deck.filter(d=>known.has(d.k)).length; $("#kb").style.width=(kn/deck.length*100)+"%"; $("#kt").textContent=`${kn} of ${deck.length} marked as known`;
+    $("#know").textContent = known.has(c.k)?"Unmark known":"I know this ✓"; };
+  $("#card").onclick=()=>$("#card").classList.toggle("on");
+  $("#prev").onclick=()=>{fi--;show()}; $("#next").onclick=()=>{fi++;show()};
+  $("#shuf").onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}fi=0;show()};
+  $("#know").onclick=()=>{const k=deck[fi].k; known.has(k)?known.delete(k):known.add(k); store.set("known",[...known]); if(fi<deck.length-1&&known.has(k)){fi++;} show();};
+  $("#reset").onclick=()=>{known.clear();store.set("known",[]);show()};
+  showCard = show; show();
+}
+document.addEventListener("keydown",e=>{ if($("#flash").classList.contains("hidden")||!showCard) return;
+  if(e.key==="ArrowRight"&&fi<deck.length-1){fi++;showCard()} else if(e.key==="ArrowLeft"&&fi>0){fi--;showCard()} else if(e.key===" "){e.preventDefault();$("#card").classList.toggle("on")} });
+
+/* SELF TEST */
+let tCO="ALL", answers={};
+function renderTest(){
+  const qs=[]; DATA.cos.forEach(c=>{ if(tCO==="ALL"||tCO===c.id) c.mcq.forEach((m,i)=>qs.push({co:c.id,id:c.id+"-"+i,m})); });
+  const sec=$("#test");
+  const done=qs.filter(q=>q.id in answers).length, right=qs.filter(q=>answers[q.id]===q.m[2]).length;
+  sec.innerHTML = `<div class="pills" id="tp"></div><div class="score"><span>Answered ${done} / ${qs.length}</span><span>Score <b>${right}</b> / ${qs.length}</span><button class="btn" id="tr" style="padding:6px 12px">Retake</button></div>`+
+   qs.map((q,n)=>{ const a=answers[q.id]; const got=a!==undefined;
+     return `<div class="card qcard"><div class="qn">Q${n+1} · ${q.co}</div><div class="qt">${md(q.m[0])}</div>`+
+       q.m[1].map((o,i)=>`<button class="opt ${got&&i===q.m[2]?"right":""} ${got&&i===a&&a!==q.m[2]?"wrong":""}" data-q="${q.id}" data-i="${i}" ${got?"disabled":""}>${String.fromCharCode(65+i)}. ${md(o)}</button>`).join("")+
+       (got?`<div class="expl"><b>${a===q.m[2]?"Correct.":"Not quite."}</b> ${md(q.m[3])}</div>`:"")+`</div>`; }).join("")+
+   (done===qs.length?`<div class="card" style="text-align:center"><h3>${right} / ${qs.length} (${Math.round(right/qs.length*100)}%)</h3><p class="note">${right/qs.length>=0.8?"Excellent. Move on to the model answers.":right/qs.length>=0.5?"Good. Revisit the notes for the questions you missed.":"Revise the notes and flashcards, then retake."}</p></div>`:"");
+  pills($("#tp"), [["ALL","All COs"],...DATA.cos.map(c=>[c.id,c.id])], tCO, k=>{tCO=k;renderTest();});
+  sec.onclick = e => { const b=e.target.closest(".opt"); if(b&&!b.disabled){ const y=window.scrollY; answers[b.dataset.q]=+b.dataset.i; renderTest(); window.scrollTo(0,y);} if(e.target.id==="tr"){ qs.forEach(q=>delete answers[q.id]); renderTest(); } };
+}
+
+/* STRATEGY */
+function renderStrategy(){
+  const S=DATA.strategy;
+  $("#strategy").innerHTML = `<div class="stat"><div><b>100</b><span>Total marks</span></div><div><b>16</b><span>Questions</span></div><div><b>60%</b><span>From 15-mark answers</span></div><div><b>1.8 min</b><span>Per mark</span></div></div>
+  <h2 class="sec-h">Paper pattern and time plan</h2><div class="card"><div class="tw"><table><tr><th>Part</th><th>Questions</th><th>Marks</th><th>What is expected</th><th>Time</th></tr>${S.pattern.map(r=>"<tr>"+r.map(c=>`<td>${md(c)}</td>`).join("")+"</tr>").join("")}</table></div><p class="note">${md(S.assumption)}</p></div>
+  <h2 class="sec-h">How much to write</h2><div class="grid2">${S.lengths.map(l=>`<div class="card"><div class="eyebrow">${l[0]}</div><h3 style="margin:4px 0 8px">${l[1]}</h3><p style="margin:0">${md(l[2])}</p></div>`).join("")}</div>
+  <h2 class="sec-h">Scoring tips</h2><div class="card"><ol>${S.tips.map(t=>`<li style="margin:6px 0">${md(t)}</li>`).join("")}</ol></div>
+  <h2 class="sec-h">High-priority topics by CO</h2><div class="card"><div class="tw"><table><tr><th>CO</th><th>Prepare first</th></tr>${S.priority.map(r=>`<tr><td><b>${r[0]}</b></td><td>${md(r[1])}</td></tr>`).join("")}</table></div></div>`;
+}
+
+/* MODEL ANSWERS */
+function renderModel(){
+  const M=DATA.model; let n=0;
+  const item=(q,ans,marks)=>{ n++; const body = Array.isArray(ans)?lines(ans):`<p>${md(ans)}</p>`;
+    return `<div class="card ma"><div class="mq"><span class="num">Q${n}</span><span class="mtext">${md(q)}</span><span class="marks">${marks} marks</span></div><button class="btn reveal">Show model answer</button><div class="ans">${body}</div></div>`; };
+  $("#model").innerHTML = `<div class="card" style="margin-bottom:18px;background:var(--gold-soft);border-color:#f0dcb6"><b>How to use:</b> attempt each question on paper first, then reveal the model answer and compare structure, points and working. This set follows the exam pattern exactly.</div>
+   <div style="text-align:right;margin-bottom:10px"><button class="btn" id="all">Show all answers</button></div>
+   <h2 class="sec-h">Part A · 2 marks × 8</h2>${M.two.map(x=>item(x[0],x[1],2)).join("")}
+   <h2 class="sec-h">Part B · 6 marks × 4</h2>${M.six.map(x=>item(x[0],x[1],6)).join("")}
+   <h2 class="sec-h">Part C · 15 marks × 4</h2>${M.fifteen.map(x=>item(x[0],x[1],15)).join("")}`;
+  $("#model").onclick=e=>{ if(e.target.classList.contains("reveal")){ const c=e.target.closest(".ma"); c.classList.toggle("open"); e.target.textContent=c.classList.contains("open")?"Hide model answer":"Show model answer"; }
+    if(e.target.id==="all"){ const open=e.target.textContent.startsWith("Show"); document.querySelectorAll(".ma").forEach(c=>{c.classList.toggle("open",open); c.querySelector(".reveal").textContent=open?"Hide model answer":"Show model answer";}); e.target.textContent=open?"Hide all answers":"Show all answers"; } };
+}
+
+/* TABS */
+function go(tab){ document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab)); document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hidden",s.id!==tab)); store.set("tab",tab); window.scrollTo({top:0}); }
+document.querySelector("nav.tabs").onclick=e=>{ const t=e.target.dataset.tab; if(t) go(t); };
+known = new Set(store.get("known",[]));
+buildDeck(); renderNotes(); renderFlash(); renderTest(); renderStrategy(); renderModel();
+go(store.get("tab","notes"));
+</script>
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body>
+</html>

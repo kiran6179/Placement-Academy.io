@@ -1,0 +1,142 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Festivals & Beyond Challenge</title>
+<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one question card at a time, same family as the Reservation Desk Challenge; round institute seal, progress rail and 30-second timer on top. */
+:root{
+  --bg:#F5F1E8; --surface:#FFFDF8; --ink:#16282E; --muted:#56646A; --line:#E2D9C6;
+  --brand:#14303A; --brand-ink:#F3EDE2; --accent:#8A5D1E; --accent-soft:#F1E4CC;
+  --good:#1F6B4A; --good-soft:#DDEFE5; --bad:#9B2C2C; --bad-soft:#F6E0DD;
+  --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1E23; --surface:#172B32; --ink:#ECE6DA; --muted:#A9B9BA; --line:#2A434B;
+  --brand:#1F3F4A; --brand-ink:#F3EDE2; --accent:#E0B062; --accent-soft:#3A3020;
+  --good:#7BD3A6; --good-soft:#163B2C; --bad:#F29C93; --bad-soft:#40211F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1E23; --surface:#172B32; --ink:#ECE6DA; --muted:#A9B9BA; --line:#2A434B;
+  --brand:#1F3F4A; --brand-ink:#F3EDE2; --accent:#E0B062; --accent-soft:#3A3020;
+  --good:#7BD3A6; --good-soft:#163B2C; --bad:#F29C93; --bad-soft:#40211F; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:60px;height:60px;border-radius:50%;background:#ffffff;border:2px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft);overflow:hidden;display:grid;place-items:center;flex:none}
+.brand .logo img{display:block;width:84%;height:84%;object-fit:contain}
+.brand .bn{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand .bn b{font-size:15px}
+.brand .bn span{font-size:13px;color:var(--muted)}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+.rail{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.timer{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent);min-width:64px;text-align:center}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.q{font-size:20px;font-weight:600;margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start;min-height:52px}
+.opt b{font-weight:700;color:var(--accent);min-width:18px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:10px;padding:14px 16px;font-size:16px}
+.fb.ok{background:var(--good-soft);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{display:block;margin-bottom:4px}
+.btn{font:inherit;font-weight:700;padding:14px 20px;border-radius:10px;border:0;background:var(--brand);color:var(--brand-ink);cursor:pointer;min-height:52px}
+.end{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:88px;font-weight:700;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600;margin:0}
+.topics{width:100%;text-align:left;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.trow .tb{grid-column:1/-1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.trow .tb i{display:block;height:100%;background:var(--good)}
+.trow.weak .tb i{background:var(--bad)}
+.trow span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:700}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.review div{padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+.review .x{color:var(--bad);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+footer{font-size:13px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo"><img src="assets/favicon.png" alt="IHM Shri Shakti logo" width="60" height="60"></span><span class="bn"><b>IHM Shri Shakti</b><span>Shri Shakti Institute of Hotel Management</span></span></div>
+    <span class="eyebrow">Unit 5 · Indian Festivals & Beyond</span>
+    <h1>Festivals &amp; Beyond Challenge</h1>
+    <div class="rail"><div class="bar"><i id="bar"></i></div><span class="count" id="count">1 / 40</span></div>
+    <div class="meta"><span class="score" id="score">Score: 0</span><span class="timer" id="timer" aria-live="off">0:30</span></div>
+  </header>
+  <main id="stage" class="card" aria-live="polite"></main>
+  <footer>Indian Culinary Arts (BHA301) · B.Sc. HHA<br>Prepared by Dr. Kiran Mayi Audina</footer>
+</div>
+
+<script>
+const Q=[{"t":"Festival dishes","y":"Nov 2025 (Janmashtami desserts)","q":"Which sweet is the most typical Janmashtami offering in North India?","o":["Panjiri","Thekua","Rasgulla","Malpua"],"a":0,"e":"Panjiri – roasted flour or coriander powder with ghee, sugar and dry fruits – is the classic Janmashtami prasad, with makhan–mishri and panchamrit."},{"t":"Festival dishes","y":"Nov 2025 (Janmashtami desserts)","q":"Gopalkala, made for Janmashtami in Maharashtra, is mainly:","o":["poha mixed with curd and cucumber","steamed rice dumplings with jaggery","sweet vermicelli in thick milk","gram-flour fudge set with ghee"],"a":0,"e":"Gopalkala is beaten rice (poha) mixed with curd, cucumber, coconut and cumin – offered at midnight on Janmashtami."},{"t":"Festival dishes","y":"","q":"Sheer khurma, vermicelli cooked in milk with dates, is the special sweet of:","o":["Christmas","Durga Puja","Shab-e-Barat","Eid-ul-Fitr"],"a":3,"e":"Sheer khurma is made on Eid-ul-Fitr, at the end of Ramzan."},{"t":"Festival dishes","y":"","q":"Ukadiche modak – steamed rice-flour dumplings with coconut and jaggery – are offered for:","o":["Ganesh Chaturthi","Makar Sankranti","Krishna Janmashtami","Navratri and Dussehra"],"a":0,"e":"Modak is believed to be Lord Ganesha’s favourite sweet, so it is the main offering of Ganesh Chaturthi, especially in Maharashtra."},{"t":"Festival dishes","y":"","q":"Gujiya and thandai are most closely linked with:","o":["Pongal and Sankranti","Holi and Mahashivratri","Onam and Vishu (Kerala)","Eid and Muharram"],"a":1,"e":"Gujiya (fried khoya-filled pastry) and thandai (spiced milk drink with nuts and fennel) are Holi favourites; thandai is also made for Mahashivratri."},{"t":"Festival dishes","y":"","q":"Sakkarai pongal is the sweet dish of which harvest festival?","o":["Onam in central Kerala","Pongal in Tamil Nadu","Bihu in Upper Assam","Lohri in Punjab"],"a":1,"e":"Sakkarai pongal – rice and moong dal cooked with jaggery and ghee – is made for Pongal in Tamil Nadu."},{"t":"Festival dishes","y":"","q":"Faral – chakli, karanji, shankarpali and chivda – is prepared in Maharashtra for:","o":["Ganpati","Lohri","Diwali","Dasara"],"a":2,"e":"Diwali faral is the Maharashtrian set of festive snacks and sweets: chakli, karanji, shankarpali, chivda, anarsa and laddoos."},{"t":"Festival dishes","y":"","q":"Til–gul laddoos (sesame and jaggery) are exchanged during:","o":["Raksha Bandhan","Eid-ul-Adha","Ganesh Chaturthi","Makar Sankranti"],"a":3,"e":"Til–gul is shared on Makar Sankranti with the words “til-gul ghya, god god bola” (take sweets, speak sweetly)."},{"t":"Community cuisines","y":"Nov 2025 / Apr 2026 (Parsi cuisine)","q":"Parsi cuisine is best described as a blend of:","o":["Portuguese and Konkani food","Mughal and Awadhi food","Persian and Gujarati food","Arab and Malabar food"],"a":2,"e":"Parsis came from Persia (Iran) and settled in Gujarat, so their food mixes Iranian non-vegetarian cooking with Gujarati vegetarian flavours."},{"t":"Community cuisines","y":"","q":"Patra ni machhi, a Parsi wedding favourite, is:","o":["fish fried in a crisp semolina coating","fish in green chutney steamed in banana leaf","prawns in a sweet and sour tomato gravy","mutton slow-cooked with lentils and vegetables"],"a":1,"e":"Patra ni machhi is pomfret coated with green coconut–coriander chutney, wrapped in banana leaf and steamed. Mutton with lentils is dhansak."},{"t":"Community cuisines","y":"","q":"The Parsi wedding feast served on a banana leaf is called:","o":["Navroz thali","Lagan nu bhonu","Jashan dinner","Gahambar feasts"],"a":1,"e":"Lagan nu bhonu (wedding meal) includes patra ni machhi, mutton pulao and lagan nu custard, served on a banana leaf."},{"t":"Community cuisines","y":"","q":"Jain cuisine avoids root vegetables mainly because:","o":["uprooting kills the whole plant","they are hard to digest at night","they spoil fast in hot weather","they are grown with animal manure"],"a":0,"e":"Jain food follows ahimsa. Pulling up a root vegetable kills the whole plant and the many tiny lives believed to live in it."},{"t":"Community cuisines","y":"","q":"Chauvihar, followed by strict Jains, means:","o":["no salt during the festival","fasting on alternate days","no food or water after sunset","eating only raw fruit on Sundays"],"a":2,"e":"Chauvihar is not eating or drinking between sunset and sunrise, to avoid harming insects that are active at night."},{"t":"Community cuisines","y":"","q":"In Jain cooking, which is commonly used in place of potato?","o":["Sweet potato","Raw banana","Colocasia","Beetroot"],"a":1,"e":"Raw banana replaces potato in Jain pav bhaji and sabzis. Sweet potato, colocasia and beetroot are all root vegetables, which Jains avoid."},{"t":"Community cuisines","y":"","q":"Sai bhaji with bhuga chawal belongs to which community cuisine?","o":["Parsi","Bohra","Sindhi","Konkani"],"a":2,"e":"Sai bhaji (spinach, dal and vegetables) with bhuga chawal (rice with fried onions) is a Sindhi home classic."},{"t":"Community cuisines","y":"","q":"Sindhi dal pakwan is:","o":["lentils with steamed rice cakes","mixed dal with millet flatbread","yellow dal with soft rice pancakes","chana dal with crisp fried bread"],"a":3,"e":"Dal pakwan is chana dal served with pakwan, a crisp fried flatbread – the Sindhi Sunday breakfast."},{"t":"Tribal cuisine","y":"Nov 2025 / Apr 2026 (Tribal food)","q":"Which feature is common to most Indian tribal cuisines?","o":["rich gravies made with cream and cashew nuts","heavy use of refined flour and sugar","seasonal forest food with little processing","imported sauces and dried spices"],"a":2,"e":"Tribal food is built on forest produce and the season, cooked simply – boiled, steamed, roasted, dried or fermented – with little oil or spice."},{"t":"Tribal – Odisha","y":"","q":"Mandia jau, a tribal dish of Odisha, is:","o":["rice soaked in water overnight","fermented rice beer in clay pots","steamed rice and lentil cake","finger-millet (ragi) porridge"],"a":3,"e":"Mandia is the Odia name for ragi; mandia jau is a simple ragi porridge. Rice soaked in water is pakhala and the rice beer is handia."},{"t":"Tribal – Odisha","y":"","q":"Similipal kai chutney of Odisha, which received a GI tag in 2024, is made from:","o":["wild mushrooms and green chillies","fermented bamboo shoot and garlic","red weaver ants and their eggs","raw mango and mustard seeds"],"a":2,"e":"Kai chutney of Mayurbhanj is red weaver ants and eggs ground with salt, ginger, garlic and chilli. It got its GI tag on 2 January 2024."},{"t":"Tribal – Assam","y":"","q":"Apong is the rice beer of which tribe of Assam?","o":["Mising","Karbi","Dimasa","Sonowal"],"a":0,"e":"Apong is Mising rice beer. The Bodo brew zou, the Karbi make hor, the Dimasa make judima and the Sonowal Kachari make rohi."},{"t":"Tribal – Assam","y":"","q":"In Assamese food, pitika means:","o":["a sour fish curry","an alkaline dish","a sticky rice flour cake","a mashed preparation"],"a":3,"e":"Pitika is a mash – potato, brinjal, tomato or fish mashed with mustard oil, onion and chilli. Tenga is sour, khar is alkaline and pitha is a rice cake."},{"t":"Tribal – Kerala","y":"","q":"Mulayari, gathered by forest tribes of Kerala, is:","o":["wild honey from rock bees","a forest tuber like yam","bamboo rice (bamboo seed)","a red ant and chilli chutney"],"a":2,"e":"Mulayari is bamboo rice – the seed of flowering bamboo – cooked as rice or payasam by the tribes of Wayanad and the Western Ghats."},{"t":"Tribal – Manipur","y":"","q":"Eromba, a Manipuri dish, is:","o":["a raw shredded vegetable salad with perilla seeds","boiled vegetables mashed with ngari and chilli","a light stew of vegetables and herbs","a black rice pudding cooked with milk"],"a":1,"e":"Eromba mashes boiled vegetables with fermented fish (ngari) and chilli. Singju is the salad, chamthong the stew and chak-hao kheer the pudding."},{"t":"Tribal – Manipur","y":"","q":"Chak-hao, which has a GI tag, is Manipur’s:","o":["very hot king chilli","fermented dried fish","aromatic black rice","sticky red rice"],"a":2,"e":"Chak-hao is Manipur’s aromatic black rice; cooked as kheer it turns deep purple."},{"t":"Tribal – Meghalaya","y":"","q":"The three main tribes of Meghalaya are:","o":["Khasi, Garo and Jaintia","Bodo, Mising and Dimasa Kachari","Gond, Baiga and Oraon","Naga, Kuki and Meitei"],"a":0,"e":"Meghalaya’s main tribes are the Khasi, Garo and Jaintia (Pnar). Bodo, Mising and Dimasa are Assamese tribes and Gond–Baiga–Oraon are central Indian."},{"t":"Tribal – Meghalaya","y":"","q":"Tungrymbai of the Khasi tribe is:","o":["pork with black sesame","fermented soybean paste","spicy dried fish chutney","steamed sticky rice cake"],"a":1,"e":"Tungrymbai is fermented soybean, often cooked with pork. Pork with black sesame is dohneiiong."},{"t":"Tribal – Chhattisgarh","y":"","q":"Mahua flowers are used by the tribes of Chhattisgarh and Odisha mainly to make:","o":["pickles and chutneys for rice","drinks, laddoos and sweets","dye for cotton cloth","oil to light temple lamps"],"a":1,"e":"Mahua flowers are dried and used for a fermented drink, mahua laddoos and sweets; the seeds give oil."},{"t":"Tribal – Chhattisgarh","y":"","q":"Rice water (maand) is the base of which tribal dish of Chhattisgarh?","o":["Bafauri","Dehrori","Chila roti","Maandhia"],"a":3,"e":"Maandhia is a mildly sour curry of rice water with greens – part of Chhattisgarh’s no-waste tribal cooking."},{"t":"Sweets, snacks & breads","y":"","q":"Rosogolla and sandesh are made from:","o":["khoya (milk reduced to solids)","besan (roasted gram flour)","rice flour and jaggery","chhena (fresh cottage cheese)"],"a":3,"e":"Chhena – milk split with acid and drained – is the base of Bengali and Odia sweets such as rosogolla, sandesh and chhena poda."},{"t":"Sweets, snacks & breads","y":"","q":"Mysore pak is made mainly from:","o":["gram flour, ghee and sugar","khoya, powdered sugar and nuts","semolina, milk and nuts","rice flour and jaggery"],"a":0,"e":"Mysore pak is besan cooked with plenty of ghee and sugar syrup – a royal sweet from the Mysore palace kitchens."},{"t":"Sweets, snacks & breads","y":"Nov 2025 / Apr 2026 (Indian breads)","q":"Which bread is traditionally cooked on an ulta tawa (convex pan)?","o":["Tandoori naan","Missi roti","Lachha paratha","Rumali roti"],"a":3,"e":"Rumali (handkerchief) roti is stretched very thin and cooked on the back of a convex pan. Naan is baked in the tandoor; lachha paratha and missi roti are cooked on a flat tawa."},{"t":"Sweets, snacks & breads","y":"Nov 2025 / Apr 2026 (Indian breads)","q":"Luchi of Bengal is a:","o":["pan-fried layered wheat bread","steamed rice and coconut milk pancake","tandoor-baked leavened bread","deep-fried bread of refined flour"],"a":3,"e":"Luchi is a small puffed bread of maida, deep-fried – the Bengali cousin of puri, eaten with cholar dal or alur dom."},{"t":"Sweets, snacks & breads","y":"Nov 2025 (Sweeteners)","q":"Nolen gur, used in Bengali winter sweets, is:","o":["date-palm jaggery","sugarcane molasses","rock sugar crystals","raw forest honey"],"a":0,"e":"Nolen gur is fresh date-palm jaggery made in winter. Other Indian sweeteners include cane jaggery, khandsari, palm jaggery and mishri."},{"t":"Sweets, snacks & breads","y":"Nov 2025 (Indian snacks)","q":"Jhal muri, a street snack of eastern India, is:","o":["flattened rice with curd and sugar","fried gram-flour noodles with nuts","puffed rice with mustard oil and onion","steamed rice cake served with green chutney"],"a":2,"e":"Jhal muri is puffed rice tossed with mustard oil, onion, chilli and spices – a Kolkata favourite."},{"t":"Forgotten recipes","y":"Nov 2024 (Forgotten recipes)","q":"Chhena poda, the baked sweet of Odisha, literally means:","o":["melted cheese","burnt cheese","sweet cheese","soft cheese"],"a":1,"e":"Chhena poda means “burnt cheese”: chhena, sugar and semolina baked until a caramelised crust forms."},{"t":"Forgotten recipes","y":"","q":"Sannata raita, popular in Uttar Pradesh and Bihar, is a:","o":["thick curd with fried boondi","thin, spiced, cooling curd drink","sweet curd set in earthen pots","curd mixed with grated cucumber and mint"],"a":1,"e":"Sannata raita is a thin, spiced curd drink served in summer and after heavy festive meals."},{"t":"Forgotten recipes","y":"","q":"Boti ni akuri is a Parsi dish of:","o":["scrambled eggs with mutton pieces","mutton cooked with lentils","chicken cooked with dried apricots","fish steamed in banana leaf"],"a":0,"e":"Boti ni akuri is spicy Parsi scrambled eggs (akuri) cooked with pieces of mutton or liver (boti)."},{"t":"Forgotten recipes","y":"","q":"Gobi danthal is a good example of zero-waste cooking because it uses cauliflower:","o":["leaves dried in the sun","florets fried in batter","stems usually thrown away","roots pickled in mustard oil"],"a":2,"e":"Gobi danthal is a Punjabi dish made from cauliflower stems (danthal) that are usually discarded."},{"t":"Forgotten recipes","y":"","q":"Anarsa, a Diwali and Chhath sweet, is made mainly from:","o":["maida, khoya and sugar syrup","besan, ghee and powdered sugar","semolina, coconut, milk and cardamom","rice flour, jaggery and poppy seeds"],"a":3,"e":"Anarsa is a fried cake of fermented rice flour and jaggery, coated with poppy seeds – made in Maharashtra, Bihar and UP."},{"t":"Forgotten recipes","y":"","q":"Parinde mein parinda is a royal dish in which:","o":["one bird is stuffed inside another","meat cooks in a sealed clay pot","fish is wrapped in leaves and smoked","a whole goat is roasted in a pit"],"a":0,"e":"Parinde mein parinda (bird within a bird) is a lavish Mughlai–Awadhi dish of layered, stuffed birds."}];
+const L="ABCD",SECS=30;let i=0,score=0,missed=[],timedOut=0,tick=null,endAt=0;
+const $=id=>document.getElementById(id), stage=$("stage");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function rail(){$("bar").style.width=(i/Q.length*100)+"%";$("count").textContent=Math.min(i+1,Q.length)+" / "+Q.length;$("score").textContent="Score: "+score}
+function face(s){$("timer").textContent="0:"+String(s).padStart(2,"0");$("timer").classList.toggle("low",s<=10)}
+function startTimer(){stopTimer();endAt=Date.now()+SECS*1000;face(SECS);$("timer").hidden=false;
+  tick=setInterval(()=>{const s=Math.max(0,Math.ceil((endAt-Date.now())/1000));face(s);if(s<=0){stopTimer();pick(-1)}},200)}
+function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+function show(){
+  rail();const it=Q[i];
+  stage.className="card";
+  stage.innerHTML=`<span class="tag">${esc(it.t)}${it.y?" · Past paper":""}</span><p class="q">${esc(it.q)}</p>
+  <div class="opts">${it.o.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));
+  startTimer();
+}
+function pick(k){
+  const it=Q[i]; if(stage.querySelector(".opt:disabled")) return;
+  stopTimer();
+  const ok=k===it.a;
+  stage.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const n=+b.dataset.k;if(n===it.a)b.classList.add("right");else if(n===k)b.classList.add("wrong")});
+  if(ok)score++;else missed.push(i);
+  if(k<0)timedOut++;
+  const head=ok?"Correct.":(k<0?"Time’s up. Answer: "+L[it.a]+".":"Not quite. Answer: "+L[it.a]+".");
+  $("after").innerHTML=`<div class="fb ${ok?"ok":"no"}"><strong>${head}</strong>${esc(it.e)}</div>`;
+  const nb=document.createElement("button");nb.className="btn";nb.id="next";nb.textContent=i<Q.length-1?"Next question":"See my score";
+  nb.style.marginTop="14px";nb.style.width="100%";nb.onclick=()=>{i++;i<Q.length?show():end()};
+  $("after").appendChild(nb);$("score").textContent="Score: "+score;nb.focus({preventScroll:true});
+}
+function end(){
+  stopTimer();$("timer").hidden=true;
+  $("bar").style.width="100%";$("count").textContent=Q.length+" / "+Q.length;$("score").textContent="Score: "+score;
+  const pct=score/Q.length;
+  const v=pct>=.85?"Festival, tribal and heritage food ready. Excellent work.":pct>=.6?"Good. Review the ones you missed.":"Revisit Unit 5 and try again.";
+  const tp=[];Q.forEach((q,n)=>{let r=tp.find(x=>x.t===q.t);if(!r){r={t:q.t,g:0,of:0};tp.push(r)}r.of++;if(!missed.includes(n))r.g++});
+  stage.className="card end";
+  stage.innerHTML=`<span class="tag">Your result</span><div class="big">${score}/${Q.length}</div><p class="verdict">${v}</p>
+  <p style="margin:0;color:var(--muted);font-size:15px">${Math.round(pct*100)}% · ${missed.length-timedOut} wrong · ${timedOut} timed out</p>
+  <div class="topics"><span class="eyebrow">Topic by topic</span>${tp.map(r=>`<div class="trow${r.g/r.of<.5?" weak":""}"><span>${esc(r.t)}</span><span>${r.g}/${r.of}</span><div class="tb"><i style="width:${Math.round(r.g/r.of*100)}%"></i></div></div>`).join("")}</div>
+  ${missed.length?`<div class="review"><span class="eyebrow">Review these</span>${missed.map(n=>`<div><span class="x">${n+1}.</span> ${esc(Q[n].q)}<br><b>${esc(Q[n].o[Q[n].a])}</b></div>`).join("")}</div>`:""}
+  <p style="margin:0;color:var(--muted);font-size:15px">Show this screen to your teacher.</p>
+  <div class="row"><button class="btn" id="again">Try again</button></div>`;
+  $("again").onclick=()=>{i=0;score=0;missed=[];timedOut=0;show()};
+  window.scrollTo(0,0);
+}
+show();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

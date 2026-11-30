@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management Information Systems &amp; ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a revision binder — sticky tab strip, CO sub-tabs, highlighter-marked keywords, flip cards and a self-marking test */
+:root{
+  --paper:#f5f6f4;
+  --card:#ffffff;
+  --ink:#1c2430;
+  --muted:#5b6574;
+  --line:#dde1e4;
+  --accent:#0d6b63;
+  --accent-soft:#e2f1ef;
+  --mark:#ffe58a;
+  --good:#1f7a3a;
+  --bad:#b3261e;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12171d; --card:#1a2129; --ink:#e7ebef; --muted:#9aa5b1; --line:#2c3540;
+    --accent:#4fc2b5; --accent-soft:#163430; --mark:#6b5a12; --good:#5cc27a; --bad:#ff8a80;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12171d; --card:#1a2129; --ink:#e7ebef; --muted:#9aa5b1; --line:#2c3540;
+  --accent:#4fc2b5; --accent-soft:#163430; --mark:#6b5a12; --good:#5cc27a; --bad:#ff8a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+header{padding:28px 20px 8px;max-width:980px;margin:0 auto}
+header h1{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.exam{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.exam span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.exam span b{color:var(--accent)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .in{max-width:980px;margin:0 auto;padding:8px 20px;display:flex;gap:6px;overflow-x:auto}
+.tab,.sub{font:600 .95rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"],.sub[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"],:root[data-theme="dark"] .sub[aria-selected="true"]{color:#0b1a18}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tab[aria-selected="true"],:root:not([data-theme="light"]) .sub[aria-selected="true"]{color:#0b1a18}}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:20px}
+section.view{display:none}
+section.view.on{display:block}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.panel{display:none}
+.panel.on{display:block}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:16px}
+article > *{max-width:72ch}
+h2{font-family:var(--display);font-weight:800;font-size:1.6rem;margin:0 0 4px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:26px 0 6px;color:var(--accent);text-wrap:balance}
+article h3:first-of-type{margin-top:14px}
+h4{font-size:1rem;margin:18px 0 4px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:1.4em}
+li{margin:3px 0}
+b,strong{font-weight:700}
+.simple{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.tip{font-size:.95rem;color:var(--muted)}
+.tw{overflow-x:auto;margin:10px 0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:700}
+.diagram{border:1px dashed var(--accent);border-radius:8px;padding:8px 12px;font-size:.95rem;color:var(--muted);margin:10px 0}
+.qa h3{color:var(--ink)}
+.qa .ans{border-left:3px solid var(--line);padding-left:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:6px}
+.two li{margin:8px 0}
+/* Flashcards */
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.fc-bar .count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.card-wrap{perspective:1200px;max-width:620px;margin:0 auto}
+.flash{position:relative;height:260px;cursor:pointer;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.face .lab{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+.face .txt{font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.3;text-wrap:balance}
+.back{transform:rotateY(180deg);background:var(--accent-soft);border-color:var(--accent)}
+.back .txt{font-family:var(--body);font-weight:600;font-size:1.2rem}
+.fc-ctrl{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:600 .95rem var(--body);padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.good{border-color:var(--good);color:var(--good)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.hint{text-align:center;color:var(--muted);font-size:.9rem;margin-top:8px}
+/* Test */
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:var(--card)}
+.q .stem{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 18px}
+.opts label{cursor:pointer;display:flex;gap:6px;align-items:center}
+.q input[type=text]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);width:min(280px,100%)}
+.q.right{border-color:var(--good)}
+.q.wrong{border-color:var(--bad)}
+.fb{font-size:.92rem;margin-top:6px}
+.right .fb{color:var(--good)}
+.wrong .fb{color:var(--bad)}
+.score{position:sticky;bottom:12px;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.score .big{font-family:var(--display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+footer{max-width:980px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:.9rem}
+@media (max-width:480px){article{padding:16px}.flash{height:300px}.face .txt{font-size:1.2rem}}
+@media (prefers-reduced-motion: reduce){.flash{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Management Information Systems &amp; ERP</h1>
+  <p>Exam revision: notes, strategy, model answers, flashcards and a self-test, across all four COs.</p>
+  <div class="exam">
+    <span><b>8</b> × 2 marks = 16</span>
+    <span><b>4</b> × 6 marks = 24</span>
+    <span><b>4</b> × 15 marks = 60</span>
+    <span>Total <b>100</b></span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="in" role="tablist">
+  <button class="tab" role="tab" data-view="notes">Notes</button>
+  <button class="tab" role="tab" data-view="strategy">Exam strategy</button>
+  <button class="tab" role="tab" data-view="answers">Model answers</button>
+  <button class="tab" role="tab" data-view="flashcards">Flashcards</button>
+  <button class="tab" role="tab" data-view="test">Self-test</button>
+</div></nav>
+
+<main>
+<!-- ================= NOTES ================= -->
+<section class="view" id="v-notes">
+  <div class="subs" role="tablist" data-group="co">
+    <button class="sub" data-panel="co1">CO1 · MIS</button>
+    <button class="sub" data-panel="co2">CO2 · Decisions &amp; DSS</button>
+    <button class="sub" data-panel="co3">CO3 · ERP basics</button>
+    <button class="sub" data-panel="co4">CO4 · ERP implementation</button>
+  </div>
+
+  <div class="panel" id="co1"><article>
+    <h2>CO1 – Introduction to MIS</h2>
+    <h3>1.1 Concept and definition</h3>
+    <p>A <b>Management Information System (MIS)</b> is a system of people, computers, data and procedures that gives managers the information they need to plan, control and make decisions.</p>
+    <ul>
+      <li><b>Definition (Davis &amp; Olson):</b> "An integrated user–machine system for providing information to support operations, management and decision-making functions in an organisation."</li>
+      <li><b>Three words, three ideas:</b> Management (planning, organising, controlling), Information (processed, meaningful data), System (parts working together toward a goal).</li>
+    </ul>
+    <p><b>Components:</b> people, hardware, software, data, procedures, network.</p>
+    <p><b>Characteristics:</b> management-oriented, integrated, common database, future-oriented, flexible, supports all levels, gives timely and accurate output.</p>
+
+    <h3>1.2 Role of MIS</h3>
+    <ul>
+      <li>Supports decisions at all levels of management</li>
+      <li>Improves planning and control through reports</li>
+      <li>Connects departments through shared data</li>
+      <li>Cuts cost and paperwork; speeds up work</li>
+      <li>Gives competitive advantage (e.g., Amazon's product suggestions)</li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>Level</th><th>Who</th><th>Decisions</th><th>Information needed</th></tr>
+      <tr><td>Strategic (top)</td><td>CEO, board</td><td>Long-term, unstructured</td><td>Summarised, external, future-focused</td></tr>
+      <tr><td>Tactical (middle)</td><td>Department heads</td><td>Medium-term, semi-structured</td><td>Periodic reports, comparisons</td></tr>
+      <tr><td>Operational (lower)</td><td>Supervisors</td><td>Day-to-day, structured</td><td>Detailed, internal, real-time</td></tr>
+    </table></div>
+
+    <h3>1.3 Evolution of MIS</h3>
+    <ol>
+      <li><b>EDP (1950s–60s)</b> – computers used for payroll, billing, records</li>
+      <li><b>MIS (1960s–70s)</b> – regular reports for managers</li>
+      <li><b>DSS (1970s–80s)</b> – "what-if" analysis</li>
+      <li><b>EIS (1980s)</b> – dashboards for top managers</li>
+      <li><b>ERP and internet (1990s)</b> – whole company connected</li>
+      <li><b>BI, cloud and mobile (2000s–10s)</b> – analytics, access from anywhere</li>
+      <li><b>AI-driven MIS (2020s)</b> – predicts, learns and talks to users</li>
+    </ol>
+
+    <h3>1.4 AI-driven MIS as an intelligent decision support platform</h3>
+    <div class="simple">Old MIS tells you <b>what happened</b>. AI-driven MIS also tells you <b>what will happen</b> and <b>what to do</b>.</div>
+    <ul>
+      <li><b>Four types of analytics:</b> descriptive (what happened), diagnostic (why it happened), predictive (what will happen), prescriptive (what we should do)</li>
+      <li><b>Key technologies:</b> machine learning (computers learning from past data), chatbots and voice assistants, image recognition, generative AI (tools like ChatGPT)</li>
+      <li><b>Features:</b> live dashboards, automatic alerts, forecasting, asking questions in plain English, recommendations</li>
+      <li><b>Examples:</b> fraud detection in banks, demand forecasting in retail, dynamic pricing in airlines and cab apps</li>
+    </ul>
+
+    <h3>1.5 MIS in HR, Finance, Marketing and Operations</h3>
+    <div class="tw"><table>
+      <tr><th>Function</th><th>What MIS does</th><th>How AI helps</th></tr>
+      <tr><td><b>HR</b></td><td>Payroll, attendance, recruitment, appraisal, training (HRIS)</td><td>Screens CVs, predicts who may leave, HR chatbots</td></tr>
+      <tr><td><b>Finance</b></td><td>Accounts, budgets, cash flow, reports</td><td>Detects fraud, credit scoring, auto-matching payments</td></tr>
+      <tr><td><b>Marketing</b></td><td>Sales analysis, customer data, campaigns</td><td>Groups customers, recommends products, reads reviews</td></tr>
+      <tr><td><b>Operations</b></td><td>Inventory, production, quality, logistics</td><td>Forecasts demand, predicts machine breakdowns, plans routes</td></tr>
+    </table></div>
+
+    <h3>1.6 Data, information and knowledge</h3>
+    <ul>
+      <li><b>Data</b> – raw facts ("450, 12-Nov, Pune")</li>
+      <li><b>Information</b> – processed data with meaning ("450 units sold in Pune on 12 Nov")</li>
+      <li><b>Knowledge</b> – understanding from information and experience ("Pune sales rise before festivals, so stock up in October")</li>
+      <li><b>Wisdom</b> – using knowledge with good judgement</li>
+    </ul>
+    <p>This is the <b>DIKW pyramid</b>. In AI-enabled organisations, machines do most of the data → information work and help turn information into knowledge.</p>
+    <p><b>Tacit knowledge</b> is in people's heads (experience, skills). <b>Explicit knowledge</b> is written down (manuals, reports).</p>
+
+    <h3>1.7 Information quality management using AI</h3>
+    <p><b>Good information is:</b> accurate, timely, complete, relevant, consistent, reliable. Memory hook: <b>ATC-RCR</b>.</p>
+    <ul>
+      <li><b>Data validation</b> – checking entries are correct (right format, sensible range)</li>
+      <li><b>Data cleansing</b> – fixing errors: duplicates, missing values, wrong formats, odd values</li>
+      <li><b>How AI helps:</b> spots unusual entries, finds near-duplicate records, fills missing values, standardises text</li>
+      <li><b>Benefits:</b> better decisions, fewer costly mistakes, legal compliance, trust in reports</li>
+    </ul>
+    <div class="simple"><b>GIGO</b> – Garbage In, Garbage Out. An MIS is only as good as the data fed into it.</div>
+
+    <h3>1.8 Intelligent data collection: IoT, sensors, automated capture</h3>
+    <ul>
+      <li><b>IoT (Internet of Things)</b> – devices with sensors that send data over the internet by themselves</li>
+      <li><b>Sensors</b> – measure temperature, movement, pressure, location, energy</li>
+      <li><b>Automatic capture</b> – barcodes, QR codes, RFID tags, OCR (scanning text), biometrics, GPS, smart meters</li>
+      <li><b>Examples:</b> RFID in warehouses, smart electricity meters, GPS tracking of delivery vans, biometric attendance</li>
+      <li><b>Advantages:</b> real-time, accurate, no manual typing, large volumes</li>
+      <li><b>Challenges:</b> security, privacy, cost, too much data, devices not working together</li>
+    </ul>
+
+    <h3>1.9 Business Intelligence and Knowledge Management Systems</h3>
+    <p><b>Business Intelligence (BI)</b> – tools that turn company data into insights for decisions.</p>
+    <ul>
+      <li><b>How it works:</b> collect data → clean and combine it (ETL: Extract, Transform, Load) → store it in a data warehouse → analyse → show as dashboards</li>
+      <li><b>Tools:</b> Power BI, Tableau, Qlik</li>
+      <li><b>AI in BI:</b> spots trends automatically, answers questions in plain English, predicts future figures</li>
+    </ul>
+    <p><b>Knowledge Management System (KMS)</b> – a system to capture, store, share and reuse the company's knowledge.</p>
+    <ul>
+      <li><b>KM cycle:</b> create → capture → store → share → apply</li>
+      <li><b>Tools:</b> intranets, wikis, document libraries, expert directories</li>
+      <li><b>AI in KMS:</b> smart search, auto-tagging, chatbots that answer from company documents</li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>BI</th><th>KMS</th></tr>
+      <tr><td>Mainly numbers and structured data</td><td>Documents, know-how, experience</td></tr>
+      <tr><td>Answers "what is happening?"</td><td>Answers "how do we do it?"</td></tr>
+      <tr><td>Output: dashboards, reports</td><td>Output: guides, best practices, experts</td></tr>
+    </table></div>
+  </article></div>
+
+  <div class="panel" id="co2"><article>
+    <h2>CO2 – Decision Making, DSS and Governance</h2>
+    <h3>2.1 What is decision making?</h3>
+    <p>A <b>decision</b> is a choice among options to reach a goal. <b>Decision making</b> is spotting a problem, finding options and choosing one.</p>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>Meaning</th><th>Example</th><th>Level</th></tr>
+      <tr><td><b>Structured</b></td><td>Routine, clear rules</td><td>Reorder stock when below 100 units</td><td>Operational</td></tr>
+      <tr><td><b>Semi-structured</b></td><td>Some rules, some judgement</td><td>Setting a sales budget</td><td>Tactical</td></tr>
+      <tr><td><b>Unstructured</b></td><td>New, no fixed rules</td><td>Entering a new country</td><td>Strategic</td></tr>
+    </table></div>
+
+    <h3>2.2 Decision-making process – Simon's model</h3>
+    <ol>
+      <li><b>Intelligence</b> – spot the problem or opportunity</li>
+      <li><b>Design</b> – work out possible solutions</li>
+      <li><b>Choice</b> – pick the best one</li>
+      <li><b>Implementation</b> – put it into action and review</li>
+    </ol>
+    <div class="diagram">Diagram to practise: Intelligence → Design → Choice → Implementation, with a feedback arrow back to Intelligence.</div>
+
+    <h3>2.3 Decision-making models</h3>
+    <ul>
+      <li><b>Rational model</b> – full information, pick the best option. Rarely true in real life.</li>
+      <li><b>Bounded rationality (Herbert Simon)</b> – limited time and information, so people <b>satisfice</b>: pick a "good enough" option.</li>
+      <li><b>Behavioural model</b> – decisions shaped by feelings, gut instinct and bias.</li>
+      <li><b>Incremental model</b> – small step-by-step changes.</li>
+      <li><b>Garbage can model</b> – in disorganised places, problems and solutions are mixed up like items in a bin; a decision happens when the right ones meet.</li>
+      <li><b>Political model</b> – decisions come from bargaining between groups.</li>
+    </ul>
+    <p><b>Common biases:</b> confirmation bias, anchoring, overconfidence, groupthink.</p>
+
+    <h3>2.4 AI-enhanced analytical and behavioural models</h3>
+    <ul>
+      <li><b>Analytical:</b> maths-based tools that find the best option, test "what-if" cases, forecast and draw decision trees. AI handles far more data than a human.</li>
+      <li><b>Behavioural:</b> AI points out when people are biased, gives gentle reminders ("nudges") and studies how people feel and behave (e.g., predicting which customers will leave).</li>
+      <li><b>Caution:</b> AI can be biased too if it learns from biased data.</li>
+    </ul>
+
+    <h3>2.5 Human–machine collaboration using predictive analytics</h3>
+    <p><b>Predictive analytics</b> uses past data and AI to predict the future: sales, loan defaults, machine failures, employees leaving.</p>
+    <ul>
+      <li><b>Human-in-the-loop</b> – AI suggests, human approves (loan approval)</li>
+      <li><b>Human-on-the-loop</b> – AI acts, human watches and can stop it (fraud blocking)</li>
+      <li><b>Fully automated</b> – AI decides alone for small, routine choices (online ads)</li>
+    </ul>
+    <div class="simple">Machines are good at speed and big data. Humans are good at judgement, ethics and creativity. Best results: <b>AI supports, humans decide</b> (augmented intelligence).</div>
+
+    <h3>2.6 Decision Support System (DSS)</h3>
+    <p>A <b>DSS</b> is an interactive computer system that helps managers solve <b>semi-structured and unstructured</b> problems.</p>
+    <ol>
+      <li><b>Database</b> – internal and external data</li>
+      <li><b>Model base</b> – forecasting, budgeting, optimisation models</li>
+      <li><b>User interface</b> – screens and charts the manager uses</li>
+      <li><b>Knowledge base</b> (advanced DSS) and the <b>user</b></li>
+    </ol>
+    <p><b>Features:</b> interactive, flexible, "what-if" analysis, controlled by the user, supports (does not replace) judgement.</p>
+    <div class="tw"><table>
+      <tr><th>MIS</th><th>DSS</th></tr>
+      <tr><td>Structured problems</td><td>Semi/unstructured problems</td></tr>
+      <tr><td>Fixed, regular reports</td><td>Interactive, on-demand analysis</td></tr>
+      <tr><td>Efficiency</td><td>Effectiveness</td></tr>
+      <tr><td>Middle and lower managers</td><td>Middle and top managers</td></tr>
+    </table></div>
+
+    <h3>2.7 Group Decision Support System (GDSS)</h3>
+    <p>A <b>GDSS</b> helps a <b>group</b> make decisions together, in one room or online.</p>
+    <ul>
+      <li><b>Features:</b> e-brainstorming, anonymous ideas, voting and ranking, shared screens, meeting records</li>
+      <li><b>Benefits:</b> more ideas, everyone gets a say, less domination by seniors, less groupthink, faster meetings</li>
+    </ul>
+
+    <h3>2.8 Expert systems</h3>
+    <p>An <b>expert system</b> is an AI program that copies a human expert's decisions in one narrow field.</p>
+    <ol>
+      <li><b>Knowledge base</b> – facts and IF–THEN rules from experts</li>
+      <li><b>Inference engine</b> – the "brain" that applies the rules to reach an answer</li>
+      <li><b>User interface</b></li>
+      <li><b>Explanation facility</b> – explains how it got the answer</li>
+      <li><b>Knowledge acquisition</b> – adds new knowledge</li>
+    </ol>
+    <p><b>Example:</b> MYCIN (medical diagnosis). <b>Pros:</b> consistent, available 24×7, keeps expert knowledge. <b>Cons:</b> narrow, no common sense, costly to build.</p>
+
+    <h3>2.9 MIS development life cycle (SDLC) with AI</h3>
+    <div class="tw"><table>
+      <tr><th>Phase</th><th>What happens</th><th>How AI helps</th></tr>
+      <tr><td>1. Planning</td><td>Scope, feasibility (technical, economic, operational)</td><td>Estimates cost and time</td></tr>
+      <tr><td>2. Analysis</td><td>Collect user requirements</td><td>Reads and sorts user feedback</td></tr>
+      <tr><td>3. Design</td><td>Screens, database, layout</td><td>Creates quick prototypes</td></tr>
+      <tr><td>4. Development</td><td>Coding</td><td>AI coding assistants, low-code tools</td></tr>
+      <tr><td>5. Testing</td><td>Check it works</td><td>Creates and runs tests automatically</td></tr>
+      <tr><td>6. Implementation</td><td>Install, move data, train users</td><td>Automatic data transfer</td></tr>
+      <tr><td>7. Maintenance</td><td>Fix and improve</td><td>Watches the system, warns early</td></tr>
+    </table></div>
+    <p><b>Approaches:</b> Waterfall, Prototyping, Spiral, Agile. <b>Changeover:</b> direct, parallel, phased, pilot.</p>
+
+    <h3>2.10 Security, ethical AI, privacy and governance</h3>
+    <p><b>CIA triad:</b> <b>Confidentiality</b> (only authorised people see data), <b>Integrity</b> (data stays correct), <b>Availability</b> (data is there when needed).</p>
+    <p><b>Threats:</b> viruses, ransomware, phishing, hacking, insider misuse, data leaks.</p>
+    <p><b>Controls:</b> firewalls, encryption, passwords plus OTP (multi-factor), access rights, backups, antivirus, audits, staff awareness.</p>
+    <p><b>Ethical AI:</b> fair (no bias), transparent (can explain itself), accountable, private, safe, with human oversight.</p>
+    <p><b>Data privacy:</b> collect only what is needed, take consent, use it only for the stated purpose, let people see or delete their data. Laws: India – <b>Digital Personal Data Protection (DPDP) Act, 2023</b> and IT Act, 2000; Europe – <b>GDPR</b> (2018).</p>
+    <p><b>Governance:</b> rules, roles and checks so that IT and data serve business goals safely and legally. Frameworks: COBIT, ISO/IEC 27001, ITIL.</p>
+  </article></div>
+
+  <div class="panel" id="co3"><article>
+    <h2>CO3 – ERP Fundamentals and Modules</h2>
+    <h3>3.1 What is ERP?</h3>
+    <p><b>Enterprise Resource Planning (ERP)</b> is one software system that connects all departments – finance, HR, sales, purchase, production, inventory – using <b>one shared database</b>.</p>
+    <div class="simple">Before ERP, each department had its own software and its own data. With ERP, everyone works from the same data: when sales books an order, stores, accounts and production see it at once.</div>
+    <p><b>Key features:</b> one database, connected modules, real-time information, standard best practices, automation, company-wide.</p>
+
+    <h3>3.2 Evolution: traditional ERP to smart ERP</h3>
+    <ol>
+      <li><b>Inventory control (1960s)</b> – tracking stock</li>
+      <li><b>MRP – Material Requirements Planning (1970s)</b> – what materials are needed and when</li>
+      <li><b>MRP II – Manufacturing Resource Planning (1980s)</b> – added machines, labour, finance</li>
+      <li><b>ERP (1990s)</b> – whole company, not just the factory</li>
+      <li><b>ERP II (2000s)</b> – connected suppliers and customers too</li>
+      <li><b>Cloud ERP (2010s)</b> – used over the internet, on subscription</li>
+      <li><b>Smart ERP (2020s)</b> – AI, machine learning, IoT and analytics built in</li>
+    </ol>
+    <div class="tw"><table>
+      <tr><th>Traditional ERP</th><th>Smart ERP</th></tr>
+      <tr><td>On company servers</td><td>Mostly cloud</td></tr>
+      <tr><td>Records what happened</td><td>Predicts and suggests</td></tr>
+      <tr><td>Manual data entry</td><td>Automatic capture (IoT, scanning)</td></tr>
+      <tr><td>Fixed reports</td><td>Live dashboards, chatbots</td></tr>
+      <tr><td>Slow, costly upgrades</td><td>Automatic regular updates</td></tr>
+    </table></div>
+
+    <h3>3.3 ERP architecture</h3>
+    <p>Architecture means how the ERP is built. Most use a <b>three-tier architecture</b>:</p>
+    <ol>
+      <li><b>Presentation layer</b> – the screen the user sees</li>
+      <li><b>Application layer</b> – business rules and processing</li>
+      <li><b>Database layer</b> – where all data is stored</li>
+    </ol>
+    <div class="diagram">Diagram to practise: three stacked boxes – Presentation (top), Application (middle), Database (bottom).</div>
+    <div class="tw"><table>
+      <tr><th>On-premise</th><th>Cloud (SaaS)</th><th>Hybrid</th></tr>
+      <tr><td>Company's own servers</td><td>Rented over internet</td><td>Mix of both</td></tr>
+      <tr><td>High upfront cost</td><td>Monthly/yearly fee</td><td>Moderate</td></tr>
+      <tr><td>Company maintains</td><td>Vendor maintains</td><td>Shared</td></tr>
+      <tr><td>More control</td><td>More flexibility</td><td>Balanced</td></tr>
+    </table></div>
+
+    <h3>3.4 Integrated enterprise data model</h3>
+    <p>A plan of all company data and how it links. In ERP, data is entered <b>once</b> and used <b>everywhere</b>.</p>
+    <ul>
+      <li><b>Master data</b> – rarely changes: customers, suppliers, products, employees</li>
+      <li><b>Transaction data</b> – daily events: orders, invoices, payments</li>
+      <li><b>Benefit:</b> no duplicates, no mismatches – a "single source of truth"</li>
+    </ul>
+
+    <h3>3.5 AI, cloud and big data in ERP</h3>
+    <ul>
+      <li><b>AI</b> – forecasting, fraud spotting, invoice matching, chatbots</li>
+      <li><b>Cloud</b> – low upfront cost, easy to grow, access anywhere, auto updates</li>
+      <li><b>Big data</b> – huge data from many sources. <b>3 Vs: Volume, Velocity, Variety</b></li>
+      <li><b>IoT</b> – machines and sensors send data straight into ERP</li>
+    </ul>
+
+    <h3>3.6 Data management, forecasting and optimisation</h3>
+    <ul>
+      <li><b>Data management</b> – keeping data clean, safe, accurate and organised</li>
+      <li><b>Forecasting</b> – predicting demand, sales, cash flow from past data; AI adds seasons, festivals, weather</li>
+      <li><b>Optimisation</b> – best use of resources: lowest cost, least waste, fastest delivery</li>
+    </ul>
+
+    <h3>3.7 ERP marketplace and vendors</h3>
+    <div class="tw"><table>
+      <tr><th>Vendor</th><th>Product</th><th>Used by</th></tr>
+      <tr><td>SAP (Germany)</td><td>SAP S/4HANA</td><td>Large companies</td></tr>
+      <tr><td>Oracle (USA)</td><td>Oracle Fusion Cloud ERP, NetSuite</td><td>Large and mid-size</td></tr>
+      <tr><td>Microsoft (USA)</td><td>Dynamics 365</td><td>Mid-size</td></tr>
+      <tr><td>Infor (USA)</td><td>Infor CloudSuite</td><td>Industry-specific</td></tr>
+      <tr><td>Tally Solutions (India)</td><td>TallyPrime</td><td>Small Indian businesses</td></tr>
+      <tr><td>Odoo (Belgium)</td><td>Odoo (open source)</td><td>Small and mid-size</td></tr>
+    </table></div>
+    <p><b>Enabling technologies:</b> databases, cloud, internet, mobile apps, AI, IoT, big data, APIs (connect software), blockchain, RPA.</p>
+
+    <h3>3.8 – 3.11 AI-enabled ERP modules</h3>
+    <div class="tw"><table>
+      <tr><th>Module</th><th>What it does</th><th>How AI helps</th></tr>
+      <tr><td><b>Finance</b></td><td>Ledger, payables, receivables, budgets, assets, GST, reports</td><td>Reads invoices, matches payments, spots fraud, forecasts cash, faster month-end</td></tr>
+      <tr><td><b>HRM</b></td><td>Records, recruitment, attendance, payroll, appraisal, training</td><td>Screens CVs, predicts attrition, suggests training, HR chatbots</td></tr>
+      <tr><td><b>SCM</b></td><td>Purchase, suppliers, inventory, warehouse, delivery</td><td>Forecasts demand, auto-reorders, picks suppliers, plans routes, tracks with RFID</td></tr>
+      <tr><td><b>CRM</b></td><td>Customers, leads, orders, campaigns, service</td><td>Groups customers, predicts who buys or leaves, recommends products, chatbots</td></tr>
+    </table></div>
+    <div class="simple">Memory tip: <b>F</b>inance = money, <b>H</b>RM = people, <b>S</b>CM = goods, <b>C</b>RM = customers.</div>
+  </article></div>
+
+  <div class="panel" id="co4"><article>
+    <h2>CO4 – ERP Implementation and Digital Transformation</h2>
+    <h3>4.1 ERP implementation life cycle</h3>
+    <ol>
+      <li><b>Planning</b> – why ERP, goals, budget, team</li>
+      <li><b>Package selection</b> – choose the ERP</li>
+      <li><b>Gap analysis</b> – compare current processes with ERP processes</li>
+      <li><b>BPR</b> (Business Process Re-engineering) – redesign processes</li>
+      <li><b>Configuration</b> – set up the ERP</li>
+      <li><b>Data migration</b> – move old data in</li>
+      <li><b>Testing</b> – check it works</li>
+      <li><b>Training</b> – teach users</li>
+      <li><b>Go-live</b> – start real use</li>
+      <li><b>Support</b> – fix, improve, review</li>
+    </ol>
+    <div class="simple">Memory tip: Plan → Pick → Gap → Redesign → Set up → Move data → Test → Train → Go-live → Support.</div>
+
+    <h3>4.2 Implementation methods</h3>
+    <div class="tw"><table>
+      <tr><th>Method</th><th>How</th><th>Plus</th><th>Minus</th></tr>
+      <tr><td><b>Big bang</b></td><td>Everything goes live on one day</td><td>Fast, cheaper overall</td><td>Very risky</td></tr>
+      <tr><td><b>Phased</b></td><td>One module or site at a time</td><td>Lower risk</td><td>Slower</td></tr>
+      <tr><td><b>Parallel</b></td><td>Old and new run together</td><td>Safest</td><td>Costly, double work</td></tr>
+      <tr><td><b>Pilot</b></td><td>One branch first</td><td>Problems found early</td><td>Slower rollout</td></tr>
+    </table></div>
+    <p><b>Vendor methods:</b> SAP Activate, Oracle Unified Method. Many companies now use <b>Agile</b> – small steps with regular feedback.</p>
+
+    <h3>4.3 AI in project planning, risk prediction and transition</h3>
+    <ul>
+      <li><b>Planning</b> – AI estimates time, cost and staff from past projects</li>
+      <li><b>Risk prediction</b> – AI spots warning signs early: delays, overspending, low usage, bad data</li>
+      <li><b>Transition</b> – moving from old to new system (big bang, phased, parallel, pilot); AI checks moved data for errors</li>
+    </ul>
+
+    <h3>4.4 Stakeholder management</h3>
+    <div class="tw"><table>
+      <tr><th>Stakeholder</th><th>Role</th></tr>
+      <tr><td>Top management</td><td>Funds and backs the project</td></tr>
+      <tr><td>Project team</td><td>Plans and runs it</td></tr>
+      <tr><td>End users</td><td>Use it daily</td></tr>
+      <tr><td>Vendor</td><td>Supplies the software</td></tr>
+      <tr><td>Consultants</td><td>Expert advice</td></tr>
+      <tr><td>IT department</td><td>Technical support</td></tr>
+      <tr><td>Customers and suppliers</td><td>Affected by new processes</td></tr>
+    </table></div>
+    <p><b>How to manage:</b> identify them, communicate often, involve users early, handle resistance with training, keep top management visibly involved.</p>
+
+    <h3>4.5 Success and failure factors</h3>
+    <div class="tw"><table>
+      <tr><th>Success factors (CSFs)</th><th>Failure reasons</th></tr>
+      <tr><td>Top management support</td><td>Weak leadership support</td></tr>
+      <tr><td>Clear goals and scope</td><td>Scope creep (requirements keep growing)</td></tr>
+      <tr><td>Right package and vendor</td><td>Wrong vendor or package</td></tr>
+      <tr><td>Skilled project team</td><td>Too much customisation</td></tr>
+      <tr><td>User training and involvement</td><td>Poor training, resistance to change</td></tr>
+      <tr><td>Change management</td><td>Budget and time overruns</td></tr>
+      <tr><td>Clean data</td><td>Poor data quality</td></tr>
+    </table></div>
+    <p><b>Examples:</b> Hershey's (1999) – rushed big-bang go-live, Halloween orders delayed. Nike (2000) – supply-chain software errors caused stock problems.</p>
+
+    <h3>4.6 ERP package selection and AI recommendations</h3>
+    <ol>
+      <li>Form a selection team</li>
+      <li>List requirements</li>
+      <li>Shortlist vendors</li>
+      <li>Get proposals and demos</li>
+      <li>Compare on criteria</li>
+      <li>Talk to existing users</li>
+      <li>Negotiate and sign</li>
+    </ol>
+    <p><b>Criteria:</b> fit with needs, total cost of ownership (TCO), ease of use, vendor support, scalability, cloud or on-premise, security, industry fit.</p>
+    <p><b>AI recommendation systems</b> compare company needs with many ERPs and suggest the best match, like Netflix suggesting movies.</p>
+
+    <h3>4.7 Operations, maintenance and predictive monitoring</h3>
+    <ul>
+      <li><b>Operations</b> – daily running: user help, backups, security, speed checks</li>
+      <li><b>Maintenance:</b> <b>corrective</b> (fix errors), <b>adaptive</b> (adjust for new rules like tax changes), <b>perfective</b> (improve), <b>preventive</b> (avoid future problems)</li>
+      <li><b>Predictive monitoring</b> – AI watches the system and warns <b>before</b> problems happen</li>
+    </ul>
+
+    <h3>4.8 Digital transformation, RPA and entrepreneurship</h3>
+    <ul>
+      <li><b>Digital transformation</b> – using technology to change how a business works, not just computerise old ways. Example: banks moving to mobile apps and UPI</li>
+      <li><b>RPA (Robotic Process Automation)</b> – software bots doing repetitive computer tasks: data entry, forms, invoices. Tools: UiPath, Automation Anywhere, Blue Prism</li>
+      <li><b>Autonomous processes</b> – run by AI with little human help: auto stock reordering, auto-approving small expenses</li>
+      <li><b>Entrepreneurship:</b> ERP consulting, ERP add-on apps, RPA services, cloud ERP for small firms, analytics services, chatbot building, training</li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>RPA</th><th>AI</th></tr>
+      <tr><td>Follows fixed rules</td><td>Learns and improves</td></tr>
+      <tr><td>"Hands" – does</td><td>"Brain" – thinks</td></tr>
+      <tr><td>Structured data</td><td>Any data</td></tr>
+    </table></div>
+  </article></div>
+</section>
+
+<!-- ================= STRATEGY ================= -->
+<section class="view" id="v-strategy"><article>
+  <h2>Exam strategy</h2>
+  <p>The 15-mark questions are 60% of the paper. Secure them first, then the 6-mark answers, then the 2-mark ones.</p>
+  <div class="tw"><table>
+    <tr><th>Part</th><th>Questions</th><th>Marks</th><th>Time (3-hr paper)</th><th>Length</th></tr>
+    <tr><td>Short answer</td><td>8 × 2</td><td>16</td><td>20 min</td><td>2–3 lines</td></tr>
+    <tr><td>Short essay</td><td>4 × 6</td><td>24</td><td>45 min</td><td>About 1 page</td></tr>
+    <tr><td>Long essay</td><td>4 × 15</td><td>60</td><td>1 hr 45 min</td><td>3–4 pages</td></tr>
+    <tr><td>Revision</td><td>–</td><td>–</td><td>10 min</td><td>–</td></tr>
+  </table></div>
+  <h3>2-mark answer</h3>
+  <ol><li>One-line <b>definition</b></li><li>One <b>example</b> or key feature</li></ol>
+  <p class="tip">No introduction, no conclusion.</p>
+  <h3>6-mark answer</h3>
+  <ol><li><b>Definition</b> (2 lines)</li><li><b>5–6 points</b>, each with a bold heading and one line</li><li>Small <b>diagram or table</b> if it fits</li><li>One-line <b>example</b> or conclusion</li></ol>
+  <h3>15-mark answer</h3>
+  <ol>
+    <li><b>Introduction</b> – definition and why it matters</li>
+    <li><b>Diagram</b> – draw it early</li>
+    <li><b>Main body</b> – 8–10 headed points, 3–4 lines each</li>
+    <li><b>Example</b> – a real company</li>
+    <li><b>Advantages / limitations</b> or a comparison table</li>
+    <li><b>Role of AI</b> – add this to almost every long answer; the syllabus stresses it</li>
+    <li><b>Conclusion</b> – 3–4 lines</li>
+  </ol>
+  <h3>Diagrams to practise</h3>
+  <p>DIKW pyramid · three levels of management · Simon's model · DSS components · expert system components · ERP three-tier architecture · ERP modules around a central database · ERP implementation cycle.</p>
+  <h3>Presentation tips</h3>
+  <ul>
+    <li>Underline keywords – examiners scan for them.</li>
+    <li>Use headings and numbered points, not long paragraphs.</li>
+    <li>Start each long answer on a new page.</li>
+    <li>Two-part question? Give each part its own heading.</li>
+    <li>Never leave a question blank – a definition and a diagram still earn marks.</li>
+  </ul>
+  <h3>Likely long-answer topics</h3>
+  <ul>
+    <li><b>CO1:</b> MIS definition, components, role, evolution; MIS in functional areas; BI and KMS</li>
+    <li><b>CO2:</b> decision process and models; DSS; expert systems; SDLC; security and ethics</li>
+    <li><b>CO3:</b> ERP evolution; architecture; AI-enabled modules; cloud ERP</li>
+    <li><b>CO4:</b> implementation life cycle; success/failure factors; package selection; RPA and digital transformation</li>
+  </ul>
+</article></section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="view" id="v-answers">
+  <div class="subs" role="tablist" data-group="ans">
+    <button class="sub" data-panel="a2">2 marks</button>
+    <button class="sub" data-panel="a6">6 marks</button>
+    <button class="sub" data-panel="a15">15 marks</button>
+  </div>
+
+  <div class="panel" id="a2"><article class="two">
+    <h2>2-mark model answers</h2>
+    <p class="tip">Definition plus one example or feature. That is all a 2-mark answer needs.</p>
+    <h3>CO1</h3>
+    <ol>
+      <li><b>Define MIS.</b> A system of people, computers, data and procedures that gives managers timely, accurate information for planning, control and decisions. Example: a monthly sales report by region.</li>
+      <li><b>DIKW pyramid?</b> Shows how Data becomes Information, then Knowledge, then Wisdom.</li>
+      <li><b>IoT?</b> A network of devices with sensors that send data automatically over the internet. Example: smart electricity meters.</li>
+      <li><b>Business Intelligence?</b> Tools that turn company data into reports and dashboards for better decisions. Example: Power BI.</li>
+      <li><b>Data cleansing?</b> Finding and fixing errors in data – duplicates, missing values, wrong formats – so reports are accurate.</li>
+    </ol>
+    <h3>CO2</h3>
+    <ol start="6">
+      <li><b>DSS?</b> An interactive computer system that helps managers solve semi-structured problems with data and models, e.g., "what-if" budget analysis.</li>
+      <li><b>Bounded rationality?</b> Herbert Simon's idea that limited time and information make people pick a "good enough" option (satisficing).</li>
+      <li><b>Expert system?</b> An AI program that copies a human expert using a knowledge base and inference engine. Example: MYCIN.</li>
+      <li><b>GDSS?</b> A system that helps a group decide together with brainstorming, anonymous voting and idea sharing.</li>
+      <li><b>CIA triad?</b> Confidentiality, Integrity, Availability – the three goals of information security.</li>
+    </ol>
+    <h3>CO3</h3>
+    <ol start="11">
+      <li><b>Define ERP.</b> One software system connecting all departments through a shared database for real-time information. Example: SAP S/4HANA.</li>
+      <li><b>MRP?</b> Material Requirements Planning (1970s) – works out what materials are needed, how much and when. ERP's ancestor.</li>
+      <li><b>Cloud ERP?</b> ERP used over the internet on subscription; the vendor manages servers. Example: Oracle NetSuite.</li>
+      <li><b>Master data?</b> Data that rarely changes and is shared, such as customer, supplier, product and employee details.</li>
+    </ol>
+    <h3>CO4</h3>
+    <ol start="15">
+      <li><b>Big bang implementation?</b> The whole ERP goes live everywhere on one day. Fast but risky.</li>
+      <li><b>Gap analysis?</b> Comparing current processes with the ERP's processes to find the differences.</li>
+      <li><b>RPA?</b> Software bots that do repetitive, rule-based tasks like data entry. Example: UiPath.</li>
+      <li><b>Scope creep?</b> When a project keeps adding requirements beyond the plan, causing delay and extra cost.</li>
+    </ol>
+  </article></div>
+
+  <div class="panel" id="a6">
+    <article class="qa"><h2>6-mark model answers</h2><p class="tip">Definition → 5–6 headed points → example or conclusion.</p></article>
+    <details open><summary>Q1 (CO1). Explain the role of MIS in HR, Finance, Marketing and Operations.</summary><div class="ans">
+      <p><b>Introduction:</b> MIS gives each department the information it needs to plan, control and decide. AI adds prediction and recommendations.</p>
+      <ol>
+        <li><b>HR</b> – records, attendance, payroll, appraisal. AI screens CVs, predicts attrition.</li>
+        <li><b>Finance</b> – accounts, budgets, cash flow. AI detects fraud, forecasts cash.</li>
+        <li><b>Marketing</b> – sales, customers, campaigns. AI groups customers, recommends products.</li>
+        <li><b>Operations</b> – inventory, production, quality. AI forecasts demand, predicts breakdowns.</li>
+        <li><b>Integration</b> – one sale updates stock, accounts and production together.</li>
+      </ol>
+      <p><b>Conclusion:</b> MIS makes every department data-based instead of guess-based.</p>
+    </div></details>
+    <details><summary>Q2 (CO2). Explain the components of a DSS with a diagram.</summary><div class="ans">
+      <p><b>Definition:</b> A DSS is an interactive computer system that helps managers solve semi-structured and unstructured problems.</p>
+      <div class="diagram">Diagram: Database, Model Base and Knowledge Base boxes → DSS software → User Interface → User.</div>
+      <ol>
+        <li><b>Database</b> – internal and external data</li>
+        <li><b>Model base</b> – forecasting, budgeting, optimisation models</li>
+        <li><b>User interface</b> – screens and charts</li>
+        <li><b>Knowledge base</b> – rules for complex problems</li>
+        <li><b>User</b> – asks "what-if" questions and decides</li>
+      </ol>
+      <p><b>Example:</b> a sales manager checks how a 10% price cut would affect profit.</p>
+    </div></details>
+    <details><summary>Q3 (CO3). Differentiate between traditional ERP and smart ERP.</summary><div class="ans">
+      <p><b>Introduction:</b> ERP has grown from record-keeping into an intelligent cloud system that predicts and advises.</p>
+      <div class="tw"><table>
+        <tr><th>Basis</th><th>Traditional ERP</th><th>Smart ERP</th></tr>
+        <tr><td>Hosting</td><td>Company servers</td><td>Mostly cloud</td></tr>
+        <tr><td>Function</td><td>Records the past</td><td>Predicts and recommends</td></tr>
+        <tr><td>Data entry</td><td>Manual</td><td>Automatic (IoT, OCR)</td></tr>
+        <tr><td>Technology</td><td>Database, fixed rules</td><td>AI, big data, IoT</td></tr>
+        <tr><td>Reports</td><td>Fixed</td><td>Live dashboards, chatbots</td></tr>
+        <tr><td>Cost</td><td>High upfront</td><td>Subscription</td></tr>
+      </table></div>
+      <p><b>Conclusion:</b> smart ERP helps firms act faster and plan better.</p>
+    </div></details>
+    <details><summary>Q4 (CO4). Discuss the critical success factors of ERP implementation.</summary><div class="ans">
+      <p><b>Introduction:</b> CSFs are the few things that must go right for ERP to succeed.</p>
+      <ol>
+        <li><b>Top management support</b></li>
+        <li><b>Clear goals and scope</b> – no scope creep</li>
+        <li><b>Right package and vendor</b></li>
+        <li><b>Strong project team</b></li>
+        <li><b>User training and involvement</b></li>
+        <li><b>Change management</b></li>
+        <li><b>Clean data</b></li>
+      </ol>
+      <p><b>Example:</b> Hershey's rushed go-live in 1999 delayed Halloween deliveries.</p>
+    </div></details>
+  </div>
+
+  <div class="panel" id="a15">
+    <article class="qa"><h2>15-mark model answers</h2><p class="tip">Written in paragraph form, the way you would write them in the exam. Keep the headings, draw the diagram neatly, and underline key terms.</p></article>
+
+    <details open><summary>Q1 (CO1). What is MIS? Explain its components, characteristics and evolution, and how AI is changing MIS.</summary><div class="ans">
+      <h4>Introduction</h4>
+      <p>A Management Information System (MIS) is a system made up of people, hardware, software, data and procedures that collects and processes data and gives managers timely, accurate and relevant information. Managers use this information to plan, control and take decisions. Today almost every organisation, from banks to online stores, depends on MIS to run its daily work and to plan for the future.</p>
+      <div class="diagram">Diagram: pyramid – Strategic (top), Tactical (middle), Operational (bottom); arrow shows information becoming more summarised going up.</div>
+      <h4>Components of MIS</h4>
+      <p>MIS has six main components. <b>People</b> are the users and the IT staff who run the system. <b>Hardware</b> means the computers, servers and devices used. <b>Software</b> is the set of programs that process the data. <b>Data</b> is the raw material, stored in databases. <b>Procedures</b> are the rules and steps for using the system correctly. Finally, the <b>network</b> connects all of these so that information can flow across the organisation.</p>
+      <h4>Characteristics of MIS</h4>
+      <p>A good MIS is management-oriented, which means it is designed around what managers need. It is integrated and uses a common database, so all departments work from the same information. It supports every level of management, from supervisors to top executives. Its output is timely, accurate and relevant, and it is flexible enough to change as the business grows. MIS is also future-oriented, because it helps managers plan ahead and not just record the past.</p>
+      <h4>Evolution of MIS</h4>
+      <p>MIS has developed in stages. In the 1950s and 60s, Electronic Data Processing (EDP) was used for routine work like payroll and billing. In the 1960s and 70s, MIS began producing regular reports for managers. Decision Support Systems (DSS) came in the 1970s and 80s and allowed "what-if" analysis, followed by Executive Information Systems that gave dashboards to top management. In the 1990s, ERP and the internet connected the whole company. The 2000s and 2010s brought Business Intelligence, cloud computing and mobile access. Today, in the 2020s, we have AI-driven MIS that can learn, predict and even talk to users.</p>
+      <h4>How AI is changing MIS</h4>
+      <p>Artificial intelligence has changed MIS from a reporting tool into a decision partner. Earlier, MIS only showed what had already happened. Now it can predict sales, demand and risks using past data, and it can recommend the best action to take. Managers can ask questions in plain English through chatbots instead of searching through reports. IoT devices and sensors feed data into the system automatically, and AI checks and cleans this data so that it stays accurate. AI also sends real-time alerts, for example when it notices a suspicious transaction.</p>
+      <h4>Example</h4>
+      <p>Banks are a good example. Their AI-driven MIS checks every card transaction within seconds and blocks the ones that look like fraud, protecting both the customer and the bank.</p>
+      <h4>Conclusion</h4>
+      <p>MIS has grown from simple data processing into an intelligent decision support platform. With AI, it not only tells managers what happened, but also what is likely to happen and what they should do next.</p>
+    </div></details>
+
+    <details><summary>Q2 (CO2). Explain the decision-making process, the decision models, and predictive analytics in human–machine decisions.</summary><div class="ans">
+      <h4>Introduction</h4>
+      <p>Decision making is the process of choosing the best option from several alternatives in order to reach a goal. It is the most important part of a manager's job, because every activity, from hiring staff to launching a product, involves a decision. Decisions can be structured (routine, with clear rules), semi-structured, or unstructured (new problems with no fixed rules).</p>
+      <div class="diagram">Diagram: Intelligence → Design → Choice → Implementation, with a feedback arrow back to Intelligence.</div>
+      <h4>The decision-making process (Simon's model)</h4>
+      <p>Herbert Simon explained decision making in clear phases. The first is the <b>intelligence</b> phase, where the manager studies the situation and identifies the problem or opportunity. Next is the <b>design</b> phase, where possible solutions are developed and analysed. In the <b>choice</b> phase, the manager compares these options and selects the best one. Finally, in the <b>implementation</b> phase, the decision is put into action and the results are reviewed. If the results are not satisfactory, the process starts again.</p>
+      <h4>Decision-making models</h4>
+      <p>There are several models that explain how decisions are made. The <b>rational model</b> assumes the decision maker has complete information and always picks the best option, but this rarely happens in real life. Simon's <b>bounded rationality</b> model says people have limited time and information, so they <b>satisfice</b>, which means they choose an option that is good enough. The <b>behavioural model</b> recognises that emotions, gut feeling and biases affect decisions. The <b>incremental model</b> says decisions are often made in small steps rather than big changes. The <b>political model</b> sees decisions as the result of bargaining between groups, and the <b>garbage can model</b> explains how, in disorganised settings, decisions happen when a problem and a solution happen to come together.</p>
+      <h4>Predictive analytics in human–machine decision making</h4>
+      <p>Predictive analytics uses past data, statistics and AI to forecast what is likely to happen, such as future sales, loan defaults or employees leaving. Humans and machines can work together in different ways. In a <b>human-in-the-loop</b> system, the AI makes a suggestion and a person approves it, as in loan approvals. In a <b>human-on-the-loop</b> system, the AI acts on its own but a person watches and can step in, as in blocking fraudulent card payments. In a <b>fully automated</b> system, the AI decides alone, which is suitable only for small, routine decisions. Machines bring speed, consistency and the ability to handle huge amounts of data, while humans bring judgement, ethics, creativity and empathy.</p>
+      <h4>Example</h4>
+      <p>Netflix uses predictive analytics to recommend shows to each viewer, but its managers still decide which new series to invest in.</p>
+      <h4>Conclusion</h4>
+      <p>Good decisions follow a clear process and use the right model for the situation. The best results come when machine intelligence and human judgement work together, with AI supporting the decision and humans making the final call.</p>
+    </div></details>
+
+    <details><summary>Q3 (CO3). Define ERP. Trace its evolution and explain its architecture and AI-enabled modules.</summary><div class="ans">
+      <h4>Introduction</h4>
+      <p>Enterprise Resource Planning (ERP) is a single software system that connects all the departments of an organisation, such as finance, HR, sales, purchase, production and inventory, through one shared database. Because everyone uses the same data, information flows in real time. For example, when the sales team books an order, the stores, accounts and production teams can see it immediately. Popular ERP systems include SAP S/4HANA, Oracle Fusion Cloud ERP and Microsoft Dynamics 365.</p>
+      <div class="diagram">Diagram 1: a circle labelled "Central Database" with Finance, HRM, SCM, CRM, Production and Sales around it.</div>
+      <h4>Evolution of ERP</h4>
+      <p>ERP developed step by step. In the 1960s, companies used simple inventory control systems to track stock. In the 1970s, Material Requirements Planning (MRP) helped work out what materials were needed and when. In the 1980s, MRP II added machines, labour and finance. In the 1990s, ERP expanded this to cover the entire company. In the 2000s, ERP II connected companies with their suppliers and customers through the internet. Cloud ERP in the 2010s allowed companies to use ERP over the internet on a subscription basis. Today, smart ERP uses AI, machine learning, IoT and big data to predict and recommend.</p>
+      <h4>ERP architecture</h4>
+      <p>Most ERP systems follow a three-tier architecture. The <b>presentation layer</b> is the screen the user sees, on a computer or mobile phone. The <b>application layer</b> is where the business rules are applied and the processing happens. The <b>database layer</b> stores all the company's data. ERP can be deployed on-premise (on the company's own servers), on the cloud (rented from the vendor), or as a hybrid of both.</p>
+      <div class="diagram">Diagram 2: three stacked boxes – Presentation (top), Application (middle), Database (bottom).</div>
+      <h4>AI-enabled ERP modules</h4>
+      <p>The <b>Finance</b> module handles accounts, budgets, payments and tax. With AI, it can read invoices automatically, match payments to bills, detect fraud and forecast cash flow. The <b>HRM</b> module manages recruitment, attendance, payroll and appraisals, and AI helps by screening CVs, predicting which employees may leave and answering staff questions through chatbots. The <b>SCM</b> (Supply Chain Management) module covers purchasing, inventory and delivery; AI forecasts demand, reorders stock automatically and plans the best delivery routes. The <b>CRM</b> (Customer Relationship Management) module stores customer details, sales and service records, and AI groups customers by behaviour, predicts who will buy and recommends products.</p>
+      <h4>Benefits of ERP</h4>
+      <p>ERP gives one accurate version of data to everyone, speeds up work, reduces cost and duplication, improves decision making and helps the company serve customers better. It also makes it easier to follow laws and prepare reports.</p>
+      <h4>Conclusion</h4>
+      <p>ERP has grown from a factory planning tool into an intelligent, cloud-based system that runs the whole business. With AI built into each module, it now helps companies not only record what is happening but also predict and plan for the future.</p>
+    </div></details>
+
+    <details><summary>Q4 (CO4). Explain the ERP implementation life cycle, methods, and reasons for success and failure.</summary><div class="ans">
+      <h4>Introduction</h4>
+      <p>ERP implementation is the process of installing, setting up and putting an ERP system into actual use in an organisation. It is expensive, takes a long time and affects every department, so it must be carefully planned and follow a clear life cycle.</p>
+      <div class="diagram">Diagram: circle of arrows – Planning → Selection → Gap analysis → BPR → Configuration → Data migration → Testing → Training → Go-live → Support.</div>
+      <h4>ERP implementation life cycle</h4>
+      <p>The process begins with <b>planning</b>, where the company decides why it needs ERP and sets goals, a budget and a project team. Next comes <b>package selection</b>, where vendors are compared and the right ERP is chosen. In <b>gap analysis</b>, the company compares how it works today with how the ERP works, to find the differences. Through <b>Business Process Re-engineering (BPR)</b>, processes are redesigned to fit best practices. The system is then <b>configured</b> to suit the company, and old data is moved into it during <b>data migration</b>. After thorough <b>testing</b> and <b>training</b> of employees, the system <b>goes live</b>. Finally, <b>post-implementation support</b> fixes problems and checks whether the expected benefits have been achieved.</p>
+      <h4>Implementation methods</h4>
+      <p>Companies can choose from four main methods. In the <b>big bang</b> method, the whole ERP goes live everywhere on the same day; this is fast but very risky. In the <b>phased</b> method, one module or one location goes live at a time, which lowers risk but takes longer. The <b>parallel</b> method runs the old and new systems side by side for some time; it is the safest but also the most costly. In the <b>pilot</b> method, the ERP is first tried in one branch and then rolled out to the rest.</p>
+      <h4>Reasons for success</h4>
+      <p>ERP projects succeed when top management fully supports them, the goals and scope are clear, and the right package and vendor are chosen. A skilled project team, proper training and involvement of users, good change management and clean, accurate data are also essential.</p>
+      <h4>Reasons for failure</h4>
+      <p>ERP projects often fail because of weak support from leaders, scope creep (requirements that keep growing), too much customisation, poor training, resistance from employees, bad data and choosing the wrong vendor. These problems lead to delays, budget overruns and systems that people do not use properly.</p>
+      <h4>Role of AI</h4>
+      <p>AI now supports implementation by estimating time and cost from past projects, predicting risks early, checking migrated data for errors and monitoring the system after go-live so that problems are fixed before they grow.</p>
+      <h4>Example</h4>
+      <p>Hershey's, the American chocolate company, rushed a big-bang ERP launch in 1999. The system had problems and the company could not deliver Halloween orders on time, losing millions of dollars in sales.</p>
+      <h4>Conclusion</h4>
+      <p>ERP success depends more on people and planning than on the software itself. Following a clear life cycle, choosing the right method and having strong leadership support make implementation smooth and successful.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="view" id="v-flashcards"><article style="max-width:none">
+  <h2>Flashcards</h2>
+  <p class="tip">Tap the card to flip. Mark each one; the ones marked "Again" come back.</p>
+  <div class="fc-bar">
+    <div class="subs" style="margin:0" data-group="fc">
+      <button class="sub" data-fc="all" aria-selected="true">All</button>
+      <button class="sub" data-fc="1">CO1</button>
+      <button class="sub" data-fc="2">CO2</button>
+      <button class="sub" data-fc="3">CO3</button>
+      <button class="sub" data-fc="4">CO4</button>
+    </div>
+    <span class="count" id="fc-count"></span>
+  </div>
+  <div class="card-wrap">
+    <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+      <div class="face front"><span class="lab" id="fc-lab"></span><div class="txt" id="fc-q"></div></div>
+      <div class="face back"><span class="lab">Answer</span><div class="txt" id="fc-a"></div></div>
+    </div>
+  </div>
+  <div class="fc-ctrl">
+    <button class="btn" id="fc-prev">Previous</button>
+    <button class="btn bad" id="fc-again">Again</button>
+    <button class="btn good" id="fc-got">Got it</button>
+    <button class="btn" id="fc-shuffle">Shuffle</button>
+  </div>
+  <p class="hint" id="fc-done"></p>
+</article></section>
+
+<!-- ================= TEST ================= -->
+<section class="view" id="v-test">
+  <article style="max-width:none">
+    <h2>Self-test</h2>
+    <p class="tip">20 quick questions. Answer them all, then press "Check my answers".</p>
+    <form id="quiz" autocomplete="off"></form>
+    <div class="score">
+      <span class="big" id="score">– / 20</span>
+      <span id="verdict" class="tip">Not checked yet</span>
+      <span style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn pri" id="check" type="button">Check my answers</button>
+        <button class="btn" id="reset" type="button">Start again</button>
+      </span>
+    </div>
+  </article>
+  <article>
+    <h2>Mock paper (100 marks)</h2>
+    <p class="tip">Write this one on paper under timed conditions. Check against the notes and model answers.</p>
+    <h3>Section A – 8 × 2 = 16</h3>
+    <ol><li>Define information quality.</li><li>What is RFID?</li><li>What is a GDSS?</li><li>Define predictive analytics.</li><li>What is ERP II?</li><li>Name any four ERP vendors.</li><li>What is BPR?</li><li>What is predictive monitoring?</li></ol>
+    <h3>Section B – 4 × 6 = 24</h3>
+    <ol start="9"><li>(CO1) Differentiate between BI and KMS.</li><li>(CO2) Explain the MIS development life cycle and how AI supports each phase.</li><li>(CO3) Compare on-premise, cloud and hybrid ERP.</li><li>(CO4) Explain the steps in selecting an ERP package.</li></ol>
+    <h3>Section C – 4 × 15 = 60</h3>
+    <ol start="13"><li>(CO1) Explain information quality management. How do AI-based validation, cleansing and IoT-based data collection improve information quality?</li><li>(CO2) What is information security? Discuss threats, controls, ethical AI and data privacy.</li><li>(CO3) Explain the role of AI, cloud and big data in ERP, with examples from Finance, HRM, SCM and CRM.</li><li>(CO4) What is digital transformation? Explain RPA and autonomous processes and the entrepreneurship opportunities they create.</li></ol>
+  </article>
+</section>
+</main>
+<footer>Prepared by Dr. Kiran Mayi Audina</footer>
+
+<script>
+(function(){
+  // ---------- main tabs ----------
+  const views=["notes","strategy","answers","flashcards","test"];
+  const tabs=[...document.querySelectorAll(".tab")];
+  function show(v){
+    if(!views.includes(v)) v="notes";
+    tabs.forEach(t=>t.setAttribute("aria-selected", t.dataset.view===v));
+    views.forEach(n=>document.getElementById("v-"+n).classList.toggle("on", n===v));
+  }
+  tabs.forEach(t=>t.addEventListener("click",()=>{ show(t.dataset.view); try{history.replaceState(null,"","#"+t.dataset.view)}catch(e){} window.scrollTo({top:0}); }));
+  window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+
+  // ---------- sub tabs ----------
+  document.querySelectorAll(".subs[data-group='co'], .subs[data-group='ans']").forEach(g=>{
+    const btns=[...g.querySelectorAll(".sub")];
+    function pick(id){
+      btns.forEach(b=>{ const on=b.dataset.panel===id; b.setAttribute("aria-selected",on); document.getElementById(b.dataset.panel).classList.toggle("on",on); });
+    }
+    btns.forEach(b=>b.addEventListener("click",()=>pick(b.dataset.panel)));
+    pick(btns[0].dataset.panel);
+  });
+
+  // ---------- flashcards ----------
+  const C=[
+    [1,"Full form of MIS","Management Information System"],
+    [1,"Six components of MIS","People, hardware, software, data, procedures, network"],
+    [1,"Data vs information","Data = raw facts. Information = processed, meaningful data"],
+    [1,"DIKW stands for","Data, Information, Knowledge, Wisdom"],
+    [1,"Tacit knowledge","Knowledge in people's heads (experience, skills)"],
+    [1,"Explicit knowledge","Written or recorded knowledge (manuals, reports)"],
+    [1,"GIGO","Garbage In, Garbage Out – bad data gives bad output"],
+    [1,"Four types of analytics","Descriptive, diagnostic, predictive, prescriptive"],
+    [1,"IoT","Devices with sensors that send data over the internet"],
+    [1,"RFID","Radio tags that identify and track items automatically"],
+    [1,"ETL","Extract, Transform, Load – moving data into a data warehouse"],
+    [1,"Three BI tools","Power BI, Tableau, Qlik"],
+    [1,"KMS","A system to capture, store and share company knowledge"],
+    [1,"Three levels of management","Strategic, tactical, operational"],
+    [2,"Simon's decision phases","Intelligence, design, choice (+ implementation)"],
+    [2,"Structured decision","Routine and rule-based, e.g., reordering stock"],
+    [2,"Unstructured decision","New with no fixed rules, e.g., entering a new market"],
+    [2,"Satisficing","Choosing a 'good enough' option"],
+    [2,"Who gave bounded rationality?","Herbert Simon"],
+    [2,"DSS handles which problems?","Semi-structured and unstructured"],
+    [2,"Main DSS components","Database, model base, user interface"],
+    [2,"GDSS","Decision support for groups"],
+    [2,"Expert system parts","Knowledge base, inference engine, user interface, explanation facility"],
+    [2,"Famous expert system","MYCIN (medical diagnosis)"],
+    [2,"Human-in-the-loop","AI suggests, human decides"],
+    [2,"SDLC","System Development Life Cycle"],
+    [2,"Four changeover methods","Direct, parallel, phased, pilot"],
+    [2,"CIA triad","Confidentiality, integrity, availability"],
+    [2,"India's data privacy law","Digital Personal Data Protection Act, 2023"],
+    [2,"Europe's data privacy law","GDPR (2018)"],
+    [3,"Full form of ERP","Enterprise Resource Planning"],
+    [3,"Heart of ERP","One shared central database"],
+    [3,"MRP","Material Requirements Planning (1970s)"],
+    [3,"MRP II","Manufacturing Resource Planning (1980s)"],
+    [3,"ERP II","ERP extended to suppliers and customers"],
+    [3,"Three tiers of ERP","Presentation, application, database"],
+    [3,"SaaS","Software as a Service – software rented over the internet"],
+    [3,"3 Vs of big data","Volume, velocity, variety"],
+    [3,"Master data","Data that rarely changes: customers, products, employees"],
+    [3,"SAP's ERP product","SAP S/4HANA"],
+    [3,"Indian ERP for small businesses","TallyPrime"],
+    [3,"Open-source ERP","Odoo"],
+    [3,"SCM","Supply Chain Management"],
+    [3,"CRM","Customer Relationship Management"],
+    [4,"Riskiest go-live method","Big bang"],
+    [4,"Safest go-live method","Parallel"],
+    [4,"Gap analysis","Finding differences between current processes and ERP processes"],
+    [4,"BPR","Business Process Re-engineering – redesigning processes"],
+    [4,"Scope creep","Requirements keep growing beyond the plan"],
+    [4,"No. 1 success factor","Top management support"],
+    [4,"Famous ERP failure","Hershey's, 1999"],
+    [4,"TCO","Total Cost of Ownership"],
+    [4,"SAP's implementation method","SAP Activate"],
+    [4,"Four types of maintenance","Corrective, adaptive, perfective, preventive"],
+    [4,"Predictive monitoring","AI warns of problems before they happen"],
+    [4,"RPA","Software bots for repetitive, rule-based tasks"],
+    [4,"Three RPA tools","UiPath, Automation Anywhere, Blue Prism"],
+    [4,"RPA vs AI","RPA = hands (follows rules). AI = brain (learns)"]
+  ];
+  let deck=[], i=0, got=0, filter="all";
+  const el=id=>document.getElementById(id);
+  const flash=el("flash");
+  function build(){
+    deck=C.filter(c=>filter==="all"||String(c[0])===filter).map(c=>c.slice());
+    i=0; got=0; render();
+  }
+  function render(){
+    flash.classList.remove("flip");
+    if(!deck.length){ el("fc-q").textContent="All done!"; el("fc-a").textContent="Pick a CO or shuffle to go again."; el("fc-lab").textContent=""; el("fc-count").textContent=got+" learned"; el("fc-done").textContent="Great work – every card in this set is marked 'Got it'."; return; }
+    const c=deck[i];
+    setTimeout(()=>{ el("fc-a").textContent=c[2]; },150);
+    el("fc-q").textContent=c[1];
+    el("fc-lab").textContent="CO"+c[0];
+    el("fc-count").textContent="Card "+(i+1)+" of "+deck.length+" · "+got+" learned";
+    el("fc-done").textContent="";
+  }
+  flash.addEventListener("click",()=>flash.classList.toggle("flip"));
+  flash.addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); flash.classList.toggle("flip"); }});
+  el("fc-got").addEventListener("click",()=>{ if(!deck.length) return; deck.splice(i,1); got++; if(i>=deck.length) i=0; render(); });
+  el("fc-again").addEventListener("click",()=>{ if(!deck.length) return; const c=deck.splice(i,1)[0]; deck.push(c); if(i>=deck.length) i=0; render(); });
+  el("fc-prev").addEventListener("click",()=>{ if(!deck.length) return; i=(i-1+deck.length)%deck.length; render(); });
+  el("fc-shuffle").addEventListener("click",()=>{ if(!deck.length){ build(); } for(let k=deck.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [deck[k],deck[j]]=[deck[j],deck[k]]; } i=0; render(); });
+  document.querySelectorAll("[data-fc]").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-fc]").forEach(x=>x.setAttribute("aria-selected",x===b));
+    filter=b.dataset.fc; build();
+  }));
+  build();
+
+  // ---------- quiz ----------
+  const Q=[
+    {t:"mcq",q:"Which comes first in the DIKW pyramid?",o:["Knowledge","Data","Wisdom","Information"],a:1},
+    {t:"mcq",q:"A DSS mainly supports which decisions?",o:["Structured","Routine","Semi-structured","Clerical"],a:2},
+    {t:"mcq",q:"The \"I\" in the CIA triad stands for:",o:["Information","Intelligence","Integrity","Internet"],a:2},
+    {t:"mcq",q:"Which came just before ERP?",o:["MRP II","Cloud ERP","ERP II","EIS"],a:0},
+    {t:"mcq",q:"Which go-live method runs old and new systems together?",o:["Big bang","Pilot","Phased","Parallel"],a:3},
+    {t:"mcq",q:"Which part of an expert system does the reasoning?",o:["Knowledge base","Inference engine","User interface","Database"],a:1},
+    {t:"mcq",q:"UiPath is a tool for:",o:["BI","ERP","RPA","CRM"],a:2},
+    {t:"mcq",q:"India's data privacy law is the:",o:["IT Act 2000","GDPR","DPDP Act 2023","RTI Act"],a:2},
+    {t:"tf",q:"MIS mainly helps with unstructured, one-time decisions.",a:false,e:"MIS mainly handles structured decisions."},
+    {t:"tf",q:"In ERP, data is entered once and used by all departments.",a:true},
+    {t:"tf",q:"Big bang implementation is the least risky method.",a:false,e:"It is the most risky."},
+    {t:"tf",q:"RPA can learn and improve on its own like AI.",a:false,e:"RPA only follows fixed rules."},
+    {t:"tf",q:"Satisficing means choosing a good-enough option.",a:true},
+    {t:"tf",q:"Cloud ERP usually has a lower upfront cost than on-premise ERP.",a:true},
+    {t:"fill",q:"The three phases of Simon's model are intelligence, design and ______.",a:["choice"]},
+    {t:"fill",q:"The 3 Vs of big data are volume, velocity and ______.",a:["variety"]},
+    {t:"fill",q:"______ analysis compares current processes with ERP processes.",a:["gap"]},
+    {t:"fill",q:"The three tiers of ERP are presentation, application and ______.",a:["database","data"]},
+    {t:"fill",q:"Requirements that keep growing beyond the plan are called scope ______.",a:["creep"]},
+    {t:"fill",q:"Knowledge that exists only in people's heads is called ______ knowledge.",a:["tacit"]}
+  ];
+  const form=el("quiz");
+  Q.forEach((x,n)=>{
+    const d=document.createElement("div"); d.className="q"; d.id="q"+n;
+    let h='<div class="stem">'+(n+1)+'. '+x.q+'</div>';
+    if(x.t==="mcq"){ h+='<div class="opts">'+x.o.map((o,k)=>'<label><input type="radio" name="q'+n+'" id="q'+n+'o'+k+'" value="'+k+'"> '+o+'</label>').join("")+'</div>'; }
+    else if(x.t==="tf"){ h+='<div class="opts"><label><input type="radio" name="q'+n+'" id="q'+n+'t" value="true"> True</label><label><input type="radio" name="q'+n+'" id="q'+n+'f" value="false"> False</label></div>'; }
+    else { h+='<input type="text" name="q'+n+'" id="q'+n+'in" aria-label="Answer to question '+(n+1)+'">'; }
+    h+='<div class="fb"></div>'; d.innerHTML=h; form.appendChild(d);
+  });
+  form.addEventListener("submit",e=>e.preventDefault());
+  el("check").addEventListener("click",()=>{
+    let s=0;
+    Q.forEach((x,n)=>{
+      const d=el("q"+n), fb=d.querySelector(".fb"); let ok=false, right="";
+      if(x.t==="mcq"){ const v=form.querySelector('input[name="q'+n+'"]:checked'); ok=v&&+v.value===x.a; right=x.o[x.a]; }
+      else if(x.t==="tf"){ const v=form.querySelector('input[name="q'+n+'"]:checked'); ok=v&&(v.value==="true")===x.a; right=(x.a?"True":"False")+(x.e?" – "+x.e:""); }
+      else { const v=(form.querySelector('input[name="q'+n+'"]').value||"").trim().toLowerCase(); ok=x.a.includes(v); right=x.a[0].charAt(0).toUpperCase()+x.a[0].slice(1); }
+      d.classList.toggle("right",!!ok); d.classList.toggle("wrong",!ok);
+      fb.textContent= ok ? "Correct" : "Answer: "+right;
+      if(ok) s++;
+    });
+    el("score").textContent=s+" / 20";
+    el("verdict").textContent= s>=17 ? "Ready – move on to the mock paper." : s>=12 ? "Good. Revise the COs where you lost marks." : "Go through the notes and flashcards again, then retry.";
+  });
+  el("reset").addEventListener("click",()=>{
+    form.reset(); Q.forEach((x,n)=>{ const d=el("q"+n); d.classList.remove("right","wrong"); d.querySelector(".fb").textContent=""; });
+    el("score").textContent="– / 20"; el("verdict").textContent="Not checked yet";
+  });
+})();
+</script>
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body>
+</html>

@@ -1,0 +1,1066 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Taj Interview Arena</title>
+<style>
+  :root { color-scheme:light; --navy:#1f2a44; --gold:#a8812a; --gold2:#f3e7c9; --bg:#faf8f3; --card:#fff; --ink:#222; --mute:#6b6b6b; --ok:#2e7d4f; --bad:#b3261e; --line:#e6dfcf; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  header h1 { font-size:18px; margin:0; letter-spacing:.5px; } header h1 span { color:#e2c675; }
+  header .who { font-size:13px; opacity:.9; text-align:right; }
+  main { max-width:860px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
+  .btn { background:var(--navy); color:#fff; border:0; border-radius:8px; padding:11px 16px; font-size:15px; cursor:pointer; }
+  .btn.gold { background:var(--gold); } .btn.ghost { background:transparent; color:var(--navy); border:1px solid var(--navy); }
+  .btn.rec { background:var(--bad); } .btn:disabled { opacity:.45; cursor:default; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  input, textarea { width:100%; font-size:15px; padding:10px; border:1px solid #ccc; border-radius:8px; font-family:inherit; }
+  textarea { min-height:140px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .tab { padding:8px 12px; border-radius:20px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:14px; }
+  .tab.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .xpbar { height:10px; background:#eee; border-radius:6px; overflow:hidden; margin:6px 0 4px; }
+  .xpbar div { height:100%; background:linear-gradient(90deg,var(--gold),#e2c675); }
+  .badge { display:inline-block; background:var(--gold2); border-radius:14px; padding:4px 10px; margin:3px 4px 0 0; font-size:13px; }
+  .q { display:flex; justify-content:space-between; gap:10px; padding:12px; border-bottom:1px solid var(--line); cursor:pointer; align-items:center; }
+  .q:hover { background:#fbf7ec; } .q:last-child { border-bottom:0; }
+  .pill { font-size:12px; padding:3px 8px; border-radius:10px; background:#eee; white-space:nowrap; }
+  .pill.g { background:#dff1e6; color:var(--ok); } .pill.a { background:#fff1d6; color:#8a5a00; } .pill.r { background:#fde2df; color:var(--bad); }
+  .muted { color:var(--mute); font-size:13px; }
+  .big { font-size:42px; font-weight:700; color:var(--navy); }
+  .bars div.l { display:flex; justify-content:space-between; font-size:13px; margin-top:8px; }
+  .bars .b { height:8px; background:#eee; border-radius:5px; overflow:hidden; } .bars .b i { display:block; height:100%; background:var(--navy); }
+  ul.fb li { margin-bottom:6px; } .model { background:#f4f7fb; border-left:4px solid var(--navy); padding:10px; border-radius:6px; }
+  .stars span { font-size:26px; cursor:pointer; color:#ccc; } .stars span.on { color:var(--gold); }
+  .timer { font-variant-numeric:tabular-nums; font-size:22px; font-weight:600; color:var(--bad); }
+  .live { min-height:60px; background:#fafafa; border:1px dashed #ccc; border-radius:8px; padding:10px; font-size:14px; color:#444; }
+  .toast { position:fixed; left:50%; top:16px; transform:translateX(-50%); background:var(--navy); color:#fff; padding:12px 18px; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:9; font-size:15px; display:none; }
+  .opt { display:block; width:100%; text-align:left; margin:6px 0; padding:11px; border:1px solid var(--line); border-radius:8px; background:#fff; font-size:15px; cursor:pointer; }
+  .opt.sel { border-color:var(--navy); background:#eef1f8; }
+  table { width:100%; border-collapse:collapse; } td, th { padding:8px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; }
+  .err { color:var(--bad); margin-top:8px; } .hide { display:none; }
+  footer { text-align:center; font-size:11px; color:var(--mute); padding:20px; }
+  @media (max-width:520px){ .big{font-size:34px;} header h1{font-size:16px;} }
+</style>
+<div style="background:#fff4d6;color:#5c4300;padding:8px 16px;font-size:13px;text-align:center">Prototype with sample data. Scores here are not saved and reset when you reload.</div>
+<header><div class="row" style="gap:10px;flex-wrap:nowrap"><img src="data:image/jpeg;base64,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" alt="IHM Shri Shakti" style="width:44px;height:44px;border-radius:50%;background:#fff"><h1>Taj Interview <span>Arena</span></h1></div><div class="who" id="who"></div></header>
+<div class="toast" id="toast"></div>
+<main id="app"><div class="card">Loading…</div></main>
+<footer>IHM Shri Shakti · Placement preparation<br>Practice tool for the IHCL second-round interview. Not an official IHCL product.</footer>
+
+<script>// ---- In-browser stand-in for Google Sheets / Apps Script (demo only) ----
+(function(){
+  function mkSheet(name){ var d=[]; var ch={}; ['setFontWeight','setBackground','setFontColor','setWrap','setVerticalAlignment'].forEach(function(k){ch[k]=function(){return ch;};});
+    return { name:name, d:d, getLastRow:function(){return d.length;}, appendRow:function(r){d.push(r.slice());},
+      getRange:function(r,c,nr,nc){ var o={setValues:function(v){v.forEach(function(row,i){d[r-1+i]=d[r-1+i]||[];row.forEach(function(x,j){d[r-1+i][c-1+j]=x;});});return o;}};
+        ['setFontWeight','setBackground','setFontColor','setWrap','setVerticalAlignment'].forEach(function(k){o[k]=function(){return o;};}); return o; },
+      setFrozenRows:function(){}, setColumnWidth:function(){}, getDataRange:function(){return {getValues:function(){return d.map(function(r){return r.slice();});}};} }; }
+  var ss={sheets:[mkSheet('Sheet1')],getSheetByName:function(n){return this.sheets.filter(function(s){return s.name===n;})[0]||null;},
+    insertSheet:function(n){var s=mkSheet(n);this.sheets.push(s);return s;},getSheets:function(){return this.sheets;},
+    deleteSheet:function(s){this.sheets=this.sheets.filter(function(x){return x!==s;});},getId:function(){return 'demo';},getUrl:function(){return '';}};
+  var props={};
+  window.__demoSS=ss;
+  window.SpreadsheetApp={create:function(){return ss;},openById:function(){return ss;}};
+  window.PropertiesService={getScriptProperties:function(){return {getProperty:function(k){return props[k]||null;},setProperty:function(k,v){props[k]=v;}};}};
+  window.LockService={getScriptLock:function(){return {waitLock:function(){},releaseLock:function(){}};}};
+  window.Logger={log:function(){}};
+  window.HtmlService={};
+})();
+
+/**
+ * QUESTION BANK  (IHCL Taj second-round practice)
+ * Each spoken/typed question has a rubric of key points. A key point counts as
+ * covered when the answer contains ANY of its keywords (lower case, partial match).
+ * Edit freely: add questions, change keywords, change model answers.
+ *
+ * track: GM (everyone), FO, FB (F&B Service), FP (Food Production)
+ * kind:  tech | situ | star | hr
+ */
+var QUESTIONS = [
+  // ---------------------------------------------------------------- GM ROUND
+  { id: 'GM1', track: 'GM', kind: 'hr', q: 'Tell me about yourself.',
+    points: [
+      { label: 'Your name and course/college', any: ['my name', 'i am', "i'm", 'final year', 'student', 'college', 'institute', 'b.sc', 'bsc', 'degree'] },
+      { label: 'Why you chose hospitality', any: ['chose', 'passion', 'enjoy', 'love', 'interest', 'inspired'] },
+      { label: 'Industrial training / experience', any: ['training', 'internship', 'industrial', 'worked', 'experience'] },
+      { label: 'A specific achievement or strength', any: ['appreciat', 'award', 'achiev', 'strength', 'handled', 'won', 'praised', 'recogni'] },
+      { label: 'Link to IHCL / Taj', any: ['taj', 'ihcl', 'tata'] }
+    ],
+    model: 'Name and course, one line on why hospitality, your industrial training with one real achievement, one activity outside class, and why you want to start with Taj. Under 90 seconds.',
+    tip: 'Clarity, confidence, a real story. Do not recite your CV.' },
+
+  { id: 'GM2', track: 'GM', kind: 'hr', q: 'Why IHCL / Taj, when Marriott, ITC and Oberoi are also hiring?',
+    points: [
+      { label: 'Legacy (1903, Taj Mahal Palace, Jamsetji Tata)', any: ['1903', 'legacy', 'heritage', 'jamsetji', 'taj mahal palace', 'history'] },
+      { label: 'Brand strength / awards', any: ['strongest', 'brand finance', 'aaa', 'award'] },
+      { label: 'Growth: portfolio, pipeline, Accelerate 2030', any: ['accelerate', '2030', 'pipeline', '700', '670', 'growth', 'opening'] },
+      { label: 'Tata values / people care', any: ['value', 'integrity', 'tata', 'people', 'care', '26/11', 'trust'] },
+      { label: 'Sustainability (Paathya)', any: ['paathya', 'sustainab', 'esg'] },
+      { label: 'No criticism of competitors', any: [], negative: ['worse', 'bad', 'poor', 'not good'] }
+    ],
+    model: 'Three reasons: legacy with purpose (1903, World\'s Strongest Luxury Hotel Brand 2026, 26/11 service values); growth (670 hotels incl. pipeline, Accelerate 2030, brands from Taj to Ginger); Tata values and Paathya.',
+    tip: 'Specific facts, not flattery. Never criticise competitors.' },
+
+  { id: 'GM3', track: 'GM', kind: 'hr', q: 'Where do you see yourself in five years?',
+    points: [
+      { label: 'A realistic role (supervisor / assistant manager)', any: ['supervisor', 'assistant manager', 'team leader', 'junior', 'sous', 'captain', 'manager'] },
+      { label: 'Learning / training programme', any: ['learn', 'training', 'programme', 'program', 'skill', 'develop'] },
+      { label: 'Link to IHCL growth (openings, brands)', any: ['opening', 'new hotel', 'pipeline', 'brand', 'ihcl', 'taj'] },
+      { label: 'Long-term ambition', any: ['general manager', 'gm', 'executive chef', 'long term', 'long-term', 'one day'] }
+    ],
+    model: 'A confident supervisor/assistant manager in my department, having completed IHCL training and ideally been part of a new hotel opening; long term, General Manager / Executive Chef.',
+    tip: 'Ambition with realism.' },
+
+  { id: 'GM4', track: 'GM', kind: 'hr', q: 'What do you know about our company? Tell me about Accelerate 2030.',
+    points: [
+      { label: 'Tata Group / founded by Jamsetji Tata', any: ['tata', 'jamsetji'] },
+      { label: '1903 Taj Mahal Palace', any: ['1903', 'taj mahal palace'] },
+      { label: 'Portfolio size (about 670 incl. pipeline / 390 operating)', any: ['670', '390', '280', 'pipeline', '650', '600'] },
+      { label: 'Brands (Taj, Vivanta, Gateway, Ginger...)', any: ['vivanta', 'gateway', 'ginger', 'seleqtions', 'claridges', 'tree of life'] },
+      { label: 'Accelerate 2030 targets (700+ hotels, Rs 15,000 crore)', any: ['700', '15000', 'fifteen thousand', 'double'] },
+      { label: 'Paathya or awards', any: ['paathya', 'strongest', 'brand finance'] }
+    ],
+    model: 'Use the 60-second pitch from the module: Tata Group, 1903, ~670 hotels (390 operating, 280 pipeline), 15 countries, house of brands, Accelerate 2030 (700+ hotels, revenue doubled to Rs 15,000 crore), World\'s Strongest Luxury Hotel Brand 2026, Paathya.',
+    tip: 'One correct number beats five vague ones.' },
+
+  { id: 'GM5', track: 'GM', kind: 'hr', q: "What is 'Tajness' to you?",
+    points: [
+      { label: 'Warmth / genuine care', any: ['warm', 'genuine', 'heart', 'care', 'feel at home', 'personal'] },
+      { label: 'Personalisation example', any: ['name', 'remember', 'preference', 'example', 'like when'] },
+      { label: 'Anticipating needs', any: ['anticipat', 'before', 'without being asked', 'unasked'] },
+      { label: 'Integrity / values', any: ['integrity', 'right thing', 'value', 'honest'] }
+    ],
+    model: 'Warmth that feels personal, not scripted: remembering a guest\'s name and preference without being asked; doing the right thing when no one is watching.',
+    tip: 'Emotional intelligence.' },
+
+  { id: 'GM6', track: 'GM', kind: 'hr', q: 'What is your biggest weakness?',
+    points: [
+      { label: 'A real, honest weakness', any: ['weakness', 'i tend', 'i sometimes', 'i used to', 'struggle', 'find it hard'] },
+      { label: 'An example of its effect', any: ['once', 'during', 'when i', 'training'] },
+      { label: 'What you are doing to fix it', any: ['now i', 'improv', 'working on', 'learnt', 'learned', 'i make', 'i list', 'i plan'] }
+    ],
+    model: 'A real weakness (e.g. finding it hard to say no to extra work), one example, and the habit you now use to fix it.',
+    tip: 'Avoid fake weaknesses like "I am a perfectionist".', negativeAll: ['perfectionist', 'i have no weakness', 'no weakness'] },
+
+  { id: 'GM7', track: 'GM', kind: 'star', q: 'Tell me about a time you failed.',
+    points: [
+      { label: 'Situation', any: ['during', 'when', 'once', 'at my', 'training'] },
+      { label: 'Your responsibility / task', any: ['i had to', 'my task', 'responsib', 'i was in charge', 'my role'] },
+      { label: 'What you did to recover', any: ['apologis', 'apologiz', 'informed', 'i fixed', 'i corrected', 'i asked', 'immediately'] },
+      { label: 'What you learnt', any: ['learnt', 'learned', 'lesson', 'since then', 'now i'] }
+    ],
+    model: 'Situation (one line), your task, what you did to recover (owned it, informed supervisor, fixed it), result and the lesson you still use.',
+    tip: 'Honesty and learning. Pick a small, real failure.' },
+
+  { id: 'GM8', track: 'GM', kind: 'situ', q: 'A guest offers you a large tip to give him a room reserved for another guest. What will you do?',
+    points: [
+      { label: 'Politely decline the tip', any: ['decline', 'refuse', 'not accept', "can't accept", 'cannot accept', 'politely'] },
+      { label: 'Explain the room is committed', any: ['committed', 'reserved', 'already booked', 'another guest'] },
+      { label: 'Offer an alternative', any: ['alternative', 'upgrade', 'another room', 'offer', 'priority', 'next available'] },
+      { label: 'Integrity / inform supervisor', any: ['integrity', 'supervisor', 'manager', 'value', 'ethic'] }
+    ],
+    model: 'Politely decline the tip, explain the room is committed, offer the best alternative, and inform the supervisor. Integrity is a Tata value.',
+    tip: 'Ethics. There is only one right answer.' },
+
+  { id: 'GM9', track: 'GM', kind: 'hr', q: 'Hospitality has long hours and low starting pay. Why should we believe you will stay?',
+    points: [
+      { label: 'You already know the reality (training, night shifts)', any: ['training', 'night', 'shift', 'peak', 'experienced', 'reality'] },
+      { label: 'Long-term view / investment in learning', any: ['invest', 'learn', 'long term', 'long-term', 'career', 'foundation'] },
+      { label: 'Growth opportunity at IHCL', any: ['growth', 'opportunit', 'opening', 'promotion', 'ihcl', 'taj'] },
+      { label: 'Commitment', any: ['commit', 'stay', 'dedicat', 'loyal'] }
+    ],
+    model: 'I have done training including night shifts and peaks and still chose this field; the first years are an investment in learning; IHCL\'s growth means faster opportunities for performers.',
+    tip: 'Attrition is a big concern. Show commitment backed by experience.' },
+
+  { id: 'GM10', track: 'GM', kind: 'hr', q: 'How will you contribute to sustainability in your role?',
+    points: [
+      { label: 'Mentions Paathya / IHCL goals', any: ['paathya', 'esg', 'earthcheck', '2030'] },
+      { label: 'A department-specific action', any: ['paperless', 'e-folio', 'linen', 'glass bottle', 'compost', 'food waste', 'local', 'seasonal', 'energy', 'water'] },
+      { label: 'A second concrete action', any: ['plastic', 'recycl', 'switch off', 'reuse', 'digital', 'waste'] },
+      { label: 'Involving guests or team', any: ['guest', 'team', 'colleague', 'encourage', 'aware'] }
+    ],
+    model: 'Name Paathya, then two actions from your department (FO: e-registration, linen reuse; F&B: glass bottles, local sourcing; Kitchen: weigh food waste, composting, seasonal menus) and how you would involve guests or team.',
+    tip: 'Practical thinking, not slogans.' },
+
+  // ---------------------------------------------------------------- FRONT OFFICE
+  { id: 'FO1', track: 'FO', kind: 'tech', q: 'Explain the guest cycle.',
+    points: [
+      { label: 'Pre-arrival (reservation, confirmation)', any: ['pre-arrival', 'pre arrival', 'reservation'] },
+      { label: 'Arrival (registration, Form C, key)', any: ['arrival', 'registration', 'check-in', 'check in', 'form c'] },
+      { label: 'Occupancy (services, posting, complaints)', any: ['occupancy', 'stay', 'posting', 'guest service', 'complaint'] },
+      { label: 'Departure (settlement, feedback)', any: ['departure', 'check-out', 'checkout', 'check out', 'settle'] },
+      { label: 'Guest history / personalisation', any: ['guest history', 'history', 'preference', 'personalis', 'personaliz'] }
+    ],
+    model: 'Pre-arrival, Arrival, Occupancy, Departure; at Taj, guest history from pre-arrival lets us personalise from the first minute.' },
+
+  { id: 'FO2', track: 'FO', kind: 'tech', q: 'What is RevPAR? A 200-room hotel sold 150 rooms at an ADR of Rs 12,000. Find occupancy and RevPAR.',
+    points: [
+      { label: 'Definition: revenue per available room', any: ['revenue per available room'] },
+      { label: 'Formula ADR x occupancy (or room revenue / rooms available)', any: ['adr', 'average daily rate', 'multipl', 'divided', 'x occupancy', 'into occupancy'] },
+      { label: 'Occupancy = 75%', any: ['75', 'seventy five', 'seventy-five'] },
+      { label: 'RevPAR = Rs 9,000', any: ['9000', 'nine thousand'] }
+    ],
+    model: 'Occupancy 150/200 = 75%. RevPAR = ADR x Occupancy = 12,000 x 0.75 = Rs 9,000 (or 18,00,000 / 200). It combines price and volume.' },
+
+  { id: 'FO3', track: 'FO', kind: 'situ', q: 'A guaranteed guest arrives but the hotel is overbooked and there is no room. What do you do?',
+    points: [
+      { label: 'Apologise privately', any: ['apologis', 'apologiz', 'sorry', 'private', 'aside'] },
+      { label: 'Equal or better room at a nearby/sister hotel', any: ['sister', 'nearby', 'another hotel', 'equal', 'similar hotel', 'better hotel'] },
+      { label: 'Hotel pays for room and transport', any: ['transport', 'cab', 'car', 'our cost', 'pay', 'complimentary'] },
+      { label: 'Bring the guest back next day with amenity', any: ['next day', 'bring back', 'return', 'tomorrow', 'amenity'] },
+      { label: 'Involve duty manager', any: ['manager', 'supervisor', 'duty'] }
+    ],
+    model: '"Walk" the guest: apologise in private, arrange an equal or better room nearby at our cost with transport and a call home, and welcome the guest back next day with an amenity and manager greeting.' },
+
+  { id: 'FO4', track: 'FO', kind: 'tech', q: 'What is the night audit?',
+    points: [
+      { label: 'Verify and balance accounts', any: ['balance', 'verify', 'reconcil', 'tally'] },
+      { label: 'Post room charges and taxes', any: ['post', 'room charge', 'tax'] },
+      { label: 'Room status discrepancies', any: ['discrepanc', 'room status', 'housekeeping'] },
+      { label: 'Run reports', any: ['report', 'occupancy', 'no-show', 'no show'] },
+      { label: 'Roll the system date', any: ['roll', 'date', 'end of day', 'day end'] }
+    ],
+    model: 'End-of-day process: verify and balance guest accounts, post room and tax charges, resolve room-status discrepancies, run reports, roll the system date.' },
+
+  { id: 'FO5', track: 'FO', kind: 'situ', q: 'A guest is shouting at the desk because the room is not ready at 2 pm. The lobby is full. What do you do?',
+    points: [
+      { label: 'Listen calmly without interrupting', any: ['listen', 'calm', 'not interrupt', "don't interrupt"] },
+      { label: 'Empathise and apologise', any: ['understand', 'empath', 'apologis', 'apologiz', 'sorry'] },
+      { label: 'Move to a quieter space / welcome drink', any: ['quiet', 'lounge', 'side', 'drink', 'seat', 'aside'] },
+      { label: 'Practical options (luggage, freshen up, fastest room)', any: ['luggage', 'freshen', 'housekeeping', 'priorit', 'call you', 'as soon as'] },
+      { label: 'Follow up', any: ['follow', 'note', 'amenity', 'check back'] },
+      { label: 'No blaming other departments', any: [], negative: ['their fault', 'housekeeping is late', 'not my fault', 'blame'] }
+    ],
+    model: 'LEARN: Listen, Empathise, Apologise, React (quiet space, welcome drink, store luggage, freshen-up access, push HK for fastest room, call when ready), Notify and follow up with an amenity.' },
+
+  { id: 'FO6', track: 'FO', kind: 'star', q: 'Tell me about a time you delighted a guest.',
+    points: [
+      { label: 'Situation', any: ['during', 'when', 'once', 'a guest', 'training'] },
+      { label: 'What you noticed / your task', any: ['noticed', 'mentioned', 'heard', 'i wanted', 'my task'] },
+      { label: 'Your actions (with team)', any: ['i arranged', 'i informed', 'i organised', 'i organized', 'cake', 'card', 'note', 'coordinated'] },
+      { label: 'Result (guest reaction, review)', any: ['review', 'happy', 'thanked', 'delighted', 'tripadvisor', 'feedback', 'letter', 'smile'] }
+    ],
+    model: 'STAR with your own story: what you noticed, what you arranged with the team, and the guest\'s reaction (review, letter, repeat visit).' },
+
+  { id: 'FO7', track: 'FO', kind: 'tech', q: 'How would you upsell a room at check-in without sounding pushy?',
+    points: [
+      { label: 'Read the guest (occasion, purpose)', any: ['read', 'occasion', 'anniversary', 'purpose', 'business', 'family', 'observe'] },
+      { label: 'Describe a benefit, not just price', any: ['view', 'benefit', 'balcony', 'space', 'experience', 'lounge'] },
+      { label: 'State the price difference clearly', any: ['additional', 'extra', 'difference', 'only', 'rs', 'rupees'] },
+      { label: 'Accept a no gracefully', any: ['says no', 'say no', 'gracefully', 'choice', 'option', 'pressure', 'decline'] }
+    ],
+    model: 'Read the guest, offer one relevant upgrade with its benefit and clear price, give a choice and accept a "no" gracefully.' },
+
+  { id: 'FO8', track: 'FO', kind: 'tech', q: 'What is Form C and when is it needed?',
+    points: [
+      { label: 'For foreign nationals', any: ['foreign', 'international', 'non-indian', 'passport'] },
+      { label: 'Submitted to FRRO', any: ['frro', 'foreigners regional registration'] },
+      { label: 'Within 24 hours', any: ['24', 'twenty four', 'twenty-four'] },
+      { label: 'Filed online with passport/visa details', any: ['online', 'visa', 'passport'] }
+    ],
+    model: 'Form C is submitted online to the FRRO within 24 hours of a foreign national\'s arrival, with passport and visa details.' },
+
+  // ---------------------------------------------------------------- F&B SERVICE
+  { id: 'FB1', track: 'FB', kind: 'tech', q: 'Explain the sequence of service in a fine-dining restaurant.',
+    points: [
+      { label: 'Greet and seat', any: ['greet', 'seat', 'welcome'] },
+      { label: 'Menu, water, beverage order', any: ['menu', 'water', 'beverage', 'drink'] },
+      { label: 'Take food order, suggestive selling, KOT', any: ['order', 'kot', 'suggest'] },
+      { label: 'Serve course by course, clear', any: ['course', 'clear', 'serve'] },
+      { label: 'Crumb down, dessert, coffee', any: ['crumb', 'dessert', 'coffee'] },
+      { label: 'Bill, farewell', any: ['bill', 'farewell', 'thank', 'settle'] }
+    ],
+    model: 'Greet and seat, menu and water, beverage order and service, food order with suggestions, KOT, cover adjustment, course by course, clear, crumb down, dessert and coffee, bill, farewell.' },
+
+  { id: 'FB2', track: 'FB', kind: 'situ', q: 'A guest finds a hair in his soup. What will you do?',
+    points: [
+      { label: 'Apologise sincerely', any: ['apologis', 'apologiz', 'sorry'] },
+      { label: 'Remove the dish immediately, no argument', any: ['remove', 'take away', 'immediately', 'replace'] },
+      { label: 'Inform captain / chef', any: ['chef', 'captain', 'manager', 'kitchen', 'inform'] },
+      { label: 'Fresh dish or alternative quickly', any: ['fresh', 'alternative', 'new', 'replace', 'quick'] },
+      { label: 'Follow up / root cause', any: ['follow', 'check back', 'report', 'root cause'] }
+    ],
+    model: 'Apologise, remove the dish at once without arguing, inform captain and chef, offer a fresh dish or alternative quickly, follow up, report so the kitchen fixes the cause.' },
+
+  { id: 'FB3', track: 'FB', kind: 'tech', q: 'Name three red and three white grape varieties and suggest a pairing with Indian food.',
+    points: [
+      { label: 'Red grapes', any: ['cabernet', 'merlot', 'shiraz', 'syrah', 'pinot noir', 'zinfandel', 'malbec', 'tempranillo'] },
+      { label: 'White grapes', any: ['chardonnay', 'sauvignon blanc', 'riesling', 'chenin', 'viognier', 'pinot grigio', 'gewurz'] },
+      { label: 'General pairing rule', any: ['red meat', 'fish', 'poultry', 'pair'] },
+      { label: 'Indian food pairing (off-dry / Riesling with spice)', any: ['spic', 'off-dry', 'off dry', 'riesling', 'curry', 'tandoor'] },
+      { label: 'Indian wineries', any: ['sula', 'grover', 'fratelli', 'york'] }
+    ],
+    model: 'Red: Cabernet Sauvignon, Merlot, Shiraz. White: Chardonnay, Sauvignon Blanc, Riesling. Off-dry Riesling with spicy Indian food; Shiraz with tandoori meats. Indian wineries: Sula, Grover Zampa, Fratelli.' },
+
+  { id: 'FB4', track: 'FB', kind: 'situ', q: 'How do you handle a guest who tells you about a nut allergy?',
+    points: [
+      { label: 'Note clearly on the KOT', any: ['kot', 'note', 'write', 'mark'] },
+      { label: 'Inform the chef personally', any: ['chef', 'kitchen', 'personally'] },
+      { label: 'Separate preparation / avoid cross-contamination', any: ['separate', 'cross', 'contamin', 'clean'] },
+      { label: 'Never guess, check ingredients', any: ['never guess', 'check', 'ingredient', 'confirm', 'not sure'] },
+      { label: 'Verbal check when serving', any: ['serve', 'confirm', 'remind', 'verbal'] }
+    ],
+    model: 'Note it clearly on the KOT, tell the chef personally, ensure separate preparation, never guess (check ingredients), and confirm verbally when serving.' },
+
+  { id: 'FB5', track: 'FB', kind: 'situ', q: 'A wedding guest is drunk and becoming loud. How do you handle it?',
+    points: [
+      { label: 'Slow or stop alcohol service politely', any: ['slow', 'stop', 'no more', 'responsible'] },
+      { label: 'Offer water and food', any: ['water', 'food', 'snack', 'coffee'] },
+      { label: 'Inform captain / manager / security discreetly', any: ['manager', 'captain', 'security', 'discreet'] },
+      { label: 'Involve the host respectfully', any: ['host', 'family', 'friend'] },
+      { label: 'Safe transport', any: ['transport', 'cab', 'safe', 'driver', 'room'] }
+    ],
+    model: 'Slow alcohol service politely, offer water and food, inform captain/manager/security discreetly, involve the host family respectfully, ensure safe transport. Never confront in public.' },
+
+  { id: 'FB6', track: 'FB', kind: 'star', q: 'Tell me about a time you worked under pressure.',
+    points: [
+      { label: 'Situation (busy event, peak)', any: ['during', 'wedding', 'banquet', 'peak', 'busy', 'rush', 'event'] },
+      { label: 'Your responsibility', any: ['in charge', 'my task', 'responsib', 'i had to', 'my role'] },
+      { label: 'Actions (coordinate, prioritise)', any: ['coordinat', 'priorit', 'i asked', 'i guided', 'i informed', 'team'] },
+      { label: 'Result and learning', any: ['result', 'thanked', 'never', 'smooth', 'learnt', 'learned', 'success'] }
+    ],
+    model: 'STAR: a busy event, your responsibility, how you coordinated with kitchen and team, the result and the learning.' },
+
+  { id: 'FB7', track: 'FB', kind: 'tech', q: 'How will you increase the average check per guest?',
+    points: [
+      { label: 'Suggestive selling', any: ['suggest', 'recommend'] },
+      { label: 'Upselling premium items', any: ['upsell', 'premium', 'upgrade'] },
+      { label: 'Pairings / add-ons (drinks, desserts)', any: ['pair', 'dessert', 'drink', 'wine', 'starter', 'add-on'] },
+      { label: 'Menu knowledge / storytelling', any: ['knowledge', 'story', 'describe', 'signature', 'special'] },
+      { label: 'Read the table', any: ['read', 'occasion', 'observe', 'guest need'] }
+    ],
+    model: 'Suggestive selling and upselling, pairings and desserts, telling the story of signature dishes, reading the table and its occasion.' },
+
+  { id: 'FB8', track: 'FB', kind: 'tech', q: 'What are cover, par stock and mise-en-place?',
+    points: [
+      { label: 'Cover: place setting for one guest', any: ['place setting', 'one guest', 'per guest', 'setting'] },
+      { label: 'Par stock: standard quantity kept', any: ['standard', 'level', 'quantity', 'minimum'] },
+      { label: 'Mise-en-place: preparation before service', any: ['before service', 'prepar', 'everything in place', 'ready'] }
+    ],
+    model: 'Cover: place setting for one guest. Par stock: the standard quantity of an item kept in the outlet. Mise-en-place: all preparation before service.' },
+
+  // ---------------------------------------------------------------- FOOD PRODUCTION
+  { id: 'FP1', track: 'FP', kind: 'tech', q: 'Name the five French mother sauces and one derivative of each.',
+    points: [
+      { label: 'Béchamel → Mornay', any: ['bechamel', 'béchamel'] },
+      { label: 'Velouté → Suprême / Allemande', any: ['veloute', 'velouté'] },
+      { label: 'Espagnole → Demi-glace', any: ['espagnole', 'brown sauce'] },
+      { label: 'Tomato → Provençale', any: ['tomato'] },
+      { label: 'Hollandaise → Béarnaise', any: ['hollandaise'] },
+      { label: 'Derivatives named', any: ['mornay', 'supreme', 'suprême', 'allemande', 'demi', 'bearnaise', 'béarnaise', 'provencale', 'provençale', 'soubise', 'robert'] }
+    ],
+    model: 'Béchamel → Mornay; Velouté → Suprême; Espagnole → Demi-glace; Tomato → Provençale; Hollandaise → Béarnaise.' },
+
+  { id: 'FP2', track: 'FP', kind: 'tech', q: 'What is HACCP, and what is the temperature danger zone?',
+    points: [
+      { label: 'Full form: Hazard Analysis Critical Control Point', any: ['hazard analysis', 'critical control'] },
+      { label: 'Preventive food safety system', any: ['prevent', 'food safety', 'system'] },
+      { label: 'Principles (monitoring, corrective action, records)', any: ['monitor', 'corrective', 'record', 'critical limit', 'verification', 'principle'] },
+      { label: 'Danger zone 5–63 °C', any: ['5', 'five', '63', '60'] },
+      { label: 'Hot above 63, cold below 5, frozen -18', any: ['-18', 'minus 18', 'below 5', 'above 63', 'freez'] }
+    ],
+    model: 'Hazard Analysis and Critical Control Points: a preventive food safety system with 7 principles. Danger zone 5°C to 63°C. Hold hot above 63°C, cold below 5°C, frozen at -18°C.' },
+
+  { id: 'FP3', track: 'FP', kind: 'tech', q: 'Name the basic Indian gravies with one dish each.',
+    points: [
+      { label: 'White gravy (korma)', any: ['white', 'korma', 'cashew'] },
+      { label: 'Yellow gravy', any: ['yellow', 'turmeric'] },
+      { label: 'Brown gravy (rogan josh)', any: ['brown', 'rogan', 'browned onion'] },
+      { label: 'Makhani', any: ['makhani', 'butter chicken', 'dal makhani'] },
+      { label: 'Green / palak', any: ['green', 'palak', 'spinach'] },
+      { label: 'Kadhai', any: ['kadhai', 'kadai'] }
+    ],
+    model: 'White (korma), Yellow (onion-tomato-turmeric), Brown (rogan josh), Makhani (butter chicken), Green (palak paneer), Kadhai (kadhai chicken).' },
+
+  { id: 'FP4', track: 'FP', kind: 'tech', q: 'A dish costs Rs 180 to make and sells for Rs 600. What is the food cost percentage, and what is a healthy range?',
+    points: [
+      { label: 'Formula: cost / selling price x 100', any: ['divided', 'cost by', 'x 100', 'into 100', 'formula', 'by 600', '/ 600', 'multipl'] },
+      { label: 'Answer 30%', any: ['30', 'thirty'] },
+      { label: 'Healthy range 25–35%', any: ['25', '35', 'twenty five', 'thirty five'] }
+    ],
+    model: 'Food cost % = 180 / 600 x 100 = 30%. Hotels usually target 25–35%.' },
+
+  { id: 'FP5', track: 'FP', kind: 'tech', q: 'How do you prevent cross-contamination in the kitchen?',
+    points: [
+      { label: 'Colour-coded boards and knives', any: ['colour', 'color', 'board', 'red', 'blue', 'green'] },
+      { label: 'Raw below cooked in storage', any: ['raw', 'below', 'separate storage', 'store'] },
+      { label: 'Hand washing / sanitising', any: ['wash', 'sanitis', 'sanitiz', 'hygiene', 'glove'] },
+      { label: 'Separate allergen preparation', any: ['allergen', 'allergy'] },
+      { label: 'Clean surfaces and equipment between tasks', any: ['clean', 'surface', 'equipment', 'between'] }
+    ],
+    model: 'Colour-coded boards (red raw meat, blue fish, yellow poultry, green veg, white dairy/bakery), raw stored below cooked, hand washing and sanitising, separate allergen prep, clean surfaces between tasks.' },
+
+  { id: 'FP6', track: 'FP', kind: 'situ', q: 'A banquet order for 300 increases to 380 an hour before service. How will you manage?',
+    points: [
+      { label: 'Inform sous chef immediately', any: ['sous', 'chef', 'inform', 'immediately'] },
+      { label: 'Scale quick items (rice, breads, salads, desserts)', any: ['rice', 'bread', 'salad', 'dessert', 'quick'] },
+      { label: 'Use par stock / mise-en-place', any: ['par', 'stock', 'mise', 'store'] },
+      { label: 'Coordinate with service to stagger', any: ['service', 'stagger', 'banquet', 'coordinat'] },
+      { label: 'Keep quality consistent', any: ['quality', 'standard', 'consisten', 'taste'] }
+    ],
+    model: 'Inform the sous chef immediately, scale quick items, use par stock, prioritise mains, coordinate with service to stagger, and keep quality the same.' },
+
+  { id: 'FP7', track: 'FP', kind: 'star', q: 'Tell me about a time you took initiative in the kitchen.',
+    points: [
+      { label: 'Situation', any: ['during', 'when', 'once', 'training', 'section'] },
+      { label: 'Problem you noticed', any: ['noticed', 'wast', 'problem', 'issue', 'saw'] },
+      { label: 'Your action (with approval)', any: ['suggest', 'i started', 'approval', 'i made', 'i kept', 'i proposed'] },
+      { label: 'Result', any: ['reduc', 'saved', 'result', 'chef used', 'improv', 'appreciat'] }
+    ],
+    model: 'STAR: a problem you noticed (e.g. trimmings wasted), what you suggested with the CDP\'s approval, and the measurable result.' },
+
+  { id: 'FP8', track: 'FP', kind: 'situ', q: 'The chef de partie asks you to use chicken you believe has been out of the chiller too long. What do you do?',
+    points: [
+      { label: 'Raise it respectfully and privately', any: ['respectful', 'privately', 'politely', 'i think', 'ask'] },
+      { label: 'Food safety is non-negotiable (2-hour / danger zone)', any: ['food safety', 'danger zone', 'two hour', '2 hour', 'unsafe'] },
+      { label: 'Escalate to sous chef if unresolved', any: ['sous', 'escalat', 'senior', 'executive chef'] },
+      { label: 'No argument in front of team', any: ['not argue', "don't argue", 'in front', 'aside'] }
+    ],
+    model: 'Raise it privately and respectfully, explain the food-safety risk, discard if unsafe, escalate to the sous chef if unresolved, never argue in front of the team.' }
+];
+
+/** Timed brand + technical quiz (multiple choice). ans = index of correct option. */
+var QUIZ = [
+  { q: 'In which year did The Taj Mahal Palace, Mumbai open?', o: ['1868', '1899', '1903', '1911'], a: 2 },
+  { q: 'Who founded IHCL?', o: ['J.R.D. Tata', 'Jamsetji Tata', 'Ratan Tata', 'Dorabji Tata'], a: 1 },
+  { q: 'Who is MD & CEO of IHCL (as of October 2026)?', o: ['N. Chandrasekaran', 'Puneet Chhatwal', 'Ankur Dalwani', 'Gaurav Pokhariyal'], a: 1 },
+  { q: "IHCL's growth strategy to 2030 is called:", o: ['Vision 2030', 'Aspiration 2030', 'Accelerate 2030', 'Ahvaan 2030'], a: 2 },
+  { q: 'Accelerate 2030 targets a portfolio of:', o: ['500+ hotels', '600+ hotels', '700+ hotels', '1,000+ hotels'], a: 2 },
+  { q: 'Accelerate 2030 aims to double consolidated revenue to:', o: ['Rs 10,000 crore', 'Rs 15,000 crore', 'Rs 20,000 crore', 'Rs 25,000 crore'], a: 1 },
+  { q: "IHCL's ESG+ framework is called:", o: ['Prakriti', 'Paathya', 'Dharti', 'Sankalp'], a: 1 },
+  { q: "IHCL's loyalty programme is:", o: ['Bonvoy', 'Taj InnerCircle (NeuPass)', 'Club ITC', 'Taj Rewards'], a: 1 },
+  { q: 'In June 2026 the loyalty programme partnered with which airline alliance?', o: ['Star Alliance', 'SkyTeam', 'oneworld', 'Vistara Club'], a: 2 },
+  { q: 'Brand Finance 2026 rated Taj as:', o: ["World's most valuable hotel brand", "World's strongest luxury hotel brand", "Asia's largest hotel brand", "India's oldest brand"], a: 1 },
+  { q: "Taj's brand strength rating in 2026:", o: ['AA', 'AAA-', 'AAA', 'AAA+'], a: 3 },
+  { q: 'Which IHCL brand opened its 100th operating hotel in 2026?', o: ['Vivanta', 'Gateway', 'Ginger', 'SeleQtions'], a: 2 },
+  { q: "IHCL's airline catering joint venture is:", o: ['TajSATS', 'Qmin', 'The Chambers', 'amã'], a: 0 },
+  { q: "IHCL's FY2025-26 consolidated revenue was closest to:", o: ['Rs 5,000 crore', 'Rs 8,000 crore', 'Rs 10,000 crore', 'Rs 15,000 crore'], a: 2 },
+  { q: 'Q2 FY2027 was IHCL\'s ___ consecutive record quarter.', o: ['10th', '14th', '16th', '18th'], a: 3 },
+  { q: 'RevPAR is calculated as:', o: ['ADR ÷ Occupancy', 'ADR × Occupancy', 'Room revenue ÷ rooms sold', 'Total revenue ÷ guests'], a: 1 },
+  { q: '100 rooms, 80 sold at ADR Rs 5,000. RevPAR is:', o: ['Rs 4,000', 'Rs 5,000', 'Rs 6,250', 'Rs 8,000'], a: 0 },
+  { q: 'Form C for a foreign guest must be submitted within:', o: ['12 hours', '24 hours', '48 hours', '7 days'], a: 1 },
+  { q: 'Which is NOT a French mother sauce?', o: ['Velouté', 'Espagnole', 'Mayonnaise', 'Hollandaise'], a: 2 },
+  { q: 'The food danger zone is approximately:', o: ['0–5°C', '5–63°C', '63–100°C', '-18–0°C'], a: 1 },
+  { q: 'Béarnaise is a derivative of:', o: ['Béchamel', 'Hollandaise', 'Velouté', 'Espagnole'], a: 1 },
+  { q: 'Serving temperature for a full-bodied red wine:', o: ['6–8°C', '8–12°C', '16–18°C', '22–24°C'], a: 2 },
+  { q: "India's travel & tourism share of GDP in 2025 (WTTC):", o: ['2.5%', '6.6%', '12%', '15%'], a: 1 },
+  { q: 'Brij and Atmantan are IHCL\'s:', o: ['Joint ventures abroad', 'Recent majority-stake acquisitions', 'Airline partners', 'Training institutes'], a: 1 },
+  { q: 'Which is NOT a Tata core value?', o: ['Integrity', 'Pioneering', 'Unity', 'Profitability'], a: 3 }
+];
+
+/**
+ * TAJ INTERVIEW ARENA  -  gamified practice for the IHCL Taj second round
+ * Google Apps Script web app. Files: Code.gs, Questions.gs, Index.html
+ *
+ * First time:  run setup() once from the editor, then fill the "Students" sheet.
+ * Data lives in the spreadsheet "Taj Interview Arena - Data" in your Drive.
+ */
+
+var LEVELS = [
+  { min: 0, name: 'Trainee' },
+  { min: 250, name: 'Associate' },
+  { min: 600, name: 'Supervisor' },
+  { min: 1000, name: 'Assistant Manager' },
+  { min: 1400, name: 'Manager' },
+  { min: 1800, name: 'General Manager' }
+];
+var TRACK_NAMES = { GM: 'GM Round', FO: 'Front Office', FB: 'F&B Service', FP: 'Food Production' };
+var SAVE_AUDIO = true;   // set false to stop saving recordings to Drive
+
+// ------------------------------------------------------------------ WEB APP
+function doGet() {
+  return HtmlService.createTemplateFromFile('Index').evaluate()
+    .setTitle('Taj Interview Arena')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
+}
+
+// ------------------------------------------------------------------ SETUP
+function setup() {
+  var props = PropertiesService.getScriptProperties();
+  var ss;
+  if (props.getProperty('SHEET_ID')) {
+    ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
+  } else {
+    ss = SpreadsheetApp.create('Taj Interview Arena - Data');
+    props.setProperty('SHEET_ID', ss.getId());
+  }
+  var st = sheet_(ss, 'Students', ['Code', 'Name', 'Department (FO / FB / FP)', 'Active (Y/N)']);
+  if (st.getLastRow() < 2) {
+    var rows = [];
+    var depts = ['FO', 'FO', 'FO', 'FB', 'FB', 'FP', 'FP'];
+    for (var i = 0; i < 7; i++) rows.push([randomCode_(), 'Student ' + (i + 1), depts[i], 'Y']);
+    st.getRange(2, 1, rows.length, 4).setValues(rows);
+  }
+  var qs = sheet_(ss, 'Questions', ['ID', 'Track (GM / FO / FB / FP)', 'Kind (hr / tech / situ / star)', 'Question',
+    'Key points  (Label: keyword, keyword | Label: keyword ...)', 'Words to avoid (comma separated)', 'Model answer', 'Panel is checking', 'Active (Y/N)']);
+  if (qs.getLastRow() < 2) {
+    var qrows = QUESTIONS.map(function (q) {
+      var avoid = [];
+      q.points.forEach(function (p) { (p.negative || []).forEach(function (n) { avoid.push(n); }); });
+      (q.negativeAll || []).forEach(function (n) { avoid.push(n); });
+      var kp = q.points.filter(function (p) { return p.any.length; })
+        .map(function (p) { return p.label.replace(/[:|]/g, ' ') + ': ' + p.any.join(', '); }).join(' | ');
+      return [q.id, q.track, q.kind, q.q, kp, avoid.join(', '), q.model, q.tip || '', 'Y'];
+    });
+    qs.getRange(2, 1, qrows.length, 9).setValues(qrows);
+    qs.setColumnWidth(4, 320); qs.setColumnWidth(5, 420); qs.setColumnWidth(7, 380);
+    qs.getRange(2, 1, qrows.length, 9).setWrap(true).setVerticalAlignment('top');
+  }
+  sheet_(ss, 'Attempts', ['Time', 'Code', 'Name', 'Dept', 'Question ID', 'Mode', 'Answer (transcript)', 'Words', 'Seconds',
+    'Words/min', 'Fillers', 'Content /50', 'Structure /20', 'Delivery /20', 'Tone /10', 'Score /100', 'Self-rating /5', 'Recording']);
+  sheet_(ss, 'Quiz', ['Time', 'Code', 'Name', 'Dept', 'Score /25', 'Seconds']);
+  var d = ss.getSheetByName('Sheet1'); if (d && ss.getSheets().length > 1) ss.deleteSheet(d);
+  Logger.log('Data sheet: ' + ss.getUrl());
+  return ss.getUrl();
+}
+
+function sheet_(ss, name, header) {
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(header);
+    sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#1f2a44').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function randomCode_() {
+  var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = 'TAJ-';
+  for (var i = 0; i < 4; i++) s += c.charAt(Math.floor(Math.random() * c.length));
+  return s;
+}
+
+function ss_() {
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  if (!id) throw new Error('The app is not set up yet. Ask your faculty to run setup().');
+  return SpreadsheetApp.openById(id);
+}
+
+function rows_(name) {
+  var v = ss_().getSheetByName(name).getDataRange().getValues();
+  v.shift();
+  return v;
+}
+
+// ------------------------------------------------------------------ STUDENTS
+function student_(code) {
+  code = String(code || '').trim().toUpperCase();
+  var r = rows_('Students').filter(function (x) {
+    return String(x[0]).trim().toUpperCase() === code && String(x[3]).toUpperCase() !== 'N';
+  })[0];
+  if (!r) throw new Error('That access code is not valid. Check with your faculty.');
+  var dept = String(r[2]).trim().toUpperCase();
+  if (!TRACK_NAMES[dept] || dept === 'GM') throw new Error('Your department is not set correctly. Ask your faculty.');
+  return { code: code, name: String(r[1]), dept: dept };
+}
+
+// ------------------------------------------------------------------ QUESTIONS (from the sheet)
+function questions_() {
+  return rows_('Questions').filter(function (r) { return r[0] && String(r[8]).toUpperCase() !== 'N'; })
+    .map(function (r) {
+      var points = String(r[4] || '').split('|').map(function (part) {
+        var i = part.indexOf(':');
+        if (i < 0) return null;
+        return {
+          label: part.slice(0, i).trim(),
+          any: part.slice(i + 1).split(',').map(function (k) { return k.trim().toLowerCase(); }).filter(String)
+        };
+      }).filter(function (p) { return p && p.any.length; });
+      return {
+        id: String(r[0]).trim(), track: String(r[1]).trim().toUpperCase(), kind: String(r[2]).trim().toLowerCase(),
+        q: String(r[3]), points: points,
+        avoid: String(r[5] || '').split(',').map(function (k) { return k.trim().toLowerCase(); }).filter(String),
+        model: String(r[6] || ''), tip: String(r[7] || '')
+      };
+    });
+}
+
+/** Only the GM round and the student's OWN department. Departments never mix. */
+function questionsFor_(stu) {
+  return questions_().filter(function (q) { return q.track === 'GM' || q.track === stu.dept; });
+}
+
+// ------------------------------------------------------------------ SCORING
+var FILLERS = ['um', 'umm', 'uh', 'uhh', 'hmm', 'er', 'basically', 'actually', 'you know', 'i mean', 'kind of', 'sort of', 'like like'];
+var WARM = ['guest', 'sir', "ma'am", 'madam', 'thank', 'please', 'apolog', 'ensure', 'happy to', 'pleasure', 'team', 'smile',
+  'warm', 'care', 'welcome', 'respect', 'understand', 'certainly', 'assist'];
+var STAR_CUES = {
+  S: ['during', 'when i', 'once', 'at my', 'last year', 'in my training', 'industrial training', 'internship', 'there was'],
+  T: ['i had to', 'my task', 'my role', 'responsib', 'i was asked', 'in charge', 'my job was', 'i needed to'],
+  A: ['i decided', 'i informed', 'i arranged', 'i spoke', 'i made', 'i asked', 'i coordinat', 'so i', 'then i', 'i immediately', 'i suggested', 'i organis', 'i organiz'],
+  R: ['as a result', 'result', 'finally', 'in the end', 'thanked', 'appreciat', 'learnt', 'learned', 'outcome', 'review', 'happy']
+};
+
+function count_(text, phrase) {
+  var esc = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  var re = new RegExp('(^|[^a-z])' + esc + '(?=$|[^a-z])', 'g');
+  return (text.match(re) || []).length;
+}
+function has_(text, kw) { return text.indexOf(kw) >= 0; }
+
+function scoreAnswer(q, rawText, seconds, mode) {
+  var text = ' ' + String(rawText || '').toLowerCase().replace(/[’‘]/g, "'").replace(/(\d),(?=\d)/g, '$1').replace(/\s+/g, ' ') + ' ';
+  var words = String(rawText || '').trim().split(/\s+/).filter(String).length;
+  var fb = [];
+
+  // 1. Content  /50
+  var covered = [], missed = [];
+  q.points.forEach(function (p) {
+    (p.any.some(function (k) { return has_(text, k); }) ? covered : missed).push(p.label);
+  });
+  var content = q.points.length ? Math.round(50 * covered.length / q.points.length) : 25;
+
+  // 2. Structure  /20
+  var structure = 0, starFound = {};
+  if (q.kind === 'star') {
+    Object.keys(STAR_CUES).forEach(function (k) {
+      if (STAR_CUES[k].some(function (c) { return has_(text, c); })) { structure += 5; starFound[k] = true; }
+    });
+    var lost = ['S', 'T', 'A', 'R'].filter(function (k) { return !starFound[k]; })
+      .map(function (k) { return { S: 'Situation', T: 'Task', A: 'Action (what YOU did)', R: 'Result' }[k]; });
+    if (lost.length) fb.push('STAR: your answer is missing a clear ' + lost.join(', ') + '.');
+  } else {
+    var sentences = String(rawText || '').split(/[.!?]+/).filter(function (s) { return s.trim().split(/\s+/).length > 2; }).length;
+    if (sentences >= 3 || words >= 60) structure += 6; else fb.push('Build the answer in 3 or more complete sentences.');
+    if (['for example', 'for instance', 'like when', 'once', 'in my training', 'during my', 'e.g'].some(function (c) { return has_(text, c); }) || /\d/.test(text)) structure += 7;
+    else fb.push('Add one real example or a number to make it believable.');
+    if (['so ', 'therefore', 'that is why', "that's why", 'in short', 'overall', 'finally', 'this way', 'because'].some(function (c) { return has_(text, c); })) structure += 7;
+    else fb.push('Close with a one-line conclusion ("That is why...", "So...").');
+  }
+
+  // 3. Delivery  /20
+  var delivery = 0;
+  if (words >= 60 && words <= 220) delivery += 10;
+  else if (words >= 30 && words <= 300) { delivery += 6; fb.push(words < 60 ? 'Too short. Aim for 60 to 200 words (about 45 to 90 seconds).' : 'Too long. Panels prefer 60 to 200 words; trim it.'); }
+  else { delivery += 2; fb.push(words < 30 ? 'Far too short. Say more: what, how, and an example.' : 'Far too long. Keep under 90 seconds.'); }
+  var fillers = 0;
+  FILLERS.forEach(function (f) { fillers += count_(text, f); });
+  var per100 = words ? fillers * 100 / words : 0;
+  if (per100 <= 2) delivery += 5; else if (per100 <= 5) { delivery += 3; fb.push('A few filler words (' + fillers + '). Pause silently instead.'); }
+  else fb.push('Too many filler words (' + fillers + '). Practise pausing instead of "um", "basically", "actually".');
+  var wpm = (mode === 'voice' && seconds > 5) ? Math.round(words * 60 / seconds) : 0;
+  if (mode === 'voice') {
+    if (wpm >= 110 && wpm <= 170) delivery += 5;
+    else if (wpm >= 90 && wpm <= 190) { delivery += 3; fb.push(wpm < 110 ? 'Pace is a little slow (' + wpm + ' words/min). Aim for 120 to 160.' : 'Pace is a little fast (' + wpm + ' words/min). Slow down and smile.'); }
+    else { delivery += 1; if (wpm) fb.push('Pace ' + wpm + ' words/min is ' + (wpm < 90 ? 'too slow' : 'too fast') + '. Aim for 120 to 160.'); }
+  } else {
+    delivery += 2;
+    fb.push('Typed answers lose 3 delivery points. Speak it aloud for the full score.');
+  }
+
+  // 4. Tone  /10
+  var warm = WARM.filter(function (w) { return has_(text, w); }).length;
+  var tone = warm >= 3 ? 10 : warm === 2 ? 7 : warm === 1 ? 4 : 1;
+  if (warm < 2) fb.push('Sound more guest-centred: use words like guest, ensure, apologise, team, thank you.');
+  var bad = q.avoid.filter(function (w) { return has_(text, w); });
+  if (bad.length) { tone = Math.max(0, tone - 5 * bad.length); fb.push('Avoid: "' + bad.join('", "') + '".'); }
+
+  var total = Math.max(0, Math.min(100, content + structure + delivery + tone));
+  if (missed.length) fb.unshift('Key points you missed: ' + missed.join('; ') + '.');
+  return {
+    total: total, content: content, structure: structure, delivery: delivery, tone: tone,
+    words: words, wpm: wpm, fillers: fillers, covered: covered, missed: missed, feedback: fb
+  };
+}
+
+// ------------------------------------------------------------------ PROGRESS / XP / BADGES
+function progress_(stu) {
+  var att = rows_('Attempts').filter(function (r) { return String(r[1]).toUpperCase() === stu.code; });
+  var quiz = rows_('Quiz').filter(function (r) { return String(r[1]).toUpperCase() === stu.code; });
+  var qs = questionsFor_(stu);
+  var best = {}, tries = {}, bonus = 0, badges = [];
+  var smooth = false, starStar = false, comeback = false;
+  att.forEach(function (r) {
+    var id = String(r[4]), sc = Number(r[15]) || 0;
+    tries[id] = (tries[id] || 0) + 1;
+    if (best[id] !== undefined && sc >= best[id] + 5) bonus += 10;
+    if (best[id] !== undefined && sc >= best[id] + 20) comeback = true;
+    best[id] = Math.max(best[id] || 0, sc);
+    if (r[5] === 'voice' && Number(r[7]) >= 60 && Number(r[10]) <= 1) smooth = true;
+    var q = qs.filter(function (x) { return x.id === id; })[0];
+    if (q && q.kind === 'star' && sc >= 80) starStar = true;
+  });
+  var quizBest = quiz.reduce(function (m, r) { return Math.max(m, Number(r[4]) || 0); }, 0);
+  var xp = qs.reduce(function (s, q) { return s + (best[q.id] || 0); }, 0) + bonus + quizBest * 4;
+  var deptQs = qs.filter(function (q) { return q.track === stu.dept; });
+  if (att.length) badges.push({ icon: '🎤', name: 'First Words' });
+  if (att.length >= 10) badges.push({ icon: '🔁', name: 'Persistence (10 attempts)' });
+  if (smooth) badges.push({ icon: '🗣️', name: 'Smooth Talker' });
+  if (starStar) badges.push({ icon: '⭐', name: 'STAR Performer' });
+  if (comeback) badges.push({ icon: '📈', name: 'Comeback (+20)' });
+  if (quizBest >= 22) badges.push({ icon: '🏨', name: 'Brand Ambassador' });
+  if (deptQs.length && deptQs.every(function (q) { return (best[q.id] || 0) >= 70; })) badges.push({ icon: '🛎️', name: TRACK_NAMES[stu.dept] + ' Pro' });
+  if (qs.length && qs.every(function (q) { return (best[q.id] || 0) >= 70; }) && quizBest >= 20) badges.push({ icon: '👑', name: 'Ready for Taj' });
+  var lvl = LEVELS[0], next = null;
+  LEVELS.forEach(function (l, i) { if (xp >= l.min) { lvl = l; next = LEVELS[i + 1] || null; } });
+  return { xp: xp, level: lvl.name, next: next, best: best, tries: tries, quizBest: quizBest, attempts: att.length, badges: badges };
+}
+
+// ------------------------------------------------------------------ API CALLED FROM THE PAGE
+function apiLogin(code) {
+  var stu = student_(code);
+  return apiHome(stu.code);
+}
+
+function apiHome(code) {
+  var stu = student_(code);
+  var p = progress_(stu);
+  var qs = questionsFor_(stu).map(function (q) {
+    var b = p.best[q.id], t = p.tries[q.id] || 0;
+    return { id: q.id, track: q.track, trackName: TRACK_NAMES[q.track], kind: q.kind, q: q.q, best: b === undefined ? null : b, tries: t };
+  });
+  return { student: { name: stu.name, dept: stu.dept, deptName: TRACK_NAMES[stu.dept] }, progress: p, questions: qs, leaderboard: leaderboard_() };
+}
+
+function apiSubmit(code, qid, text, seconds, mode, selfRating, audioB64, mime) {
+  var stu = student_(code);
+  var q = questionsFor_(stu).filter(function (x) { return x.id === qid; })[0];
+  if (!q) throw new Error('This question is not in your department.');
+  text = String(text || '').slice(0, 5000);
+  mode = mode === 'voice' ? 'voice' : 'typed';
+  var before = progress_(stu);
+  var prevBest = before.best[qid];
+  var s = scoreAnswer(q, text, Number(seconds) || 0, mode);
+  var url = '';
+  if (SAVE_AUDIO && audioB64 && audioB64.length < 15000000) {
+    try { url = saveAudio_(stu, qid, audioB64, mime); } catch (e) { url = 'save failed: ' + e.message; }
+  }
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    ss_().getSheetByName('Attempts').appendRow([new Date(), stu.code, stu.name, stu.dept, qid, mode, text, s.words,
+      Math.round(Number(seconds) || 0), s.wpm, s.fillers, s.content, s.structure, s.delivery, s.tone, s.total,
+      selfRating || '', url]);
+  } finally { lock.releaseLock(); }
+  var after = progress_(stu);
+  var newBadges = after.badges.filter(function (b) { return !before.badges.some(function (x) { return x.name === b.name; }); });
+  var tries = after.tries[qid] || 1;
+  var unlocked = tries >= 2 || s.total >= 70;
+  return {
+    score: s, prevBest: prevBest === undefined ? null : prevBest, xpGained: after.xp - before.xp, xp: after.xp,
+    level: after.level, levelUp: after.level !== before.level, newBadges: newBadges, tries: tries,
+    model: unlocked ? q.model : null, tip: q.tip, recording: url && url.indexOf('http') === 0
+  };
+}
+
+function saveAudio_(stu, qid, b64, mime) {
+  var props = PropertiesService.getScriptProperties();
+  var root;
+  try { root = DriveApp.getFolderById(props.getProperty('AUDIO_FOLDER')); }
+  catch (e) { root = DriveApp.createFolder('Taj Interview Arena - Recordings'); props.setProperty('AUDIO_FOLDER', root.getId()); }
+  var sub = root.getFoldersByName(stu.name);
+  var folder = sub.hasNext() ? sub.next() : root.createFolder(stu.name);
+  mime = String(mime || 'audio/webm').split(';')[0];
+  var ext = mime.indexOf('mp4') >= 0 ? 'm4a' : mime.indexOf('ogg') >= 0 ? 'ogg' : 'webm';
+  var name = qid + ' ' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH-mm') + '.' + ext;
+  var blob = Utilities.newBlob(Utilities.base64Decode(b64), mime, name);
+  return folder.createFile(blob).getUrl();
+}
+
+function apiQuiz(code) {
+  student_(code);
+  var idx = QUIZ.map(function (_, i) { return i; });
+  for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+  return idx.map(function (i) { return { i: i, q: QUIZ[i].q, o: QUIZ[i].o }; });
+}
+
+function apiQuizSubmit(code, answers, seconds) {
+  var stu = student_(code);
+  var before = progress_(stu);
+  var score = 0, review = [];
+  (answers || []).forEach(function (a) {
+    var item = QUIZ[a.i]; if (!item) return;
+    var ok = Number(a.c) === item.a; if (ok) score++;
+    review.push({ q: item.q, yours: a.c === null || a.c === undefined ? '(no answer)' : item.o[a.c], right: item.o[item.a], ok: ok });
+  });
+  ss_().getSheetByName('Quiz').appendRow([new Date(), stu.code, stu.name, stu.dept, score, Math.round(Number(seconds) || 0)]);
+  var after = progress_(stu);
+  return { score: score, total: QUIZ.length, review: review, xpGained: after.xp - before.xp, xp: after.xp, level: after.level,
+    newBadges: after.badges.filter(function (b) { return !before.badges.some(function (x) { return x.name === b.name; }); }) };
+}
+
+function leaderboard_() {
+  return rows_('Students').filter(function (r) { return r[0] && String(r[3]).toUpperCase() !== 'N'; })
+    .map(function (r) {
+      var stu = { code: String(r[0]).trim().toUpperCase(), name: String(r[1]), dept: String(r[2]).trim().toUpperCase() };
+      var p = progress_(stu);
+      return { name: stu.name.split(' ')[0], dept: TRACK_NAMES[stu.dept] || stu.dept, xp: p.xp, level: p.level, badges: p.badges.length };
+    }).sort(function (a, b) { return b.xp - a.xp; });
+}
+
+// ---- Demo data: sample students and attempts (examples only) ----
+(function(){
+  setup();
+  var st=__demoSS.getSheetByName('Students');
+  var demo=[['DEMO-FO','You (Front Office demo)','FO','Y'],['DEMO-FB','You (F&B Service demo)','FB','Y'],['DEMO-FP','You (Food Production demo)','FP','Y'],
+            ['S-1','Aarav-sample','FO','Y'],['S-2','Meera-sample','FB','Y'],['S-3','Rohan-sample','FP','Y'],['S-4','Kavya-sample','FO','Y']];
+  st.d.length=1; demo.forEach(function(r){st.d.push(r);});
+  var at=__demoSS.getSheetByName('Attempts');
+  [['S-1','Aarav-sample','FO','FO5',72],['S-1','Aarav-sample','FO','FO1',81],['S-1','Aarav-sample','FO','GM1',64],
+   ['S-2','Meera-sample','FB','FB2',88],['S-2','Meera-sample','FB','GM2',55],['S-3','Rohan-sample','FP','FP1',90],
+   ['S-4','Kavya-sample','FO','FO2',47]].forEach(function(a){ at.appendRow([new Date(),a[0],a[1],a[2],a[3],'voice','(sample)',90,40,135,1,0,0,0,0,a[4],'','']); });
+  var q=__demoSS.getSheetByName('Quiz'); q.appendRow([new Date(),'S-2','Meera-sample','FB',21,300]);
+  // google.script.run stand-in that calls the real server functions above
+  window.google={script:{get run(){ var ok,fail; var o=new Proxy({},{get:function(t,k){
+    if(k==='withSuccessHandler') return function(h){ok=h;return o;};
+    if(k==='withFailureHandler') return function(h){fail=h;return o;};
+    return function(){ var a=arguments; setTimeout(function(){ try{ ok(window[k].apply(null,a)); }catch(e){ fail(e); } },120); };
+  }}); return o; }}};
+})();
+</script>
+<script>
+var S = { code:null, home:null, tab:'DEPT', q:null, rec:null, quiz:null };
+var app = document.getElementById('app');
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){ return null; } }
+function call(fn){ var args=[].slice.call(arguments,1); return new Promise(function(res,rej){ google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn].apply(null,args); }); }
+function toast(msg){ var t=document.getElementById('toast'); t.innerHTML=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},3500); }
+function pill(best){ if(best===null||best===undefined) return '<span class="pill">Not tried</span>'; var c=best>=70?'g':best>=45?'a':'r'; return '<span class="pill '+c+'">Best '+best+'</span>'; }
+
+// ---------------------------------------------------------------- LOGIN
+function showLogin(err){
+  document.getElementById('who').textContent='';
+  app.innerHTML='<div class="card"><h2 style="margin-top:0">Welcome, future Taj associate</h2>'+
+  '<p>Practise your HOD and GM interview answers out loud. Every answer is scored on content, structure, delivery and tone. Try again to beat your best score and climb from Trainee to General Manager.</p>'+
+  '<label class="muted">Your access code (from your faculty)</label><input id="code" placeholder="TAJ-XXXX" autocomplete="off">'+
+  '<div class="row" style="margin-top:12px"><button class="btn gold" id="go">Enter the Arena</button></div>'+
+  (err?'<div class="err">'+esc(err)+'</div>':'')+'</div>';
+  document.getElementById('go').onclick=function(){ login(document.getElementById('code').value); };
+  document.getElementById('code').onkeydown=function(e){ if(e.key==='Enter') login(this.value); };
+}
+function login(code){
+  app.innerHTML='<div class="card">Checking your code…</div>';
+  call('apiLogin', code).then(function(h){ S.code=String(code).trim().toUpperCase(); store('tajcode',S.code); S.home=h; showHome(); })
+    .catch(function(e){ store('tajcode',null); showLogin(e.message); });
+}
+function refresh(){ return call('apiHome',S.code).then(function(h){ S.home=h; }); }
+
+// ---------------------------------------------------------------- HOME
+function showHome(){
+  var h=S.home, p=h.progress, st=h.student;
+  document.getElementById('who').innerHTML=esc(st.name)+'<br>'+esc(st.deptName)+' · <a href="#" id="out" style="color:#e2c675">Log out</a>';
+  document.getElementById('out').onclick=function(e){ e.preventDefault(); store('tajcode',null); S.code=null; showLogin(); };
+  var pct = p.next ? Math.round(100*(p.xp - levelMin(p.level))/(p.next.min - levelMin(p.level))) : 100;
+  var html='<div class="card"><div class="row" style="justify-content:space-between"><div><div class="muted">Level</div><div style="font-size:22px;font-weight:700;color:var(--navy)">'+esc(p.level)+'</div></div>'+
+    '<div style="text-align:right"><div class="muted">Experience points</div><div style="font-size:22px;font-weight:700;color:var(--gold)">'+p.xp+' XP</div></div></div>'+
+    '<div class="xpbar"><div style="width:'+Math.max(2,Math.min(100,pct))+'%"></div></div>'+
+    '<div class="muted">'+(p.next? (p.next.min-p.xp)+' XP to '+esc(p.next.name) : 'Top level reached!')+' · '+p.attempts+' answers practised</div>'+
+    '<div style="margin-top:8px">'+(p.badges.length? p.badges.map(function(b){return '<span class="badge">'+b.icon+' '+esc(b.name)+'</span>';}).join('') : '<span class="muted">Badges appear here as you practise.</span>')+'</div></div>';
+  html+='<div class="tabs">'+[['DEPT',st.deptName],['GM','GM Round'],['QUIZ','Brand Quiz'],['LB','Leaderboard'],['HOW','How scoring works']].map(function(t){
+    return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+esc(t[1])+'</button>'; }).join('')+'</div><div id="pane"></div>';
+  app.innerHTML=html;
+  [].forEach.call(document.querySelectorAll('.tab'),function(b){ b.onclick=function(){ S.tab=b.getAttribute('data-t'); showHome(); }; });
+  var pane=document.getElementById('pane');
+  if(S.tab==='DEPT'||S.tab==='GM'){
+    var track = S.tab==='GM' ? 'GM' : st.dept;
+    var qs=h.questions.filter(function(q){return q.track===track;});
+    pane.innerHTML='<div class="card" style="padding:0">'+qs.map(function(q){
+      return '<div class="q" data-id="'+esc(q.id)+'"><div><div>'+esc(q.q)+'</div><div class="muted">'+esc(kindName(q.kind))+(q.tries?' · '+q.tries+' tries':'')+'</div></div>'+pill(q.best)+'</div>'; }).join('')+'</div>'+
+      '<p class="muted">Tip: answers scoring 70+ count toward your department badge. Each time you beat your best by 5 or more you earn +10 bonus XP.</p>';
+    [].forEach.call(pane.querySelectorAll('.q'),function(d){ d.onclick=function(){ openQ(d.getAttribute('data-id')); }; });
+  } else if(S.tab==='QUIZ'){
+    pane.innerHTML='<div class="card"><h3 style="margin-top:0">Brand & technical quiz</h3><p>25 quick questions on IHCL, Taj and core skills. Your best score counts ×4 XP. Score 22+ for the Brand Ambassador badge.</p>'+
+      '<p class="muted">Your best: '+p.quizBest+' / 25</p><button class="btn gold" id="startq">Start quiz</button></div>';
+    document.getElementById('startq').onclick=startQuiz;
+  } else if(S.tab==='LB'){
+    pane.innerHTML='<div class="card"><h3 style="margin-top:0">Leaderboard</h3><table><tr><th>#</th><th>Name</th><th>Dept</th><th>Level</th><th>XP</th></tr>'+
+      h.leaderboard.map(function(r,i){ return '<tr><td>'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.dept)+'</td><td>'+esc(r.level)+'</td><td><b>'+r.xp+'</b></td></tr>'; }).join('')+'</table></div>';
+  } else {
+    pane.innerHTML='<div class="card"><h3 style="margin-top:0">How your answer is scored (out of 100)</h3><ul>'+
+      '<li><b>Content (50):</b> did you cover the key points the panel expects?</li>'+
+      '<li><b>Structure (20):</b> STAR for story questions (Situation, Task, Action, Result). Otherwise: complete sentences, a real example, and a clear conclusion.</li>'+
+      '<li><b>Delivery (20):</b> length (60–200 words), filler words (um, basically, actually…), and speaking pace (120–160 words per minute). Speaking aloud scores higher than typing.</li>'+
+      '<li><b>Tone (10):</b> guest-centred language (guest, ensure, apologise, team, thank you). Points are lost for blaming or criticising.</li></ul>'+
+      '<p>The model answer unlocks after your second try, or when you score 70+. Use it to improve, then answer again <i>in your own words</i>.</p>'+
+      '<p class="muted">The computer checks key words, so it cannot judge sincerity or eye contact. Your faculty also listens to your recordings.</p></div>';
+  }
+}
+function levelMin(name){ var m={'Trainee':0,'Associate':250,'Supervisor':600,'Assistant Manager':1000,'Manager':1400,'General Manager':1800}; return m[name]||0; }
+function kindName(k){ return {hr:'Personal / HR',tech:'Technical',situ:'Situational',star:'Behavioural (use STAR)'}[k]||k; }
+
+// ---------------------------------------------------------------- PRACTICE
+function openQ(id){
+  S.q=S.home.questions.filter(function(q){return q.id===id;})[0];
+  S.rec={ chunks:[], text:'', interim:'', seconds:0, blob:null, mime:'', mode:'voice', rating:0 };
+  var q=S.q;
+  app.innerHTML='<div class="card"><a href="#" id="back">← Back</a><div class="muted" style="margin-top:8px">'+esc(q.trackName)+' · '+esc(kindName(q.kind))+' · '+(q.best===null?'first try':'your best: '+q.best)+'</div>'+
+  '<h2 style="margin:8px 0 4px">'+esc(q.q)+'</h2>'+
+  '<p class="muted">Imagine the panel in front of you. Take 10 seconds to think, then press Record and speak for 45–90 seconds.</p>'+
+  '<div class="row"><button class="btn rec" id="rec">● Record</button><button class="btn ghost hide" id="stop">■ Stop</button><span class="timer" id="tm">0:00</span>'+
+  '<button class="btn ghost" id="type" style="margin-left:auto">Type instead</button></div>'+
+  '<div class="err hide" id="micerr"></div>'+
+  '<div style="margin-top:12px" id="livebox"><div class="muted">What I heard:</div><div class="live" id="live"></div></div>'+
+  '<div id="review" class="hide" style="margin-top:14px">'+
+    '<div class="muted">🎧 Listen to yourself. How do you sound to the panel?</div><audio id="play" controls style="width:100%;margin:6px 0"></audio>'+
+    '<div class="muted">Your answer (fix only words the computer heard wrongly):</div><textarea id="ans"></textarea>'+
+    '<div class="muted" style="margin-top:8px">Rate yourself: did you sound confident, clear and warm?</div>'+
+    '<div class="stars" id="stars">'+[1,2,3,4,5].map(function(n){return '<span data-n="'+n+'">★</span>';}).join('')+'</div>'+
+    '<div class="row" style="margin-top:10px"><button class="btn gold" id="submit">Score my answer</button><button class="btn ghost" id="redo">Record again</button></div>'+
+  '</div></div>';
+  document.getElementById('back').onclick=function(e){ e.preventDefault(); stopAll(); showHome(); };
+  document.getElementById('rec').onclick=startRec;
+  document.getElementById('stop').onclick=stopRec;
+  document.getElementById('type').onclick=typeMode;
+}
+function typeMode(){
+  stopAll(); S.rec.mode='typed';
+  document.getElementById('livebox').classList.add('hide');
+  document.getElementById('review').classList.remove('hide');
+  document.getElementById('play').classList.add('hide');
+  document.querySelector('#review .muted').textContent='Typed answer (speaking aloud scores higher):';
+  wireReview();
+}
+function wireReview(){
+  [].forEach.call(document.querySelectorAll('#stars span'),function(s){ s.onclick=function(){ S.rec.rating=+s.getAttribute('data-n');
+    [].forEach.call(document.querySelectorAll('#stars span'),function(x){ x.classList.toggle('on', +x.getAttribute('data-n')<=S.rec.rating); }); }; });
+  document.getElementById('submit').onclick=submitAnswer;
+  document.getElementById('redo').onclick=function(){ openQ(S.q.id); };
+}
+function startRec(){
+  var err=document.getElementById('micerr'); err.classList.add('hide');
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ err.innerHTML='Voice-to-text needs the <b>Google Chrome</b> browser (on laptop or Android). You can still type your answer.'; err.classList.remove('hide'); }
+  if(!navigator.mediaDevices||!window.MediaRecorder){ err.innerHTML='This browser cannot record audio. Please use Google Chrome, or type your answer.'; err.classList.remove('hide'); return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var r=S.rec; r.stream=stream; r.chunks=[]; r.text=''; r.interim=''; r.seconds=0; r.active=true;
+    try{ r.mr=new MediaRecorder(stream); }catch(e){ r.mr=new MediaRecorder(stream,{}); }
+    r.mime=r.mr.mimeType||'audio/webm';
+    r.mr.ondataavailable=function(e){ if(e.data&&e.data.size) r.chunks.push(e.data); };
+    r.mr.onstop=finishRec;
+    r.mr.start(1000);
+    if(SR){ r.sr=new SR(); r.sr.lang='en-IN'; r.sr.continuous=true; r.sr.interimResults=true;
+      r.sr.onresult=function(ev){ var fin='', inter=''; for(var i=ev.resultIndex;i<ev.results.length;i++){ if(ev.results[i].isFinal) fin+=ev.results[i][0].transcript+' '; else inter+=ev.results[i][0].transcript; }
+        r.text+=fin; r.interim=inter; document.getElementById('live').textContent=r.text+r.interim; };
+      r.sr.onend=function(){ if(r.active){ try{ r.sr.start(); }catch(e){} } };
+      r.sr.onerror=function(e){ if(e.error==='not-allowed'){ err.textContent='Microphone blocked for speech-to-text. Allow the microphone in Chrome and try again.'; err.classList.remove('hide'); } };
+      try{ r.sr.start(); }catch(e){}
+    }
+    r.tick=setInterval(function(){ r.seconds++; var m=Math.floor(r.seconds/60), s=r.seconds%60; document.getElementById('tm').textContent=m+':'+(s<10?'0':'')+s; if(r.seconds>=150) stopRec(); },1000);
+    document.getElementById('rec').classList.add('hide'); document.getElementById('stop').classList.remove('hide'); document.getElementById('type').disabled=true;
+  }).catch(function(e){
+    err.innerHTML='Could not use the microphone ('+esc(e.name||e.message)+'). Click the 🔒 icon in the address bar, allow the microphone, and reload. Or press “Type instead”.';
+    err.classList.remove('hide');
+  });
+}
+function stopRec(){ var r=S.rec; if(!r||!r.active) return; r.active=false; clearInterval(r.tick); try{ r.sr&&r.sr.stop(); }catch(e){} try{ r.mr.stop(); }catch(e){} r.stream.getTracks().forEach(function(t){t.stop();}); }
+function stopAll(){ if(S.rec&&S.rec.active) stopRec(); }
+function finishRec(){
+  var r=S.rec; r.blob=new Blob(r.chunks,{type:r.mime});
+  setTimeout(function(){
+    document.getElementById('stop').classList.add('hide'); document.getElementById('rec').classList.remove('hide');
+    document.getElementById('rec').textContent='● Record again'; document.getElementById('type').disabled=false;
+    document.getElementById('review').classList.remove('hide');
+    var a=document.getElementById('play'); a.src=URL.createObjectURL(r.blob);
+    document.getElementById('ans').value=(r.text+' '+r.interim).trim();
+    if(!document.getElementById('ans').value) document.getElementById('ans').placeholder='No speech was recognised. Listen to your recording, then type what you said.';
+    wireReview();
+  },400);
+}
+function blobToB64(blob){ return new Promise(function(res){ if(!blob||!blob.size) return res(null); var fr=new FileReader(); fr.onload=function(){ res(String(fr.result).split(',')[1]); }; fr.readAsDataURL(blob); }); }
+function submitAnswer(){
+  var text=document.getElementById('ans').value.trim();
+  if(text.split(/\s+/).length<5){ toast('Say or type a little more first.'); return; }
+  var btn=document.getElementById('submit'); btn.disabled=true; btn.textContent='Scoring…';
+  var r=S.rec, secs=r.mode==='voice'?r.seconds:0;
+  blobToB64(r.mode==='voice'?r.blob:null).then(function(b64){
+    return call('apiSubmit',S.code,S.q.id,text,secs,r.mode,r.rating||'',b64,r.mime);
+  }).then(function(res){ showResult(res); refresh(); })
+    .catch(function(e){ btn.disabled=false; btn.textContent='Score my answer'; toast('Could not save: '+esc(e.message)); });
+}
+function bar(label,v,max){ return '<div class="l"><span>'+label+'</span><span>'+v+' / '+max+'</span></div><div class="b"><i style="width:'+Math.round(100*v/max)+'%"></i></div>'; }
+function showResult(res){
+  var s=res.score, q=S.q;
+  var head = res.prevBest===null ? 'First score on this question!' : s.total>res.prevBest ? '🎉 New personal best! (was '+res.prevBest+')' : 'Your best is still '+Math.max(res.prevBest,s.total)+'. Try again to beat it.';
+  var html='<div class="card"><a href="#" id="back">← Back to questions</a><h3 style="margin:8px 0">'+esc(q.q)+'</h3>'+
+   '<div class="row" style="gap:24px"><div><div class="big">'+s.total+'</div><div class="muted">out of 100</div></div><div style="flex:1;min-width:220px" class="bars">'+
+   bar('Content',s.content,50)+bar('Structure',s.structure,20)+bar('Delivery',s.delivery,20)+bar('Tone',s.tone,10)+'</div></div>'+
+   '<p><b>'+head+'</b> +'+res.xpGained+' XP · Level: '+esc(res.level)+'</p>'+
+   '<p class="muted">'+s.words+' words'+(s.wpm?' · '+s.wpm+' words/min':'')+' · '+s.fillers+' filler words'+(res.recording?' · recording saved for your faculty':'')+'</p>';
+  if(s.covered.length) html+='<p>✅ <b>You covered:</b> '+s.covered.map(esc).join('; ')+'</p>';
+  if(s.feedback.length) html+='<p><b>To score higher next time:</b></p><ul class="fb">'+s.feedback.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>';
+  else html+='<p>🌟 Excellent. Now practise it until it sounds natural, not memorised.</p>';
+  if(res.model) html+='<div class="model"><b>Model answer points</b><br>'+esc(res.model)+(res.tip?'<br><span class="muted">Panel is checking: '+esc(res.tip)+'</span>':'')+'</div>';
+  else html+='<p class="muted">🔒 Model answer unlocks after your next try, or when you score 70+.</p>';
+  html+='<div class="row" style="margin-top:12px"><button class="btn gold" id="again">Try again</button><button class="btn ghost" id="home">Next question</button></div></div>';
+  app.innerHTML=html;
+  document.getElementById('back').onclick=function(e){ e.preventDefault(); refresh().then(showHome); };
+  document.getElementById('home').onclick=function(){ refresh().then(showHome); };
+  document.getElementById('again').onclick=function(){ refresh().then(function(){ openQ(q.id); }); };
+  if(res.levelUp) toast('⬆️ Level up! You are now '+esc(res.level));
+  else if(res.newBadges.length) toast('New badge: '+res.newBadges.map(function(b){return b.icon+' '+esc(b.name);}).join(', '));
+}
+
+// ---------------------------------------------------------------- QUIZ
+function startQuiz(){
+  app.innerHTML='<div class="card">Loading quiz…</div>';
+  call('apiQuiz',S.code).then(function(items){ S.quiz={items:items, i:0, ans:{}, t0:Date.now()}; quizStep(); }).catch(function(e){ toast(esc(e.message)); showHome(); });
+}
+function quizStep(){
+  var Z=S.quiz, it=Z.items[Z.i];
+  app.innerHTML='<div class="card"><div class="muted">Question '+(Z.i+1)+' of '+Z.items.length+'</div><h3>'+esc(it.q)+'</h3>'+
+   it.o.map(function(o,k){ return '<button class="opt'+(Z.ans[it.i]===k?' sel':'')+'" data-k="'+k+'">'+esc(o)+'</button>'; }).join('')+
+   '<div class="row" style="margin-top:10px"><button class="btn ghost" id="prev"'+(Z.i===0?' disabled':'')+'>Back</button>'+
+   (Z.i<Z.items.length-1?'<button class="btn" id="next">Next</button>':'<button class="btn gold" id="fin">Finish</button>')+'</div></div>';
+  [].forEach.call(document.querySelectorAll('.opt'),function(b){ b.onclick=function(){ Z.ans[it.i]=+b.getAttribute('data-k'); if(Z.i<Z.items.length-1){ Z.i++; quizStep(); } else quizStep(); }; });
+  document.getElementById('prev').onclick=function(){ Z.i--; quizStep(); };
+  var n=document.getElementById('next'); if(n) n.onclick=function(){ Z.i++; quizStep(); };
+  var f=document.getElementById('fin'); if(f) f.onclick=finishQuiz;
+}
+function finishQuiz(){
+  var Z=S.quiz, answers=Z.items.map(function(it){ return { i:it.i, c: Z.ans[it.i]===undefined?null:Z.ans[it.i] }; });
+  app.innerHTML='<div class="card">Checking…</div>';
+  call('apiQuizSubmit',S.code,answers,Math.round((Date.now()-Z.t0)/1000)).then(function(r){
+    var wrong=r.review.filter(function(x){return !x.ok;});
+    app.innerHTML='<div class="card"><div class="big">'+r.score+' / '+r.total+'</div><p>+'+r.xpGained+' XP · Level: '+esc(r.level)+'</p>'+
+     (wrong.length?'<h3>Revise these</h3><ul class="fb">'+wrong.map(function(w){return '<li>'+esc(w.q)+'<br><span class="muted">You: '+esc(w.yours)+' · Correct: <b>'+esc(w.right)+'</b></span></li>';}).join('')+'</ul>':'<p>🏆 Perfect score!</p>')+
+     '<div class="row"><button class="btn gold" id="re">Retake</button><button class="btn ghost" id="hm">Home</button></div></div>';
+    document.getElementById('re').onclick=startQuiz;
+    document.getElementById('hm').onclick=function(){ refresh().then(showHome); };
+    if(r.newBadges.length) toast('New badge: '+r.newBadges.map(function(b){return b.icon+' '+esc(b.name);}).join(', '));
+  }).catch(function(e){ toast(esc(e.message)); showHome(); });
+}
+
+// ---------------------------------------------------------------- START
+(function(){ var c=store('tajcode'); if(c) login(c); else showLogin(); })();
+</script>
+<script>// ---- Demo overrides: department picker, dictation instead of raw audio ----
+var D=null;
+try{ window.claude && window.claude.use && window.claude.use('dictation').then(function(d){ D=d; }); }catch(e){}
+store('tajcode',null);
+showLogin=function(err){
+  document.getElementById('who').textContent='';
+  app.innerHTML='<div class="card"><h2 style="margin-top:0">Welcome, future Taj associate</h2>'+
+  '<p>Practise your HOD and GM interview answers out loud. Every answer is scored on content, structure, delivery and tone. Try again to beat your best score and climb from Trainee to General Manager.</p>'+
+  '<p class="muted">In the real app each student types a private code from your Google Sheet. For this demo, pick a department:</p>'+
+  '<div class="row"><button class="btn gold" data-c="DEMO-FO">Front Office student</button><button class="btn gold" data-c="DEMO-FB">F&amp;B Service student</button><button class="btn gold" data-c="DEMO-FP">Food Production student</button></div>'+
+  (err?'<div class="err">'+esc(err)+'</div>':'')+'</div>';
+  [].forEach.call(app.querySelectorAll('[data-c]'),function(b){ b.onclick=function(){ login(b.getAttribute('data-c')); }; });
+};
+startRec=function(){
+  var err=document.getElementById('micerr'); err.classList.add('hide');
+  if(!D){ err.innerHTML='Speech-to-text is not available in this view (it needs Chrome or the Claude desktop app). Type your answer instead. The real app also records audio for playback.'; err.classList.remove('hide'); typeMode(); return; }
+  var r=S.rec; r.text=''; r.interim=''; r.seconds=0; r.active=true;
+  var p; try{ p=D.start(); }catch(e){ p=Promise.reject(e); }
+  if(!r.wired){ r.wired=true;
+    D.onPartial(function(x){ if(!S.rec.active) return; S.rec.interim=x.text||''; var l=document.getElementById('live'); if(l) l.textContent=S.rec.text+S.rec.interim; });
+    D.onFinal(function(x){ S.rec.text+=(x.text||'')+' '; S.rec.interim=''; var l=document.getElementById('live'); if(l) l.textContent=S.rec.text; });
+  }
+  p.catch(function(e){ r.active=false; clearInterval(r.tick); err.textContent='Microphone not allowed ('+(e&&e.code||'refused')+'). Type your answer instead.'; err.classList.remove('hide');
+    document.getElementById('stop').classList.add('hide'); document.getElementById('rec').classList.remove('hide'); document.getElementById('type').disabled=false; });
+  r.tick=setInterval(function(){ r.seconds++; var m=Math.floor(r.seconds/60), s=r.seconds%60; var t=document.getElementById('tm'); if(t) t.textContent=m+':'+(s<10?'0':'')+s; if(r.seconds>=150) stopRec(); },1000);
+  document.getElementById('rec').classList.add('hide'); document.getElementById('stop').classList.remove('hide'); document.getElementById('type').disabled=true;
+};
+stopRec=function(){ var r=S.rec; if(!r||!r.active) return; r.active=false; clearInterval(r.tick);
+  Promise.resolve(D&&D.stop()).catch(function(){}).then(function(){
+    document.getElementById('stop').classList.add('hide'); document.getElementById('rec').classList.remove('hide');
+    document.getElementById('rec').textContent='● Record again'; document.getElementById('type').disabled=false;
+    document.getElementById('review').classList.remove('hide');
+    var a=document.getElementById('play'); a.classList.add('hide');
+    document.querySelector('#review .muted').textContent='🎧 Voice playback works in the real app. In this demo you can check and correct what was heard:';
+    document.getElementById('ans').value=(r.text+' '+r.interim).trim();
+    r.mode='voice'; wireReview();
+  }); };
+stopAll=function(){ if(S.rec&&S.rec.active) stopRec(); };
+showLogin();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

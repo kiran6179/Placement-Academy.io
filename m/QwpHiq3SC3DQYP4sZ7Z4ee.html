@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Premier League – BHA509 Unit 5 Revision with MCQ's</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3A5F;--teal:#0F766E;--amber:#F59E0B;--bg:#F5F7FA;--card:#fff;--ok:#16A34A;--bad:#DC2626;--ink:#1F2937;--mut:#6B7280}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,var(--navy),var(--teal));color:#fff;padding:18px 20px 14px}
+header h1{margin:0;font-size:clamp(20px,3.4vw,32px);font-weight:800}
+header .tag{color:#FDE68A;font-weight:600;font-style:italic}
+header .by{font-size:12px;opacity:.85;margin-top:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;background:#fff;border-bottom:1px solid #E5E7EB;position:sticky;top:0;z-index:5}
+nav button{border:1px solid #D1D5DB;background:#fff;border-radius:999px;padding:8px 14px;font:600 14px Poppins,Arial;cursor:pointer;color:var(--navy)}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:980px;margin:0 auto;padding:20px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:22px;margin-bottom:16px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:600 15px Poppins,Arial;cursor:pointer}
+.btn.alt{background:#fff;color:var(--teal);border:2px solid var(--teal)}.btn.amber{background:var(--amber);color:#1F2937}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.q{font-size:clamp(18px,2.6vw,26px);font-weight:600;line-height:1.35;margin:6px 0 16px}
+.meta{font-size:13px;color:var(--mut)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{border:2px solid #E5E7EB;border-radius:12px;padding:14px;background:#fff;text-align:left;font:500 16px Poppins,Arial;cursor:pointer;color:var(--ink)}
+.opt b{color:var(--teal);margin-right:6px}
+.opt.ok{border-color:var(--ok);background:#DCFCE7}.opt.bad{border-color:var(--bad);background:#FEE2E2}
+.why{margin-top:14px;padding:12px 14px;border-left:5px solid var(--amber);background:#FFFBEB;border-radius:8px;display:none}
+.bar{height:8px;background:#E5E7EB;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--amber);transition:width .25s linear}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.team{border:2px solid #E5E7EB;border-radius:10px;padding:8px 10px;background:#fff;cursor:pointer;font:600 14px Poppins,Arial;text-align:left}
+.team span{float:right;color:var(--teal)}
+.team.lead{border-color:var(--amber);background:#FFFBEB}
+.big{font-size:44px;font-weight:800;color:var(--navy)}
+.flip{perspective:1000px;height:300px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.front{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;text-align:center}
+.back{background:#fff;transform:rotateY(180deg);overflow:auto;font-size:15px}
+.back p{margin:6px 0}
+.chip{display:inline-block;background:#E6F2F1;color:var(--teal);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+input.n{font:600 20px Poppins,Arial;padding:8px 12px;border:2px solid #D1D5DB;border-radius:10px;width:160px}
+.step{display:flex;align-items:center;gap:8px;border:2px solid #E5E7EB;border-radius:10px;padding:10px;margin:6px 0;background:#fff}
+.step .t{flex:1;font-weight:500}.step button{border:1px solid #D1D5DB;background:#fff;border-radius:6px;cursor:pointer;width:34px;height:30px}
+.step.ok{border-color:var(--ok);background:#DCFCE7}.step.bad{border-color:var(--bad);background:#FEE2E2}
+.hidden{display:none}
+select{font:500 14px Poppins,Arial;padding:7px;border-radius:8px;border:1px solid #D1D5DB}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚽ Digital Premier League</h1>
+  <div class="tag">BHA509 Unit 5 Digital Marketing · Revision with MCQ's</div>
+  <div class="by">Prepared by Dr. Kiran Mayi Audina · IHM Shri Shakti</div>
+</header>
+<nav id="nav">
+  <button data-v="team" class="on">🏆 Team Quiz</button>
+  <button data-v="solo">🎯 Solo Practice</button>
+  <button data-v="cards">🃏 Flashcards</button>
+  <button data-v="formula">🧮 Formula Sprint</button>
+  <button data-v="order">🪜 Order the Steps</button>
+</nav>
+<main>
+  <!-- TEAM -->
+  <section id="v-team">
+    <div class="card" id="teamSetup">
+      <h2 style="margin-top:0">Team Quiz – for the projector</h2>
+      <p class="meta">Split the class into teams. Each question has a 20-second timer. Click "Reveal", then click the team(s) that got it right. Recall/Understand = 10 points, Apply = 15 points.</p>
+      <div class="row">
+        <label>Teams: <select id="nTeams"></select></label>
+        <label>Questions: <select id="nQ"><option>10</option><option selected>15</option><option>20</option><option>36</option></select></label>
+        <label>Topic: <select id="tTopic"></select></label>
+        <button class="btn" id="startTeam">Kick off ▶</button>
+      </div>
+    </div>
+    <div class="card hidden" id="teamPlay">
+      <div class="row" style="justify-content:space-between"><span class="meta" id="tMeta"></span><span class="chip" id="tTimer">20s</span></div>
+      <div class="bar"><i id="tBar" style="width:100%"></i></div>
+      <div class="q" id="tQ"></div>
+      <div class="opts" id="tOpts"></div>
+      <div class="why" id="tWhy"></div>
+      <div class="row" style="margin-top:14px"><button class="btn amber" id="tReveal">Reveal answer</button><button class="btn" id="tNext" disabled>Next ▶</button></div>
+      <p class="meta" style="margin-bottom:0">After revealing, tap teams below to award points (tap again to undo).</p>
+      <div class="teams" id="tTeams"></div>
+    </div>
+    <div class="card hidden" id="teamEnd" style="text-align:center"></div>
+  </section>
+
+  <!-- SOLO -->
+  <section id="v-solo" class="hidden">
+    <div class="card" id="soloSetup">
+      <h2 style="margin-top:0">Solo Practice</h2>
+      <p class="meta">Answer at your own pace. You get the reason after every question. Target: 80% or more.</p>
+      <div class="row"><label>Topic: <select id="sTopic"></select></label><button class="btn" id="startSolo">Start ▶</button></div>
+    </div>
+    <div class="card hidden" id="soloPlay">
+      <div class="row" style="justify-content:space-between"><span class="meta" id="sMeta"></span><span class="chip" id="sScore"></span></div>
+      <div class="bar"><i id="sBar" style="width:0"></i></div>
+      <div class="q" id="sQ"></div>
+      <div class="opts" id="sOpts"></div>
+      <div class="why" id="sWhy"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="sNext" disabled>Next ▶</button></div>
+    </div>
+    <div class="card hidden" id="soloEnd" style="text-align:center"></div>
+  </section>
+
+  <!-- CARDS -->
+  <section id="v-cards" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Flashcards</h2><span class="meta" id="cMeta"></span></div>
+      <p class="meta">Say the definition aloud, then tap the card to check. Key words + memory hook are on the back.</p>
+      <div class="flip" id="flip"><div class="in"><div class="face front" id="cFront"></div><div class="face back" id="cBack"></div></div></div>
+      <div class="row" style="margin-top:14px;justify-content:center"><button class="btn alt" id="cPrev">◀ Prev</button><button class="btn" id="cNext">Next ▶</button></div>
+    </div>
+  </section>
+
+  <!-- FORMULA -->
+  <section id="v-formula" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Formula Sprint</h2><span class="chip" id="fScore">Score 0 / 0</span></div>
+      <p class="meta">Fresh numbers every round. Round percentages to 1 decimal place.</p>
+      <div class="q" id="fQ"></div>
+      <div class="row"><input class="n" id="fIn" inputmode="decimal" placeholder="Answer"><button class="btn" id="fCheck">Check</button><button class="btn alt" id="fNew">New question</button></div>
+      <div class="why" id="fWhy"></div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="v-order" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Order the Steps</h2><select id="oSet"></select></div>
+      <p class="meta">Use ▲ ▼ to put the steps in the right order, then press Check.</p>
+      <div id="oList"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="oCheck">Check</button><button class="btn alt" id="oShuffle">Shuffle again</button></div>
+      <div class="why" id="oWhy"></div>
+    </div>
+  </section>
+</main>
+<footer>BHA509 Fundamentals of Marketing Skills · B.Sc. HHA Sem V (NCHMCT) · Prepared by Dr. Kiran Mayi Audina</footer>
+
+<script>
+const DATA = {"topics":[{"id":"5.0","name":"Digital Marketing – the big picture","def":"Achieving marketing objectives through applying digital media, data and technology (Chaffey & Ellis-Chadwick, 2019).","keys":"Objectives + Digital media + Data + Technology","hook":"POEM – Paid (rent it), Owned (your home), Earned (your reputation). Guest journey: Dream → Plan → Book → Stay → Share.","hotel":"A guest dreams on Instagram, plans on Google, books on the hotel website, stays, and shares a review on TripAdvisor – every step is digital."},{"id":"5.1","name":"Search Engine Optimization (SEO)","def":"The process of increasing the visibility of website pages on search engines to attract more relevant (organic, unpaid) traffic.","keys":"Process – Visibility – Search engines – Relevant traffic (P-V-S-R)","hook":"How Google works: Find → File → Fetch (Crawl, Index, Rank). Three types of SEO: ON – OFF – TECH.","hotel":"Hotel Deccan Pearl rewrites its page title to 'Lake View Hotel near Hussain Sagar, Hyderabad' and adds photos with alt text – it climbs to page 1 for that search."},{"id":"5.2","name":"Content Marketing","def":"Creating and distributing valuable, relevant and consistent content to attract and retain a clearly defined audience and drive profitable customer action (Content Marketing Institute).","keys":"Valuable – Relevant – Consistent – Attract & Retain – Defined audience – Profit","hook":"Help first, sell later. The 3 E's: Educate, Entertain, Engage.","hotel":"A blog '48 Hours in Hyderabad: A Food Lover's Guide' by the hotel brings readers who later book rooms."},{"id":"5.3","name":"Social Media Marketing (SMM)","def":"Using social media technologies, channels and software to create, communicate, deliver and exchange offerings that have value for stakeholders (Tuten & Solomon, 2017).","keys":"Create – Communicate – Deliver – Exchange (C-C-D-E) + Value","hook":"POST – Pick the platform, Offer value, Speak with your audience, Track results. Complaints: 4 R's – Read, Respond, Resolve, Review.","hotel":"Hotel Deccan Pearl runs #MonsoonAtDeccanPearl – guests post rain-view photos, the best one wins a free dinner; reach grows and weekend bookings rise."},{"id":"5.4","name":"Pay-Per-Click (PPC) Advertising","def":"A model of internet marketing in which advertisers pay a fee each time one of their ads is clicked.","keys":"Advertiser – Pays – Each click","hook":"No click, no pay. Ad Rank = Bid + Quality + Context. Plan with K-A-B-L: Keywords, Ad copy, Budget, Landing page.","hotel":"For a 3-day Diwali package, the hotel bids on 'Diwali staycation Hyderabad' – it appears on top the same day."},{"id":"5.5","name":"Email Marketing","def":"The use of email to promote products or services and build customer loyalty – sent to a permission-based, targeted list.","keys":"Email – Promote – Loyalty – Permission – Targeted","hook":"Permission is the passport. Parts of an email: 'Some People Buy Cool Umbrellas' – Subject, Pre-header, Body, CTA, Unsubscribe.","hotel":"A pre-arrival email offers a ₹999 spa upgrade; post-stay email asks for a review."},{"id":"5.6","name":"Affiliate Marketing","def":"An advertising model in which a company compensates third-party publishers (affiliates) to generate traffic or leads/sales to the company's products and services.","keys":"Company – Pays third party – For traffic/leads/sales (commission)","hook":"Four parties: 'My Aunt Cooks Naan' – Merchant, Affiliate, Customer, Network. Paid on performance.","hotel":"A travel blogger earns 8% on every booking made through her unique link to Hotel Deccan Pearl."},{"id":"5.7","name":"Influencer Marketing","def":"A brand collaborating with an online influencer to market its products or services.","keys":"Brand – Collaborates – Influencer (B-C-I)","hook":"Relevance beats reach. Nano (1K–10K) = seed, Micro (10K–100K) = plant, Macro (100K–1M) = tree, Mega (1M+) = forest.","hotel":"A Hyderabad food micro-influencer reviews the hotel's Sunday brunch; 40 table bookings follow."},{"id":"5.8","name":"Conversion Rate Optimization (CRO)","def":"The process of increasing the percentage of website visitors who take a desired action (convert) – e.g., book, enquire, subscribe.","keys":"Process – Increase % – Visitors – Convert","hook":"Same visitors, more bookings. Fix the leaking bucket. R-H-T-L: Research, Hypothesis, Test (A/B), Learn.","hotel":"Cutting the booking form from 12 fields to 5 raised the hotel's conversion rate from 1.5% to 2.5%."},{"id":"5.9","name":"Web Analytics & Website","def":"The measurement, collection, analysis and reporting of internet data for the purpose of understanding and optimising web usage (Web Analytics Association, 2008).","keys":"Measure – Collect – Analyse – Report → Understand – Optimise (M-C-A-R → U-O)","hook":"Website = a hotel building: Plan (strategy) → Name (domain) → Land (hosting) → Design → Fill (content) → Lock (security) → Measure (analytics).","hotel":"GA4 shows 60% of visitors are on mobile but most leave on the payment page – the hotel fixes mobile checkout."}],"mcqs":[["Digital marketing is best defined as achieving marketing objectives through:",["Only social media posting","Digital media, data and technology","Television and print advertising","Door-to-door personal selling"],1,"Chaffey's definition: objectives + digital media + data + technology.","5.0","R"],["In the POEM model, a hotel's own website is which type of media?",["Paid","Earned","Owned","Shared"],2,"Owned = your home. You control it fully.","5.0","R"],["Guest reviews about a hotel on TripAdvisor are an example of:",["Earned media","Owned media","Paid media","Print media"],0,"Earned = reputation. Others talk about you for free.","5.0","U"],["SEO mainly aims to increase a website's:",["Paid ad clicks","Email open rate","Follower count on Instagram","Organic (unpaid) visibility on search engines"],3,"SEO = visibility on search engines for relevant, unpaid traffic.","5.1","R"],["The correct order of how a search engine works is:",["Crawl → Index → Rank","Index → Crawl → Rank","Rank → Crawl → Index","Crawl → Rank → Index"],0,"Find → File → Fetch = Crawl → Index → Rank.","5.1","R"],["Which of these is an OFF-page SEO activity?",["Writing a meta description","Earning a backlink from a popular travel blog","Compressing images for speed","Adding alt text to photos"],1,"Off-page work happens outside your site – backlinks, PR, listings.","5.1","U"],["Making a hotel website load faster and work well on mobiles is:",["Content marketing","Off-page SEO","Technical SEO","Affiliate marketing"],2,"Speed, mobile-friendliness, HTTPS, sitemap = Technical SEO.","5.1","U"],["TrendyThreads has low search visibility. What should be its FIRST SEO step?",["Buy followers","Send bulk emails","Increase product prices","Keyword research"],3,"You must know what customers search for before optimising anything.","5.1","A"],["'Help first, sell later' is the core idea of:",["PPC advertising","Content marketing","Affiliate marketing","Web hosting"],1,"Content marketing gives value first; sales follow.","5.2","R"],["A hotel blog titled '48 Hours in Hyderabad: A Food Lover's Guide' is an example of:",["Content marketing","PPC","CRO","Domain hosting"],0,"Useful, relevant content that attracts a defined audience.","5.2","U"],["The 3 E's of good content are:",["Earn, Expand, Exit","Email, Engage, Exchange","Educate, Entertain, Engage","Explain, Edit, Export"],2,"Educate, Entertain, Engage.","5.2","R"],["Which platform suits short visual reels showing rooms and the pool?",["LinkedIn articles","Instagram","Google Search Console","Email newsletter"],1,"Instagram is visual and reel-friendly – ideal for leisure guests.","5.3","U"],["Replying politely and publicly to a negative comment on the hotel's Facebook page is part of:",["Affiliate marketing","Technical SEO","Domain hosting","Social media marketing"],3,"Two-way conversation and the 4 R's: Read, Respond, Resolve, Review.","5.3","U"],["Engagement rate on social media is calculated as:",["(Likes + Comments + Shares) ÷ Followers × 100","Followers ÷ Posts × 100","Clicks ÷ Ad cost","Bookings ÷ Rooms"],0,"Total interactions as a percentage of followers.","5.3","R"],["In POST, the letter 'T' stands for:",["Target","Track results","Tweet daily","Trend"],1,"Pick, Offer, Speak, Track.","5.3","R"],["In PPC advertising, the advertiser pays when the ad is:",["Shown on the screen","Shared by a user","Clicked","Saved"],2,"No click, no pay.","5.4","R"],["Google's Ad Rank depends on:",["Bid only","Number of followers","Age of the website only","Bid + Quality Score + Context"],3,"Ad Rank = Bid + Quality + Context.","5.4","R"],["An ad was shown 10,000 times and got 200 clicks. The CTR is:",["2%","0.2%","20%","50%"],0,"200 ÷ 10,000 × 100 = 2%.","5.4","A"],["₹4,000 was spent on an ad campaign that received 200 clicks. The CPC is:",["₹2","₹20","₹200","₹8"],1,"₹4,000 ÷ 200 = ₹20.","5.4","A"],["A hotel wants instant top visibility for a weekend offer that starts in 3 days. Best choice:",["SEO","Writing an e-book","PPC advertising","Changing the domain name"],2,"SEO takes months; PPC shows results the same day.","5.4","A"],["Good email marketing must always be:",["Sent to bought email lists","Sent daily to everyone","Without an unsubscribe option","Permission-based"],3,"Permission is the passport.","5.5","R"],["In 'Some People Buy Cool Umbrellas', the letter 'U' stands for:",["Unsubscribe link","Upgrade","Urgency","User name"],0,"Subject, Pre-header, Body, CTA, Unsubscribe.","5.5","R"],["5,000 emails were delivered and 1,000 were opened. The open rate is:",["5%","20%","50%","2%"],1,"1,000 ÷ 5,000 × 100 = 20%.","5.5","A"],["In affiliate marketing, the affiliate is paid mainly for:",["Number of posts made","Owning the website","Generating traffic, leads or sales","Designing the logo"],2,"Performance-based: commission on results.","5.6","R"],["A blogger earns 8% commission on every booking made through her unique link. This is:",["Email marketing","Technical SEO","Content marketing only","Affiliate marketing"],3,"Unique tracking link + commission per sale = affiliate.","5.6","U"],["The four parties in affiliate marketing ('My Aunt Cooks Naan') are:",["Merchant, Affiliate, Customer, Network","Manager, Agent, Client, Note","Media, Ad, Click, Number","Marketer, Audience, Channel, News"],0,"Merchant, Affiliate, Customer, Network.","5.6","R"],["An influencer with about 5,000 followers is called a:",["Mega influencer","Nano influencer","Macro influencer","Celebrity influencer"],1,"Nano = 1K–10K followers (seed).","5.7","R"],["'Relevance beats reach' in influencer marketing means:",["Always pick the influencer with the most followers","Pay influencers only in cash","Pick an influencer whose audience matches your target guests","Avoid micro influencers"],2,"A food blogger's audience suits a brunch launch better than a random celebrity's.","5.7","U"],["CRO focuses on:",["Getting more visitors to the website","Buying a new domain","Increasing followers","Converting a higher % of existing visitors"],3,"Same visitors, more bookings.","5.8","R"],["A website had 2,000 visitors and 50 bookings. The conversion rate is:",["2.5%","25%","0.25%","4%"],0,"50 ÷ 2,000 × 100 = 2.5%.","5.8","A"],["Testing a red vs a green 'Book Now' button to see which gets more bookings is called:",["Backlinking","A/B testing","Crawling","Hosting"],1,"A/B testing is a core CRO tool.","5.8","U"],["A hotel gets plenty of website traffic but very few bookings. It should focus first on:",["More PPC ads","More followers","Conversion Rate Optimization","A new logo"],2,"Traffic is fine; the leak is in conversion – fix the bucket first.","5.8","A"],["Bounce rate means the percentage of visitors who:",["Book a room","Subscribe to emails","Return next month","Leave after viewing only one page without interacting"],3,"High bounce = page did not hold their interest.","5.9","R"],["Google Analytics is mainly a tool for:",["Web analytics","Domain registration","Email design","Photo editing"],0,"It measures, collects, analyses and reports website data.","5.9","R"],["The padlock / HTTPS (SSL certificate) on a hotel website relates to:",["Content creation","Security & compliance","Influencer marketing","Keyword research"],1,"SSL protects guest data – part of security & compliance.","5.9","U"],["'www.hoteldeccanpearl.com' is the website's ____, while the server space that stores it is ____.",["hosting, domain","SSL, domain","domain, hosting","CTA, domain"],2,"Domain = address; hosting = the land/space where the site lives.","5.9","U"]]};
+const L = ["A","B","C","D"];
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topicName = id => (DATA.topics.find(t => t.id === id) || {}).name || id;
+const lvl = {R:"Recall",U:"Understand",A:"Apply"};
+
+// nav
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x === b));
+  ["team","solo","cards","formula","order"].forEach(v => $("v-" + v).classList.toggle("hidden", v !== b.dataset.v));
+  clearInterval(timer);
+});
+
+// topic selects
+function fillTopics(sel){ sel.innerHTML = '<option value="all">All topics</option>' + DATA.topics.map(t => `<option value="${t.id}">${t.id} ${t.name}</option>`).join(""); }
+fillTopics($("tTopic")); fillTopics($("sTopic"));
+for (let i = 2; i <= 10; i++) $("nTeams").innerHTML += `<option ${i===10?"selected":""}>${i}</option>`;
+const pool = topic => DATA.mcqs.filter(m => topic === "all" || m[4] === topic);
+
+function renderOpts(box, m, onPick){
+  const order = shuffle([0,1,2,3]);
+  box.innerHTML = "";
+  order.forEach((oi, k) => {
+    const b = document.createElement("button"); b.className = "opt"; b.dataset.i = oi;
+    b.innerHTML = `<b>${L[k]}</b>${m[1][oi]}`; if (onPick) b.onclick = () => onPick(oi, b);
+    box.appendChild(b);
+  });
+}
+function markOpts(box, m, picked){
+  box.querySelectorAll(".opt").forEach(b => { const i = +b.dataset.i; b.disabled = true; if (i === m[2]) b.classList.add("ok"); else if (i === picked) b.classList.add("bad"); });
+}
+
+// TEAM MODE
+const TEAMNAMES = ["Hashtag","Backlink","Click","Keyword","Reel","Pixel","Funnel","Viral","Inbox","Algorithm"];
+let T = {}, timer;
+$("startTeam").onclick = () => {
+  const n = +$("nTeams").value, qs = shuffle(pool($("tTopic").value)).slice(0, +$("nQ").value);
+  T = { qs, i: 0, teams: TEAMNAMES.slice(0, n).map(x => ({ name: "Team " + x, pts: 0 })), revealed: false, awarded: new Set() };
+  $("teamSetup").classList.add("hidden"); $("teamEnd").classList.add("hidden"); $("teamPlay").classList.remove("hidden");
+  showTeamQ();
+};
+function drawTeams(){
+  const max = Math.max(...T.teams.map(t => t.pts));
+  $("tTeams").innerHTML = T.teams.map((t, k) => `<button class="team ${t.pts===max&&max>0?"lead":""}" data-k="${k}" style="${T.awarded.has(k)?"background:#DCFCE7;border-color:#16A34A":""}">${t.name}<span>${t.pts}</span></button>`).join("");
+  $("tTeams").querySelectorAll(".team").forEach(b => b.onclick = () => {
+    if (!T.revealed) return;
+    const k = +b.dataset.k, m = T.qs[T.i], pts = m[5] === "A" ? 15 : 10;
+    if (T.awarded.has(k)) { T.awarded.delete(k); T.teams[k].pts -= pts; } else { T.awarded.add(k); T.teams[k].pts += pts; }
+    drawTeams();
+  });
+}
+function showTeamQ(){
+  const m = T.qs[T.i]; T.revealed = false; T.awarded = new Set();
+  $("tMeta").textContent = `Question ${T.i + 1} of ${T.qs.length} · ${topicName(m[4])} · ${lvl[m[5]]} (${m[5]==="A"?15:10} pts)`;
+  $("tQ").textContent = m[0]; renderOpts($("tOpts"), m, null);
+  $("tWhy").style.display = "none"; $("tReveal").disabled = false; $("tNext").disabled = true;
+  drawTeams();
+  let s = 20; $("tTimer").textContent = s + "s"; $("tBar").style.width = "100%";
+  clearInterval(timer);
+  timer = setInterval(() => { s--; $("tTimer").textContent = s > 0 ? s + "s" : "Time!"; $("tBar").style.width = (s / 20 * 100) + "%"; if (s <= 0) clearInterval(timer); }, 1000);
+}
+$("tReveal").onclick = () => {
+  clearInterval(timer); const m = T.qs[T.i]; T.revealed = true;
+  markOpts($("tOpts"), m, -1); $("tWhy").innerHTML = "<b>Why:</b> " + m[3]; $("tWhy").style.display = "block";
+  $("tReveal").disabled = true; $("tNext").disabled = false;
+};
+$("tNext").onclick = () => {
+  T.i++;
+  if (T.i < T.qs.length) return showTeamQ();
+  $("teamPlay").classList.add("hidden");
+  const rank = T.teams.slice().sort((a, b) => b.pts - a.pts), medals = ["🥇","🥈","🥉"];
+  $("teamEnd").innerHTML = `<h2>Full time! 🏁</h2><div class="big">${rank[0].name}</div><p class="meta">wins the Digital Premier League with ${rank[0].pts} points</p>` +
+    rank.map((t, k) => `<div>${medals[k] || (k + 1) + "."} ${t.name} – <b>${t.pts}</b></div>`).join("") +
+    `<p><button class="btn" onclick="location.reload()">New match</button></p>`;
+  $("teamEnd").classList.remove("hidden");
+};
+
+// SOLO MODE
+let S = {};
+$("startSolo").onclick = () => {
+  S = { qs: shuffle(pool($("sTopic").value)), i: 0, score: 0, miss: {} };
+  $("soloSetup").classList.add("hidden"); $("soloEnd").classList.add("hidden"); $("soloPlay").classList.remove("hidden"); showSoloQ();
+};
+function showSoloQ(){
+  const m = S.qs[S.i];
+  $("sMeta").textContent = `Q ${S.i + 1} / ${S.qs.length} · ${topicName(m[4])} · ${lvl[m[5]]}`;
+  $("sScore").textContent = `Score ${S.score}`; $("sBar").style.width = (S.i / S.qs.length * 100) + "%";
+  $("sQ").textContent = m[0]; $("sWhy").style.display = "none"; $("sNext").disabled = true;
+  renderOpts($("sOpts"), m, (oi) => {
+    markOpts($("sOpts"), m, oi);
+    if (oi === m[2]) { S.score++; $("sWhy").innerHTML = "✅ <b>Correct!</b> " + m[3]; }
+    else { S.miss[m[4]] = (S.miss[m[4]] || 0) + 1; $("sWhy").innerHTML = "❌ <b>Not quite.</b> " + m[3]; }
+    $("sWhy").style.display = "block"; $("sNext").disabled = false; $("sScore").textContent = `Score ${S.score}`;
+  });
+}
+$("sNext").onclick = () => {
+  S.i++; if (S.i < S.qs.length) return showSoloQ();
+  $("soloPlay").classList.add("hidden");
+  const pct = Math.round(S.score / S.qs.length * 100);
+  const weak = Object.keys(S.miss).sort((a, b) => S.miss[b] - S.miss[a]);
+  const msg = pct >= 85 ? "Exam ready! Now practise the 15-mark case." : pct >= 65 ? "Good work. Revise the topic cards for the ones you missed." : "Re-read the memory hooks in Part C, then try again.";
+  $("soloEnd").innerHTML = `<h2>Your score</h2><div class="big">${S.score} / ${S.qs.length}</div><p>${pct}% · ${msg}</p>` +
+    (weak.length ? `<p class="meta">Revise these first: ${weak.map(w => `<span class="chip">${w} ${topicName(w)}</span>`).join(" ")}</p>` : "") +
+    `<button class="btn" id="again">Try again</button>`;
+  $("soloEnd").classList.remove("hidden");
+  $("again").onclick = () => { $("soloEnd").classList.add("hidden"); $("soloSetup").classList.remove("hidden"); };
+};
+
+// FLASHCARDS
+let ci = 0;
+function showCard(){
+  const t = DATA.topics[ci]; $("flip").classList.remove("f");
+  $("cMeta").textContent = `${ci + 1} / ${DATA.topics.length}`;
+  $("cFront").innerHTML = `<div class="chip" style="align-self:center;background:#fff2">${t.id}</div><div style="font-size:30px;font-weight:800;margin:12px 0">${t.name}</div><div style="opacity:.85">Define it in one breath… then tap</div>`;
+  $("cBack").innerHTML = `<p><b>Definition:</b> ${t.def}</p><p><b style="color:#0F766E">Key words:</b> ${t.keys}</p><p><b style="color:#B45309">Hook:</b> ${t.hook}</p><p><b>Hotel example:</b> ${t.hotel}</p>`;
+}
+$("flip").onclick = () => $("flip").classList.toggle("f");
+$("cNext").onclick = () => { ci = (ci + 1) % DATA.topics.length; showCard(); };
+$("cPrev").onclick = () => { ci = (ci - 1 + DATA.topics.length) % DATA.topics.length; showCard(); };
+showCard();
+
+// FORMULA SPRINT
+const R = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const fmt = n => n.toLocaleString("en-IN");
+const gens = [
+  () => { const im = R(5,50)*1000, c = R(20,900); return { q:`An ad got ${fmt(im)} impressions and ${fmt(c)} clicks. What is the CTR (%)?`, a:c/im*100, f:"CTR = Clicks ÷ Impressions × 100", w:`${fmt(c)} ÷ ${fmt(im)} × 100` }; },
+  () => { const c = R(50,500), cpc = R(5,60); return { q:`₹${fmt(c*cpc)} was spent on PPC ads that received ${fmt(c)} clicks. What is the CPC (₹)?`, a:cpc, f:"CPC = Total cost ÷ Clicks", w:`${fmt(c*cpc)} ÷ ${fmt(c)}` }; },
+  () => { const v = R(10,90)*100, b = R(10,300); return { q:`The hotel website had ${fmt(v)} visitors and ${fmt(b)} bookings. What is the conversion rate (%)?`, a:b/v*100, f:"Conversion rate = Conversions ÷ Visitors × 100", w:`${fmt(b)} ÷ ${fmt(v)} × 100` }; },
+  () => { const d = R(10,80)*100, o = R(200, Math.floor(d*0.6)); return { q:`${fmt(d)} emails were delivered and ${fmt(o)} were opened. What is the open rate (%)?`, a:o/d*100, f:"Open rate = Opened ÷ Delivered × 100", w:`${fmt(o)} ÷ ${fmt(d)} × 100` }; },
+  () => { const f = R(5,50)*1000, e = R(100, Math.floor(f*0.12)); return { q:`A hotel's Instagram has ${fmt(f)} followers. A reel got ${fmt(e)} likes + comments + shares. Engagement rate (%)?`, a:e/f*100, f:"Engagement rate = Interactions ÷ Followers × 100", w:`${fmt(e)} ÷ ${fmt(f)} × 100` }; },
+  () => { const t = R(5,50)*100, s = R(Math.floor(t*0.1), Math.floor(t*0.7)); return { q:`Out of ${fmt(t)} website visits, ${fmt(s)} left after viewing only one page. Bounce rate (%)?`, a:s/t*100, f:"Bounce rate = Single-page visits ÷ Total visits × 100", w:`${fmt(s)} ÷ ${fmt(t)} × 100` }; },
+  () => { const sp = R(5,40)*1000, x = R(2,9); return { q:`₹${fmt(sp)} spent on ads brought ₹${fmt(sp*x)} in room revenue. What is the ROAS?`, a:x, f:"ROAS = Revenue from ads ÷ Ad spend", w:`${fmt(sp*x)} ÷ ${fmt(sp)}` }; },
+];
+let F = { cur:null, ok:0, n:0, done:false };
+function newF(){ F.cur = gens[R(0, gens.length - 1)](); F.done = false; $("fQ").textContent = F.cur.q; $("fIn").value = ""; $("fWhy").style.display = "none"; $("fIn").focus(); }
+$("fCheck").onclick = () => {
+  if (F.done) return; const v = parseFloat($("fIn").value.replace(/[₹,%\s]/g, "")); if (isNaN(v)) return;
+  const ans = Math.round(F.cur.a * 10) / 10, right = Math.abs(v - ans) <= 0.1;
+  F.n++; if (right) F.ok++; F.done = true;
+  $("fScore").textContent = `Score ${F.ok} / ${F.n}`;
+  $("fWhy").innerHTML = `${right ? "✅ <b>Correct!</b>" : "❌ <b>Answer: " + ans + "</b>"}<br>${F.cur.f}<br>${F.cur.w} = <b>${ans}</b>`;
+  $("fWhy").style.display = "block";
+};
+$("fIn").addEventListener("keydown", e => { if (e.key === "Enter") F.done ? newF() : $("fCheck").click(); });
+$("fNew").onclick = newF; newF();
+
+// ORDER THE STEPS
+const SETS = {
+  "How a search engine works": ["Crawl – bots find the page", "Index – page is stored in Google's library", "Rank – page is shown in results for a search"],
+  "Building a hotel website": ["Plan – strategy & goals", "Name – register the domain", "Land – buy hosting", "Design – layout & navigation", "Fill – write content & add photos", "Lock – SSL & security", "Measure – web analytics"],
+  "TrendyThreads SEO plan": ["Keyword research", "On-page optimisation (titles, meta, alt text)", "Content – product descriptions & style blog", "Technical SEO (speed, mobile, HTTPS)", "Off-page – backlinks & PR", "Monitor in Search Console & Analytics"],
+  "Guest digital journey": ["Dream – sees reels on Instagram", "Plan – searches on Google", "Book – books on the website", "Stay – enjoys the hotel", "Share – posts a review"],
+  "CRO cycle (R-H-T-L)": ["Research – study analytics & heatmaps", "Hypothesis – 'a shorter form will raise bookings'", "Test – run an A/B test", "Learn – keep the winner, repeat"],
+  "POST for social media": ["Pick the platform", "Offer value", "Speak with your audience", "Track results"],
+};
+Object.keys(SETS).forEach(k => $("oSet").innerHTML += `<option>${k}</option>`);
+let O = [];
+function drawO(){
+  $("oList").innerHTML = O.map((s, k) => `<div class="step" data-k="${k}"><span class="chip">${k + 1}</span><span class="t">${s}</span><button data-d="-1">▲</button><button data-d="1">▼</button></div>`).join("");
+  $("oList").querySelectorAll(".step button").forEach(b => b.onclick = () => {
+    const k = +b.closest(".step").dataset.k, j = k + (+b.dataset.d); if (j < 0 || j >= O.length) return;
+    [O[k], O[j]] = [O[j], O[k]]; $("oWhy").style.display = "none"; drawO();
+  });
+}
+function newO(){ const right = SETS[$("oSet").value]; do { O = shuffle(right); } while (O.join() === right.join()); $("oWhy").style.display = "none"; drawO(); }
+$("oSet").onchange = newO; $("oShuffle").onclick = newO;
+$("oCheck").onclick = () => {
+  const right = SETS[$("oSet").value]; let c = 0;
+  $("oList").querySelectorAll(".step").forEach((el, k) => { const ok = O[k] === right[k]; if (ok) c++; el.classList.toggle("ok", ok); el.classList.toggle("bad", !ok); });
+  $("oWhy").innerHTML = c === right.length ? "🎉 <b>Perfect order!</b>" : `<b>${c} of ${right.length}</b> in the right place. Fix the red ones and check again.`;
+  $("oWhy").style.display = "block";
+};
+newO();
+</script>
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body>
+</html>

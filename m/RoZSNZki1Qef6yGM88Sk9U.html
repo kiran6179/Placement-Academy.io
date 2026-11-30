@@ -1,0 +1,141 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Catering Trends Challenge</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one question card at a time, same family as the Reservation Desk Challenge; progress rail and 30-second timer on top. */
+:root{
+  --bg:#F5F1E8; --surface:#FFFDF8; --ink:#16282E; --muted:#56646A; --line:#E2D9C6;
+  --brand:#14303A; --brand-ink:#F3EDE2; --accent:#8A5D1E; --accent-soft:#F1E4CC;
+  --good:#1F6B4A; --good-soft:#DDEFE5; --bad:#9B2C2C; --bad-soft:#F6E0DD;
+  --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1E23; --surface:#172B32; --ink:#ECE6DA; --muted:#A9B9BA; --line:#2A434B;
+  --brand:#1F3F4A; --brand-ink:#F3EDE2; --accent:#E0B062; --accent-soft:#3A3020;
+  --good:#7BD3A6; --good-soft:#163B2C; --bad:#F29C93; --bad-soft:#40211F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1E23; --surface:#172B32; --ink:#ECE6DA; --muted:#A9B9BA; --line:#2A434B;
+  --brand:#1F3F4A; --brand-ink:#F3EDE2; --accent:#E0B062; --accent-soft:#3A3020;
+  --good:#7BD3A6; --good-soft:#163B2C; --bad:#F29C93; --bad-soft:#40211F; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{background:#ffffff;border:1px solid var(--line);border-radius:10px;padding:5px 8px;display:flex;flex:none}
+.brand .logo img{display:block;height:40px;width:auto}
+.brand .bn{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand .bn b{font-size:15px}
+.brand .bn span{font-size:13px;color:var(--muted)}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+.rail{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.timer{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent);min-width:64px;text-align:center}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.q{font-size:20px;font-weight:600;margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start;min-height:52px}
+.opt b{font-weight:700;color:var(--accent);min-width:18px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:10px;padding:14px 16px;font-size:16px}
+.fb.ok{background:var(--good-soft);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{display:block;margin-bottom:4px}
+.btn{font:inherit;font-weight:700;padding:14px 20px;border-radius:10px;border:0;background:var(--brand);color:var(--brand-ink);cursor:pointer;min-height:52px}
+.end{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:88px;font-weight:700;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600;margin:0}
+.topics{width:100%;text-align:left;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.trow .tb{grid-column:1/-1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.trow .tb i{display:block;height:100%;background:var(--good)}
+.trow.weak .tb i{background:var(--bad)}
+.trow span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:700}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.review div{padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+.review .x{color:var(--bad);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+footer{font-size:13px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo"><img src="assets/logo.png" alt="IHM Shri Shakti logo" width="63" height="40"></span><span class="bn"><b>IHM Shri Shakti</b><span>Shri Shakti Institute of Hotel Management</span></span></div>
+    <span class="eyebrow">Unit 3 · Emerging Catering Trends</span>
+    <h1>Catering Trends Challenge</h1>
+    <div class="rail"><div class="bar"><i id="bar"></i></div><span class="count" id="count">1 / 40</span></div>
+    <div class="meta"><span class="score" id="score">Score: 0</span><span class="timer" id="timer" aria-live="off">0:30</span></div>
+  </header>
+  <main id="stage" class="card" aria-live="polite"></main>
+  <footer>Indian Culinary Arts (BHA301) · B.Sc. HHA<br>Prepared by Dr. Kiran Mayi Audina</footer>
+</div>
+
+<script>
+const Q=[{"t":"Cloud kitchen","q":"Which feature defines a cloud kitchen?","o":["Orders come only online and there is no dining area","It runs a dining hall but offers no home delivery","It cooks frozen meals only for supermarket freezer shelves","It is a central kitchen that supplies flights only"],"a":0,"e":"A cloud (ghost / dark) kitchen is delivery-only: it takes orders through apps or aggregators and has no seating or take-away counter."},{"t":"Cloud kitchen","q":"Rebel Foods runs Faasos, Behrouz Biryani and Oven Story from shared kitchens. This is which cloud kitchen model?","o":["Standalone model, one brand in one kitchen","Aggregator model, platform rents out kitchens","Outsourced model, a partner cooks for the brand","Multi-brand model, many brands in one kitchen"],"a":3,"e":"In the multi-brand model one company runs several brands from the same kitchen to share equipment, staff and rent."},{"t":"Cloud kitchen","q":"Which is a major challenge faced by cloud kitchens?","o":["High rent for a prime location with a large dining hall","High commission paid to food delivery aggregators","Large number of stewards needed for table service","Long queues of walk-in guests at the counter"],"a":1,"e":"Cloud kitchens depend on apps like Swiggy and Zomato, whose commissions eat into margins. Rent, stewards and walk-in queues are restaurant problems."},{"t":"Cloud kitchen","q":"Which pair of names both mean a cloud kitchen?","o":["Ghost kitchen and dark kitchen","Show kitchen and open-plan kitchen","Satellite kitchen and pantry","Commissary and still room"],"a":0,"e":"Ghost, dark, virtual and delivery-only kitchen are all names for a cloud kitchen. A show kitchen is visible to diners; a still room is a pantry area."},{"t":"Food bank & e-cafeteria","q":"Which FSSAI initiative links food businesses with food-sharing groups to cut food waste?","o":["Eat Right Station","Clean Street Food Hub","Swasth Bharat Yatra","Save Food Share Food"],"a":3,"e":"“Save Food Share Food” connects hotels, caterers and others with food recovery organisations so that safe surplus food reaches the needy."},{"t":"Food bank & e-cafeteria","q":"In FSSAI’s food-donation work, IFSA stands for:","o":["Indian Food Safety Agency","Integrated Food Supply Act","Indian Food Standards Association","Indian Food Sharing Alliance"],"a":3,"e":"IFSA – the Indian Food Sharing Alliance – is the network of food recovery organisations formed under FSSAI in 2017."},{"t":"Food bank & e-cafeteria","q":"A hotel wants to donate surplus banquet food to a food bank. Which practice is correct?","o":["Give plate leftovers after removing bones and garnish","Give food only after its use-by date has passed","Give hot food in open trays so it stays fresh","Give untouched food, chilled and labelled with time"],"a":3,"e":"Only safe, untouched surplus food should be donated – cooled quickly, packed and labelled with the time of cooking (FSS Surplus Food Regulations, 2019)."},{"t":"Food bank & e-cafeteria","q":"An e-cafeteria in an IT park mainly works through:","o":["Waiter service using printed menu cards","A fixed buffet with meal coupons bought monthly","App or kiosk ordering with cashless payment","Food vans parked outside the office gate"],"a":2,"e":"An e-cafeteria is digitally run: ordering by app, QR code or kiosk, cashless payment and a notification when food is ready."},{"t":"Wellness & diet menus","q":"A diabetic guest’s menu should mainly offer:","o":["High-fat dishes with no carbohydrate","Low-GI, high-fibre dishes with little sugar","Gluten-free bakes sweetened with extra honey","Refined flour dishes served with fruit juice"],"a":1,"e":"Diabetic menus use low glycaemic-index carbohydrates such as millets and whole grains, plenty of fibre and very little sugar."},{"t":"Wellness & diet menus","q":"Under FSSAI rules, which food businesses must show calorie values on their menu cards?","o":["Only roadside stalls and highway dhabas","Only hotels holding a five-star classification","Only units that sell packaged bakery snacks","Those with a central licence or 10+ outlets"],"a":3,"e":"FSSAI requires large chains – central licence holders or businesses with outlets at 10 or more locations – to display calories for each item."},{"t":"Wellness & diet menus","q":"A Jain guest’s meal must NOT contain:","o":["Wheat, barley, rye and other gluten grains","Onion, garlic, potato and other root vegetables","Milk, curd, paneer and every dairy product","Rock salt, jaggery, refined sugar and all fried items"],"a":1,"e":"Jain food follows ahimsa: no root vegetables (uprooting kills the plant), no onion or garlic, no meat, eggs or honey. Dairy is allowed."},{"t":"Wellness & diet menus","q":"FSSAI’s “Eat Right India” movement uses which slogan?","o":["Swasth Bharat, Samriddh Bharat","Har Ghar Poshan Ka Tyohar","Shuddh Aahar, Mazboot Desh","Sahi Bhojan, Behtar Jeevan"],"a":3,"e":"Eat Right India promotes safe, healthy and sustainable food under the slogan “Sahi Bhojan, Behtar Jeevan”."},{"t":"Plant-based & farm-to-table","q":"A restaurant follows the farm-to-table concept. This means it:","o":["buys fresh produce directly from local farmers","imports exotic produce from farms overseas","grows all its food in hydroponic city towers","buys only frozen produce from large city wholesalers"],"a":0,"e":"Farm-to-table means local, fresh, seasonal and traceable produce bought directly from farmers with few or no middlemen."},{"t":"Plant-based & farm-to-table","q":"Which is an environmental benefit of farm-to-table sourcing?","o":["More use of cold stores and blast freezers","Fewer food miles, so less transport fuel","Longer supply chains with extra traders","More plastic packaging for each delivery"],"a":1,"e":"Buying locally cuts the distance food travels (food miles), saving fuel and reducing packaging and spoilage."},{"t":"Plant-based & farm-to-table","q":"Which of these is a plant-based alternative to dairy milk?","o":["Toned milk from skimmed buffalo milk","Oat milk made from soaked oats","A2 milk from desi cow breeds","Condensed milk with added sugar"],"a":1,"e":"Oat, almond, soy and coconut milks are plant-based. Toned, A2 and condensed milk all come from animals."},{"t":"Plant-based & farm-to-table","q":"On a food label, FSSAI’s vegan logo is shown as:","o":["A brown triangle in a square","A green dot in a square","A green letter “V” symbol","A “+F” mark in a blue circle"],"a":2,"e":"Vegan food carries FSSAI’s green “V” logo. The green dot is vegetarian, the brown triangle is non-vegetarian and +F marks fortified food."},{"t":"Convenience foods","q":"Retort-pouch dal makhani that only needs heating belongs to which category of convenience food?","o":["Ready-to-eat food","Ready-to-cook food","Instant dry mix","Pre-prepared item"],"a":0,"e":"Ready-to-eat (RTE) food is fully cooked and only needs heating or opening. Ready-to-cook food, like batter or marinated meat, still has to be cooked."},{"t":"Convenience foods","q":"Packaged idli–dosa batter is an example of:","o":["Ready-to-serve convenience food","Ready-to-eat convenience food","Ready-to-cook convenience food","Instant convenience drink mix"],"a":2,"e":"The batter is prepared by the maker but must still be steamed or cooked in the kitchen, so it is ready-to-cook (RTC)."},{"t":"Convenience foods","q":"Which is a disadvantage of using convenience foods in a kitchen?","o":["Shorter shelf life than fresh produce from the market","Higher cost per portion and more packaging waste","Poor portion control when serving in bulk","More labour and skill needed for each dish"],"a":1,"e":"Convenience foods save labour and give exact portions and long shelf life, but cost more per portion and create packaging waste."},{"t":"Convenience foods","q":"A retort pouch keeps food safe for months without a fridge because the food is:","o":["sealed in the pouch and then heat-sterilised","blast-frozen quickly to minus 40 °C","dried in the sun until all water is gone","soaked in vinegar and salt, a natural preservative"],"a":0,"e":"In retort processing the food is sealed in a flexible pouch and sterilised by heat under pressure, so it keeps at room temperature."},{"t":"Organic foods","q":"Organic food is grown and processed without:","o":["natural compost, cow-dung manure and green crop rotation","synthetic fertilisers, chemical pesticides and GMOs","irrigation water, farm machinery and hybrids","rain-fed water, sunlight and loamy field soil"],"a":1,"e":"Organic farming avoids synthetic fertilisers, chemical pesticides, GMOs, antibiotics and hormones; it relies on compost, manure and crop rotation."},{"t":"Organic foods","q":"Which FSSAI logo identifies certified organic food in India?","o":["Eat Right India","AGMARK grade","Swachh Bharat","Jaivik Bharat"],"a":3,"e":"The Jaivik Bharat logo (FSSAI) marks certified organic food. AGMARK is a grading mark for farm produce."},{"t":"Organic foods","q":"PGS-India is an organic certification system in which:","o":["a foreign agency inspects every single export farm","farmers in a local group certify each other","FSSAI labs test each packet that is sold","retail chains certify their own products"],"a":1,"e":"The Participatory Guarantee System (PGS-India) is group certification by farmers for the domestic market. NPOP uses third-party agencies."},{"t":"Organic foods","q":"Organic food sold in India is regulated under the:","o":["Prevention of Food Adulteration Act, 1954","Essential Commodities Act, 1955 (Organic)","FSS (Organic Foods) Regulations, 2017","Food Fortification Rules, 2018"],"a":2,"e":"The Food Safety and Standards (Organic Foods) Regulations, 2017 say organic food can be sold only when certified under NPOP or PGS-India."},{"t":"Superfoods & millets","q":"At India’s initiative, the United Nations declared 2023 the International Year of:","o":["Pulses and legumes","Millets (Shree Anna)","Rice and paddy","Fruits and vegetables"],"a":1,"e":"2023 was the International Year of Millets. 2016 was pulses, 2004 was rice and 2021 was fruits and vegetables."},{"t":"Superfoods & millets","q":"Which of these is a MAJOR millet?","o":["Kodo millet (kodo)","Finger millet (ragi)","Little millet (kutki)","Barnyard millet (sanwa)"],"a":1,"e":"The major millets are jowar (sorghum), bajra (pearl millet) and ragi (finger millet). Kodo, kutki and sanwa are minor millets."},{"t":"Superfoods & millets","q":"Which institute is the Global Centre of Excellence on millets?","o":["NIN, Hyderabad","ICAR-IARI, New Delhi","IIMR, Hyderabad","NIFTEM, Sonipat"],"a":2,"e":"The Indian Institute of Millets Research (IIMR), Hyderabad is designated the Global Centre of Excellence on millets."},{"t":"Superfoods & millets","q":"Amla (Indian gooseberry) is valued as a superfood mainly for its:","o":["very high vitamin B12 content","rich saturated fat content","very high vitamin C content","high omega-3 fatty acid content"],"a":2,"e":"Amla is one of the richest natural sources of vitamin C, which supports immunity."},{"t":"Food additives","q":"A label says “Preservative (INS 211)”. This additive is:","o":["Potassium sorbate","Calcium propionate","Sodium benzoate","Soya lecithin"],"a":2,"e":"INS 211 is sodium benzoate, a preservative. Potassium sorbate (INS 202) and calcium propionate (INS 282) are other preservatives; lecithin is INS 322."},{"t":"Food additives","q":"Which class of additives stops fats and oils from going rancid?","o":["Antioxidants","Emulsifiers","Firming agents","Stabilisers"],"a":0,"e":"Antioxidants such as ascorbic acid (INS 300), BHA and BHT slow the oxidation that makes fats rancid."},{"t":"Food additives","q":"Monosodium glutamate (INS 621) is added to food as a:","o":["Flavour enhancer","Raising agent","Colouring agent","Stabilising agent"],"a":0,"e":"MSG strengthens savoury (umami) taste, so it is a flavour enhancer. Some guests are sensitive to it."},{"t":"Food additives","q":"Lecithin (INS 322), used in chocolate and margarine, works as:","o":["an emulsifier that helps oil and water mix","a preservative that stops mould growing","a sweetener with very few calories","an acid that controls the sourness of the product"],"a":0,"e":"Lecithin is an emulsifier: it keeps fat and water evenly mixed so products stay smooth."},{"t":"Pilgrim catering","q":"FSSAI’s BHOG certification is meant for:","o":["places of worship that serve prasad","hotels serving buffets to tourist groups","railway pantry cars on pilgrim routes","street vendors at temple gates"],"a":0,"e":"BHOG – Blissful Hygienic Offering to God – certifies hygienic preparation of prasad and langar at temples, gurudwaras and other places of worship."},{"t":"Pilgrim catering","q":"Which is a distinctive feature of pilgrim catering?","o":["Small, fixed numbers booked well in advance","Mainly à la carte orders with full table service","Menus built around alcohol and meat dishes","Huge numbers with sudden peaks on festival days"],"a":3,"e":"Pilgrim catering serves very large and unpredictable crowds, with peaks on festival days, usually with simple vegetarian menus."},{"t":"Pilgrim catering","q":"To respect religious beliefs, a temple kitchen should:","o":["cook non-veg and veg items together in the same utensils","let staff taste every dish while it is cooking","follow the faith’s rules, e.g. no onion where barred","serve leftovers next day to cut down on waste"],"a":2,"e":"Sanctity is kept by following the faith’s food rules (no onion–garlic where forbidden, separate utensils) and the customs of the kitchen."},{"t":"Pilgrim catering","q":"The free community kitchen at a gurudwara is called:","o":["Annakut","Pangat","Langar","Bhoga"],"a":2,"e":"Langar is the Sikh community kitchen started by Guru Nanak Dev. Pangat is the seating in rows; annakut and bhoga are temple food offerings."},{"t":"Proprietary foods, labelling & packaging","q":"Under FSSAI, a proprietary food is a food that:","o":["has a novel ingredient that needs prior FSSAI approval","is sold only under a brand name the maker has registered","is made by hand in small batches with no additives at all","has no set standard but uses only permitted ingredients"],"a":3,"e":"A proprietary food has no specific FSSAI standard but is made only from permitted ingredients and additives, and must say “Proprietary Food” on the label."},{"t":"Proprietary foods, labelling & packaging","q":"On a food packet, a brown triangle inside a brown square means the food is:","o":["Vegan product","Fortified with iron","Non-vegetarian","Allergen-free"],"a":2,"e":"FSSAI changed the non-veg symbol from a brown circle to a brown filled triangle in a brown square."},{"t":"Proprietary foods, labelling & packaging","q":"Which packaging removes air from the pack to slow the spoilage of meat and cheese?","o":["Aseptic carton pack","Retort pouching","Shrink-sleeve can","Vacuum packaging"],"a":3,"e":"Vacuum packaging takes the air out before sealing. Aseptic packs sterilise product and pack separately; retort pouches are heat-sterilised."},{"t":"Proprietary foods, labelling & packaging","q":"On a pre-packaged food label, ingredients must be listed:","o":["in descending order of weight","in alphabetical order of their name","in ascending order of cost","in the order they were added"],"a":0,"e":"The FSS Labelling and Display Regulations, 2020 require ingredients in descending order of their weight at the time of manufacture."}];
+const L="ABCD",SECS=30;let i=0,score=0,missed=[],timedOut=0,tick=null,endAt=0;
+const $=id=>document.getElementById(id), stage=$("stage");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function rail(){$("bar").style.width=(i/Q.length*100)+"%";$("count").textContent=Math.min(i+1,Q.length)+" / "+Q.length;$("score").textContent="Score: "+score}
+function face(s){$("timer").textContent="0:"+String(s).padStart(2,"0");$("timer").classList.toggle("low",s<=10)}
+function startTimer(){stopTimer();endAt=Date.now()+SECS*1000;face(SECS);$("timer").hidden=false;
+  tick=setInterval(()=>{const s=Math.max(0,Math.ceil((endAt-Date.now())/1000));face(s);if(s<=0){stopTimer();pick(-1)}},200)}
+function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+function show(){
+  rail();const it=Q[i];
+  stage.className="card";
+  stage.innerHTML=`<span class="tag">${esc(it.t)}</span><p class="q">${esc(it.q)}</p>
+  <div class="opts">${it.o.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));
+  startTimer();
+}
+function pick(k){
+  const it=Q[i]; if(stage.querySelector(".opt:disabled")) return;
+  stopTimer();
+  const ok=k===it.a;
+  stage.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const n=+b.dataset.k;if(n===it.a)b.classList.add("right");else if(n===k)b.classList.add("wrong")});
+  if(ok)score++;else missed.push(i);
+  if(k<0)timedOut++;
+  const head=ok?"Correct.":(k<0?"Time’s up. Answer: "+L[it.a]+".":"Not quite. Answer: "+L[it.a]+".");
+  $("after").innerHTML=`<div class="fb ${ok?"ok":"no"}"><strong>${head}</strong>${esc(it.e)}</div>`;
+  const nb=document.createElement("button");nb.className="btn";nb.id="next";nb.textContent=i<Q.length-1?"Next question":"See my score";
+  nb.style.marginTop="14px";nb.style.width="100%";nb.onclick=()=>{i++;i<Q.length?show():end()};
+  $("after").appendChild(nb);$("score").textContent="Score: "+score;nb.focus({preventScroll:true});
+}
+function end(){
+  stopTimer();$("timer").hidden=true;
+  $("bar").style.width="100%";$("count").textContent=Q.length+" / "+Q.length;$("score").textContent="Score: "+score;
+  const pct=score/Q.length;
+  const v=pct>=.85?"Trend-ready. Excellent work.":pct>=.6?"Good. Review the ones you missed.":"Revisit Unit 3 and try again.";
+  const tp=[];Q.forEach((q,n)=>{let r=tp.find(x=>x.t===q.t);if(!r){r={t:q.t,g:0,of:0};tp.push(r)}r.of++;if(!missed.includes(n))r.g++});
+  stage.className="card end";
+  stage.innerHTML=`<span class="tag">Your result</span><div class="big">${score}/${Q.length}</div><p class="verdict">${v}</p>
+  <p style="margin:0;color:var(--muted);font-size:15px">${Math.round(pct*100)}% · ${missed.length-timedOut} wrong · ${timedOut} timed out</p>
+  <div class="topics"><span class="eyebrow">Topic by topic</span>${tp.map(r=>`<div class="trow${r.g/r.of<.5?" weak":""}"><span>${esc(r.t)}</span><span>${r.g}/${r.of}</span><div class="tb"><i style="width:${Math.round(r.g/r.of*100)}%"></i></div></div>`).join("")}</div>
+  ${missed.length?`<div class="review"><span class="eyebrow">Review these</span>${missed.map(n=>`<div><span class="x">${n+1}.</span> ${esc(Q[n].q)}<br><b>${esc(Q[n].o[Q[n].a])}</b></div>`).join("")}</div>`:""}
+  <p style="margin:0;color:var(--muted);font-size:15px">Show this screen to your teacher.</p>
+  <div class="row"><button class="btn" id="again">Try again</button></div>`;
+  $("again").onclick=()=>{i=0;score=0;missed=[];timedOut=0;show()};
+  window.scrollTo(0,0);
+}
+show();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

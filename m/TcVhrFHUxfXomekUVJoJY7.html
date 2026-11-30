@@ -1,0 +1,237 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Front Office Crossword</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a signage-style header, then grid left and clue lists right; stacks on phones.
+   Palette: lacquer navy, brass, paper grey. Type: Fraunces display, Public Sans interface. */
+:root{
+  --bg:#EDF0F3; --card:#FFFFFF; --ink:#14202B; --muted:#5A6B7B; --line:#C7D0D9;
+  --block:#1D2E3F; --cell:#FFFFFF; --cell-alt:#F4F7FA; --accent:#1F4E79; --accent-ink:#FFFFFF;
+  --word:#D7E5F3; --active:#F2C14E; --active-ink:#14202B; --brass:#9A6B12;
+  --good:#DDF0E3; --good-ink:#1E6B3E; --bad:#F8DCDC; --bad-ink:#A12B2B; --reveal:#F3E7C8;
+  --head:"Fraunces",Georgia,"Times New Roman",serif; --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E151C; --card:#16212B; --ink:#E8EEF3; --muted:#9AAABA; --line:#2B3A48;
+  --block:#070B10; --cell:#1D2B37; --cell-alt:#182430; --accent:#7FB2E0; --accent-ink:#0E151C;
+  --word:#264A68; --active:#E7B53C; --active-ink:#0E151C; --brass:#E0B25A;
+  --good:#1D4430; --good-ink:#8FD8AB; --bad:#4A2323; --bad-ink:#F2A5A5; --reveal:#4A3E1E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E151C; --card:#16212B; --ink:#E8EEF3; --muted:#9AAABA; --line:#2B3A48;
+  --block:#070B10; --cell:#1D2B37; --cell-alt:#182430; --accent:#7FB2E0; --accent-ink:#0E151C;
+  --word:#264A68; --active:#E7B53C; --active-ink:#0E151C; --brass:#E0B25A;
+  --good:#1D4430; --good-ink:#8FD8AB; --bad:#4A2323; --bad-ink:#F2A5A5; --reveal:#4A3E1E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;border-bottom:2px solid var(--brass);padding-bottom:12px}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.meta{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.meta b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.play{display:flex;flex-direction:column;gap:12px;min-width:0}
+.clue-bar{background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:10px 14px;display:flex;gap:10px;align-items:baseline;min-height:48px}
+.clue-bar .tag{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:.85}
+.clue-bar .txt{font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:38px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,.cell:focus-visible,.clues li:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.warn.armed{background:var(--bad);color:var(--bad-ink);border-color:var(--bad-ink)}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
+.gridbox{--cs:min(calc((100vw - 32px - 20px)/15),41.5px);background:var(--block);padding:3px;border-radius:6px;width:max-content;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(15,var(--cs));grid-auto-rows:var(--cs);gap:1px}
+.cell{position:relative;background:var(--block);display:block;min-width:0}
+.cell.f{background:var(--cell);cursor:pointer;user-select:none;-webkit-user-select:none}
+.cell.f.w{background:var(--word)}
+.cell.f.sel{background:var(--active);color:var(--active-ink)}
+.cell .n{position:absolute;top:1px;left:2px;font-size:max(8px,calc(var(--cs)*.25));line-height:1;font-weight:600;color:var(--muted)}
+.cell.sel .n{color:var(--active-ink)}
+.cell .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:calc(var(--cs)*.12);font-weight:700;font-size:calc(var(--cs)*.54);text-transform:uppercase}
+.cell.ok:not(.sel){background:var(--good);color:var(--good-ink)}
+.cell.bad:not(.sel){background:var(--bad);color:var(--bad-ink)}
+.cell.rev:not(.sel){background:var(--reveal);color:var(--brass)}
+.cell.bad.sel .l{text-decoration:underline wavy var(--bad-ink)}
+.hid{position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:18px;min-width:0}
+@media (max-width:560px){.clues{grid-template-columns:1fr}}
+.clues h2{font-family:var(--head);font-size:20px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
+.clues h2 span{font-family:var(--body);font-size:12px;color:var(--muted);font-weight:500}
+.clues ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:620px;overflow:auto}
+@media (max-width:900px){.clues ol{max-height:none}}
+.clues li{display:grid;grid-template-columns:2.1em 1fr;gap:4px;padding:6px 8px;border-radius:5px;cursor:pointer;font-size:14px}
+.clues li b{color:var(--brass);font-variant-numeric:tabular-nums}
+.clues li:hover{background:var(--cell-alt)}
+.clues li.cur{background:var(--word)}
+.clues li.cross{background:var(--cell-alt);box-shadow:inset 3px 0 0 var(--brass)}
+.clues li.done{color:var(--muted)}
+.clues li em{font-style:normal;color:var(--muted);white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin:0}
+.win{display:none;background:var(--good);color:var(--good-ink);border-radius:6px;padding:14px 16px;font-weight:600}
+.win.show{display:block}
+.win small{display:block;font-weight:400}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Front Office Crossword</h1>
+      <p class="sub">Hotel Front Office Operations · NCHMCT first year · 15 × 15 grid</p>
+    </div>
+    <div class="meta" aria-live="off">
+      <div>Time<b id="timer">00:00</b></div>
+      <div>Filled<b id="pct">0%</b></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="play" aria-label="Crossword grid">
+      <div class="clue-bar" aria-live="polite"><span class="tag" id="bar-tag">1 Across</span><span class="txt" id="bar-txt"></span></div>
+      <div class="tools" role="group" aria-label="Puzzle tools">
+        <button id="b-check" class="primary" type="button">Check word</button>
+        <button id="b-checkall" type="button">Check all</button>
+        <button id="b-rl" type="button">Reveal letter</button>
+        <button id="b-rw" type="button">Reveal word</button>
+        <button id="b-ra" class="warn" type="button">Reveal all</button>
+        <button id="b-clear" class="warn" type="button">Clear</button>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div class="gridbox"><div class="grid" id="grid" role="application" aria-label="Crossword grid. Type letters; arrow keys move; space switches direction."></div></div>
+      <div class="win" id="win"></div>
+      <p class="note">Tap a square, then type. Tap the same square again, or press space, to switch between across and down. Abbreviations are written as letters only, and multi-word answers have no spaces.</p>
+      <input class="hid" id="hid" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Type your answer">
+    </section>
+
+    <section class="clues" aria-label="Clues">
+      <div><h2>Across <span id="ca"></span></h2><ol id="la"></ol></div>
+      <div><h2>Down <span id="cd"></span></h2><ol id="ld"></ol></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const DATA = {"grid": [["", "N", "", "L", "A", "T", "E", "C", "H", "E", "C", "K", "O", "U", "T"], ["", "O", "", "", "", "", "", "O", "", "", "", "", "", "", ""], ["", "S", "", "", "O", "", "A", "M", "E", "N", "I", "T", "I", "E", "S"], ["", "H", "", "", "V", "", "", "P", "", "", "", "", "", "", ""], ["P", "O", "R", "T", "E", "R", "", "L", "", "", "R", "", "", "", "L"], ["", "W", "", "", "R", "", "F", "I", "T", "", "E", "", "T", "", "U"], ["L", "", "", "", "B", "", "", "M", "", "", "S", "", "W", "", "G"], ["O", "", "", "H", "O", "U", "S", "E", "K", "E", "E", "P", "I", "N", "G"], ["B", "", "V", "", "O", "", "", "N", "", "", "R", "", "N", "", "A"], ["B", "L", "O", "C", "K", "", "", "T", "", "", "V", "", "", "", "G"], ["Y", "", "U", "", "I", "", "", "A", "", "", "A", "", "F", "", "E"], ["", "", "C", "O", "N", "F", "I", "R", "M", "A", "T", "I", "O", "N", ""], ["G", "", "H", "", "G", "", "", "Y", "", "", "I", "", "L", "", ""], ["I", "", "E", "", "", "", "", "", "", "", "O", "", "I", "", ""], ["T", "A", "R", "I", "F", "F", "", "T", "U", "R", "N", "D", "O", "W", "N"]], "entries": [{"num": 2, "dir": "A", "r": 0, "c": 3, "len": 12, "clue": "Guest's request to leave after the normal departure time (three words, no spaces)"}, {"num": 5, "dir": "A", "r": 2, "c": 6, "len": 9, "clue": "Extra comforts in a room, such as toiletries and a kettle"}, {"num": 6, "dir": "A", "r": 4, "c": 0, "len": 6, "clue": "Handles heavy baggage at the hotel entrance"}, {"num": 9, "dir": "A", "r": 5, "c": 6, "len": 3, "clue": "Free independent traveller (abbr.)"}, {"num": 12, "dir": "A", "r": 7, "c": 3, "len": 12, "clue": "Department that tells the front office when a room is clean and ready"}, {"num": 14, "dir": "A", "r": 9, "c": 0, "len": 5, "clue": "Rooms held aside for a group (as in group ___)"}, {"num": 16, "dir": "A", "r": 11, "c": 2, "len": 12, "clue": "Written or electronic acknowledgement of a reservation"}, {"num": 18, "dir": "A", "r": 14, "c": 0, "len": 6, "clue": "A hotel's published room charges"}, {"num": 19, "dir": "A", "r": 14, "c": 7, "len": 8, "clue": "Evening service that prepares the bed for the night"}, {"num": 1, "dir": "D", "r": 0, "c": 1, "len": 6, "clue": "Guest who reserved but neither arrived nor cancelled (two words, no space)"}, {"num": 3, "dir": "D", "r": 0, "c": 7, "len": 13, "clue": "Free of charge, given as a courtesy"}, {"num": 4, "dir": "D", "r": 2, "c": 4, "len": 11, "clue": "Accepting more reservations than there are rooms"}, {"num": 7, "dir": "D", "r": 4, "c": 10, "len": 11, "clue": "Advance booking of a room for a guest"}, {"num": 8, "dir": "D", "r": 4, "c": 14, "len": 7, "clue": "Bags and suitcases a guest brings (starts with L)"}, {"num": 10, "dir": "D", "r": 5, "c": 12, "len": 4, "clue": "Room with two single beds"}, {"num": 11, "dir": "D", "r": 6, "c": 0, "len": 5, "clue": "Main entrance hall where the front desk stands"}, {"num": 13, "dir": "D", "r": 8, "c": 2, "len": 7, "clue": "Document that proves a prepaid service or acts as payment"}, {"num": 15, "dir": "D", "r": 10, "c": 12, "len": 5, "clue": "Guest's account that records room charges and payments"}, {"num": 17, "dir": "D", "r": 12, "c": 0, "len": 3, "clue": "Group inclusive tour (abbr.)"}]};
+(function(){
+  const N = 15, E = DATA.entries, G = DATA.grid;
+  const KEY = "fo-crossword-v1";
+  const $ = id => document.getElementById(id);
+  const cells = [], info = [];
+  for (let r=0;r<N;r++){ cells.push([]); info.push([]); for(let c=0;c<N;c++) info[r].push({ans:G[r][c]||"", A:-1, D:-1, n:0}); }
+  E.forEach((e,i)=>{ for(let k=0;k<e.len;k++){ const r=e.dir==="A"?e.r:e.r+k, c=e.dir==="A"?e.c+k:e.c; info[r][c][e.dir]=i; } info[e.r][e.c].n=e.num; });
+  const user = Array.from({length:N},()=>Array(N).fill(""));
+  const mark = Array.from({length:N},()=>Array(N).fill("")); // "", ok, bad, rev
+  let sel = {r:E[0].r,c:E[0].c,dir:E[0].dir}, secs = 0, running = false, timerId = null, solved = false;
+
+  try { const s = JSON.parse(localStorage.getItem(KEY)||"null"); if (s && s.u){ for(let r=0;r<N;r++)for(let c=0;c<N;c++){ user[r][c]=(s.u[r]||"")[c]==="."?"":((s.u[r]||"")[c]||"").trim(); mark[r][c]=((s.m||[])[r]||"")[c]==="v"?"rev":""; } secs=s.t||0; } } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify({u:user.map(r=>r.map(x=>x||".").join("")), m:mark.map(r=>r.map(x=>x==="rev"?"v":"-").join("")), t:secs})); } catch(e){} }
+
+  const grid = $("grid");
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const d=document.createElement("div"); d.className="cell"+(info[r][c].ans?" f":"");
+    if(info[r][c].ans){ d.tabIndex=-1; d.dataset.r=r; d.dataset.c=c;
+      if(info[r][c].n){const n=document.createElement("span");n.className="n";n.textContent=info[r][c].n;d.appendChild(n);}
+      const l=document.createElement("span");l.className="l";d.appendChild(l);
+      d.addEventListener("click",()=>pick(r,c));
+    } else d.setAttribute("aria-hidden","true");
+    grid.appendChild(d); cells[r][c]=d;
+  }
+  const lists={A:$("la"),D:$("ld")};
+  E.forEach((e,i)=>{ const li=document.createElement("li"); li.tabIndex=0; li.dataset.i=i;
+    li.innerHTML='<b>'+e.num+'</b><span>'+e.clue+' <em>('+e.len+')</em></span>';
+    li.addEventListener("click",()=>{ sel={r:e.r,c:e.c,dir:e.dir}; focusIn(); render(); });
+    li.addEventListener("keydown",ev=>{ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();li.click();} });
+    lists[e.dir].appendChild(li); e.li=li; });
+  $("ca").textContent = E.filter(e=>e.dir==="A").length+" words";
+  $("cd").textContent = E.filter(e=>e.dir==="D").length+" words";
+
+  const hid=$("hid");
+  function focusIn(){ try{ hid.focus({preventScroll:true}); }catch(e){} }
+  function curEntry(){ const i=info[sel.r][sel.c][sel.dir]; return i>=0?E[i]:null; }
+  function entryCells(e){ const o=[]; for(let k=0;k<e.len;k++) o.push(e.dir==="A"?[e.r,e.c+k]:[e.r+k,e.c]); return o; }
+  function pick(r,c){
+    if(sel.r===r&&sel.c===c){ const o=sel.dir==="A"?"D":"A"; if(info[r][c][o]>=0) sel.dir=o; }
+    else { sel.r=r; sel.c=c; if(info[r][c][sel.dir]<0) sel.dir=sel.dir==="A"?"D":"A"; }
+    focusIn(); render();
+  }
+  function startTimer(){ if(running||solved) return; running=true; timerId=setInterval(()=>{secs++; showTime(); if(secs%5===0) save();},1000); }
+  function stopTimer(){ running=false; clearInterval(timerId); }
+  function showTime(){ const m=Math.floor(secs/60), s=secs%60; $("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+  function step(e,r,c,k){ const i=entryCells(e).findIndex(p=>p[0]===r&&p[1]===c); const j=i+k; if(j<0||j>=e.len) return null; return entryCells(e)[j]; }
+  function type(ch){
+    if(solved) return; startTimer();
+    user[sel.r][sel.c]=ch; mark[sel.r][sel.c]="";
+    const e=curEntry(); if(e){ const nx=step(e,sel.r,sel.c,1); if(nx){sel.r=nx[0];sel.c=nx[1];} }
+    afterEdit();
+  }
+  function back(){
+    if(solved) return; const e=curEntry();
+    if(user[sel.r][sel.c]){ user[sel.r][sel.c]=""; mark[sel.r][sel.c]=""; }
+    else if(e){ const pv=step(e,sel.r,sel.c,-1); if(pv){ sel.r=pv[0]; sel.c=pv[1]; user[sel.r][sel.c]=""; mark[sel.r][sel.c]=""; } }
+    afterEdit();
+  }
+  function move(dr,dc){
+    let r=sel.r+dr,c=sel.c+dc; sel.dir=dr?"D":"A";
+    while(r>=0&&r<N&&c>=0&&c<N&&!info[r][c].ans){ r+=dr; c+=dc; }
+    if(r>=0&&r<N&&c>=0&&c<N){ sel.r=r; sel.c=c; if(info[r][c][sel.dir]<0) sel.dir=sel.dir==="A"?"D":"A"; }
+    render();
+  }
+  function nextClue(k){ const i=info[sel.r][sel.c][sel.dir]; let j=(i+k+E.length)%E.length; const e=E[j]; sel={r:e.r,c:e.c,dir:e.dir}; render(); }
+
+  hid.addEventListener("input",()=>{ const v=hid.value.replace(/[^a-zA-Z]/g,""); hid.value=""; if(v) type(v[v.length-1].toUpperCase()); });
+  hid.addEventListener("keydown",ev=>{
+    const k=ev.key;
+    if(k==="Backspace"||k==="Delete"){ev.preventDefault();back();}
+    else if(k==="ArrowLeft"){ev.preventDefault();move(0,-1);} else if(k==="ArrowRight"){ev.preventDefault();move(0,1);}
+    else if(k==="ArrowUp"){ev.preventDefault();move(-1,0);} else if(k==="ArrowDown"){ev.preventDefault();move(1,0);}
+    else if(k===" "){ev.preventDefault();pick(sel.r,sel.c);}
+    else if(k==="Tab"||k==="Enter"){ev.preventDefault();nextClue(ev.shiftKey?-1:1);}
+  });
+  document.addEventListener("keydown",ev=>{ if(document.activeElement===document.body && /^[a-zA-Z]$/.test(ev.key) && !ev.ctrlKey && !ev.metaKey){ focusIn(); } });
+
+  function allCorrect(){ for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(info[r][c].ans && user[r][c]!==info[r][c].ans) return false; return true; }
+  function afterEdit(){
+    if(allCorrect()){ solved=true; stopTimer(); const m=Math.floor(secs/60), s=secs%60;
+      const w=$("win"); w.className="win show"; const used=mark.some(r=>r.includes("rev"));
+      w.innerHTML=used?"Answer key shown <small>Some squares were revealed. Press Clear to try again from scratch.</small>":"Solved in "+m+" min "+s+" s <small>Every square matches. Try explaining each answer in your own words.</small>"; }
+    render(); save();
+  }
+  function render(){
+    const cur=curEntry(), inWord=new Set(); if(cur) entryCells(cur).forEach(p=>inWord.add(p[0]+","+p[1]));
+    let filled=0,total=0;
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){ if(!info[r][c].ans) continue; total++; if(user[r][c]) filled++;
+      const d=cells[r][c]; d.className="cell f"+(inWord.has(r+","+c)?" w":"")+(sel.r===r&&sel.c===c?" sel":"")+(mark[r][c]?" "+mark[r][c]:"");
+      d.querySelector(".l").textContent=user[r][c]; }
+    const pc=Math.round(filled/total*100); $("pct").textContent=pc+"%"; $("bar").style.width=pc+"%";
+    if(cur){ $("bar-tag").textContent=cur.num+" "+(cur.dir==="A"?"Across":"Down"); $("bar-txt").textContent=cur.clue+" ("+cur.len+")"; }
+    const cross=info[sel.r][sel.c][sel.dir==="A"?"D":"A"];
+    E.forEach((e,i)=>{ const full=entryCells(e).every(p=>user[p[0]][p[1]]); e.li.className=(e===cur?"cur":(i===cross?"cross":""))+(full?" done":""); });
+    if(cur&&cur.li&&document.activeElement!==cur.li){ const ol=cur.li.parentNode; const t=cur.li.offsetTop-ol.offsetTop; if(t<ol.scrollTop||t>ol.scrollTop+ol.clientHeight-40) ol.scrollTop=Math.max(0,t-20); }
+  }
+
+  function checkCells(list){ list.forEach(([r,c])=>{ if(!user[r][c]) return; mark[r][c]=user[r][c]===info[r][c].ans?"ok":"bad"; }); render(); save(); }
+  $("b-check").onclick=()=>{ const e=curEntry(); if(e) checkCells(entryCells(e)); focusIn(); };
+  $("b-checkall").onclick=()=>{ const l=[]; for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(info[r][c].ans) l.push([r,c]); checkCells(l); focusIn(); };
+  function reveal(list){ list.forEach(([r,c])=>{ user[r][c]=info[r][c].ans; mark[r][c]="rev"; }); startTimerIfNeeded(); afterEdit(); }
+  function startTimerIfNeeded(){}
+  $("b-rl").onclick=()=>{ reveal([[sel.r,sel.c]]); focusIn(); };
+  $("b-rw").onclick=()=>{ const e=curEntry(); if(e) reveal(entryCells(e)); focusIn(); };
+  function armed(btn,label,fn){ let t=null; btn.onclick=()=>{ if(btn.classList.contains("armed")){ clearTimeout(t); btn.classList.remove("armed"); btn.textContent=label; fn(); focusIn(); } else { btn.classList.add("armed"); btn.textContent="Tap again to confirm"; t=setTimeout(()=>{btn.classList.remove("armed");btn.textContent=label;},3500); } }; }
+  armed($("b-ra"),"Reveal all",()=>{ const l=[]; for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(info[r][c].ans) l.push([r,c]); reveal(l); });
+  armed($("b-clear"),"Clear",()=>{ for(let r=0;r<N;r++)for(let c=0;c<N;c++){ user[r][c]=""; mark[r][c]=""; } solved=false; stopTimer(); secs=0; showTime(); $("win").className="win"; render(); save(); });
+
+  showTime(); render();
+  if(allCorrect()){ solved=true; }
+})();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

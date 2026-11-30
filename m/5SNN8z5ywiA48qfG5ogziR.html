@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speak Up, Chef! Module 1 Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Kitchen-pass layout: one column, phone first; tabs like order tickets along the top */
+  --paper:#F5F3EC; --card:#FFFFFF; --ink:#1D2A29; --muted:#5E6B69;
+  --teal:#1F5F5B; --teal-soft:#E2EFED; --saffron:#D97B12; --saffron-soft:#FCEBD5;
+  --good:#2E7D4F; --good-soft:#DFF1E6; --bad:#B23B3B; --bad-soft:#F8E1E1; --line:#DAD6CB;
+  --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+header{background:var(--teal);color:#fff}
+header .wrap{padding-top:18px;padding-bottom:14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.brandrow{display:flex;align-items:center;gap:14px}
+.logo{width:64px;height:64px;border-radius:50%;background:#fff;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sclogo{width:52px;height:52px;border-radius:50%;float:right;margin-left:10px}
+.brand small{display:block;font-weight:800;letter-spacing:.12em;font-size:12px;color:#F6C98E;text-transform:uppercase}
+.brand h1{font-family:var(--display);font-size:32px;line-height:1.05;margin:2px 0 0;text-wrap:balance}
+.brand p{margin:2px 0 0;opacity:.85;font-size:15px}
+.points{background:#fff;color:var(--teal);border-radius:14px;padding:6px 14px;text-align:center;min-width:92px}
+.points b{display:block;font-family:var(--display);font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.points span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+nav button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+section{display:none;padding-top:18px}
+section.on{display:block}
+h2{font-family:var(--display);font-size:26px;line-height:1.15;margin:0 0 4px;color:var(--teal);text-wrap:balance}
+h3{font-family:var(--display);font-size:20px;margin:22px 0 8px}
+.lead{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stack{display:grid;gap:10px}
+.line{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.line .who{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--teal)}
+.line.ravi .who{color:var(--saffron)}
+.line .txt{font-weight:600}
+.line.done{border-color:var(--good);background:var(--good-soft)}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:none;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;flex:0 0 auto}
+.icon-btn svg{width:20px;height:20px}
+.said{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:700;white-space:nowrap}
+.done .said{border-color:var(--good);color:var(--good)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.pill[aria-pressed="true"]{background:var(--saffron-soft);border-color:var(--saffron);color:#8A4A05}
+.btn{border:none;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--teal);color:#fff}
+.btn.alt{background:var(--card);color:var(--teal);border:1.5px solid var(--teal)}
+.btn.warm{background:var(--saffron)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tip{background:var(--saffron-soft);border-left:5px solid var(--saffron);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0}
+.tip.teal{background:var(--teal-soft);border-color:var(--teal)}
+.mic-result{font-size:14px;margin-top:6px;grid-column:1/-1}
+/* word cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{border:1px solid var(--line);background:var(--card);border-radius:16px;min-height:120px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.flip .w{font-family:var(--display);font-size:22px;color:var(--teal);line-height:1.1}
+.flip .m{font-size:14px;color:var(--muted)}
+.flip .ex{font-size:14px;font-weight:700}
+.flip.open{background:var(--teal-soft);border-color:var(--teal)}
+.flip .hint{font-size:12px;font-weight:800;color:var(--saffron);text-transform:uppercase;letter-spacing:.05em}
+/* builder */
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.progress i{display:block;height:100%;background:var(--saffron);width:0;transition:width .3s}
+.answer{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff}
+.answer.good{border:2px solid var(--good);background:var(--good-soft)}
+.answer.bad{border:2px solid var(--bad);background:var(--bad-soft)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tile{border:none;background:var(--teal);color:#fff;border-radius:10px;padding:9px 14px;font-weight:800;font-size:17px;box-shadow:0 2px 0 #123b38}
+.tile.used{visibility:hidden}
+.answer .tile{background:var(--saffron);box-shadow:0 2px 0 #8A4A05}
+.feedback{font-weight:700;margin:10px 0;min-height:1.5em}
+.feedback.good{color:var(--good)} .feedback.bad{color:var(--bad)}
+/* choices */
+.prompt{font-family:var(--display);font-size:21px;line-height:1.25;margin:0 0 4px}
+.speaker{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--saffron)}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choice{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-weight:600}
+.choice.right{border-color:var(--good);background:var(--good-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.explain{margin-top:10px;font-size:15px}
+/* intro */
+.form{display:grid;gap:12px}
+.form label{font-weight:800;font-size:15px;display:block;margin-bottom:4px}
+.form label span{font-weight:600;color:var(--muted)}
+.form input{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.frame{display:grid;gap:2px}
+.warn{color:var(--bad);font-size:14px;font-weight:700}
+.intro-out{font-size:18px;line-height:1.7;background:var(--saffron-soft);border-radius:14px;padding:16px;margin:14px 0}
+/* score */
+.scoregrid{display:grid;grid-template-columns:1fr auto;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.scoregrid div{padding:10px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.scoregrid div:nth-child(even){text-align:right;font-weight:800}
+.scoregrid .tot{background:var(--teal);color:#fff;font-weight:800;border-bottom:none}
+.badge{display:inline-block;background:var(--saffron);color:#fff;font-family:var(--display);font-size:20px;border-radius:12px;padding:4px 14px;margin:10px 0}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 16px}
+@media (max-width:420px){.brand h1{font-size:27px}.logo{width:52px;height:52px}.line{grid-template-columns:auto 1fr}.line .said{grid-column:2;justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brandrow"><img class="logo" alt="IHM Shri Shakti logo" src="data:image/jpeg;base64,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"><div class="brand"><small>IHM Shri Shakti · CCFPP</small><h1>Speak Up, Chef!</h1><p>Module 1: Introduce Yourself</p></div></div>
+  <div class="points" aria-live="polite"><b id="pts">0</b><span>points</span></div>
+</div></header>
+<nav aria-label="Activities"><div class="wrap" role="tablist" id="tabs"></div></nav>
+<main class="wrap">
+
+<section id="listen" data-tab="1 Listen">
+  <h2>Listen &amp; repeat</h2>
+  <p class="lead">Tap the speaker to hear each line. Say it aloud yourself, then tap <b>I said it</b>. Say each line 3 times.</p>
+  <div class="toolbar">
+    <span style="font-weight:800;font-size:14px">Speed:</span>
+    <button class="pill speed" data-rate="0.6" aria-pressed="false">Very slow</button>
+    <button class="pill speed" data-rate="0.75" aria-pressed="true">Slow</button>
+    <button class="pill speed" data-rate="0.9" aria-pressed="false">Normal</button>
+    <button class="pill" id="playAllBtn">Play whole conversation</button>
+  </div>
+  <div class="toolbar"><label for="voiceSel" style="font-weight:800;font-size:14px">Voice:</label><select id="voiceSel" class="pill" style="max-width:100%"></select></div>
+  <div id="voiceNote"></div>
+  <div id="micNote"></div>
+  <h3>First day in the kitchen</h3>
+  <div class="stack" id="dialogue"></div>
+  <h3>Priya introduces herself</h3>
+  <div class="stack" id="priya"></div>
+  <h3>Say these words right</h3>
+  <div class="stack" id="pron"></div>
+</section>
+
+<section id="words" data-tab="2 Words">
+  <h2>Word cards</h2>
+  <p class="lead">Read the word and guess what it means. Tap the card to check. Tap the speaker to hear it.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section id="build" data-tab="3 Build">
+  <h2>Sentence builder</h2>
+  <p class="lead">Tap the words in the right order to make a correct sentence. 10 points if you get it right the first time.</p>
+  <div class="row" style="justify-content:space-between"><b id="buildCount"></b><button class="pill" id="buildHear">Hear the sentence</button></div>
+  <div class="progress"><i id="buildBar"></i></div>
+  <div class="answer" id="buildAnswer" aria-label="Your sentence"></div>
+  <div class="tiles" id="buildTiles"></div>
+  <div class="feedback" id="buildFb" aria-live="polite"></div>
+  <div class="row"><button class="btn" id="buildCheck">Check</button><button class="btn alt" id="buildClear">Clear</button><button class="btn warm" id="buildNext" hidden>Next sentence</button></div>
+</section>
+
+<section id="fix" data-tab="4 Fix it">
+  <h2>Fix the mistake</h2>
+  <p class="lead">Only one sentence is correct English. Choose it.</p>
+  <div class="progress"><i id="fixBar"></i></div>
+  <div class="card" id="fixCard"></div>
+</section>
+
+<section id="talk" data-tab="5 What would you say?">
+  <h2>What would you say?</h2>
+  <p class="lead">Real kitchen moments. Choose the best reply, then say it aloud.</p>
+  <div class="progress"><i id="talkBar"></i></div>
+  <div class="card" id="talkCard"></div>
+</section>
+
+<section id="intro" data-tab="6 My intro">
+  <h2>Build my introduction</h2>
+  <p class="lead">Fill in your own details. Your introduction appears below. Listen to it, then practise saying it until you don't need to read.</p>
+  <div class="form" id="introForm"></div>
+  <div class="intro-out" id="introOut" aria-live="polite"></div>
+  <div class="row">
+    <button class="btn" id="introHear">Hear my introduction</button>
+    <button class="btn alt" id="introCopy">Copy text</button>
+    <button class="btn warm" id="introDone">I said it without reading</button>
+  </div>
+  <div class="feedback" id="introFb" aria-live="polite"></div>
+</section>
+
+<section id="score" data-tab="7 Score card">
+  <h2>My score card</h2>
+  <p class="lead">Type your name, then take a screenshot of this card and upload it in Google Classroom.</p>
+  <div class="form"><div><label for="stuName">Your name</label><input id="stuName" placeholder="e.g. Ravi Kumar" autocomplete="name"></div></div>
+  <div class="card" style="margin-top:14px">
+    <img class="sclogo" alt="IHM Shri Shakti logo" src="data:image/jpeg;base64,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"><div class="speaker">IHM Shri Shakti · Speak Up, Chef! · Module 1</div>
+    <div class="prompt" id="scName">Your name</div>
+    <div id="scDate" class="lead" style="margin:0 0 10px"></div>
+    <div class="scoregrid" id="scGrid"></div>
+    <div id="scBadge"></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="btn alt" id="resetBtn">Start again (clear my points)</button></div>
+  <div class="feedback" id="resetFb"></div>
+</section>
+</main>
+<footer>Prepared by Dr. Kiran Mayi Audina · Shri Shakti Institute of Hotel Management</footer>
+
+<script>
+(function(){
+/* ---------- data ---------- */
+const DIALOGUE=[
+ ["Chef Arjun","Good morning. Are you new here?"],
+ ["Ravi","Good morning, Chef. Yes, Chef. I am a new student."],
+ ["Chef Arjun","What is your name?"],
+ ["Ravi","My name is Ravi Kumar."],
+ ["Chef Arjun","Where are you from, Ravi?"],
+ ["Ravi","I am from Warangal, in Telangana."],
+ ["Chef Arjun","Why do you want to become a chef?"],
+ ["Ravi","I love cooking. My mother cooks very well, and I learned from her."],
+ ["Chef Arjun","Very good. What is your favourite dish to make?"],
+ ["Ravi","I like making vegetable biryani."],
+ ["Chef Arjun","Wonderful. Welcome to the kitchen, Ravi."],
+ ["Ravi","Thank you, Chef. I am happy to be here."]];
+const PRIYA=["Hello everyone.","My name is Priya. I am 19 years old.","I am from Secunderabad.","I live with my parents and my younger brother.","I am a CCFPP student at IHM Shri Shakti.","I want to become a pastry chef because I love baking cakes.","My favourite dish to make is chocolate brownies.","In my free time, I watch cooking videos and play badminton.","My dream is to work in a five-star hotel. Thank you."];
+const PRON=[["chef","Say SHEF, not CHEF"],["vegetable","VEJ-tuh-bul: only 3 parts"],["recipe","RES-uh-pee"],["cuisine","kwi-ZEEN"],["hotel","hoh-TEL: louder at the end"],["dessert","di-ZURT: a sweet dish"],["favourite","FAY-vuh-rit"],["pastry","PAY-stree"]];
+const WORDS=[["introduce","to tell someone who you are","Let me introduce myself."],["hometown","the town or city you come from","My hometown is Nalgonda."],["family","parents, brothers, sisters","I have a small family."],["course","a programme of study","I enjoy my CCFPP course."],["chef","a trained, professional cook","I want to become a chef."],["pastry","baked items like cakes and pies","I love making pastry."],["favourite","the one you like the most","My favourite dish is dosa."],["dish","a food item that is cooked","Biryani is a famous dish."],["hobby","something you enjoy in free time","My hobby is drawing."],["free time","time when you are not working","In my free time, I sing."],["dream","something you really want in future","My dream is to open a bakery."],["welcome","a friendly greeting to a new person","Welcome to the kitchen!"]];
+const BUILD=["Good morning, Chef.","My name is Ravi Kumar.","I am from Warangal.","I am a CCFPP student.","I live with my parents.","I have one younger brother.","I want to become a pastry chef.","I like baking cakes.","My favourite dish to make is dosa.","In my free time, I play cricket.","My dream is to work in a five-star hotel.","Thank you, Chef."];
+const FIX=[
+ {o:["Myself Sana.","My name is Sana.","Myself name is Sana."],a:1,e:"Never start with “Myself”. Say “My name is Sana.” or “I am Sana.”"},
+ {o:["I am having two sisters.","I having two sisters.","I have two sisters."],a:2,e:"For family, use “I have”. “I am having” is wrong here."},
+ {o:["My native is Karimnagar.","I am from Karimnagar.","My native place Karimnagar."],a:1,e:"Say “I am from Karimnagar.” or “My hometown is Karimnagar.”"},
+ {o:["I am belonging to Khammam.","I belong from Khammam.","I am from Khammam."],a:2,e:"The simplest correct way: “I am from Khammam.”"},
+ {o:["I like baking.","I like to baking.","I am like baking."],a:0,e:"Say “I like baking.” or “I like to bake.” Never “like to baking”."},
+ {o:["I am doing CCFPP course.","I am a CCFPP student.","I doing CCFPP."],a:1,e:"Say “I am a CCFPP student.” or “I am studying CCFPP.”"},
+ {o:["My mother name is Lakshmi.","My mothers name is Lakshmi.","My mother’s name is Lakshmi."],a:2,e:"Add ’s to show it belongs to her: “my mother’s name”."},
+ {o:["Good morning, everyone.","Good morning sir to all.","Very good morning to all."],a:0,e:"Keep it simple and polite: “Good morning, everyone.”"},
+ {o:["I am 18 years.","I am 18 years old.","I have 18 years."],a:1,e:"In English we say “I am 18 years old.”"},
+ {o:["I want to become chef.","I want to become a chef.","I want become a chef."],a:1,e:"Don’t forget “to” and “a”: “I want to become a chef.”"}];
+const TALK=[
+ {w:"Executive Chef",q:"Good morning. Are you new here?",o:["Yes.","Good morning, Chef. Yes, Chef. I am a new student.","Myself new student."],a:1,e:"Greet first, answer with “Yes, Chef”, then say who you are."},
+ {w:"Guest at the live counter",q:"This is delicious! Are you a trainee here?",o:["Yes, trainee.","No, I am belonging to kitchen.","Thank you so much! Yes, I am a CCFPP trainee at IHM Shri Shakti."],a:2,e:"Thank the guest first, then answer in a full sentence with a smile."},
+ {w:"Interviewer",q:"Tell me about yourself.",o:["Good morning. My name is Anil. I am from Khammam. I am a CCFPP student, and I want to become a pastry chef.","Myself Anil from Khammam.","What do you want to know?"],a:0,e:"Greeting, name, place, course and goal: a clear, confident order."},
+ {w:"New classmate",q:"Hi! I’m Sana. What’s your name?",o:["Ravi.","Hi Sana, nice to meet you. I’m Ravi.","Myself Ravi, what you want?"],a:1,e:"Use their name and say “nice to meet you”. It makes people feel welcome."},
+ {w:"Chef",q:"Why do you want to become a chef?",o:["Because I love cooking for people, Chef.","Because.","My mother told."],a:0,e:"Give a real reason in a full sentence."},
+ {w:"Visiting chef",q:"Where are you from?",o:["I am belonging to Nalgonda.","My native Nalgonda.","I am from Nalgonda, Chef. It is near Hyderabad."],a:2,e:"“I am from …” plus one extra detail makes your answer interesting."},
+ {w:"Chef",q:"Can you cut these onions, please?",o:["Okay okay.","Yes, Chef. Right away.","Hmm."],a:1,e:"In a kitchen, always answer an instruction with “Yes, Chef”."},
+ {w:"Guest",q:"Excuse me, which dish do you recommend?",o:["I recommend the vegetable biryani. It is very fresh today.","Anything.","I don’t know, ask chef."],a:0,e:"Answer helpfully and say one good thing about the dish."}];
+const FIELDS=[
+ ["name","My name is ___.","e.g. Ravi Kumar"],["age","I am ___ years old.","e.g. 18"],["place","I am from ___.","e.g. Warangal"],
+ ["family","I live with ___.","e.g. my parents and my sister"],["why","I want to become a chef because ___.","e.g. I love cooking for people"],
+ ["dish","My favourite dish to make is ___.","e.g. vegetable biryani"],["hobby","In my free time, I ___.","e.g. play cricket"],["dream","My dream is to ___.","e.g. work in a five-star hotel"]];
+
+/* ---------- state ---------- */
+const KEY="speakupchef-m1";
+let S={said:{},build:{},fix:{},talk:{},words:{},intro:false,mic:{},form:{},name:""};
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} renderPoints();}
+function pts(){
+  const p={listen:Object.keys(S.said).length*2+Object.values(S.mic).reduce((a,b)=>a+b,0),
+    words:Object.keys(S.words).length,
+    build:Object.values(S.build).reduce((a,b)=>a+b,0),
+    fix:Object.values(S.fix).reduce((a,b)=>a+b,0),
+    talk:Object.values(S.talk).reduce((a,b)=>a+b,0),
+    intro:S.intro?20:0};
+  p.total=Object.values(p).reduce((a,b)=>a+b,0); return p;
+}
+function renderPoints(){document.getElementById("pts").textContent=pts().total;}
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- speech ---------- */
+let rate=0.75, voice=null, voices=[];
+try{const r=parseFloat(localStorage.getItem(KEY+"-rate")); if(r) rate=r;}catch(e){}
+const INDIAN=/en[-_]IN|India|Heera|Ravi|Rishi|Veena|Neerja|Prabhat|Aarav|Aditi|Kajal/i;
+function isIndian(v){return INDIAN.test(v.lang)||INDIAN.test(v.name);}
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const all=speechSynthesis.getVoices();
+  voices=all.filter(v=>/^en/i.test(v.lang)||isIndian(v));
+  voices.sort((a,b)=>(isIndian(b)-isIndian(a)));
+  let saved=null; try{saved=localStorage.getItem(KEY+"-voice");}catch(e){}
+  voice=voices.find(v=>v.name===saved)||voices.find(isIndian)||voices.find(v=>/en[-_]GB/i.test(v.lang))||voices[0]||null;
+  const sel=$("voiceSel"); if(!sel) return;
+  sel.innerHTML=voices.length?voices.map((v,i)=>'<option value="'+i+'"'+(v===voice?' selected':'')+'>'+esc(v.name)+(isIndian(v)?' (Indian English)':'')+'</option>').join(""):'<option>Default voice</option>';
+  const note=$("voiceNote");
+  if(voices.length && !voices.some(isIndian)) note.innerHTML='<div class="tip">No Indian English voice was found on this phone. To add one on Android: open <b>Settings</b>, search for <b>Text-to-speech</b>, tap the gear next to <b>Speech Services by Google</b>, then <b>Install voice data</b> and download <b>English (India)</b>. Then reopen this page.</div>';
+  else note.innerHTML="";
+}
+if("speechSynthesis" in window){pickVoice(); speechSynthesis.onvoiceschanged=pickVoice;}
+function say(text,onend){
+  if(!("speechSynthesis" in window)){showTts(); return;}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    if(voice) u.voice=voice; u.lang=voice?voice.lang:"en-IN"; u.rate=rate; u.pitch=1;
+    if(onend) u.onend=onend;
+    speechSynthesis.speak(u);
+  }catch(e){showTts();}
+}
+function showTts(){$("micNote").innerHTML='<div class="tip">Sound is not available in this browser. Open this page in Chrome to hear the lines.</div>';}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let micOK=!!SR;
+const spk='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const mic='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean);}
+function listenFor(target,id,out){
+  let rec;
+  try{rec=new SR();}catch(e){micOff(out);return;}
+  rec.lang="en-IN"; rec.interimResults=false; rec.maxAlternatives=1;
+  out.textContent="Listening… speak now.";
+  rec.onresult=ev=>{
+    const heard=ev.results[0][0].transcript;
+    const t=norm(target), h=new Set(norm(heard));
+    const hit=t.filter(w=>h.has(w)).length, pc=Math.round(hit/t.length*100);
+    out.innerHTML='I heard: “'+esc(heard)+'” — <b>'+pc+'% match</b>'+(pc>=80?' ✔ Great!':' Try again, a little slower.');
+    if(pc>=80 && !S.mic[id]){S.mic[id]=5; save();}
+  };
+  rec.onerror=()=>micOff(out);
+  try{rec.start();}catch(e){micOff(out);}
+}
+function micOff(out){
+  micOK=false;
+  if(out) out.textContent="";
+  $("micNote").innerHTML='<div class="tip teal">The microphone check doesn’t work on this page. That’s fine: say the line aloud, then tap <b>I said it</b>. Your recorded voice note in Classroom is your real speaking test.</div>';
+  document.querySelectorAll(".micbtn").forEach(b=>b.remove());
+}
+
+/* ---------- tabs ---------- */
+const secs=[...document.querySelectorAll("main section")];
+secs.forEach(s=>{
+  const b=document.createElement("button");
+  b.setAttribute("role","tab"); b.id="t-"+s.id; b.textContent=s.dataset.tab;
+  b.onclick=()=>{location.hash=s.id; show(s.id);};
+  $("tabs").appendChild(b);
+});
+function show(id){
+  if(!secs.some(s=>s.id===id)) id="listen";
+  secs.forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.id==="t-"+id));
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  if(id==="score") renderScore();
+  const t=$("t-"+id); if(t&&t.scrollIntoView) t.scrollIntoView({block:"nearest",inline:"center"});
+}
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* ---------- listen ---------- */
+function lineRow(id,who,text,cls){
+  const d=document.createElement("div");
+  d.className="line "+(cls||"")+(S.said[id]?" done":"");
+  d.innerHTML='<button class="icon-btn" aria-label="Play">'+spk+'</button>'+
+    '<div>'+(who?'<div class="who">'+esc(who)+'</div>':'')+'<div class="txt">'+esc(text)+'</div></div>'+
+    '<div class="row" style="gap:6px">'+(micOK?'<button class="icon-btn micbtn" aria-label="Check my speaking">'+mic+'</button>':'')+
+    '<button class="said">'+(S.said[id]?'✔ Said':'I said it')+'</button></div>'+
+    '<div class="mic-result"></div>';
+  d.querySelector(".icon-btn").onclick=()=>say(text);
+  const mb=d.querySelector(".micbtn"); if(mb) mb.onclick=()=>listenFor(text,id,d.querySelector(".mic-result"));
+  d.querySelector(".said").onclick=e=>{
+    if(!S.said[id]){S.said[id]=1; save();}
+    d.classList.add("done"); e.target.textContent="✔ Said";
+  };
+  return d;
+}
+DIALOGUE.forEach(([w,t],i)=>$("dialogue").appendChild(lineRow("d"+i,w,t,w==="Ravi"?"ravi":"")));
+PRIYA.forEach((t,i)=>$("priya").appendChild(lineRow("p"+i,"",t)));
+PRON.forEach(([w,h],i)=>{const r=lineRow("w"+i,h,w); r.querySelector(".txt").style.fontSize="20px"; $("pron").appendChild(r);});
+document.querySelectorAll(".speed").forEach(b=>{
+  b.setAttribute("aria-pressed",parseFloat(b.dataset.rate)===rate);
+  b.onclick=()=>{rate=parseFloat(b.dataset.rate); try{localStorage.setItem(KEY+"-rate",rate);}catch(e){}
+    document.querySelectorAll(".speed").forEach(x=>x.setAttribute("aria-pressed",x===b)); say("This is how fast I will speak.");};
+});
+$("voiceSel").onchange=e=>{voice=voices[+e.target.value]||voice; try{localStorage.setItem(KEY+"-voice",voice.name);}catch(err){} say("Good morning, Chef. My name is Ravi.");};
+$("playAllBtn").onclick=()=>{let i=0; const next=()=>{if(i<DIALOGUE.length){const t=DIALOGUE[i][1]; i++; say(t,()=>setTimeout(next,900));}}; next();};
+
+/* ---------- words ---------- */
+WORDS.forEach(([w,m,ex],i)=>{
+  const b=document.createElement("button");
+  b.className="flip"; b.setAttribute("aria-expanded","false");
+  const closed='<span class="w">'+esc(w)+'</span><span class="hint">Tap to see meaning</span>';
+  const open='<span class="w">'+esc(w)+'</span><span class="m">'+esc(m)+'</span><span class="ex">'+esc(ex)+'</span>';
+  b.innerHTML=closed;
+  b.onclick=()=>{
+    const o=b.classList.toggle("open"); b.setAttribute("aria-expanded",o);
+    b.innerHTML=o?open:closed;
+    if(o){say(w+". "+ex); if(!S.words[i]){S.words[i]=1; save();}}
+  };
+  $("cards").appendChild(b);
+});
+
+/* ---------- builder ---------- */
+let bi=0, tries=0, picked=[];
+function shuffle(a){const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]];} return b;}
+function startBuild(){
+  bi=Math.min(bi,BUILD.length-1);
+  const words=BUILD[bi].split(" ");
+  let order=shuffle(words.map((w,i)=>i)); let guard=0;
+  while(order.every((v,i)=>v===i)&&words.length>1&&guard++<10) order=shuffle(order);
+  picked=[]; tries=0;
+  $("buildCount").textContent="Sentence "+(bi+1)+" of "+BUILD.length;
+  $("buildBar").style.width=(Object.keys(S.build).length/BUILD.length*100)+"%";
+  $("buildFb").textContent=""; $("buildFb").className="feedback";
+  $("buildAnswer").className="answer"; $("buildNext").hidden=true; $("buildCheck").disabled=false;
+  const T=$("buildTiles"); T.innerHTML="";
+  order.forEach(i=>{
+    const t=document.createElement("button"); t.className="tile"; t.textContent=words[i];
+    t.onclick=()=>{if(t.classList.contains("used"))return; t.classList.add("used"); picked.push({w:words[i],el:t}); drawAnswer();};
+    T.appendChild(t);
+  });
+  drawAnswer();
+}
+function drawAnswer(){
+  const A=$("buildAnswer"); A.innerHTML="";
+  if(!picked.length){A.innerHTML='<span style="color:var(--muted)">Tap the words below…</span>'; return;}
+  picked.forEach((p,k)=>{
+    const t=document.createElement("button"); t.className="tile"; t.textContent=p.w; t.setAttribute("aria-label","Remove "+p.w);
+    t.onclick=()=>{if($("buildCheck").disabled)return; p.el.classList.remove("used"); picked.splice(k,1); drawAnswer();};
+    A.appendChild(t);
+  });
+}
+$("buildCheck").onclick=()=>{
+  const target=BUILD[bi], words=target.split(" ");
+  if(picked.length<words.length){$("buildFb").textContent="Use all the words first."; $("buildFb").className="feedback bad"; return;}
+  const got=picked.map(p=>p.w).join(" ");
+  if(got===target){
+    const gain=tries===0?10:5;
+    if(S.build[bi]===undefined){S.build[bi]=gain; save();}
+    $("buildFb").textContent=(tries===0?"Perfect! +10":"Correct! +5")+"  — now say it aloud."; $("buildFb").className="feedback good";
+    $("buildAnswer").className="answer good"; $("buildCheck").disabled=true; say(target);
+    $("buildBar").style.width=(Object.keys(S.build).length/BUILD.length*100)+"%";
+    $("buildNext").hidden=false; $("buildNext").textContent=bi<BUILD.length-1?"Next sentence":"Back to sentence 1";
+  }else{
+    tries++;
+    $("buildFb").textContent=tries>=2?"Not yet. Hint: it starts with “"+words[0]+"”.":"Not yet. Check the order and try again.";
+    $("buildFb").className="feedback bad"; $("buildAnswer").className="answer bad";
+  }
+};
+$("buildClear").onclick=()=>{if($("buildCheck").disabled)return; picked.forEach(p=>p.el.classList.remove("used")); picked=[]; drawAnswer(); $("buildAnswer").className="answer";};
+$("buildNext").onclick=()=>{bi=bi<BUILD.length-1?bi+1:0; startBuild();};
+$("buildHear").onclick=()=>say(BUILD[bi]);
+
+/* ---------- choice games ---------- */
+function choiceGame(list,store,cardId,barId,render){
+  let i=0;
+  function draw(){
+    const it=list[i], card=$(cardId);
+    $(barId).style.width=(Object.keys(S[store]).length/list.length*100)+"%";
+    card.innerHTML='<div class="speaker">'+(render?esc(render(it)):'Question '+(i+1)+' of '+list.length)+'</div>'+
+      (it.q?'<p class="prompt">“'+esc(it.q)+'”</p><button class="pill hearq">Hear it</button>':'<p class="prompt">Which sentence is correct?</p>')+
+      '<div class="choices"></div><div class="explain" aria-live="polite"></div><div class="row" style="margin-top:12px"><button class="btn warm nxt" hidden>Next</button></div>';
+    const hq=card.querySelector(".hearq"); if(hq) hq.onclick=()=>say(it.q);
+    let first=true;
+    it.o.forEach((o,k)=>{
+      const b=document.createElement("button"); b.className="choice"; b.textContent=o;
+      b.onclick=()=>{
+        if(card.dataset.done==="1")return;
+        if(k===it.a){
+          b.classList.add("right"); card.dataset.done="1";
+          if(S[store][i]===undefined){S[store][i]=first?10:5; save();}
+          card.querySelector(".explain").innerHTML='<b style="color:var(--good)">'+(first?'Correct! +10':'Correct! +5')+'</b> '+esc(it.e)+' Now say it aloud.';
+          say(o);
+          $(barId).style.width=(Object.keys(S[store]).length/list.length*100)+"%";
+          const n=card.querySelector(".nxt"); n.hidden=false; n.textContent=i<list.length-1?"Next":"Start again";
+        }else{
+          first=false; b.classList.add("wrong");
+          card.querySelector(".explain").innerHTML='<b style="color:var(--bad)">Not this one.</b> Try again.';
+        }
+      };
+      card.querySelector(".choices").appendChild(b);
+    });
+    card.dataset.done="0";
+    card.querySelector(".nxt").onclick=()=>{i=i<list.length-1?i+1:0; draw();};
+  }
+  draw();
+}
+
+/* ---------- intro ---------- */
+FIELDS.forEach(([k,frame,ph])=>{
+  const d=document.createElement("div"); d.className="frame";
+  d.innerHTML='<label for="f-'+k+'">'+esc(frame.split("___")[0])+'<span>___</span>'+esc(frame.split("___")[1])+'</label><input id="f-'+k+'" placeholder="'+esc(ph)+'"><div class="warn" id="w-'+k+'"></div>';
+  $("introForm").appendChild(d);
+  const inp=d.querySelector("input"); inp.value=S.form[k]||"";
+  inp.oninput=()=>{S.form[k]=inp.value; save(); drawIntro();};
+});
+function clean(s){return (s||"").trim().replace(/[.\s]+$/,"");}
+function drawIntro(){
+  const f={}; FIELDS.forEach(([k])=>f[k]=clean(S.form[k]));
+  $("w-name").textContent=/^myself/i.test(f.name)?"Just write your name. The frame already says “My name is”.":"";
+  $("w-family").textContent=/having/i.test(f.family)?"Avoid “having” here.":"";
+  const parts=["Good morning, everyone."];
+  FIELDS.forEach(([k,frame])=>{ if(f[k]) parts.push(frame.replace("___",f[k])); });
+  if(parts.length>1){ if(f.place) parts.splice(parts.findIndex(p=>p.startsWith("I am from"))+1,0,"I am a CCFPP student at IHM Shri Shakti."); parts.push("Thank you."); }
+  $("introOut").textContent=parts.length>1?parts.join(" "):"Your introduction will appear here as you type.";
+  return parts.length>1?parts.join(" "):"";
+}
+$("introHear").onclick=()=>{const t=drawIntro(); if(t) say(t); else {$("introFb").textContent="Fill in some details first."; $("introFb").className="feedback bad";}};
+$("introCopy").onclick=()=>{
+  const t=drawIntro(); if(!t) return;
+  const fb=$("introFb");
+  try{navigator.clipboard.writeText(t).then(()=>{fb.textContent="Copied. Paste it into your Writing Task Doc to check it."; fb.className="feedback good";},()=>{fb.textContent="Copy didn’t work here. Select the text and copy it by hand."; fb.className="feedback bad";});}
+  catch(e){fb.textContent="Copy didn’t work here. Select the text and copy it by hand."; fb.className="feedback bad";}
+};
+$("introDone").onclick=()=>{
+  const fb=$("introFb");
+  const filled=FIELDS.filter(([k])=>clean(S.form[k])).length;
+  if(filled<6){fb.textContent="Fill in at least 6 details first."; fb.className="feedback bad"; return;}
+  if(!S.intro){S.intro=true; save();}
+  fb.textContent="Brilliant! +20. Now record it as a voice note for Classroom."; fb.className="feedback good";
+};
+
+/* ---------- score ---------- */
+function renderScore(){
+  const p=pts();
+  $("scName").textContent=S.name||"Your name";
+  $("scDate").textContent=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+  const rows=[["Listen & repeat",p.listen],["Word cards",p.words],["Sentence builder ("+Object.keys(S.build).length+"/"+BUILD.length+")",p.build],
+    ["Fix the mistake ("+Object.keys(S.fix).length+"/"+FIX.length+")",p.fix],["What would you say? ("+Object.keys(S.talk).length+"/"+TALK.length+")",p.talk],["My introduction",p.intro]];
+  $("scGrid").innerHTML=rows.map(r=>'<div>'+esc(r[0])+'</div><div>'+r[1]+'</div>').join("")+'<div class="tot">Total points</div><div class="tot">'+p.total+'</div>';
+  const b=p.total>=400?"Star Speaker":p.total>=250?"Confident Speaker":p.total>=100?"Rising Speaker":"";
+  $("scBadge").innerHTML=b?'<span class="badge">'+b+'</span>':'<p class="lead" style="margin:10px 0 0">Reach 100 points to earn your first badge.</p>';
+}
+$("stuName").value=S.name||"";
+$("stuName").oninput=e=>{S.name=e.target.value; save(); renderScore();};
+let resetArmed=false;
+$("resetBtn").onclick=()=>{
+  if(!resetArmed){resetArmed=true; $("resetFb").textContent="Tap again to confirm. All your points will be cleared."; $("resetFb").className="feedback bad"; return;}
+  S={said:{},build:{},fix:{},talk:{},words:{},intro:false,mic:{},form:{},name:S.name}; save(); location.reload();
+};
+
+/* ---------- start ---------- */
+startBuild();
+choiceGame(FIX,"fix","fixCard","fixBar");
+choiceGame(TALK,"talk","talkCard","talkBar",it=>it.w+" says:");
+drawIntro(); renderPoints();
+show(location.hash.slice(1)||"listen");
+})();
+</script>
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body>
+</html>

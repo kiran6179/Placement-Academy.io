@@ -1,0 +1,234 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pass the Ticket</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a kitchen pass — a rail of team tickets on top, one huge order ticket centre stage, tools (timer, roll picker) beside it */
+:root{
+  --bg:#e9ecea; --steel:#d3d9d6; --paper:#fffdf6; --ink:#1d2421; --muted:#5d6a64;
+  --accent:#c2410c; --basil:#2f6b3f; --saffron:#e5a823; --line:#b9c2bd;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --steel:#222a27; --paper:#1c2320; --ink:#eef2ef; --muted:#9aa8a1;
+  --accent:#f0743e; --basil:#6fbf84; --saffron:#f2c14e; --line:#34403b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --steel:#222a27; --paper:#1c2320; --ink:#eef2ef; --muted:#9aa8a1;
+  --accent:#f0743e; --basil:#6fbf84; --saffron:#f2c14e; --line:#34403b; color-scheme:dark}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 24px}
+.wrap{max-width:1400px;margin:0 auto;display:grid;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:4px 0 0;font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.tab{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:8px 18px;font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+/* team rail */
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:var(--steel);border-radius:6px;padding:10px;border-top:6px solid var(--line)}
+.team{background:var(--paper);padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;
+  clip-path:polygon(0 0,100% 0,100% 100%,95% 92%,90% 100%,85% 92%,80% 100%,75% 92%,70% 100%,65% 92%,60% 100%,55% 92%,50% 100%,45% 92%,40% 100%,35% 92%,30% 100%,25% 92%,20% 100%,15% 92%,10% 100%,5% 92%,0 100%);padding-bottom:18px}
+.team .nm{font-family:var(--mono);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.team .sc{font-family:var(--display);font-size:clamp(32px,3.6vw,48px);line-height:1;font-variant-numeric:tabular-nums;grid-row:span 2}
+.team .btns{display:flex;gap:6px}
+.team .btns button{border:1.5px solid var(--line);background:transparent;border-radius:6px;width:40px;height:34px;font-weight:700;font-size:20px;line-height:1}
+.team.lead .sc{color:var(--accent)}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.ticket{background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 0 var(--line),0 18px 30px -22px rgba(0,0,0,.45);padding:22px clamp(18px,3vw,44px) 26px;position:relative;min-height:440px;display:grid;align-content:start;gap:14px}
+.ticket::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:repeating-linear-gradient(90deg,var(--bg) 0 10px,transparent 10px 20px);opacity:.8}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:15px;color:var(--muted);border-bottom:2px dashed var(--line);padding:6px 0 10px;text-transform:uppercase;letter-spacing:.05em}
+.tag{color:var(--bg);background:var(--basil);padding:2px 10px;border-radius:3px;font-weight:600}
+.big{font-family:var(--display);font-weight:400;font-size:clamp(46px,7.4vw,120px);line-height:1.02;margin:6px 0 0;text-wrap:balance;overflow-wrap:anywhere}
+.big.long{font-size:clamp(34px,4.6vw,72px)}
+.hint{font-size:clamp(20px,2vw,28px);color:var(--muted);margin:0}
+.ask{font-size:clamp(20px,2vw,28px);margin:0;font-weight:700;border-left:6px solid var(--saffron);padding-left:14px}
+.ask .fr{display:block;font-weight:400;font-family:var(--mono);font-size:.85em;color:var(--ink);margin-top:4px}
+.answer{background:color-mix(in srgb,var(--basil) 12%,var(--paper));border:2px solid var(--basil);padding:14px 18px;font-size:clamp(22px,2.3vw,34px);font-weight:700;border-radius:4px}
+.answer small{display:block;font-family:var(--mono);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--basil);margin-bottom:4px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{border:none;border-radius:6px;padding:12px 20px;font-weight:700;font-size:18px;background:var(--steel)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.go{background:var(--basil);color:var(--paper)}
+.keys{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0}
+/* tools */
+.tools{display:grid;gap:16px}
+.tool{background:var(--steel);border-radius:6px;padding:16px;display:grid;gap:10px}
+.tool h2{font-family:var(--mono);font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:0;color:var(--muted)}
+.clock{font-family:var(--display);font-size:72px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.clock.warn{color:var(--accent)}
+.bar{height:10px;background:var(--paper);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--saffron);width:100%;transition:width 1s linear}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;padding:10px 12px;font-size:16px;background:var(--paper)}
+.roll{font-family:var(--display);font-size:84px;line-height:1;text-align:center;font-variant-numeric:tabular-nums;color:var(--basil)}
+label{font-size:15px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
+input[type=number]{width:80px;font:inherit;font-size:18px;padding:6px 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.small{font-size:14px;color:var(--muted);margin:0}
+.steps{background:var(--paper);border-radius:6px;padding:12px 14px;margin:0;display:grid;gap:4px;font-size:15px;list-style:none}
+.steps li b{font-family:var(--mono);color:var(--accent);margin-right:6px}
+footer{font-size:14px;color:var(--muted);text-align:right}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket{min-height:0}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Pass the <span>Ticket</span></h1>
+      <p class="sub">Speak-up practice for future commis chefs</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-mode="words" aria-selected="true">1 · Word Pass</button>
+      <button class="tab" role="tab" data-mode="frames" aria-selected="false">2 · Finish It</button>
+      <button class="tab" role="tab" data-mode="interview" aria-selected="false">3 · Hot Seat</button>
+    </div>
+  </header>
+
+  <section class="rail" id="rail" aria-label="Team scores"></section>
+
+  <section class="stage">
+    <article class="ticket" aria-live="polite">
+      <div class="meta"><span id="kot">KOT 01 / 21</span><span class="tag" id="tag">Ingredient</span></div>
+      <p class="big" id="big">Onion</p>
+      <p class="hint" id="hint"></p>
+      <p class="ask" id="ask"></p>
+      <div class="answer" id="answer" hidden><small id="anslabel">Say it like this</small><span id="anstext"></span></div>
+      <div class="controls">
+        <button class="btn primary" id="reveal">Show answer</button>
+        <button class="btn" id="prev">◀ Back</button>
+        <button class="btn go" id="next">Next ticket ▶</button>
+        <button class="btn" id="shuffle">Shuffle</button>
+      </div>
+      <p class="keys">Keys: Space = show answer · → next · ← back · T = start timer · R = pick a student</p>
+    </article>
+
+    <aside class="tools">
+      <div class="tool">
+        <h2>Timer</h2>
+        <div class="clock" id="clock">0:30</div>
+        <div class="bar"><i id="barfill"></i></div>
+        <div class="row">
+          <button class="btn" data-sec="30" id="t30">30 s</button>
+          <button class="btn" data-sec="60" id="t60">60 s</button>
+          <button class="btn" id="tgo">Start</button>
+        </div>
+      </div>
+      <div class="tool">
+        <h2>Who answers?</h2>
+        <div class="roll" id="roll">–</div>
+        <label for="count">Students in class <input type="number" id="count" min="2" max="120" value="40"></label>
+        <div class="row"><button class="btn" id="pick">Pick roll no.</button><button class="btn" id="resetpick">Reset</button></div>
+        <p class="small" id="left">40 students not yet called</p>
+      </div>
+      <div class="tool">
+        <h2>How to play</h2>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </aside>
+  </section>
+
+  <footer>Prepared by Dr. Kiran Mayi Audina</footer>
+</div>
+
+<script>
+const DATA = {"words": [{"tag": "Ingredient", "big": "Onion", "hint": "Telugu: ullipaya · Hindi: pyaaz", "answer": "I chop the onion for the curry."}, {"tag": "Ingredient", "big": "Garlic", "hint": "Telugu: vellulli · Hindi: lahsun", "answer": "I peel and crush the garlic."}, {"tag": "Ingredient", "big": "Ginger", "hint": "Telugu: allam · Hindi: adrak", "answer": "I make ginger-garlic paste every morning."}, {"tag": "Ingredient", "big": "Coriander", "hint": "Telugu: kothimeera · Hindi: dhaniya", "answer": "I garnish the dal with fresh coriander."}, {"tag": "Ingredient", "big": "Flour", "hint": "Telugu: pindi · Hindi: aata / maida", "answer": "I knead the flour to make dough."}, {"tag": "Ingredient", "big": "Butter", "hint": "Telugu: venna · Hindi: makhan", "answer": "I melt butter in a pan."}, {"tag": "Action", "big": "Chop", "hint": "Cut into small pieces", "answer": "I chop the tomatoes on a green board."}, {"tag": "Action", "big": "Dice", "hint": "Cut into small cubes", "answer": "I dice the carrots for the soup."}, {"tag": "Action", "big": "Julienne", "hint": "Cut into thin matchsticks", "answer": "I julienne the capsicum for the salad."}, {"tag": "Action", "big": "Sauté", "hint": "Cook fast in a little oil", "answer": "I sauté the onions until golden."}, {"tag": "Action", "big": "Blanch", "hint": "Boil quickly, then cool in ice water", "answer": "I blanch the beans to keep them green."}, {"tag": "Action", "big": "Whisk", "hint": "Beat fast to add air", "answer": "I whisk the eggs for the omelette."}, {"tag": "Action", "big": "Marinate", "hint": "Soak food in spices before cooking", "answer": "I marinate the chicken for two hours."}, {"tag": "Action", "big": "Garnish", "hint": "Decorate the plate", "answer": "I garnish the plate with mint leaves."}, {"tag": "Tool", "big": "Chef's knife", "hint": "The main kitchen knife", "answer": "I use a chef's knife to cut vegetables."}, {"tag": "Tool", "big": "Ladle", "hint": "Big spoon for soups and sauces", "answer": "I serve the soup with a ladle."}, {"tag": "Tool", "big": "Tongs", "hint": "To pick up hot food", "answer": "I turn the paneer tikka with tongs."}, {"tag": "Kitchen talk", "big": "Yes, Chef!", "hint": "Say it when the chef gives an order", "answer": "Chef says: 'Two plates of pasta.' I say: 'Yes, Chef!'"}, {"tag": "Kitchen talk", "big": "Behind you!", "hint": "Say it when you walk behind someone", "answer": "I am carrying a hot pot, so I say: 'Behind you!'"}, {"tag": "Kitchen talk", "big": "FIFO", "hint": "First In, First Out", "answer": "I follow FIFO. I use the old stock first."}, {"tag": "Kitchen talk", "big": "Mise en place", "hint": "Everything in its place", "answer": "I finish my mise en place before service starts."}], "frames": [{"tag": "About me", "big": "My name is ___. I am from ___.", "answer": "My name is Ravi. I am from Warangal."}, {"tag": "About me", "big": "I want to become a chef because ___.", "answer": "I want to become a chef because I love cooking for people."}, {"tag": "Food", "big": "My favourite dish is ___. I make it with ___ and ___.", "answer": "My favourite dish is upma. I make it with rava and vegetables."}, {"tag": "Steps", "big": "First I ___. Then I ___. Finally I ___.", "answer": "First I wash the rice. Then I soak it. Finally I cook it."}, {"tag": "Kitchen", "big": "In the kitchen, I always ___.", "answer": "In the kitchen, I always wear my apron and cap."}, {"tag": "Kitchen", "big": "Today in practical class, I made ___.", "answer": "Today in practical class, I made vegetable fried rice."}, {"tag": "About me", "big": "My strength is ___.", "answer": "My strength is that I work hard and come on time."}, {"tag": "Skills", "big": "I can make ___ and ___.", "answer": "I can make paratha and paneer butter masala."}], "interview": [{"tag": "Personal", "big": "Tell me about yourself.", "frame": "My name is ___. I am from ___. I am studying ___ at IHM.", "answer": "My name is Ravi. I am from Warangal. I am studying the Craft Course in Food Production at IHM. I like cooking South Indian food."}, {"tag": "Personal", "big": "Why do you want to be a chef?", "frame": "I want to be a chef because ___.", "answer": "I love cooking. I like to make people happy with good food. I want to grow in a professional kitchen."}, {"tag": "Technical", "big": "Name the five mother sauces.", "frame": "The five mother sauces are ___.", "answer": "Béchamel, Velouté, Espagnole, Tomato and Hollandaise."}, {"tag": "Technical", "big": "Name some basic knife cuts.", "frame": "Some knife cuts are ___, ___ and ___.", "answer": "Julienne, brunoise, dice, chiffonade and paysanne."}, {"tag": "Technical", "big": "What is FIFO?", "frame": "FIFO means ___. We use ___ first.", "answer": "FIFO means First In, First Out. We use the old stock first. This stops waste."}, {"tag": "Technical", "big": "What is mise en place?", "frame": "Mise en place means ___.", "answer": "Mise en place means everything in its place. I prepare all ingredients before service."}, {"tag": "Hygiene", "big": "How do you keep your station clean?", "frame": "I ___. I always ___.", "answer": "I wash my hands often. I clean my station after every task. I use different boards for raw and cooked food."}, {"tag": "Hygiene", "big": "What are colour-coded boards for?", "frame": "We use ___ for ___ and ___ for ___.", "answer": "They stop cross-contamination. Red for raw meat, blue for fish, green for vegetables, yellow for cooked food, white for bakery and dairy."}, {"tag": "Attitude", "big": "Can you work long hours and on festivals?", "frame": "Yes, Chef. I know ___. I am ready.", "answer": "Yes, Chef. I know kitchens are busy on weekends and festivals. I am ready."}, {"tag": "Attitude", "big": "What will you do if a senior chef shouts at you?", "frame": "I will stay ___ and say ___.", "answer": "I will stay calm and say 'Yes, Chef.' I will learn from my mistake and do better next time."}, {"tag": "Attitude", "big": "What is your strength?", "frame": "My strength is ___.", "answer": "I am hardworking and I learn fast. I always come on time."}, {"tag": "Personal", "big": "What is your favourite dish to cook?", "frame": "My favourite dish is ___. I make it by ___.", "answer": "My favourite dish is chicken biryani. I marinate the chicken and cook it with rice on dum."}, {"tag": "Goal", "big": "Where do you see yourself in five years?", "frame": "In five years, I want to be a ___.", "answer": "I want to become a Chef de Partie. I want to learn every section of the kitchen."}, {"tag": "Goal", "big": "Why should we hire you?", "frame": "You should hire me because ___.", "answer": "I am ready to learn and work hard. I respect my seniors and I keep my station clean."}]};
+const STEPS = {
+  words: ["Whole class says the word 3 times.", "Picked student stands, says: “This is ___.”", "Then makes one sentence with it.", "Team gets +1 for a full sentence."],
+  frames: ["Read the sentence together.", "Turn to your partner. Fill the blanks.", "Picked pair stands and says it.", "+1 for each complete sentence."],
+  interview: ["Student stands. Knock, greet: “Good morning, Chef.”", "Answer using the frame. 30 seconds.", "Show the model answer. Class repeats it.", "+2 for full answer, +1 for a good try."]
+};
+const LABEL = {words:"Use it in a sentence", frames:"Example answer", interview:"Model answer"};
+let mode = "words", idx = 0, order = {};
+for (const k in DATA) order[k] = DATA[k].map((_, i) => i);
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+function render(){
+  const list = DATA[mode], item = list[order[mode][idx]];
+  $("kot").textContent = `KOT ${String(idx+1).padStart(2,"0")} / ${list.length}`;
+  $("tag").textContent = item.tag;
+  $("big").textContent = item.big;
+  $("big").classList.toggle("long", item.big.length > 18);
+  $("hint").textContent = mode === "words" ? item.hint : "";
+  $("hint").hidden = mode !== "words";
+  const ask = $("ask");
+  if (mode === "words") ask.innerHTML = 'Your turn: <span class="fr">This is ___. I use it to ___.</span>';
+  else if (mode === "frames") ask.innerHTML = 'Fill the blanks and say it out loud.';
+  else ask.innerHTML = 'Start like this: <span class="fr"></span>';
+  if (mode === "interview") ask.querySelector(".fr").textContent = item.frame;
+  $("anslabel").textContent = LABEL[mode];
+  $("anstext").textContent = item.answer;
+  $("answer").hidden = true;
+  $("reveal").textContent = "Show answer";
+  $("steps").innerHTML = STEPS[mode].map((s,i)=>`<li><b>${i+1}</b>${s}</li>`).join("");
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.mode === mode));
+}
+function toggleAnswer(){ const a = $("answer"); a.hidden = !a.hidden; $("reveal").textContent = a.hidden ? "Show answer" : "Hide answer"; }
+function step(d){ const n = DATA[mode].length; idx = (idx + d + n) % n; render(); }
+function shuffle(){ const o = order[mode]; for (let i=o.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } idx = 0; render(); }
+
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { mode = t.dataset.mode; idx = 0; render(); }));
+$("reveal").onclick = toggleAnswer; $("next").onclick = () => step(1); $("prev").onclick = () => step(-1); $("shuffle").onclick = shuffle;
+
+/* teams */
+const TEAMS = ["Saucier","Pâtissier","Garde Manger","Tandoor"];
+let scores = store.get("ptt-scores", [0,0,0,0]);
+function drawRail(){
+  const max = Math.max(...scores);
+  $("rail").innerHTML = TEAMS.map((n,i)=>`<div class="team${max>0&&scores[i]===max?" lead":""}"><span class="nm">Team ${n}</span><span class="sc">${scores[i]}</span><span class="btns"><button aria-label="Add point to ${n}" data-i="${i}" data-d="1">+</button><button aria-label="Remove point from ${n}" data-i="${i}" data-d="-1">−</button></span></div>`).join("");
+}
+$("rail").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; const i=+b.dataset.i; scores[i]=Math.max(0,scores[i]+(+b.dataset.d)); store.set("ptt-scores",scores); drawRail(); });
+
+/* timer */
+let total = 30, left = 30, tick = null;
+function showClock(){ $("clock").textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`; $("clock").classList.toggle("warn", left<=5 && tick); $("barfill").style.width = (left/total*100)+"%"; }
+function setTimer(s){ clearInterval(tick); tick=null; total=left=s; $("tgo").textContent="Start"; showClock(); }
+function startStop(){
+  if (tick){ clearInterval(tick); tick=null; $("tgo").textContent="Start"; showClock(); return; }
+  if (left===0) left=total;
+  $("tgo").textContent="Pause";
+  tick = setInterval(()=>{ left--; showClock(); if(left<=0){ clearInterval(tick); tick=null; $("tgo").textContent="Again"; $("clock").textContent="Time!"; } },1000);
+  showClock();
+}
+$("t30").onclick=()=>setTimer(30); $("t60").onclick=()=>setTimer(60); $("tgo").onclick=startStop;
+
+/* roll picker: no repeats until everyone has been called */
+let called = new Set();
+function countN(){ return Math.min(120, Math.max(2, parseInt($("count").value)||40)); }
+function updLeft(){ const n=countN(); $("left").textContent = `${n - [...called].filter(x=>x<=n).length} students not yet called`; }
+function pick(){
+  const n = countN(); let pool = []; for(let i=1;i<=n;i++) if(!called.has(i)) pool.push(i);
+  if(!pool.length){ called.clear(); pool=[...Array(n)].map((_,i)=>i+1); }
+  const final = pool[Math.floor(Math.random()*pool.length)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let spins = reduce ? 0 : 14;
+  const spin = () => { if(spins-- > 0){ $("roll").textContent = 1+Math.floor(Math.random()*n); setTimeout(spin, 60); } else { $("roll").textContent = final; called.add(final); updLeft(); } };
+  spin();
+}
+$("pick").onclick=pick; $("resetpick").onclick=()=>{ called.clear(); $("roll").textContent="–"; updLeft(); }; $("count").oninput=updLeft;
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key===" "){ e.preventDefault(); toggleAnswer(); }
+  else if (e.key==="ArrowRight") step(1);
+  else if (e.key==="ArrowLeft") step(-1);
+  else if (e.key.toLowerCase()==="t") startStop();
+  else if (e.key.toLowerCase()==="r") pick();
+});
+
+render(); drawRail(); showClock(); updLeft();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

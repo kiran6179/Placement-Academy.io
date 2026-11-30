@@ -1,0 +1,470 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Emerging Trends Quiz</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one centred column (max 720px) – a classroom quiz card that fills a phone and reads on a projector */
+:root{
+  --bg:#eef3ef; --surface:#ffffff; --ink:#13261d; --muted:#55685e; --line:#d3ded6;
+  --accent:#1f6f4a; --accent-ink:#ffffff; --accent-soft:#dcefe4;
+  --timer:#c98a00; --danger:#b3261e; --danger-soft:#fbe4e1; --ok:#17783f; --ok-soft:#dff3e6;
+  --chip:#e7efe9;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1713; --surface:#18231d; --ink:#e7f0ea; --muted:#9db3a6; --line:#2c3b33;
+  --accent:#4fbf86; --accent-ink:#0b1a12; --accent-soft:#1f3a2c;
+  --timer:#f0b532; --danger:#ff8a80; --danger-soft:#3a1f1d; --ok:#6fd99c; --ok-soft:#173826; --chip:#22302a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1713; --surface:#18231d; --ink:#e7f0ea; --muted:#9db3a6; --line:#2c3b33;
+  --accent:#4fbf86; --accent-ink:#0b1a12; --accent-soft:#1f3a2c;
+  --timer:#f0b532; --danger:#ff8a80; --danger-soft:#3a1f1d; --ok:#6fd99c; --ok-soft:#173826; --chip:#22302a; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{background:#ffffff;border:1px solid var(--line);border-radius:10px;padding:5px 8px;display:flex;flex:none}
+.brand .logo img{display:block;height:40px;width:auto}
+.brand .bn{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand .bn b{font-size:15px}
+.brand .bn span{font-size:13px;color:var(--muted)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800}
+h2{font-size:1.35rem;font-weight:800}
+p{margin:0}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:12px 18px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--timer);outline-offset:2px}
+.btn.grow{flex:1 1 160px}
+label{font-weight:700;font-size:.95rem;display:flex;flex-direction:column;gap:6px;flex:1 1 200px;min-width:0}
+input{font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fact{background:var(--chip);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font-family:var(--display);font-size:1.4rem}
+.fact span{font-size:.82rem;color:var(--muted)}
+.linkbtn{font:inherit;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:4px 0;align-self:flex-start}
+
+/* quiz */
+.qtop{display:flex;align-items:center;gap:12px}
+.qtop .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 10px;align-self:flex-start}
+.chip.pp{background:var(--chip);color:var(--muted)}
+.scorebadge{font-family:var(--display);font-weight:800;font-size:1.05rem;white-space:nowrap}
+.timer{position:relative;width:64px;height:64px;flex:none}
+.timer svg{width:64px;height:64px;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:6}
+.timer .track{stroke:var(--line)}
+.timer .arc{stroke:var(--accent);stroke-linecap:round;transition:stroke .3s}
+.timer.warn .arc{stroke:var(--timer)}
+.timer.crit .arc{stroke:var(--danger)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-size:clamp(1.12rem,3.8vw,1.35rem);font-weight:700;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;width:100%}
+.opt .k{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:700;background:var(--chip)}
+.opt .tx{min-width:0}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);color:var(--accent-ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);color:var(--surface)}
+.opt.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.opt.wrong .k{background:var(--danger);color:var(--surface)}
+.opt[disabled]{cursor:default}
+.verdict{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.verdict.good{background:var(--ok-soft);border-color:var(--ok)}
+.verdict.bad{background:var(--danger-soft);border-color:var(--danger)}
+.verdict strong{font-family:var(--display);font-size:1.1rem}
+.verdict.good strong{color:var(--ok)} .verdict.bad strong{color:var(--danger)}
+
+/* results */
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{width:132px;height:132px;flex:none;position:relative}
+.ring svg{width:132px;height:132px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .track{stroke:var(--line)} .ring .arc{stroke:var(--accent);stroke-linecap:round}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.who{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.who .nm{font-family:var(--display);font-size:1.5rem;font-weight:800;overflow-wrap:anywhere}
+.perf{font-weight:700;border-radius:999px;padding:4px 12px;align-self:flex-start}
+.perf.ex{background:var(--ok-soft);color:var(--ok)} .perf.gd{background:var(--accent-soft);color:var(--accent)}
+.perf.av{background:var(--chip);color:var(--timer)} .perf.lo{background:var(--danger-soft);color:var(--danger)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats div{background:var(--chip);border-radius:10px;padding:10px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.stats span{font-size:.78rem;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px;align-items:center;font-size:.92rem}
+.bar .track{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--accent)}
+.bar.weak .track i{background:var(--danger)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.sendnote{font-size:.92rem;border-radius:10px;padding:10px 12px;background:var(--chip)}
+.review{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.review li{border-left:4px solid var(--ok);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:2px}
+.review li.x{border-color:var(--danger)}
+.review .q{font-weight:700}
+.review .a{font-size:.92rem;color:var(--muted)}
+
+/* teacher */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tiles div{background:var(--chip);border-radius:10px;padding:10px}
+.tiles b{display:block;font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.tiles span{font-size:.8rem;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.nm{white-space:normal;min-width:120px;font-weight:700}
+.st{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 8px}
+.st.live{background:var(--accent-soft);color:var(--accent)} .st.done{background:var(--ok-soft);color:var(--ok)}
+.confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--danger-soft);border-radius:10px;padding:10px}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:var(--surface)}
+@media (max-width:520px){.facts{grid-template-columns:1fr 1fr 1fr}.stats,.tiles{grid-template-columns:1fr 1fr}.card{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="brand"><span class="logo"><img src="assets/logo.png" alt="IHM Shri Shakti logo" width="63" height="40"></span><span class="bn"><b>IHM Shri Shakti</b><span>Shri Shakti Institute of Hotel Management</span></span></div>
+  <!-- START -->
+  <section id="vStart" class="card">
+    <span class="eyebrow">BHA301 Indian Culinary Arts · Unit 3</span>
+    <h1>Emerging Catering Trends Quiz</h1>
+    <p class="muted">Cloud kitchens, food banks, wellness menus, farm-to-table, convenience and organic foods, millets, additives, pilgrim catering and FSSAI labelling.</p>
+    <div class="facts">
+      <div class="fact"><b>40</b><span>questions</span></div>
+      <div class="fact"><b>30 s</b><span>per question</span></div>
+      <div class="fact"><b>1 mark</b><span>each, no minus</span></div>
+    </div>
+    <p>Tap an option, then <b>Submit</b>. The correct answer and the reason show straight away. When the timer runs out, your selected option is submitted; if none is selected, the question counts as unanswered.</p>
+    <form id="fStart" class="row" novalidate>
+      <label for="inName">Your name<input id="inName" autocomplete="name" maxlength="40" placeholder="e.g. Priya Sharma"></label>
+      <label for="inRoll">Roll number<input id="inRoll" maxlength="20" placeholder="e.g. 24HHA017"></label>
+      <p id="startErr" class="muted" hidden style="color:var(--danger);flex-basis:100%">Enter your name and roll number to start.</p>
+      <button class="btn grow" type="submit">Start quiz</button>
+      <button class="btn ghost grow" type="button" id="bProj">Projector mode (whole class)</button>
+    </form>
+    <button class="linkbtn" id="bTeacher" type="button" hidden>Open teacher scoreboard</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="vQuiz" class="card" hidden>
+    <div class="qtop">
+      <div class="timer" id="timer"><svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="28"/><circle class="arc" id="tArc" cx="32" cy="32" r="28"/></svg><b id="tNum">30</b></div>
+      <div class="meta"><span class="eyebrow" id="qCount">Question 1 of 40</span><span class="chip" id="qTopic">Topic</span></div>
+      <span class="scorebadge" id="qScore">0 / 0</span>
+    </div>
+    <div class="progress"><i id="qProg"></i></div>
+    <span class="chip pp" id="qPP" hidden>Past paper</span>
+    <p class="qtext" id="qText"></p>
+    <div class="opts" id="qOpts" role="radiogroup" aria-labelledby="qText"></div>
+    <div id="qVerdict" class="verdict" hidden aria-live="polite"><strong id="vHead"></strong><p id="vBody"></p></div>
+    <div class="row">
+      <button class="btn ghost" id="bBack" type="button">← Back</button>
+      <button class="btn grow" id="bMain" type="button">Submit answer</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="vRes" class="card" hidden>
+    <span class="eyebrow">Unit 3 · Emerging Catering Trends · Score card</span>
+    <div class="hero">
+      <div class="ring"><svg viewBox="0 0 132 132"><circle class="track" cx="66" cy="66" r="56"/><circle class="arc" id="rArc" cx="66" cy="66" r="56"/></svg><b id="rPct">0%</b></div>
+      <div class="who"><span class="nm" id="rName"></span><span class="muted" id="rRoll"></span><span class="perf" id="rPerf"></span></div>
+    </div>
+    <div class="stats">
+      <div><b id="sScore">0/40</b><span>score</span></div>
+      <div><b id="sRight">0</b><span>correct</span></div>
+      <div><b id="sWrong">0</b><span>wrong</span></div>
+      <div><b id="sTime">0</b><span>timed out</span></div>
+    </div>
+    <p class="sendnote" id="rSend">Show this screen to your teacher.</p>
+    <h3>Topic-wise marks</h3>
+    <div class="bars" id="rBars"></div>
+    <h3>Answer review</h3>
+    <ol class="review" id="rReview"></ol>
+    <div class="row"><button class="btn grow" id="bAgain" type="button">Take the quiz again</button></div>
+  </section>
+
+  <!-- TEACHER -->
+  <section id="vTeach" class="card" hidden>
+    <span class="eyebrow">Teacher scoreboard · Unit 3 quiz</span>
+    <h2>Class results</h2>
+    <p class="muted" id="tNote">Connecting to the class…</p>
+    <div class="tiles">
+      <div><b id="kDone">0</b><span>finished</span></div>
+      <div><b id="kLive">0</b><span>in progress</span></div>
+      <div><b id="kAvg">–</b><span>class average</span></div>
+      <div><b id="kTop">–</b><span>highest score</span></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th>Name</th><th>Roll no.</th><th>Score</th><th>%</th><th>Status</th></tr></thead>
+      <tbody id="tBody"><tr><td colspan="6" class="muted">No students yet. Results appear here as students take the quiz.</td></tr></tbody>
+    </table></div>
+    <h3>Class average by topic</h3>
+    <div class="bars" id="tBars"><p class="muted">Shown once the first student finishes.</p></div>
+    <div class="row">
+      <button class="btn ghost" id="bHome" type="button">Back to quiz</button>
+      <button class="btn ghost" id="bClear" type="button" hidden>Clear saved results</button>
+    </div>
+    <div class="confirm" id="clearBox" hidden><span>Delete all saved results for this quiz?</span><button class="btn danger" id="bClearYes" type="button">Delete</button><button class="btn ghost" id="bClearNo" type="button">Cancel</button></div>
+  </section>
+</div>
+
+<script>
+const DATA = {"TOPICS":["Cloud kitchen","Food bank & e-cafeteria","Wellness & diet menus","Plant-based & farm-to-table","Convenience foods","Organic foods","Superfoods & millets","Food additives","Pilgrim catering","Proprietary foods, labelling & packaging"],"Q":[{"t":0,"y":"Nov 2024 (ghost kitchen)","q":"Which feature defines a cloud kitchen?","options":["Orders come only online and there is no dining area","It runs a dining hall but offers no home delivery","It cooks frozen meals only for supermarket freezer shelves","It is a central kitchen that supplies flights only"],"correct":0,"reasoning":"A cloud (ghost / dark) kitchen is delivery-only: it takes orders through apps or aggregators and has no seating or take-away counter."},{"t":0,"y":"","q":"Rebel Foods runs Faasos, Behrouz Biryani and Oven Story from shared kitchens. This is which cloud kitchen model?","options":["Standalone model, one brand in one kitchen","Aggregator model, platform rents out kitchens","Outsourced model, a partner cooks for the brand","Multi-brand model, many brands in one kitchen"],"correct":3,"reasoning":"In the multi-brand model one company runs several brands from the same kitchen to share equipment, staff and rent."},{"t":0,"y":"","q":"Which is a major challenge faced by cloud kitchens?","options":["High rent for a prime location with a large dining hall","High commission paid to food delivery aggregators","Large number of stewards needed for table service","Long queues of walk-in guests at the counter"],"correct":1,"reasoning":"Cloud kitchens depend on apps like Swiggy and Zomato, whose commissions eat into margins. Rent, stewards and walk-in queues are restaurant problems."},{"t":0,"y":"","q":"Which pair of names both mean a cloud kitchen?","options":["Ghost kitchen and dark kitchen","Show kitchen and open-plan kitchen","Satellite kitchen and pantry","Commissary and still room"],"correct":0,"reasoning":"Ghost, dark, virtual and delivery-only kitchen are all names for a cloud kitchen. A show kitchen is visible to diners; a still room is a pantry area."},{"t":1,"y":"","q":"Which FSSAI initiative links food businesses with food-sharing groups to cut food waste?","options":["Eat Right Station","Clean Street Food Hub","Swasth Bharat Yatra","Save Food Share Food"],"correct":3,"reasoning":"“Save Food Share Food” connects hotels, caterers and others with food recovery organisations so that safe surplus food reaches the needy."},{"t":1,"y":"","q":"In FSSAI’s food-donation work, IFSA stands for:","options":["Indian Food Safety Agency","Integrated Food Supply Act","Indian Food Standards Association","Indian Food Sharing Alliance"],"correct":3,"reasoning":"IFSA – the Indian Food Sharing Alliance – is the network of food recovery organisations formed under FSSAI in 2017."},{"t":1,"y":"","q":"A hotel wants to donate surplus banquet food to a food bank. Which practice is correct?","options":["Give plate leftovers after removing bones and garnish","Give food only after its use-by date has passed","Give hot food in open trays so it stays fresh","Give untouched food, chilled and labelled with time"],"correct":3,"reasoning":"Only safe, untouched surplus food should be donated – cooled quickly, packed and labelled with the time of cooking (FSS Surplus Food Regulations, 2019)."},{"t":1,"y":"","q":"An e-cafeteria in an IT park mainly works through:","options":["Waiter service using printed menu cards","A fixed buffet with meal coupons bought monthly","App or kiosk ordering with cashless payment","Food vans parked outside the office gate"],"correct":2,"reasoning":"An e-cafeteria is digitally run: ordering by app, QR code or kiosk, cashless payment and a notification when food is ready."},{"t":2,"y":"","q":"A diabetic guest’s menu should mainly offer:","options":["High-fat dishes with no carbohydrate","Low-GI, high-fibre dishes with little sugar","Gluten-free bakes sweetened with extra honey","Refined flour dishes served with fruit juice"],"correct":1,"reasoning":"Diabetic menus use low glycaemic-index carbohydrates such as millets and whole grains, plenty of fibre and very little sugar."},{"t":2,"y":"","q":"Under FSSAI rules, which food businesses must show calorie values on their menu cards?","options":["Only roadside stalls and highway dhabas","Only hotels holding a five-star classification","Only units that sell packaged bakery snacks","Those with a central licence or 10+ outlets"],"correct":3,"reasoning":"FSSAI requires large chains – central licence holders or businesses with outlets at 10 or more locations – to display calories for each item."},{"t":2,"y":"","q":"A Jain guest’s meal must NOT contain:","options":["Wheat, barley, rye and other gluten grains","Onion, garlic, potato and other root vegetables","Milk, curd, paneer and every dairy product","Rock salt, jaggery, refined sugar and all fried items"],"correct":1,"reasoning":"Jain food follows ahimsa: no root vegetables (uprooting kills the plant), no onion or garlic, no meat, eggs or honey. Dairy is allowed."},{"t":2,"y":"","q":"FSSAI’s “Eat Right India” movement uses which slogan?","options":["Swasth Bharat, Samriddh Bharat","Har Ghar Poshan Ka Tyohar","Shuddh Aahar, Mazboot Desh","Sahi Bhojan, Behtar Jeevan"],"correct":3,"reasoning":"Eat Right India promotes safe, healthy and sustainable food under the slogan “Sahi Bhojan, Behtar Jeevan”."},{"t":3,"y":"Nov 2024 (farm to table)","q":"A restaurant follows the farm-to-table concept. This means it:","options":["buys fresh produce directly from local farmers","imports exotic produce from farms overseas","grows all its food in hydroponic city towers","buys only frozen produce from large city wholesalers"],"correct":0,"reasoning":"Farm-to-table means local, fresh, seasonal and traceable produce bought directly from farmers with few or no middlemen."},{"t":3,"y":"","q":"Which is an environmental benefit of farm-to-table sourcing?","options":["More use of cold stores and blast freezers","Fewer food miles, so less transport fuel","Longer supply chains with extra traders","More plastic packaging for each delivery"],"correct":1,"reasoning":"Buying locally cuts the distance food travels (food miles), saving fuel and reducing packaging and spoilage."},{"t":3,"y":"","q":"Which of these is a plant-based alternative to dairy milk?","options":["Toned milk from skimmed buffalo milk","Oat milk made from soaked oats","A2 milk from desi cow breeds","Condensed milk with added sugar"],"correct":1,"reasoning":"Oat, almond, soy and coconut milks are plant-based. Toned, A2 and condensed milk all come from animals."},{"t":3,"y":"","q":"On a food label, FSSAI’s vegan logo is shown as:","options":["A brown triangle in a square","A green dot in a square","A green letter “V” symbol","A “+F” mark in a blue circle"],"correct":2,"reasoning":"Vegan food carries FSSAI’s green “V” logo. The green dot is vegetarian, the brown triangle is non-vegetarian and +F marks fortified food."},{"t":4,"y":"","q":"Retort-pouch dal makhani that only needs heating belongs to which category of convenience food?","options":["Ready-to-eat food","Ready-to-cook food","Instant dry mix","Pre-prepared item"],"correct":0,"reasoning":"Ready-to-eat (RTE) food is fully cooked and only needs heating or opening. Ready-to-cook food, like batter or marinated meat, still has to be cooked."},{"t":4,"y":"","q":"Packaged idli–dosa batter is an example of:","options":["Ready-to-serve convenience food","Ready-to-eat convenience food","Ready-to-cook convenience food","Instant convenience drink mix"],"correct":2,"reasoning":"The batter is prepared by the maker but must still be steamed or cooked in the kitchen, so it is ready-to-cook (RTC)."},{"t":4,"y":"","q":"Which is a disadvantage of using convenience foods in a kitchen?","options":["Shorter shelf life than fresh produce from the market","Higher cost per portion and more packaging waste","Poor portion control when serving in bulk","More labour and skill needed for each dish"],"correct":1,"reasoning":"Convenience foods save labour and give exact portions and long shelf life, but cost more per portion and create packaging waste."},{"t":4,"y":"","q":"A retort pouch keeps food safe for months without a fridge because the food is:","options":["sealed in the pouch and then heat-sterilised","blast-frozen quickly to minus 40 °C","dried in the sun until all water is gone","soaked in vinegar and salt, a natural preservative"],"correct":0,"reasoning":"In retort processing the food is sealed in a flexible pouch and sterilised by heat under pressure, so it keeps at room temperature."},{"t":5,"y":"Nov 2024 (organic food)","q":"Organic food is grown and processed without:","options":["natural compost, cow-dung manure and green crop rotation","synthetic fertilisers, chemical pesticides and GMOs","irrigation water, farm machinery and hybrids","rain-fed water, sunlight and loamy field soil"],"correct":1,"reasoning":"Organic farming avoids synthetic fertilisers, chemical pesticides, GMOs, antibiotics and hormones; it relies on compost, manure and crop rotation."},{"t":5,"y":"","q":"Which FSSAI logo identifies certified organic food in India?","options":["Eat Right India","AGMARK grade","Swachh Bharat","Jaivik Bharat"],"correct":3,"reasoning":"The Jaivik Bharat logo (FSSAI) marks certified organic food. AGMARK is a grading mark for farm produce."},{"t":5,"y":"","q":"PGS-India is an organic certification system in which:","options":["a foreign agency inspects every single export farm","farmers in a local group certify each other","FSSAI labs test each packet that is sold","retail chains certify their own products"],"correct":1,"reasoning":"The Participatory Guarantee System (PGS-India) is group certification by farmers for the domestic market. NPOP uses third-party agencies."},{"t":5,"y":"","q":"Organic food sold in India is regulated under the:","options":["Prevention of Food Adulteration Act, 1954","Essential Commodities Act, 1955 (Organic)","FSS (Organic Foods) Regulations, 2017","Food Fortification Rules, 2018"],"correct":2,"reasoning":"The Food Safety and Standards (Organic Foods) Regulations, 2017 say organic food can be sold only when certified under NPOP or PGS-India."},{"t":6,"y":"Nov 2025 (millets)","q":"At India’s initiative, the United Nations declared 2023 the International Year of:","options":["Pulses and legumes","Millets (Shree Anna)","Rice and paddy","Fruits and vegetables"],"correct":1,"reasoning":"2023 was the International Year of Millets. 2016 was pulses, 2004 was rice and 2021 was fruits and vegetables."},{"t":6,"y":"Nov 2025 (list six millets)","q":"Which of these is a MAJOR millet?","options":["Kodo millet (kodo)","Finger millet (ragi)","Little millet (kutki)","Barnyard millet (sanwa)"],"correct":1,"reasoning":"The major millets are jowar (sorghum), bajra (pearl millet) and ragi (finger millet). Kodo, kutki and sanwa are minor millets."},{"t":6,"y":"","q":"Which institute is the Global Centre of Excellence on millets?","options":["NIN, Hyderabad","ICAR-IARI, New Delhi","IIMR, Hyderabad","NIFTEM, Sonipat"],"correct":2,"reasoning":"The Indian Institute of Millets Research (IIMR), Hyderabad is designated the Global Centre of Excellence on millets."},{"t":6,"y":"Nov 2024 (Indian superfoods)","q":"Amla (Indian gooseberry) is valued as a superfood mainly for its:","options":["very high vitamin B12 content","rich saturated fat content","very high vitamin C content","high omega-3 fatty acid content"],"correct":2,"reasoning":"Amla is one of the richest natural sources of vitamin C, which supports immunity."},{"t":7,"y":"Nov 2025 (food additives)","q":"A label says “Preservative (INS 211)”. This additive is:","options":["Potassium sorbate","Calcium propionate","Sodium benzoate","Soya lecithin"],"correct":2,"reasoning":"INS 211 is sodium benzoate, a preservative. Potassium sorbate (INS 202) and calcium propionate (INS 282) are other preservatives; lecithin is INS 322."},{"t":7,"y":"","q":"Which class of additives stops fats and oils from going rancid?","options":["Antioxidants","Emulsifiers","Firming agents","Stabilisers"],"correct":0,"reasoning":"Antioxidants such as ascorbic acid (INS 300), BHA and BHT slow the oxidation that makes fats rancid."},{"t":7,"y":"","q":"Monosodium glutamate (INS 621) is added to food as a:","options":["Flavour enhancer","Raising agent","Colouring agent","Stabilising agent"],"correct":0,"reasoning":"MSG strengthens savoury (umami) taste, so it is a flavour enhancer. Some guests are sensitive to it."},{"t":7,"y":"","q":"Lecithin (INS 322), used in chocolate and margarine, works as:","options":["an emulsifier that helps oil and water mix","a preservative that stops mould growing","a sweetener with very few calories","an acid that controls the sourness of the product"],"correct":0,"reasoning":"Lecithin is an emulsifier: it keeps fat and water evenly mixed so products stay smooth."},{"t":8,"y":"","q":"FSSAI’s BHOG certification is meant for:","options":["places of worship that serve prasad","hotels serving buffets to tourist groups","railway pantry cars on pilgrim routes","street vendors at temple gates"],"correct":0,"reasoning":"BHOG – Blissful Hygienic Offering to God – certifies hygienic preparation of prasad and langar at temples, gurudwaras and other places of worship."},{"t":8,"y":"Nov 2024 (pilgrim catering)","q":"Which is a distinctive feature of pilgrim catering?","options":["Small, fixed numbers booked well in advance","Mainly à la carte orders with full table service","Menus built around alcohol and meat dishes","Huge numbers with sudden peaks on festival days"],"correct":3,"reasoning":"Pilgrim catering serves very large and unpredictable crowds, with peaks on festival days, usually with simple vegetarian menus."},{"t":8,"y":"Nov 2024 (pilgrim catering)","q":"To respect religious beliefs, a temple kitchen should:","options":["cook non-veg and veg items together in the same utensils","let staff taste every dish while it is cooking","follow the faith’s rules, e.g. no onion where barred","serve leftovers next day to cut down on waste"],"correct":2,"reasoning":"Sanctity is kept by following the faith’s food rules (no onion–garlic where forbidden, separate utensils) and the customs of the kitchen."},{"t":8,"y":"","q":"The free community kitchen at a gurudwara is called:","options":["Annakut","Pangat","Langar","Bhoga"],"correct":2,"reasoning":"Langar is the Sikh community kitchen started by Guru Nanak Dev. Pangat is the seating in rows; annakut and bhoga are temple food offerings."},{"t":9,"y":"","q":"Under FSSAI, a proprietary food is a food that:","options":["has a novel ingredient that needs prior FSSAI approval","is sold only under a brand name the maker has registered","is made by hand in small batches with no additives at all","has no set standard but uses only permitted ingredients"],"correct":3,"reasoning":"A proprietary food has no specific FSSAI standard but is made only from permitted ingredients and additives, and must say “Proprietary Food” on the label."},{"t":9,"y":"","q":"On a food packet, a brown triangle inside a brown square means the food is:","options":["Vegan product","Fortified with iron","Non-vegetarian","Allergen-free"],"correct":2,"reasoning":"FSSAI changed the non-veg symbol from a brown circle to a brown filled triangle in a brown square."},{"t":9,"y":"","q":"Which packaging removes air from the pack to slow the spoilage of meat and cheese?","options":["Aseptic carton pack","Retort pouching","Shrink-sleeve can","Vacuum packaging"],"correct":3,"reasoning":"Vacuum packaging takes the air out before sealing. Aseptic packs sterilise product and pack separately; retort pouches are heat-sterilised."},{"t":9,"y":"","q":"On a pre-packaged food label, ingredients must be listed:","options":["in descending order of weight","in alphabetical order of their name","in ascending order of cost","in the order they were added"],"correct":0,"reasoning":"The FSS Labelling and Display Regulations, 2020 require ingredients in descending order of their weight at the time of manufacture."}]};
+const TOPICS = DATA.TOPICS, ALL = DATA.Q, SECS = 30, L = 'ABCD';
+const $ = id => document.getElementById(id);
+const views = ['vStart','vQuiz','vRes','vTeach'];
+function show(v){ views.forEach(x => $(x).hidden = x !== v); window.scrollTo(0,0); }
+
+let mode = 'student', who = {name:'', roll:''}, order = [], ans = [], idx = 0, frontier = 0, pick = -1;
+let tLeft = SECS, tEnd = 0, tHandle = null, startedAt = 0, room = null, user = null, db = null, isTeacher = false, wake = null;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const score = () => ans.filter(a => a && a.ok).length;
+const answered = () => ans.filter(Boolean).length;
+
+/* ---------- start ---------- */
+$('fStart').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('inName').value.trim(), r = $('inRoll').value.trim();
+  if(!n || !r){ $('startErr').hidden = false; return; }
+  begin('student', n, r);
+});
+$('bProj').onclick = () => begin('projector', 'Whole class', 'Projector mode');
+function begin(m, n, r){
+  mode = m; who = {name:n, roll:r};
+  order = m === 'student' ? shuffle(ALL.map((_,i)=>i)) : ALL.map((_,i)=>i);
+  ans = new Array(order.length).fill(null); idx = 0; frontier = 0; startedAt = Date.now();
+  try{ localStorage.setItem('u3who', JSON.stringify(who)); }catch(e){}
+  keepAwake();
+  pushPresence(); show('vQuiz'); renderQ();
+}
+async function keepAwake(){ try{ wake = await navigator.wakeLock?.request('screen'); }catch(e){} }
+
+/* ---------- question ---------- */
+const ARC = 2*Math.PI*28;
+$('tArc').style.strokeDasharray = ARC;
+function renderQ(){
+  const q = ALL[order[idx]], a = ans[idx], done = !!a;
+  $('qCount').textContent = `Question ${idx+1} of ${order.length}`;
+  $('qTopic').textContent = TOPICS[q.t];
+  $('qPP').hidden = !q.y; if(q.y) $('qPP').textContent = 'Past paper: ' + q.y;
+  $('qScore').textContent = `${score()} / ${answered()}`;
+  $('qProg').style.width = (answered()/order.length*100) + '%';
+  $('qText').textContent = q.q;
+  const box = $('qOpts'); box.innerHTML = '';
+  pick = done ? a.sel : -1;
+  q.options.forEach((o,i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.setAttribute('role','radio'); b.id = 'opt'+i;
+    const k = document.createElement('span'); k.className='k'; k.textContent = L[i];
+    const t = document.createElement('span'); t.className='tx'; t.textContent = o;
+    b.append(k,t);
+    if(done){
+      b.disabled = true;
+      if(i === q.correct) b.classList.add('right');
+      else if(i === a.sel) b.classList.add('wrong');
+    } else b.onclick = () => select(i);
+    b.setAttribute('aria-checked', String(pick === i));
+    box.append(b);
+  });
+  if(done){ showVerdict(q, a); stopTimer(); setTimerFace(a.left ?? 0); }
+  else { $('qVerdict').hidden = true; startTimer(); }
+  $('bBack').disabled = idx === 0 || !done;
+  $('bMain').textContent = done ? (idx === order.length-1 ? 'See my score' : 'Next question →') : 'Submit answer';
+  $('bMain').disabled = !done && pick < 0;
+}
+function select(i){
+  pick = i;
+  [...$('qOpts').children].forEach((b,k) => { b.classList.toggle('sel', k===i); b.setAttribute('aria-checked', String(k===i)); });
+  $('bMain').disabled = false;
+}
+function submit(timedOut){
+  if(ans[idx]) return;
+  const q = ALL[order[idx]];
+  ans[idx] = { sel: pick, ok: pick === q.correct, to: timedOut && pick < 0, left: Math.max(0, Math.ceil(tLeft)) };
+  frontier = Math.max(frontier, idx+1);
+  stopTimer(); renderQ(); pushPresence();
+}
+function showVerdict(q, a){
+  const v = $('qVerdict'); v.hidden = false;
+  v.className = 'verdict ' + (a.ok ? 'good' : 'bad');
+  $('vHead').textContent = a.ok ? 'Correct!' : (a.to ? `Time's up – the answer is ${L[q.correct]}` : `Not quite – the answer is ${L[q.correct]}`);
+  $('vBody').textContent = q.reasoning;
+}
+$('bMain').onclick = () => {
+  if(!ans[idx]){ if(pick >= 0) submit(false); return; }
+  if(idx === order.length-1){ finish(); return; }
+  idx++; renderQ();
+};
+$('bBack').onclick = () => { if(idx > 0){ idx--; renderQ(); } };
+document.addEventListener('keydown', e => {
+  if($('vQuiz').hidden || e.target.tagName === 'INPUT') return;
+  const k = e.key.toUpperCase(); const i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : L.indexOf(k);
+  if(i >= 0 && !ans[idx]) select(i);
+  if(e.key === 'Enter' && !$('bMain').disabled){ e.preventDefault(); $('bMain').click(); }
+});
+
+/* ---------- timer ---------- */
+function setTimerFace(s){
+  $('tNum').textContent = s;
+  $('tArc').style.strokeDashoffset = ARC * (1 - s/SECS);
+  $('timer').classList.toggle('warn', s <= 10 && s > 5);
+  $('timer').classList.toggle('crit', s <= 5);
+}
+function startTimer(){
+  stopTimer(); tEnd = Date.now() + SECS*1000; tLeft = SECS; setTimerFace(SECS);
+  tHandle = setInterval(() => {
+    tLeft = (tEnd - Date.now())/1000;
+    if(tLeft <= 0){ tLeft = 0; setTimerFace(0); submit(true); return; }
+    setTimerFace(Math.ceil(tLeft));
+  }, 200);
+}
+function stopTimer(){ if(tHandle){ clearInterval(tHandle); tHandle = null; } }
+
+/* ---------- results ---------- */
+function topicMarks(){
+  const t = TOPICS.map(() => [0,0]);
+  order.forEach((qi,i) => { const tp = ALL[qi].t; t[tp][1]++; if(ans[i] && ans[i].ok) t[tp][0]++; });
+  return t;
+}
+function perfOf(p){ return p === 100 ? ['ex','Outstanding'] : p >= 75 ? ['gd','Very good'] : p >= 50 ? ['av','Good – revise weak topics'] : ['lo','Needs revision']; }
+function finish(){
+  stopTimer(); try{ wake?.release(); }catch(e){}
+  const s = score(), n = order.length, pct = Math.round(s/n*100), to = ans.filter(a => a && a.to).length;
+  $('rName').textContent = who.name; $('rRoll').textContent = mode === 'student' ? 'Roll no. ' + who.roll : 'Projector mode';
+  $('rPct').textContent = pct + '%';
+  const R = 2*Math.PI*56; $('rArc').style.strokeDasharray = R; $('rArc').style.strokeDashoffset = R*(1-pct/100);
+  const [c,l] = perfOf(pct); $('rPerf').className = 'perf ' + c; $('rPerf').textContent = l;
+  $('sScore').textContent = `${s}/${n}`; $('sRight').textContent = s; $('sWrong').textContent = n - s - to; $('sTime').textContent = to;
+  const tm = topicMarks(), bars = $('rBars'); bars.innerHTML = '';
+  tm.forEach(([g,of],i) => bars.append(barEl(TOPICS[i], `${g}/${of}`, of ? g/of : 0)));
+  const rv = $('rReview'); rv.innerHTML = '';
+  order.forEach((qi,i) => {
+    const q = ALL[qi], a = ans[i], li = document.createElement('li');
+    if(!(a && a.ok)) li.className = 'x';
+    const qq = document.createElement('span'); qq.className='q'; qq.textContent = `${i+1}. ${q.q}`;
+    const aa = document.createElement('span'); aa.className='a';
+    const mine = !a || a.sel < 0 ? 'no answer' : `${L[a.sel]}) ${q.options[a.sel]}`;
+    aa.textContent = (a && a.ok) ? `✓ ${L[q.correct]}) ${q.options[q.correct]}` : `Your answer: ${mine} · Correct: ${L[q.correct]}) ${q.options[q.correct]}`;
+    li.append(qq, aa); rv.append(li);
+  });
+  $('rSend').textContent = mode === 'projector' ? 'Projector mode – this score is for the whole class and is not saved.'
+    : (room && room.connected() ? 'Your score has been sent to your teacher’s scoreboard. Keep this page open for a moment, then show it to your teacher if asked.'
+    : 'Show this screen to your teacher.');
+  pushPresence(true, {pct, to, tm});
+  show('vRes');
+}
+function barEl(label, val, frac, weak){
+  const d = document.createElement('div'); d.className = 'bar' + ((weak ?? frac < .5) ? ' weak' : '');
+  const a = document.createElement('span'); a.textContent = label;
+  const v = document.createElement('span'); v.className='v'; v.textContent = val;
+  const tr = document.createElement('div'); tr.className='track'; const i = document.createElement('i'); i.style.width = Math.round(frac*100)+'%'; tr.append(i);
+  d.append(a,v,tr); return d;
+}
+$('bAgain').onclick = () => { show('vStart'); };
+
+/* ---------- live link to teacher (room presence) ---------- */
+function pushPresence(done, extra){
+  if(!room || mode !== 'student') return;
+  const p = { role:'student', name: who.name.slice(0,40), roll: who.roll.slice(0,20), n: answered(), total: order.length, score: score(), done: !!done, started: startedAt };
+  if(done){ p.pct = extra.pct; p.to = extra.to; p.topics = extra.tm.map(x => x[0]); p.fin = Date.now(); p.dur = Math.round((Date.now()-startedAt)/1000); }
+  room.presence(p).catch(() => {});
+}
+
+/* ---------- teacher scoreboard ---------- */
+let saved = new Map(), live = [], dbReady = false, unsubDb = null, unsubPeers = null, writing = new Set();
+const keyOf = p => (String(p.roll||'') + '-' + String(p.name||'')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80) || 'student';
+function openTeacher(){
+  show('vTeach');
+  if(!isTeacher){ $('tNote').textContent = 'Only the teacher who owns this quiz can open the scoreboard.'; return; }
+  $('bClear').hidden = !db;
+  const parts = [];
+  if(room) parts.push('live progress from students who are connected');
+  if(db) parts.push('saved results');
+  $('tNote').textContent = parts.length ? `Showing ${parts.join(' and ')}. Keep this screen open during the quiz so every finished result is saved.` : 'Live results are not available in this view. Ask students to show their score screens.';
+  if(room && !unsubPeers){ unsubPeers = room.onPeers(ch => { live = ch.peers.filter(p => !p.isMe && p.presence && p.presence.role === 'student'); persistFinished(); renderBoard(); }, () => {}); live = room.peers().filter(p => !p.isMe && p.presence?.role === 'student'); }
+  if(db && !unsubDb){
+    const timer = setTimeout(() => { if(!dbReady) $('tNote').textContent += ' Saved results could not be loaded yet.'; }, 10000);
+    unsubDb = db.collection('results').onSnapshot(snap => {
+      if(!snap.metadata.fromCache){ dbReady = true; clearTimeout(timer); }
+      saved = new Map(snap.docs.map(d => [d.id, d.data()])); renderBoard();
+    }, () => { clearTimeout(timer); });
+  }
+  renderBoard();
+}
+async function persistFinished(){
+  if(!db) return;
+  for(const p of live){
+    const s = p.presence; if(!s.done) continue;
+    const id = keyOf(s), prev = saved.get(id);
+    if((prev && prev.fin === s.fin) || writing.has(id)) continue;
+    writing.add(id);
+    try{
+      await db.doc('results/' + id).set({ name:String(s.name||'').slice(0,40), roll:String(s.roll||'').slice(0,20), score:+s.score||0, total:+s.total||40,
+        pct:+s.pct||0, to:+s.to||0, topics:Array.isArray(s.topics)?s.topics.slice(0,10).map(Number):[], fin:+s.fin||Date.now(), dur:+s.dur||0 });
+    }catch(e){} finally{ writing.delete(id); }
+  }
+}
+function renderBoard(){
+  const rows = new Map();
+  saved.forEach((v,id) => rows.set(id, {...v, status:'done'}));
+  live.forEach(p => { const s = p.presence, id = keyOf(s);
+    if(s.done) rows.set(id, {name:s.name, roll:s.roll, score:s.score, total:s.total, pct:s.pct, topics:s.topics, status:'done'});
+    else if(!rows.has(id) || rows.get(id).status !== 'done') rows.set(id, {name:s.name, roll:s.roll, score:s.score, total:s.total, n:s.n, status:'live'}); });
+  const list = [...rows.values()].sort((a,b) => (b.status==='done') - (a.status==='done') || (b.score||0) - (a.score||0) || String(a.roll).localeCompare(String(b.roll)));
+  const done = list.filter(r => r.status === 'done');
+  $('kDone').textContent = done.length; $('kLive').textContent = list.length - done.length;
+  $('kAvg').textContent = done.length ? Math.round(done.reduce((s,r) => s + (r.pct||0), 0)/done.length) + '%' : '–';
+  $('kTop').textContent = done.length ? Math.max(...done.map(r => r.score||0)) + '/' + (done[0].total||40) : '–';
+  const tb = $('tBody'); tb.innerHTML = '';
+  if(!list.length){ const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className='muted'; td.textContent = 'No students yet. Results appear here as students take the quiz.'; tr.append(td); tb.append(tr); }
+  list.forEach((r,i) => {
+    const tr = document.createElement('tr');
+    const cells = [i+1, r.name || '—', r.roll || '—', `${r.score||0}/${r.total||40}`, r.status==='done' ? (r.pct||0)+'%' : '–'];
+    cells.forEach((c,k) => { const td = document.createElement('td'); if(k===1) td.className='nm'; td.textContent = c; tr.append(td); });
+    const td = document.createElement('td'); const st = document.createElement('span'); st.className = 'st ' + r.status;
+    st.textContent = r.status === 'done' ? 'Finished' : `On Q${(r.n||0)+1}`; td.append(st); tr.append(td); tb.append(tr);
+  });
+  const tbars = $('tBars'); tbars.innerHTML = '';
+  if(!done.length){ const p = document.createElement('p'); p.className='muted'; p.textContent='Shown once the first student finishes.'; tbars.append(p); return; }
+  TOPICS.forEach((t,i) => { const vals = done.filter(r => Array.isArray(r.topics) && r.topics.length > i).map(r => r.topics[i]/4);
+    const avg = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0; tbars.append(barEl(t, Math.round(avg*100)+'%', avg)); });
+}
+$('bTeacher').onclick = () => { location.hash = 'teacher'; };
+$('bHome').onclick = () => { history.replaceState(null,'',location.pathname + location.search); show('vStart'); };
+$('bClear').onclick = () => { $('clearBox').hidden = false; };
+$('bClearNo').onclick = () => { $('clearBox').hidden = true; };
+$('bClearYes').onclick = async () => {
+  $('clearBox').hidden = true;
+  for(const id of [...saved.keys()]){ try{ await db.doc('results/' + id).delete(); }catch(e){} }
+};
+function route(){ if(location.hash === '#teacher') openTeacher(); }
+window.addEventListener('hashchange', route);
+
+/* ---------- boot ---------- */
+try{ const w = JSON.parse(localStorage.getItem('u3who') || 'null'); if(w){ $('inName').value = w.name||''; $('inRoll').value = w.roll||''; } }catch(e){}
+show('vStart');
+(async () => {
+  if(!window.claude?.use) { route(); return; }
+  [room, user] = await Promise.all([claude.use('room').catch(()=>null), claude.use('user').catch(()=>null)]);
+  isTeacher = !!(user && await user.canEdit());
+  if(isTeacher){ db = await claude.use('db').catch(()=>null); $('bTeacher').hidden = false; }
+  if(room && mode === 'student' && !$('vQuiz').hidden) pushPresence();
+  route();
+})();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

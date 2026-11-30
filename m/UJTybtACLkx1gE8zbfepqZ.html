@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3 Team Skills – Review Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14233f;--ink2:#2d3e5e;--muted:#6b7690;--paper:#fbf6ec;--card:#fff;--saffron:#f2a541;--saffron-d:#d98a1f;--teal:#1f7a8c;--green:#2e9e6b;--green-l:#e3f5ec;--coral:#e5534b;--coral-l:#fdeceb;--line:#e8e1d2;--gold:#f5b700;--tc:#1f7a8c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow:hidden;background-image:radial-gradient(circle at 12% 18%,rgba(242,165,65,.10),transparent 40%),radial-gradient(circle at 88% 82%,rgba(31,122,140,.10),transparent 42%)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:disabled{cursor:default}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+.top{display:flex;align-items:center;gap:16px;padding:10px 22px;background:var(--ink);color:#fff}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;white-space:nowrap}
+.brand small{display:block;font-family:'Nunito Sans';font-weight:700;font-size:11px;opacity:.65;letter-spacing:.6px;text-transform:uppercase}
+.tabs{display:flex;gap:6px;margin:0 auto}
+.tab{padding:8px 15px;border-radius:999px;font-weight:800;font-size:14px;color:#c9d2e3;transition:.2s}
+.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tab.on{background:var(--saffron);color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{height:38px;min-width:38px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.iconbtn:hover{background:rgba(255,255,255,.18)}
+.stage{overflow:auto;padding:22px 32px 18px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:1100px}
+
+/* home */
+.hero{text-align:center;padding:10px 0 20px}
+.kicker{display:inline-block;background:var(--ink);color:var(--saffron);font-weight:800;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.hero h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(40px,6vw,70px);line-height:1;margin:14px 0 8px;letter-spacing:-1px}
+.hero h1 span{color:var(--teal)}
+.hero p{color:var(--muted);font-size:18px}
+.byline{margin-top:8px;font-weight:800;color:var(--ink2)}
+.setup{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.panel{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px 24px}
+.panel h3{font-family:'Bricolage Grotesque';font-size:22px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lbl{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);min-width:90px}
+.seg{display:flex;background:var(--paper);border-radius:12px;padding:4px;gap:4px}
+.seg button{padding:7px 13px;border-radius:9px;font-weight:800;font-size:14px}
+.seg button.on{background:var(--ink);color:#fff}
+.tnames{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tname{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:12px;padding:6px 10px}
+.tname i{width:14px;height:14px;border-radius:50%;flex:none}
+.tname input{border:none;background:none;font:800 15px 'Nunito Sans';color:var(--ink);width:100%;outline:none}
+.rules{list-style:none;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}
+.rules b{flex:none;min-width:56px;text-align:center;font-family:'Bricolage Grotesque';font-weight:800;background:var(--paper);border-radius:8px;padding:2px 6px}
+.start{margin-top:18px;display:flex;justify-content:center;gap:12px}
+.rounds{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:14px}
+.chip:hover{border-color:var(--saffron)}
+.hints{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;color:var(--muted);font-size:14px}
+kbd{font-family:inherit;font-weight:800;background:#fff;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;color:var(--ink);font-size:12px}
+
+/* buttons */
+.btn{height:50px;padding:0 22px;border-radius:14px;font-weight:900;font-size:16px;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+.btn.ghost{background:#fff;border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink2)}
+.btn.go{background:var(--saffron);color:var(--ink);box-shadow:0 6px 0 var(--saffron-d)}
+.btn.go:active{transform:translateY(3px);box-shadow:0 3px 0 var(--saffron-d)}
+.btn.go:disabled{opacity:.45;box-shadow:none}
+.btn.big{height:62px;font-size:20px;padding:0 34px}
+
+/* turn banner */
+.turn{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:10px 12px 10px 18px;border-radius:18px;background:var(--tc);color:#fff;box-shadow:0 10px 24px -14px var(--tc);animation:slide .4s ease}
+@keyframes slide{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.turn .who{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;letter-spacing:-.2px}
+.turn .who small{display:block;font-family:'Nunito Sans';font-size:12px;font-weight:800;opacity:.85;text-transform:uppercase;letter-spacing:1px}
+.turn .swap{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.2);font-size:16px}
+.turn .swap:hover{background:rgba(255,255,255,.32)}
+.life{margin-left:auto;display:flex;gap:8px}
+.lifebtn{height:40px;padding:0 14px;border-radius:12px;background:#fff;color:var(--ink);font-weight:900;font-size:14px;display:flex;align-items:center;gap:6px}
+.lifebtn:disabled{opacity:.35;text-decoration:line-through}
+.lifebtn.armed{background:var(--gold);animation:pulse .7s infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.clock{width:58px;height:58px;position:relative;flex:none}
+.clock svg{transform:rotate(-90deg)}
+.clock span{position:absolute;inset:0;display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:20px}
+.clock.low span{animation:pulse .4s infinite alternate}
+.clock button{position:absolute;inset:0;border-radius:50%}
+
+/* meta */
+.meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pill{font-weight:900;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.count{font-family:'Bricolage Grotesque';font-weight:800;font-size:20px}
+.count b{color:var(--saffron-d)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),var(--teal));border-radius:99px;transition:width .4s}
+
+.card{background:var(--card);border-radius:26px;padding:30px 36px;box-shadow:0 20px 50px -28px rgba(20,35,63,.45);border:1px solid var(--line);animation:in .35s ease;position:relative}
+.card.golden{border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(245,183,0,.15),0 20px 50px -28px rgba(20,35,63,.45)}
+.goldtag{position:absolute;top:-16px;left:30px;background:var(--gold);color:var(--ink);font-weight:900;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:999px;box-shadow:0 4px 0 #c99500}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qtext{font-family:'Bricolage Grotesque';font-weight:600;font-size:clamp(24px,3vw,36px);line-height:1.25;letter-spacing:-.3px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:15px 18px;border-radius:16px;border:2px solid var(--line);background:#fffdf8;font-size:clamp(17px,1.7vw,22px);font-weight:800;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--ink2)}
+.opt .l{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:20px}
+.opt.pick{border-color:var(--tc);background:#fff6e6;box-shadow:0 0 0 3px var(--tc) inset}
+.opt.pick .l{background:var(--tc)}
+.opt.right{border-color:var(--green);background:var(--green-l);animation:pop .5s;box-shadow:none}
+.opt.right .l{background:var(--green)}
+.opt.wrong{border-color:var(--coral);background:var(--coral-l);animation:shake .45s;box-shadow:none}
+.opt.wrong .l{background:var(--coral)}
+.opt.dim{opacity:.4}
+.opt.gone{opacity:.15;filter:grayscale(1);pointer-events:none;transform:scale(.97)}
+@keyframes pop{40%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.fib{font-family:'Bricolage Grotesque';font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.6;letter-spacing:-.3px}
+.blank{display:inline-block;min-width:150px;border-bottom:4px dashed var(--saffron);margin:0 6px;text-align:center;color:transparent;transition:.3s;padding:0 8px}
+.blank.show{color:var(--green);border-bottom:4px solid var(--green);background:var(--green-l);border-radius:10px 10px 0 0;animation:flip .5s}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+
+/* result */
+.result{margin-top:20px;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;animation:in .35s ease}
+.result.ok{background:var(--green-l);border:2px solid var(--green)}
+.result.no{background:var(--coral-l);border:2px solid var(--coral)}
+.result.judge{background:#fff6e6;border:2px dashed var(--saffron)}
+.result .big{font-family:'Bricolage Grotesque';font-weight:800;font-size:24px}
+.result .bd{font-size:15px;font-weight:700;color:var(--ink2)}
+.steal{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.sbtn{height:40px;padding:0 14px;border-radius:12px;color:#fff;font-weight:900;font-size:14px}
+.sbtn:disabled{opacity:.3}
+.jbtn{height:46px;padding:0 20px;border-radius:12px;font-weight:900;font-size:16px;color:#fff}
+.explain{margin-top:14px;border-radius:18px;background:linear-gradient(135deg,#eef7f8,#f6fbf8);border-left:6px solid var(--teal);padding:16px 20px;animation:in .35s ease}
+.explain h4{font-family:'Bricolage Grotesque';font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.explain p{font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:var(--ink2)}
+.answer-line{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:var(--green);margin-bottom:6px}
+
+.actions{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center}
+.dot{width:30px;height:30px;border-radius:9px;background:#fff;border:2px solid var(--line);font-size:12px;font-weight:900;color:var(--muted);position:relative}
+.dot.seen{background:var(--green-l);border-color:var(--green);color:var(--green)}
+.dot.gold{border-color:var(--gold)}
+.dot.gold::after{content:'★';position:absolute;top:-9px;right:-6px;font-size:12px;color:var(--gold)}
+.dot.cur{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.subtabs{display:flex;gap:8px;margin-bottom:12px}
+.subtab{padding:8px 16px;border-radius:12px;font-weight:900;background:#fff;border:2px solid var(--line);font-size:14px}
+.subtab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pts{list-style:none;margin-top:20px;display:grid;gap:10px}
+.pts li{display:flex;gap:12px;align-items:center;font-size:clamp(16px,1.6vw,20px);line-height:1.45;padding:10px 12px 10px 16px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;animation:in .3s ease}
+.pts li .tx{flex:1}
+.pts li.hid{display:none}
+.pts li.cred{background:var(--green-l);border-color:var(--green)}
+.credit{flex:none;height:34px;padding:0 12px;border-radius:10px;border:2px solid var(--tc);color:var(--tc);font-weight:900;font-size:13px;background:#fff}
+.pts li.cred .credit{background:var(--green);border-color:var(--green);color:#fff}
+.morehint{margin-top:12px;color:var(--muted);font-size:14px;font-weight:800}
+
+/* scoreboard */
+.score{display:flex;align-items:center;gap:12px;padding:10px 22px;background:#fff;border-top:1px solid var(--line);overflow-x:auto}
+.score-title{font-family:'Bricolage Grotesque';font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.teams{display:flex;gap:10px}
+.team{position:relative;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:14px;background:var(--paper);border:2px solid transparent;transition:.25s}
+.team.turnon{border-color:var(--c);background:#fff;transform:translateY(-3px);box-shadow:0 8px 18px -10px var(--c)}
+.team .cd{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.team .nm{font-weight:900;font-size:14px;white-space:nowrap}
+.team .pt{font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;min-width:34px;text-align:center}
+.team .fx{font-size:13px;white-space:nowrap}
+.team .crown{position:absolute;top:-14px;left:6px;font-size:16px}
+.team .adj{display:flex;flex-direction:column;gap:2px}
+.team .adj button{width:20px;height:16px;border-radius:5px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:900;line-height:1}
+.score .right{margin-left:auto;display:flex;gap:8px}
+.small{height:32px;padding:0 12px;border-radius:9px;background:var(--paper);font-weight:800;font-size:13px;white-space:nowrap}
+.bump{animation:pop .45s}
+.float{position:fixed;z-index:60;font-family:'Bricolage Grotesque';font-weight:800;font-size:28px;pointer-events:none;animation:rise 1.4s ease forwards;text-shadow:0 2px 0 #fff}
+@keyframes rise{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-70px)}}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(20,35,63,.55);backdrop-filter:blur(3px);animation:fade .25s}
+.splash div{background:var(--gold);color:var(--ink);font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(34px,6vw,64px);padding:26px 50px;border-radius:28px;transform:rotate(-3deg);box-shadow:0 12px 0 #c99500;animation:zoom .6s cubic-bezier(.2,1.6,.4,1)}
+.splash div small{display:block;font-size:20px;font-family:'Nunito Sans';font-weight:900;text-align:center;margin-top:4px}
+@keyframes fade{from{opacity:0}}
+@keyframes zoom{from{transform:scale(.3) rotate(-12deg)}}
+
+/* podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin-top:20px;min-height:340px}
+.pod{width:200px;text-align:center;animation:up .8s cubic-bezier(.2,1.3,.4,1) both}
+.pod .nm{font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;margin-bottom:6px}
+.pod .sc{font-weight:900;color:var(--muted);margin-bottom:8px}
+.pod .blk{border-radius:18px 18px 0 0;display:grid;place-items:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:56px;color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(80px)}}
+.others{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+@media (max-width:820px){.setup{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.tabs{display:none}.card{padding:22px}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="app">
+  <header class="top">
+    <div class="brand">Unit 3 · Team Skills<small>Employability Skills · Review 3.11</small></div>
+    <nav class="tabs">
+      <button class="tab" data-m="home">Setup</button>
+      <button class="tab" data-m="mcq">Round 1 · MCQ</button>
+      <button class="tab" data-m="fib">Round 2 · Blanks</button>
+      <button class="tab" data-m="key">Round 3 · Recall</button>
+      <button class="tab" data-m="final">🏆 Results</button>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="snd" title="Sound (S)">🔊</button>
+      <button class="iconbtn" id="fs" title="Full screen (F)">⛶</button>
+    </div>
+  </header>
+  <main class="stage"><div class="wrap" id="view"></div></main>
+  <footer class="score">
+    <span class="score-title">🏆 Scores</span>
+    <div class="teams" id="teams"></div>
+    <div class="right"><button class="small" id="endGame">Finish game 🏁</button></div>
+  </footer>
+</div>
+
+<script>
+const DATA = {"mcq": [{"q": "What is a key step in Teamwork?", "o": ["Leadership", "Responsibility", "Organization", "All of the above"], "a": 3, "e": "A team needs someone to guide it (leadership), everyone owning their part (responsibility), and a structured way of working (organization). Take away any one and the team wobbles — so it's all three."}, {"q": "What does Teamwork mean?", "o": ["To work well with others", "To work hard", "To communicate well", "To work using soft skills"], "a": 0, "e": "Teamwork is working well with others towards a common goal. Working hard or communicating well are part of it, but on their own they describe one person, not a team."}, {"q": "Teamwork is a useful leadership skill.", "o": ["True", "False"], "a": 0, "e": "A leader's job is to get people working together. The chapter shows that team building and leadership, combined, create a motivated group that can overcome challenges."}, {"q": "What is NOT an important factor in teamwork?", "o": ["The team must receive external support and encouragement", "The team must have a results-driven structure", "The team must not help their team member", "The team must help their team member"], "a": 2, "e": "Watch the word NOT! Support, a results-driven structure and helping each other all strengthen a team. Refusing to help a teammate breaks interdependence — the very thing teams run on."}, {"q": "What do you mean by teamwork?", "o": ["Setting out alone", "Taking control of the team to do your work", "Working with the team to get what everyone wants", "Creating problems for everyone"], "a": 2, "e": "Going solo, using the team for your own work, or creating problems are the opposite of teamwork. Teamwork means collaborating so the whole group reaches the shared goal."}, {"q": "_______ is an individual's ability to appreciate the strengths and weaknesses of one's own character.", "o": ["Self-Efficacy", "Self Esteem", "Self-Awareness", "Self-Regulation"], "a": 2, "e": "Self-awareness is knowing yourself — strengths, weaknesses, likes and dislikes. Self-esteem is how much you value yourself, self-efficacy is belief in your ability to succeed, and self-regulation is managing your own behaviour."}, {"q": "Life skills address a balance of three areas: knowledge, _______ and skills.", "o": ["Aptitude", "Confidence", "Attitude", "Abilities"], "a": 2, "e": "Life skills sit where Knowledge (what you know), Attitude (how you think and feel about it) and Skills (what you can do) meet. Easy to remember as K-A-S."}, {"q": "_______ is the ability to identify, cope with and find solutions to difficult or challenging situations.", "o": ["Problem solving", "Coping Skill", "Critical thinking", "Decision making"], "a": 0, "e": "Problem solving means spotting the difficulty and finding a workable solution. Coping is about managing the stress or emotions around a situation — helpful, but it doesn't solve the problem."}, {"q": "One among the examples is NOT a critical thinking ability.", "o": ["Assess a potential partner", "Assess and judge a risky situation", "Monitoring an exam", "Assess one's own skills and behaviours"], "a": 2, "e": "Critical thinking means analysing and judging information — sizing up a partner, a risky situation or your own behaviour all need it. Monitoring (invigilating) an exam is a supervisory duty, not a thinking skill."}, {"q": "The act of choosing between two or more courses of action.", "o": ["Self-awareness", "Empathy", "Critical thinking", "Decision making"], "a": 3, "e": "Decision making is choosing between options after weighing them. Good team leaders weigh pros and cons, involve the team when needed, and take responsibility for the outcome."}, {"q": "Group dynamics are the processes _______.", "o": ["that occur between group members within a group", "by which groups become cohesive", "by which groups determine membership", "by which groups terminate membership"], "a": 0, "e": "Group dynamics is the social process of how people interact and behave within a group — shaped by character, control and behaviour. Cohesion or membership changes are results of those processes, not the definition."}, {"q": "Assessment is a process of _______.", "o": ["Qualitative", "Quantitative", "Both Qualitative & Quantitative", "None of the above"], "a": 2, "e": "Good assessment uses numbers (marks, scores, targets met) and qualities (observation, feedback, peer review). The chapter's tools — rubrics, peer review, formative feedback — mix both."}, {"q": "One of the following is NOT a stage of group dynamics.", "o": ["Forming", "Norming", "Storming", "Worming"], "a": 3, "e": "The stages are Forming → Storming → Norming → Performing → Adjourning. 'Worming' is the made-up odd one out."}], "fib": [{"t": "Hierarchy refers to delegation of authority using a {pyramid} model.", "e": "Most authority sits at the top (e.g., the General Manager), general employees at the base. 'Hierarchy' is used as another word for organizational structure."}, {"t": "The divisional organizational structure deals with people based on {product} or {service}.", "e": "People are grouped by what they provide, not the work they do — e.g., a restaurant with a separate outdoor catering division."}, {"t": "The surface level team building deals with {demographic} characteristics like {age, gender}.", "e": "Surface level = what you can see. Deep level = abilities, personality traits and values — not readily observable, but they decide how effective the team is."}, {"t": "Leadership is an {inter-personal} process where the manager guides the subordinates.", "e": "Leadership happens between people — a manager guiding subordinates towards goals. It is also a group process involving two or more people."}, {"t": "The number of members in a work group are {2} to {1000} and work team are {4} to {20}.", "e": "Groups can be large and loose; teams stay small so every member can be mutually accountable."}, {"t": "Leaders have {long} term objectives and Managers {short} term objectives.", "e": "Leaders hold the vision and the big picture; managers turn it into day-to-day targets and get them done."}, {"t": "Teams are a collection of people with {specificity}.", "e": "Teams are structured groups working on definite goals that need coordinated interaction — like a sports team or a banquet set-up crew."}, {"t": "Complementary skills in a work {team} are limited to a fairly small number of people.", "e": "In a team, the skills that complete each other sit with a few members — one reason teams stay at 4–20 people."}, {"t": "In POLC Framework L is {Leading}.", "e": "Planning – Organizing – Leading – Controlling. Leading covers leadership, decision making, communication, groups/teams and motivation."}, {"t": "Teams for a common purpose with members from different areas is called {cross-functional} teams.", "e": "E.g., Front Office, Housekeeping and F&B staff planning a VIP arrival together. A functional team stays within one function."}, {"t": "The resolving stage to develop agreements on conflicts in group dynamics is called {Norming}.", "e": "After the clashes of Storming, Norming builds social agreements, interdependence and cohesion."}, {"t": "Information seeking and Information giving are {task} functions in group dynamics.", "e": "Task functions are the reason the group exists: initiating, information seeking and giving, clarifying ideas, bringing closure, consensus testing."}, {"t": "Encouraging and Compromising are {maintenance} functions in group dynamics.", "e": "Maintenance functions keep the group healthy with social-emotional support: encouraging, harmonizing, compromising, gate-keeping, standard setting."}, {"t": "Dominating and Manipulating are {self-interest} functions in group dynamics.", "e": "Self-interest behaviour serves the individual at the expense of the group and damages task achievement."}, {"t": "To empathize with team members, resolve conflicts and create a positive work environment is {emotional} intelligence.", "e": "Emotional intelligence is understanding and managing your own emotions and those of others — a hallmark of great team leaders."}, {"t": "When decisions are made solely by the leader, it is {autocratic} approach.", "e": "Fast and clear, but the team has little say."}, {"t": "When decisions are made collectively with inputs from the team, it is {democratic} approach.", "e": "Also called participative — the team contributes, so ownership and buy-in are higher."}, {"t": "In SMART Goals, \"T\" stands for {Time-bound}.", "e": "Specific, Measurable, Achievable, Relevant, Time-bound. A deadline creates urgency and helps prioritise tasks and resources."}, {"t": "The interactions, relationships and behaviour that occur within a group of employees is called {intra} group dynamics.", "e": "Intra = within (think 'intranet'). E.g., how the Front Office team works among themselves."}, {"t": "The interactions, relationships and behaviour that occur between different groups of employees is called {inter} group dynamics.", "e": "Inter = between (think 'international'). E.g., Front Office and Housekeeping coordinating room status."}, {"t": "A middle ground where both parties give up something to reach an agreement is called {compromising} conflict management style.", "e": "Quick when time is short, but may leave underlying issues unresolved. Compare collaborating, which aims for win-win."}, {"t": "Evaluating performance learning at the end with a standard benchmark is {summative} kind of assessment.", "e": "Summative = at the end (final exam, project grade). Formative = during learning, with forward-looking feedback."}, {"t": "According to McGregor (1960) belief of team members with a sense of responsibility is THEORY {Y}.", "e": "Theory Y: work is natural, people are responsible and easily motivated. Theory X assumes people are lazy and need to be pushed."}], "short": [{"q": "Define Teamwork.", "pts": ["Teamwork is people working together, combining their skills and effort, to achieve a common goal.", "Rests on cooperation, communication, shared responsibility and interdependence.", "Example: front office, housekeeping and bell desk coordinating a smooth group check-in."]}, {"q": "Define Leadership.", "pts": ["Leadership is the ability of an individual or group to influence and guide team members towards a common goal.", "Not an inborn quality — a skill developed and improved over time.", "An inter-personal and group process; leaders bring vision and motivate the team to achieve it."]}, {"q": "Define Organizational Structure.", "pts": ["The system (hierarchy) of levels of people in an organization, from lowest to highest.", "Defines duties, responsibilities and delegation of authority — a pyramid model with most authority at the top.", "Example: GM at the top of a hotel; Executive Chef at the top of Food Production.", "Four types: Functional, Divisional, Matrix, Flat."]}, {"q": "Define Group Dynamics.", "pts": ["The social process by which people interact and perform in a group environment.", "Involves the influence of character, control and behaviour on the group process.", "Shapes work culture and group effectiveness; stages: Forming, Storming, Norming, Performing, Adjourning."]}, {"q": "Define Intra Group Dynamics.", "pts": ["The interactions, relationships and behaviours that occur within a group of employees in a workplace.", "Influences employability — the ability to gain and keep suitable employment.", "Key aspects: collaboration, communication, leadership, conflict resolution, workplace culture, skill sharing."]}, {"q": "Define Inter Group Dynamics.", "pts": ["The interactions and relationships between different groups of people in a workplace or job market.", "Influenced by gender, age, religion, socio-economic background and other diversity factors.", "Key aspects: bias, diversity and inclusion, stereotypes, networks, access to resources, organizational policies."]}, {"q": "Plan a student-led project with defined task, responsibilities and time specified.", "pts": ["Sample project: 'Welcome Desk' for the college Annual Day — 2 weeks, team of 6.", "Task: plan and run guest registration, welcome and seating for 300 guests.", "Roles: Team Leader (overall coordination); Registration lead (guest list, badges); Welcome team (greeting, escort); Seating & signage; Communication (liaison with event committee); Documentation (photos, feedback forms).", "Timeline: Week 1 — planning, guest list, materials; Days 8–12 — mock drill and briefing; Day 14 — event; Day 15 — debrief, peer review and report.", "Use SMART goals, e.g., 'Register all guests within 15 minutes of arrival on event day'."]}, {"q": "Explain Clarity of Roles in team building.", "pts": ["Each member clearly understands their duties and what they are answerable for.", "Reduces doubt and confusion; activities are structured and roles adjusted when needed.", "Reinforces interdependence among members.", "Credits each member for their individual contribution to the team's success.", "Example: in a banquet, the captain, stewards and setup crew each know exactly what they handle."]}], "long": [{"q": "Explain the four types of organizational structures with advantages and disadvantages.", "pts": ["Introduce hierarchy/organizational structure (pyramid model).", "1. Functional — people grouped by expertise (e.g., department-wise). + Easy communication within the function. − Unaware of what other areas are doing.", "2. Divisional — grouped by product or service (e.g., hotel divisions; restaurant with outdoor catering division). + Accountability easily identified. − Not suitable for small organizations.", "3. Matrix — fusion of functional and divisional; employee reports to two or more bosses (e.g., IT professional on a project for another department). + Best possible teams for big challenges. − Confusion when reporting to multiple bosses.", "4. Flat — decentralized, employees act as their own boss. + Good for start-ups and incubators. − Lower sense of accountability.", "Conclude: use each in the right situation; flat structures are increasingly popular."]}, {"q": "Explain the four approaches of team building.", "pts": ["1. Goal Setting — clearly framed objectives; plan success route and contingencies; relevant and measurable yardsticks; team charter.", "2. Clarity of Roles — members know their duties; reduces confusion; reinforces interdependence; credits individual contribution.", "3. Problem Solving — identify problems, work together on practical solutions; builds critical thinking.", "4. Interpersonal Relationships — two-way process of giving and receiving support; clear communication; a mentor-facilitator builds trust."]}, {"q": "Enumerate 10 challenges in team building in an organization.", "pts": ["1. Employee performance (star vs. low performers)", "2. Skill overlap", "3. Clarity in communication and role", "4. Employee trust", "5. Difference in opinion hindering operations", "6. Manager's motivation — the 'people's manager' as driving force", "7. Resources and information", "8. Physical barriers", "9. Individuals dominating the team, leading to poor performance and resistance to change", "10. Lack of supportive organizational context / unmet expectations of rewards and recognition"]}, {"q": "Explain the seven habits of leadership (Stephen Covey).", "pts": ["1. Be Proactive — take responsibility for your reactions; take initiative.", "2. Begin with the End in Mind — envision the future; personal mission statement.", "3. Put First Things First — prioritise the important over the urgent.", "4. Think Win-Win — seek mutually beneficial solutions.", "5. Seek First to Understand, then to be Understood — empathetic listening.", "6. Synergize — combine strengths through teamwork to achieve what no one could alone.", "7. Sharpen the Saw — renew resources, energy and health for long-term effectiveness.", "Can illustrate with the Taj 26/11 'leadership from below' anecdote."]}, {"q": "Differentiate the attributes of leaders and managers (at least 05).", "pts": ["Vision & goals: Leaders — long-term vision | Managers — achieve the organization's vision and goals.", "Motivation: Leaders — bring employees in line with goals | Managers — hold employees accountable for assigned jobs.", "Questioning: Leaders — 'What' and 'Why' | Managers — 'How' and 'When'.", "Objectives: Leaders — long-term | Managers — short-term.", "Job title: Leaders — can have any title | Managers — specific job titles.", "Responsibilities: Leaders — not always executive | Managers — fixed responsibilities.", "Note: good leaders can be good managers and vice versa."]}, {"q": "Differentiate the attributes of work groups and work teams (at least 05).", "pts": ["Size: Group 2–1000 | Team 4–20.", "Purpose: Group — collaborate on specific goals/tasks | Team — performance goals tied to a common purpose.", "Accountability: Group — individuals deliver on commitments | Team — mutually accountable.", "Complementary skills: Group — present as in a functional unit | Team — limited to a small number of people.", "Empowerment: Group — empower members and build trust | Team — some authority to act on its own.", "Structure: Group — bound by formal/informal rules | Team — structured, specialised, coordinated interaction."]}, {"q": "Explain the P-O-L-C Framework in detail.", "pts": ["Planning — vision, mission, strategizing, goals, objectives.", "Organizing — organization design, culture, social networks.", "Leading — leadership, decision making, communication, groups/teams, motivation.", "Controlling — systems/processes, strategic human resources.", "Explain how each stage ensures goals are met with no issue left unattended; give a hotel example (e.g., planning a food festival)."]}, {"q": "Enumerate types of work teams and classify them.", "pts": ["Types: 1. Production teams (bulk manufacturing/assembly) 2. Service teams (catering, corporate dining, repeated customer interaction) 3. Management teams (managerial cadre plan, develop policy, coordinate) 4. Project teams (time-bound specialised assignments) 5. Action/Performing teams (trained performers, repeated actions in changing conditions) 6. Parallel teams (support/advisory, temporary, outside normal work).", "Classification (Hayes, 1997 — no single agreed system): Functional teams — within one function; Cross-functional teams — members from different areas; Self-managed teams — the team plans, organizes, controls and is accountable."]}, {"q": "What are the 05 salient features of group dynamics? Explain with a diagram.", "pts": ["1. Associated with groups — members coexist, interact, deliberate and confront, moving towards healthier relationships.", "2. Changes occur continuously — situations, resources and workforce change; flexibility is needed.", "3. Affected by rigidity or flexibility — the same formula won't work every time.", "4. Group organization — the big picture: members, roles, participation, synchronisation, morale.", "5. Continuous restructuring (Kaizen) — adjust and readjust for improvement at every stage.", "Diagram: draw 'Group Dynamics' in the centre with the five features as connected circles around it."]}, {"q": "Enumerate 10 characteristics of effective team leadership.", "pts": ["1. Vision and goal orientation", "2. Communication skills", "3. Emotional intelligence", "4. Decision-making", "5. Delegation", "6. Motivation", "7. Conflict resolution", "8. Adaptability", "9. Integrity", "10. Empowerment (and continuous learning)"]}, {"q": "Illustrate with examples (at least 10) the leader roles in hotels.", "pts": ["1. General Manager — overall vision and operations", "2. Front Office Manager — guest arrival, departure and front desk team", "3. Executive Chef — kitchen brigade, menus, food quality", "4. Executive Housekeeper — room readiness and cleanliness standards", "5. F&B Manager — outlets, banquets and service teams", "6. Banquet Manager — events (e.g., Mallika Jagad at the Taj, 26/11)", "7. Duty Manager — on-shift decisions and guest issues", "8. Director of Sales & Marketing — revenue and client relationships", "9. HR Manager — recruitment, training, employee welfare", "10. Chief Engineer — maintenance and safety systems", "11. Security Manager — guest and staff safety", "Informal leadership: Thomas Varghese, senior waiter at the Taj, who led guests to safety."]}, {"q": "Illustrate with examples (at least 05) the S-M-A-R-T team goals.", "pts": ["Explain S-M-A-R-T: Specific, Measurable, Achievable, Relevant, Time-bound.", "1. Increase room revenue by 8% this quarter.", "2. Raise guest satisfaction scores from 4.2 to 4.5 within six months.", "3. Cut average check-in time to under 5 minutes by the end of the month.", "4. Train all front office staff on the new PMS within 4 weeks.", "5. Reduce F&B food wastage by 10% in 3 months.", "6. Complete the banquet hall renovation project by 31 March."]}, {"q": "Enlist key aspects (at least 05) of intragroup dynamics in employability.", "pts": ["Collaboration and teamwork", "Communication", "Leadership and decision-making", "Conflict resolution", "Diversity and inclusion", "Workplace culture", "Skill sharing and development", "Recognition and reward", "Work-life balance", "Networking opportunities"]}, {"q": "Enlist key aspects (at least 05) of intergroup dynamics in employability.", "pts": ["Discrimination and bias", "Workplace diversity and inclusion", "Stereotypes and prejudices", "Networks and social capital", "Access to resources and opportunities", "Organizational policies and practices", "Micro-aggressions", "Collaboration and team dynamics"]}, {"q": "Enlist key aspects (at least 05) of conflict management styles.", "pts": ["Collaborating — win-win; open communication, active listening.", "Competing — assert own needs; quick decisions, may damage relationships.", "Compromising — middle ground; both give up something.", "Accommodating — satisfy the other party; preserves harmony.", "Avoiding — sidestep or postpone the conflict.", "Mediating — neutral third party facilitates resolution.", "Note: no single best style; choose based on the situation."]}, {"q": "Differentiate between Production Teams and Professional Teams (at least 05).", "pts": ["Risks: Production — controlled by technology, can't make changes, resistance from management | Professional — novel task and team, must quickly develop structures and processes.", "Opportunities: Production — work together continuously, can improve process and task performance | Professional — clear, specific goals and deadlines, highly interdependent.", "Types: Production — integrated and parallel structures | Professional — designed on a specific task.", "Quality: Production — depends on supportiveness of management | Professional — members from multiple functional areas; joint decision-making since no one has all the expertise.", "Barriers: Production — technical infrastructure, unions, managerial power structure | Professional — autonomy vs. dependence; responsible to both team and own department."]}, {"q": "Differentiate between Production Teams and Top Management Teams (at least 05).", "pts": ["Risks: Production — controlled by technology, resistance from management | Top Management — absence of supportive organizational context, competitive environment.", "Opportunities: Production — continuous work, improve process | Top Management — power to implement ideas, set purposes and goals.", "Types: Production — integrated and parallel structures | Top Management — develop creative solutions.", "Quality: Production — supportiveness of management | Top Management — creative solutions representing a wide variety of company interests (heterogeneity and power).", "Barriers: Production — technical infrastructure, unions, power structure | Top Management — competitive environment."]}, {"q": "Enlist key aspects (at least 05) of peer review in team-based projects.", "pts": ["Quality control", "Diverse viewpoints", "Learning and growth", "Accountability", "Lessened bias", "Encourages collaboration", "Iterative improvement", "Team cohesion"]}, {"q": "Suggest at least 05 tips for effective peer review in team-based projects.", "pts": ["Establish clear guidelines", "Encourage constructive feedback", "Use anonymity if necessary", "Rotate reviewers / hold review meetings", "Recognise and celebrate good work", "Document the feedback", "Goal: improve the project and the team collectively."]}, {"q": "Differentiate in-action reflection and on-action reflection with suitable examples.", "pts": ["Timing: In-action — during the task | On-action — after the task is complete.", "Nature: In-action — real-time thinking and adjusting | On-action — deliberate, retrospective analysis.", "Purpose: In-action — adapt immediately to new challenges | On-action — broader perspective and deeper understanding.", "Feedback: In-action — continuous feedback loop | On-action — what could be done differently next time.", "Example (in-action): during a group discussion, pausing to reconsider your argument based on a teammate's point; a receptionist changing approach mid-way with an upset guest.", "Example (on-action): after a research project, reviewing sources and arguments; after a banquet, debriefing what went well and what didn't.", "Both build metacognition, self-awareness and critical thinking."]}]};
+const L='ABCD';
+const COLORS=['#e5534b','#1f7a8c','#e08a00','#7a5cc7','#2e9e6b','#d6487e'];
+const GOLD={mcq:[6,12],fib:[7,15,22],short:[6],long:[3,10]};
+const R={mcq:{name:'Round 1 · Multiple Choice',sec:'3.11.1'},fib:{name:'Round 2 · Fill in the Blanks',sec:'3.11.2'},key:{name:'Round 3 · Rapid Recall',sec:'3.11.3 – 3.11.4'}};
+
+let teams=[], timerLen=30, sound=true;
+const st={mode:'home',mcq:0,fib:0,key:0,keySet:'short'};
+const qs={}; // per-question state
+const view=document.getElementById('view');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function initTeams(n,names){ teams=Array.from({length:n},(_,i)=>({n:(names&&names[i])||('Team '+'ABCDEF'[i]),c:COLORS[i],s:0,streak:0,ff:true,dd:true})); }
+initTeams(4);
+let setupN=4, setupNames=teams.map(t=>t.n);
+
+/* ---------- sound ---------- */
+let actx;
+function tone(fs,dur,type,vol){ if(!sound) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  fs.forEach((f,i)=>{ const o=actx.createOscillator(),g=actx.createGain(); o.type=type||'triangle'; o.frequency.value=f; const t=actx.currentTime+i*dur;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.22,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur*1.6);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+dur*1.7); }); }catch(e){} }
+const SFX={ok:()=>tone([523,659,784,1047],.1),no:()=>tone([220,165],.22,'sawtooth',.12),tick:()=>tone([1000],.04,'square',.06),
+  gold:()=>tone([784,988,1175,1568,1976],.08),pick:()=>tone([660],.05),up:()=>tone([880,1175],.07),out:()=>tone([392,330,262],.18,'square',.1),win:()=>tone([523,659,784,1047,784,1047,1319],.13)};
+
+/* ---------- helpers ---------- */
+function qkey(){ return st.mode==='key' ? st.keySet+'-'+st.key : st.mode+'-'+st[st.mode]; }
+function curIdx(){ return st.mode==='key'?st.key:st[st.mode]; }
+function isGold(){ const set=st.mode==='key'?st.keySet:st.mode; return GOLD[set].includes(curIdx()); }
+function globalNo(){ if(st.mode==='mcq') return st.mcq; if(st.mode==='fib') return DATA.mcq.length+st.fib;
+  return DATA.mcq.length+DATA.fib.length+(st.keySet==='short'?st.key:DATA.short.length+st.key); }
+function Q(){ const k=qkey(); if(!qs[k]) qs[k]={turn:globalNo()%teams.length,pick:null,gone:[],dd:false,ff:false,revealed:false,done:false,stolen:[],step:0,cred:[],log:null,left:null}; return qs[k]; }
+function T(){ return teams[Q().turn]; }
+
+/* ---------- navigation ---------- */
+function setMode(m){ st.mode=m; stopTimer(); render(true); }
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setMode(t.dataset.m));
+function render(fresh){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===st.mode));
+  if(st.mode==='home') renderHome(); else if(st.mode==='final') renderFinal(); else renderQ(fresh);
+  renderTeams();
+}
+
+/* ---------- home / setup ---------- */
+function renderHome(){
+  view.innerHTML=`
+  <div class="hero"><span class="kicker">Review Questions · 3.11</span>
+    <h1>Team <span>Skills</span> Showdown</h1>
+    <p>Three rounds. Rotating turns. Lifelines, steals and golden questions.</p>
+    <div class="byline">Prepared by Dr. Kiran Mayi Audina</div></div>
+  <div class="setup">
+    <div class="panel"><h3>👥 Set up teams</h3>
+      <div class="row"><span class="lbl">Teams</span><div class="seg" id="segN">${[2,3,4,5,6].map(n=>`<button class="${n===setupN?'on':''}" data-n="${n}">${n}</button>`).join('')}</div></div>
+      <div class="tnames">${Array.from({length:setupN},(_,i)=>`<label class="tname"><i style="background:${COLORS[i]}"></i><input data-i="${i}" value="${esc(setupNames[i]||('Team '+'ABCDEF'[i]))}" maxlength="18"></label>`).join('')}</div>
+      <div class="row" style="margin-top:14px"><span class="lbl">Timer</span><div class="seg" id="segT">${[20,30,45,60].map(n=>`<button class="${n===timerLen?'on':''}" data-t="${n}">${n}s</button>`).join('')}</div></div>
+    </div>
+    <div class="panel"><h3>🎯 How to score</h3><ul class="rules">
+      <li><b>+10</b>Correct answer on your turn</li>
+      <li><b>⚡ +5</b>Speed bonus: answer in the first half of the timer</li>
+      <li><b>🔥 +5</b>Streak bonus: 3 or more correct in a row</li>
+      <li><b>★ ×2</b>Golden questions are worth double</li>
+      <li><b>+5</b>Steal: if a team misses, another team can grab it</li>
+      <li><b>½</b>50:50 lifeline — removes two wrong options (once per team)</li>
+      <li><b>×2</b>Double Down — double or lose 10 (once per team)</li>
+      <li><b>+2</b>Round 3: per key point the team recalls</li></ul></div>
+  </div>
+  <div class="start"><button class="btn go big" id="startBtn">▶ Start the game</button></div>
+  <div class="rounds"><button class="chip" data-go="mcq">Round 1 · ${DATA.mcq.length} MCQs</button><button class="chip" data-go="fib">Round 2 · ${DATA.fib.length} Blanks</button><button class="chip" data-go="key">Round 3 · ${DATA.short.length+DATA.long.length} Recall</button></div>
+  <div class="hints"><span><kbd>Space</kbd> lock in &amp; reveal</span><span><kbd>A</kbd>–<kbd>D</kbd> team's pick</span><span><kbd>→</kbd><kbd>←</kbd> next / back</span><span><kbd>P</kbd> pause timer</span><span><kbd>S</kbd> sound</span><span><kbd>F</kbd> full screen</span></div>`;
+  view.querySelectorAll('#segN button').forEach(b=>b.onclick=()=>{ saveNames(); setupN=+b.dataset.n; applySetup(false); renderHome(); renderTeams(); });
+  view.querySelectorAll('#segT button').forEach(b=>b.onclick=()=>{ timerLen=+b.dataset.t; renderHome(); });
+  view.querySelectorAll('.tname input').forEach(inp=>inp.oninput=()=>{ setupNames[+inp.dataset.i]=inp.value; if(teams[+inp.dataset.i]) teams[+inp.dataset.i].n=inp.value||'Team'; renderTeams(); });
+  document.getElementById('startBtn').onclick=()=>{ saveNames(); applySetup(true); SFX.up(); st.mcq=0; setMode('mcq'); };
+  view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ saveNames(); if(!teams.length) applySetup(true); setMode(b.dataset.go); });
+}
+function saveNames(){ view.querySelectorAll('.tname input').forEach(inp=>setupNames[+inp.dataset.i]=inp.value.trim()); }
+function applySetup(reset){
+  if(reset){ initTeams(setupN,setupNames); for(const k in qs) delete qs[k]; }
+  else { const old=teams; initTeams(setupN,setupNames); teams.forEach((t,i)=>{ if(old[i]) Object.assign(t,{s:old[i].s,streak:old[i].streak,ff:old[i].ff,dd:old[i].dd}); }); }
+}
+
+/* ---------- question views ---------- */
+function list(){ return st.mode==='key'?DATA[st.keySet]:DATA[st.mode]; }
+function renderQ(fresh){
+  const q=Q(), t=T(), n=list().length, i=curIdx(), gold=isGold();
+  document.documentElement.style.setProperty('--tc',t.c);
+  let body='';
+  if(st.mode==='mcq') body=mcqBody(q);
+  else if(st.mode==='fib') body=fibBody(q);
+  else body=keyBody(q);
+  const lifelines = st.mode==='mcq' ? `<div class="life">
+      <button class="lifebtn ${q.ff?'armed':''}" id="ff" ${(!t.ff&&!q.ff)||q.revealed||list()[i].o.length<3?'disabled':''} title="Remove two wrong options">½ 50:50</button>
+      <button class="lifebtn ${q.dd?'armed':''}" id="dd" ${(!t.dd&&!q.dd)||q.revealed?'disabled':''} title="Double or lose 10">×2 Double Down</button></div>` : '<div class="life"></div>';
+  view.innerHTML=`
+    ${st.mode==='key'?`<div class="subtabs"><button class="subtab ${st.keySet==='short'?'on':''}" data-s="short">Short Questions (${DATA.short.length})</button><button class="subtab ${st.keySet==='long'?'on':''}" data-s="long">Long Questions (${DATA.long.length})</button></div>`:''}
+    <div class="meta"><span class="pill">${R[st.mode].name} · ${st.mode==='key'?(st.keySet==='short'?'3.11.3':'3.11.4'):R[st.mode].sec}</span><span class="count">Q <b>${i+1}</b> / ${n}</span></div>
+    <div class="bar"><i style="width:${((i+1)/n)*100}%"></i></div>
+    <div class="turn"><div class="clock" id="clock"></div>
+      <div class="who"><small>${q.revealed?'Answered by':'Your turn'}</small>${esc(t.n)}</div>
+      ${q.revealed?'':'<button class="swap" id="swap" title="Pass to next team">↻</button>'}
+      ${lifelines}</div>
+    <div class="card ${gold?'golden':''}">${gold?'<span class="goldtag">★ Golden question · double points</span>':''}${body}</div>
+    <div class="actions"><button class="btn ghost" id="prev">← Back</button>${actionBtn(q)}<button class="btn ghost" id="next">Next →</button></div>
+    ${dots()}`;
+  bind(q);
+  drawClock(q);
+  if(fresh && !q.revealed && !q.done){ if(gold) splashGold(); startTimer(); }
+}
+function actionBtn(q){
+  if(st.mode==='key'){ const tot=list()[st.key].pts.length; return `<div style="display:flex;gap:10px"><button class="btn go" id="rev" ${q.step>=tot?'disabled':''}>${q.step===0?'Reveal first point':'Next point'}</button><button class="btn ghost" id="all" ${q.step>=tot?'disabled':''}>Show all</button></div>`; }
+  return `<button class="btn go" id="rev" ${q.revealed?'disabled':''}>🔒 Lock in &amp; reveal</button>`;
+}
+function mcqBody(q){
+  const it=DATA.mcq[st.mcq];
+  const opts=it.o.map((o,k)=>{ let c='';
+    if(q.revealed){ if(k===it.a) c='right'; else if(k===q.pick) c='wrong'; else c='dim'; }
+    else { if(q.gone.includes(k)) c='gone'; else if(k===q.pick) c='pick'; }
+    return `<button class="opt ${c}" data-k="${k}" ${q.revealed?'disabled':''}><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`; }).join('');
+  return `<div class="qtext">${esc(it.q)}</div><div class="opts">${opts}</div>${q.revealed?resultBox(q)+`<div class="explain"><h4>💡 Why ${L[it.a]}?</h4><p>${esc(it.e)}</p></div>`:''}`;
+}
+function fibBody(q){
+  const it=DATA.fib[st.fib], ans=[]; let html='';
+  it.t.split(/\{([^}]+)\}/).forEach((p,k)=>{ if(k%2===0) html+=esc(p); else { ans.push(p); html+=`<span class="blank ${q.revealed?'show':''}">${esc(p)}</span>`; } });
+  return `<div class="fib">${html}</div>${q.revealed?resultBox(q)+`<div class="explain"><h4>💡 Explanation</h4><div class="answer-line">${ans.map(esc).join(' · ')}</div><p>${esc(it.e)}</p></div>`:''}`;
+}
+function keyBody(q){
+  const it=list()[st.key], tot=it.pts.length;
+  const pts=it.pts.map((p,k)=>`<li class="${k<q.step?'':'hid'} ${q.cred.includes(k)?'cred':''}"><span class="tx">${esc(p)}</span><button class="credit" data-k="${k}">${q.cred.includes(k)?'✓ +'+ptVal():'They said it +'+ptVal()}</button></li>`).join('');
+  const earned=q.cred.length*ptVal();
+  return `<div class="qtext">${esc(it.q)}</div>
+    <ul class="pts">${pts}</ul>
+    ${q.step<tot?`<div class="morehint">${q.step===0?`${esc(T().n)}: tell us everything you know! Then reveal points one by one and tick the ones they named.`:`${tot-q.step} more point${tot-q.step>1?'s':''} to reveal`}</div>`
+      :`<div class="result ${earned?'ok':'judge'}"><div><div class="big">${earned?`${esc(T().n)} +${earned}`:'All points revealed'}</div><div class="bd">${q.cred.length} of ${tot} points recalled${isGold()?' · golden ×2':''}</div></div>
+        <div class="steal"><span class="bd" style="align-self:center">Another team added a point?</span>${teams.map((tm,i)=>i===q.turn?'':`<button class="sbtn" style="background:${tm.c}" data-steal="${i}">${esc(tm.n)} +2</button>`).join('')}</div></div>`}`;
+}
+function ptVal(){ return 2*(isGold()?2:1); }
+function resultBox(q){
+  const lg=q.log||{};
+  if(st.mode==='fib' && !q.done) return `<div class="result judge"><div><div class="big">Did ${esc(T().n)} get it?</div><div class="bd">${q.left!=null&&q.left>=timerLen/2?'⚡ Speed bonus available':'Mark their answer'}</div></div>
+      <div class="steal"><button class="jbtn" style="background:var(--green)" id="jy">✓ Correct</button><button class="jbtn" style="background:var(--coral)" id="jn">✗ Wrong</button></div></div>`;
+  if(lg.ok) return `<div class="result ok"><div><div class="big">✅ ${esc(T().n)} +${lg.pts}</div><div class="bd">${lg.parts.join(' · ')}</div></div></div>`;
+  return `<div class="result no"><div><div class="big">❌ ${lg.timeout?'Time\'s up!':'Not this time'}${lg.pts<0?` · ${esc(T().n)} ${lg.pts}`:''}</div><div class="bd">Steal it! Which team knew the answer? (+${5*(isGold()?2:1)})</div></div>
+    <div class="steal">${teams.map((tm,i)=>i===q.turn?'':`<button class="sbtn" style="background:${tm.c}" data-steal="${i}" ${q.stolen.length?'disabled':''}>${q.stolen.includes(i)?'✓ ':''}${esc(tm.n)}</button>`).join('')}</div></div>`;
+}
+function dots(){
+  const set=st.mode==='key'?st.keySet:st.mode, n=list().length, cur=curIdx();
+  let h='<div class="dots">';
+  for(let i=0;i<n;i++){ const k=set+'-'+i; const done=qs[k]&&(qs[k].revealed||qs[k].step>0);
+    h+=`<button class="dot ${i===cur?'cur':''} ${done?'seen':''} ${GOLD[set].includes(i)?'gold':''}" data-j="${i}">${i+1}</button>`; }
+  return h+'</div>';
+}
+function bind(q){
+  const $=id=>document.getElementById(id);
+  $('prev').onclick=()=>move(-1); $('next').onclick=()=>move(1); $('rev').onclick=reveal;
+  if($('all')) $('all').onclick=()=>{ q.step=list()[st.key].pts.length; stopTimer(); renderQ(); renderTeams(); };
+  if($('swap')) $('swap').onclick=()=>{ q.turn=(q.turn+1)%teams.length; SFX.pick(); renderQ(); renderTeams(); };
+  if($('ff')) $('ff').onclick=useFF;
+  if($('dd')) $('dd').onclick=useDD;
+  if($('jy')) $('jy').onclick=()=>judge(true);
+  if($('jn')) $('jn').onclick=()=>judge(false);
+  view.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(q.revealed) return; q.pick=+b.dataset.k; SFX.pick(); renderQ(); });
+  view.querySelectorAll('.dot').forEach(d=>d.onclick=()=>jump(+d.dataset.j));
+  view.querySelectorAll('.subtab').forEach(b=>b.onclick=()=>{ st.keySet=b.dataset.s; st.key=0; stopTimer(); render(true); });
+  view.querySelectorAll('[data-steal]').forEach(b=>b.onclick=()=>steal(+b.dataset.steal,b));
+  view.querySelectorAll('.credit').forEach(b=>b.onclick=()=>credit(+b.dataset.k));
+}
+
+/* ---------- game actions ---------- */
+function useFF(){ const q=Q(),t=T(),it=DATA.mcq[st.mcq]; if(q.revealed||q.ff||!t.ff) return;
+  const wrong=it.o.map((_,k)=>k).filter(k=>k!==it.a).sort(()=>Math.random()-.5).slice(0,2);
+  q.gone=wrong; q.ff=true; t.ff=false; if(wrong.includes(q.pick)) q.pick=null; SFX.up(); renderQ(); renderTeams(); }
+function useDD(){ const q=Q(),t=T(); if(q.revealed||q.dd||!t.dd) return; q.dd=true; t.dd=false; SFX.gold(); renderQ(); renderTeams(); }
+
+function reveal(){
+  const q=Q();
+  if(st.mode==='key'){ const tot=list()[st.key].pts.length; if(q.step<tot){ q.step++; stopTimer(); SFX.pick(); if(q.step===tot) burst(50); renderQ(); renderTeams(); scrollLast('.pts li:not(.hid)'); } return; }
+  if(q.revealed) return;
+  q.left=timeLeft; stopTimer(); q.revealed=true;
+  if(st.mode==='mcq'){ score(DATA.mcq[st.mcq].a===q.pick, q.pick===null&&timeLeft===0); }
+  else { SFX.pick(); renderQ(); renderTeams(); }
+  scrollLast('.explain');
+}
+function judge(ok){ score(ok,false); scrollLast('.explain'); }
+function score(ok,timeout){
+  const q=Q(), t=T(), mult=(isGold()?2:1)*(q.dd?2:1);
+  q.done=true;
+  if(ok){
+    t.streak++;
+    const parts=['+10 correct']; let base=10;
+    if(q.left!=null && q.left>=timerLen/2){ base+=5; parts.push('⚡ +5 speed'); }
+    if(t.streak>=3){ base+=5; parts.push(`🔥 +5 streak (${t.streak})`); }
+    if(isGold()) parts.push('★ golden ×2'); if(q.dd) parts.push('×2 double down');
+    const pts=base*mult; t.s+=pts; q.log={ok:true,pts,parts};
+    SFX.ok(); renderQ(); renderTeams(); floatPts(q.turn,'+'+pts); burst(pts>=20?180:110);
+  } else {
+    t.streak=0; let pts=0; if(q.dd){ pts=-10; t.s=Math.max(0,t.s-10); }
+    q.log={ok:false,pts,timeout}; SFX.no(); renderQ(); renderTeams(); if(pts) floatPts(q.turn,String(pts),'var(--coral)');
+  }
+}
+function steal(i,btn){
+  const q=Q();
+  if(st.mode==='key'){ const v=2*(isGold()?2:1); teams[i].s+=v; SFX.up(); renderTeams(); floatPts(i,'+'+v); return; }
+  if(q.stolen.length) return;
+  const v=5*(isGold()?2:1); q.stolen.push(i); teams[i].s+=v; SFX.ok(); renderQ(); renderTeams(); floatPts(i,'+'+v+' steal'); burst(60);
+}
+function credit(k){
+  const q=Q(), t=T(), v=ptVal(), at=q.cred.indexOf(k);
+  if(at>-1){ q.cred.splice(at,1); t.s=Math.max(0,t.s-v); renderQ(); renderTeams(); return; }
+  q.cred.push(k); t.s+=v; SFX.up(); renderQ(); renderTeams(); floatPts(q.turn,'+'+v);
+}
+function move(d){
+  if(st.mode==='home'){ if(d>0){ saveNames(); applySetup(true); setMode('mcq'); } return; }
+  if(st.mode==='final') return;
+  const n=list().length, k=st.mode==='key'?'key':st.mode, nx=st[k]+d;
+  if(nx<0) return;
+  if(nx>=n){ // advance to next round
+    if(st.mode==='mcq'){ st.fib=0; setMode('fib'); } else if(st.mode==='fib'){ st.keySet='short'; st.key=0; setMode('key'); }
+    else if(st.keySet==='short'){ st.keySet='long'; st.key=0; render(true); } else setMode('final');
+    return; }
+  st[k]=nx; stopTimer(); render(true);
+}
+function jump(j){ const k=st.mode==='key'?'key':st.mode; st[k]=j; stopTimer(); render(true); }
+function scrollLast(sel){ setTimeout(()=>{ const els=view.querySelectorAll(sel); const el=els[els.length-1]; if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
+
+/* ---------- timer ---------- */
+let timeLeft=30, tInt=null, paused=false;
+function startTimer(){ stopTimer(); timeLeft=timerLen; paused=false; drawClock(Q());
+  tInt=setInterval(()=>{ if(paused) return; timeLeft--; if(timeLeft<=5&&timeLeft>0) SFX.tick(); drawClock(Q());
+    if(timeLeft<=0){ timeLeft=0; stopTimer(); SFX.out(); timeUp(); } },1000); }
+function stopTimer(){ if(tInt){ clearInterval(tInt); tInt=null; } }
+function timeUp(){ const q=Q(); if(st.mode==='mcq' && q.pick===null && !q.revealed){ q.left=0; q.revealed=true; score(false,true); } else drawClock(q); }
+function drawClock(q){
+  const el=document.getElementById('clock'); if(!el) return;
+  const show = (st.mode==='key') ? (q.step===0 && tInt ? timeLeft : null) : (q.revealed ? (q.left??0) : timeLeft);
+  const v = show==null ? '—' : show;
+  const frac = show==null ? 0 : Math.max(0,show/timerLen);
+  const C=2*Math.PI*25;
+  el.className='clock'+(tInt&&timeLeft<=5?' low':'');
+  el.innerHTML=`<svg width="58" height="58"><circle cx="29" cy="29" r="25" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="29" cy="29" r="25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}" style="transition:stroke-dashoffset .9s linear"/></svg><span>${v}${paused&&tInt?'⏸':''}</span><button title="Click to pause / restart (P)"></button>`;
+  el.querySelector('button').onclick=togglePause;
+}
+function togglePause(){ const q=Q(); if(q.revealed||st.mode==='home'||st.mode==='final') return; if(!tInt){ startTimer(); return; } paused=!paused; drawClock(q); }
+
+/* ---------- scoreboard ---------- */
+function renderTeams(){
+  const box=document.getElementById('teams'); const max=Math.max(0,...teams.map(t=>t.s));
+  const inQ = st.mode==='mcq'||st.mode==='fib'||st.mode==='key'; const turn = inQ ? Q().turn : -1;
+  box.innerHTML=teams.map((t,i)=>`<div class="team ${i===turn?'turnon':''}" style="--c:${t.c}" id="tm${i}">
+    ${t.s>0&&t.s===max?'<span class="crown">👑</span>':''}<span class="cd"></span><span class="nm">${esc(t.n)}</span>
+    <span class="pt">${t.s}</span><span class="fx" title="Streak · lifelines left">${t.streak>=2?'🔥'+t.streak+' ':''}<span style="opacity:${t.ff?1:.25}">½</span> <span style="opacity:${t.dd?1:.25}">×2</span></span>
+    <span class="adj"><button data-i="${i}" data-d="1" title="+1">+</button><button data-i="${i}" data-d="-1" title="−1">−</button></span></div>`).join('');
+  box.querySelectorAll('.adj button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; teams[i].s=Math.max(0,teams[i].s+(+b.dataset.d)); renderTeams(); });
+}
+function floatPts(i,txt,color){
+  const chip=document.getElementById('tm'+i); if(!chip) return; chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump');
+  const r=chip.getBoundingClientRect(); const f=document.createElement('div'); f.className='float'; f.textContent=txt;
+  f.style.left=(r.left+r.width/2-30)+'px'; f.style.top=(r.top-40)+'px'; f.style.color=color||teams[i].c; document.body.appendChild(f); setTimeout(()=>f.remove(),1500);
+}
+function splashGold(){ SFX.gold(); const s=document.createElement('div'); s.className='splash'; s.innerHTML='<div>★ GOLDEN QUESTION ★<small>Double points!</small></div>'; document.body.appendChild(s); burst(80); setTimeout(()=>s.remove(),1500); s.onclick=()=>s.remove(); }
+
+/* ---------- results ---------- */
+function renderFinal(){
+  stopTimer();
+  const ranked=teams.map((t,i)=>({...t,i})).sort((a,b)=>b.s-a.s);
+  const order=[ranked[1],ranked[0],ranked[2]].filter(Boolean), h={0:260,1:190,2:140}, medal=['🥇','🥈','🥉'];
+  view.innerHTML=`<div class="hero"><span class="kicker">Final results</span><h1>${ranked[0].s>0?`<span style="color:${ranked[0].c}">${esc(ranked[0].n)}</span> wins!`:'Leaderboard'}</h1><p>Great teamwork, everyone. That's what Unit 3 is all about.</p></div>
+  <div class="podium">${order.map(t=>{ const rk=ranked.indexOf(t); return `<div class="pod" style="animation-delay:${(2-rk)*.25}s"><div class="nm">${medal[rk]} ${esc(t.n)}</div><div class="sc">${t.s} pts</div><div class="blk" style="height:${h[rk]}px;background:${t.c}">${rk+1}</div></div>`; }).join('')}</div>
+  ${ranked.length>3?`<div class="others">${ranked.slice(3).map((t,k)=>`<span class="chip">${k+4}. ${esc(t.n)} · ${t.s} pts</span>`).join('')}</div>`:''}
+  <div class="start"><button class="btn ghost" id="back">← Back to questions</button><button class="btn go" id="again">↺ New game</button></div>`;
+  document.getElementById('back').onclick=()=>setMode('mcq');
+  document.getElementById('again').onclick=()=>{ applySetup(true); setMode('home'); };
+  if(ranked[0].s>0){ SFX.win(); burst(220); setTimeout(()=>burst(160),700); }
+}
+document.getElementById('endGame').onclick=()=>setMode('final');
+
+/* ---------- keys & misc ---------- */
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT') return;
+  const k=e.key;
+  if(k===' '||k==='Enter'){ e.preventDefault(); if(st.mode==='home') document.getElementById('startBtn').click(); else reveal(); }
+  else if(k==='ArrowRight'||k==='PageDown') move(1);
+  else if(k==='ArrowLeft'||k==='PageUp') move(-1);
+  else if(k==='Escape') setMode('home');
+  else if(k==='p'||k==='P') togglePause();
+  else if(k==='s'||k==='S') toggleSound();
+  else if(k==='f'||k==='F') toggleFS();
+  else if(st.mode==='mcq'){ const q=Q(), idx='abcd'.indexOf(k.toLowerCase()); if(!q.revealed&&idx>-1&&idx<DATA.mcq[st.mcq].o.length&&!q.gone.includes(idx)){ q.pick=idx; SFX.pick(); renderQ(); } }
+});
+function toggleSound(){ sound=!sound; document.getElementById('snd').textContent=sound?'🔊':'🔇'; if(sound) SFX.pick(); }
+document.getElementById('snd').onclick=toggleSound;
+function toggleFS(){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }catch(e){} }
+document.getElementById('fs').onclick=toggleFS;
+
+/* confetti */
+const cv=document.getElementById('fx'), cx=cv.getContext('2d'); let parts=[], raf=null;
+function size(){ cv.width=innerWidth; cv.height=innerHeight; } size(); addEventListener('resize',size);
+function burst(n){ const cols=['#f2a541','#1f7a8c','#2e9e6b','#e5534b','#7a5cc7','#f5b700'];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.42,vx:(Math.random()-.5)*18,vy:-Math.random()*15-4,r:Math.random()*7+4,c:cols[i%6],a:Math.random()*6,life:100});
+  if(!raf) tick(); }
+function tick(){ cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.vy+=.42; p.x+=p.vx; p.y+=p.vy; p.vx*=.99; p.a+=.2; p.life--; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.globalAlpha=Math.max(0,p.life/100); cx.fillStyle=p.c; cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); cx.restore(); });
+  parts=parts.filter(p=>p.life>0&&p.y<cv.height+40); raf=parts.length?requestAnimationFrame(tick):(cx.clearRect(0,0,cv.width,cv.height),null); }
+
+render();
+</script>
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body>
+</html>

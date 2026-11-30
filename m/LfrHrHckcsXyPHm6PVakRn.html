@@ -1,0 +1,129 @@
+<!doctype html><html><head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Reservation Desk Challenge</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one question card at a time, like a reservation slip on the desk; progress rail on top. */
+:root{
+  --bg:#F5F1E8; --surface:#FFFDF8; --ink:#16282E; --muted:#56646A; --line:#E2D9C6;
+  --brand:#14303A; --brand-ink:#F3EDE2; --accent:#8A5D1E; --accent-soft:#F1E4CC;
+  --good:#1F6B4A; --good-soft:#DDEFE5; --bad:#9B2C2C; --bad-soft:#F6E0DD;
+  --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1E23; --surface:#172B32; --ink:#ECE6DA; --muted:#A9B9BA; --line:#2A434B;
+  --brand:#1F3F4A; --brand-ink:#F3EDE2; --accent:#E0B062; --accent-soft:#3A3020;
+  --good:#7BD3A6; --good-soft:#163B2C; --bad:#F29C93; --bad-soft:#40211F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1E23; --surface:#172B32; --ink:#ECE6DA; --muted:#A9B9BA; --line:#2A434B;
+  --brand:#1F3F4A; --brand-ink:#F3EDE2; --accent:#E0B062; --accent-soft:#3A3020;
+  --good:#7BD3A6; --good-soft:#163B2C; --bad:#F29C93; --bad-soft:#40211F; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+.rail{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.score{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.q{font-size:20px;font-weight:600;margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start;min-height:52px}
+.opt b{font-weight:700;color:var(--accent);min-width:18px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:10px;padding:14px 16px;font-size:16px}
+.fb.ok{background:var(--good-soft);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{display:block;margin-bottom:4px}
+.btn{font:inherit;font-weight:700;padding:14px 20px;border-radius:10px;border:0;background:var(--brand);color:var(--brand-ink);cursor:pointer;min-height:52px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.end{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:88px;font-weight:700;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;font-weight:600;margin:0}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.review div{padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+.review .x{color:var(--bad);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+footer{font-size:13px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Unit 3 · Reservations</span>
+    <h1>Reservation Desk Challenge</h1>
+    <div class="rail"><div class="bar"><i id="bar"></i></div><span class="count" id="count">1 / 17</span></div>
+    <span class="score" id="score">Score: 0</span>
+  </header>
+  <main id="stage" class="card" aria-live="polite"></main>
+  <footer>Foundation Course in Rooms Division · Front Office<br>Prepared by Dr. Kiran Mayi Audina</footer>
+</div>
+
+<script>
+const Q=[
+ {t:"Guest call",q:"An IndiGo crew booking turns into a no-show. Who pays for the room?",o:["The crew members","The airline","The hotel absorbs it","The travel agent"],a:1,e:"Airline guarantee: the airline is responsible for its crew’s stay, so the airline pays for a no-show."},
+ {t:"Guest call",q:"A corporate travel desk says: “Send the bill to us.” Which guarantee is this?",o:["Travel agent guarantee","Credit card guarantee","Company guarantee (BTC)","Advance deposit"],a:2,e:"Bill to Company (BTC): the company that books for its executives takes responsibility for payment."},
+ {t:"At the desk",q:"A guest booked with no deposit and hasn’t arrived by 7 pm. A walk-in wants a room. What can you do?",o:["Hold the room till midnight","Sell the room to the walk-in","Charge the reserved guest","Call the police"],a:1,e:"Non-guaranteed reservation (6 PM release): after the cancellation hour the hotel is free to sell the room."},
+ {t:"At the desk",q:"The hotel is full on 31 December. A guest asks to be told if a room frees up. This reservation is…",o:["Tentative","Guaranteed","Waitlisted","Non-guaranteed"],a:2,e:"Waitlisted: no vacancy now; it depends on last-minute cancellations and no-shows."},
+ {t:"Group desk",q:"A wedding planner wants 40 rooms, but the contract isn’t signed yet. How are the rooms blocked?",o:["Guaranteed","Tentatively, until contract and cut-off date","Not at all","As VIP rooms"],a:1,e:"Group rooms are blocked on a tentative basis and confirmed only after the contract is signed and payment terms are final."},
+ {t:"Flowchart",q:"Your records show the caller is blacklisted. What is the next step?",o:["Offer a discount","Offer an alternative hotel","Make no offer","Confirm the booking"],a:2,e:"In the reservation flow, a blacklisted guest gets no offer."},
+ {t:"Flowchart",q:"The requested room type is not free on that date. What do you do first?",o:["End the enquiry","Offer an alternative room, date or hotel","Put the guest on hold forever","Overbook anyway"],a:1,e:"Offer an alternative: another room type, another date, or another (sister) hotel."},
+ {t:"Sources",q:"A booking arrives through Amadeus. What is the source of reservation?",o:["Direct","GDS","Intersell agency","Walk-in"],a:1,e:"Amadeus, Sabre and Galileo are Global Distribution Systems."},
+ {t:"VIP",q:"For a VIP booking, what is blocked in the PMS?",o:["Only a room type","A specific room number","Nothing until arrival","The whole floor"],a:1,e:"For VIPs a room number may be blocked based on request or history, and other departments are informed in advance."},
+ {t:"MCQ",q:"At which stage of the guest cycle is a guest paged?",o:["During the stay","Pre-arrival","Post-departure","Departure"],a:0,e:"Paging is a front office function during the guest’s stay."},
+ {t:"MCQ",q:"A guest who reserved but neither registered nor cancelled is a…",o:["Turn away","Turn down","No-show","Stop over"],a:2,e:"That guest is a no-show."},
+ {t:"MCQ",q:"A retention charge is levied upon…",o:["No-show","Cancellation","Amendment","Walk-in"],a:0,e:"The retention charge is forfeited from the advance deposit when a guest is a no-show."},
+ {t:"MCQ",q:"Fax is a ______ mode of reservation.",o:["Written","Verbal","Both verbal and written","None of these"],a:0,e:"Letters, emails and fax are written modes; they leave a record."},
+ {t:"True or false",q:"A waitlisted reservation is a type of guaranteed reservation.",o:["True","False"],a:1,e:"False. Waitlisted means no room is available yet, so nothing is guaranteed."},
+ {t:"True or false",q:"The 6 PM guarantee is a type of non-guaranteed reservation.",o:["True","False"],a:0,e:"True. The room is held only until the cancellation hour."},
+ {t:"True or false",q:"Paging a guest is done in the 5th stage of the guest cycle.",o:["True","False"],a:1,e:"False. Paging happens during the stay (stage 3)."},
+ {t:"True or false",q:"Walk-in guests take part in all stages of the guest cycle.",o:["True","False"],a:1,e:"False. Walk-ins skip stage 1, pre-arrival."}
+];
+const L="ABCD";let i=0,score=0,missed=[];
+const $=id=>document.getElementById(id), stage=$("stage");
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function rail(){$("bar").style.width=(i/Q.length*100)+"%";$("count").textContent=Math.min(i+1,Q.length)+" / "+Q.length;$("score").textContent="Score: "+score}
+function show(){
+  rail();const it=Q[i];
+  stage.className="card";
+  stage.innerHTML=`<span class="tag">${esc(it.t)}</span><p class="q">${esc(it.q)}</p>
+  <div class="opts">${it.o.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));
+}
+function pick(k){
+  const it=Q[i],ok=k===it.a;
+  stage.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const n=+b.dataset.k;if(n===it.a)b.classList.add("right");else if(n===k)b.classList.add("wrong")});
+  if(ok)score++;else missed.push(i);
+  $("after").innerHTML=`<div class="fb ${ok?"ok":"no"}"><strong>${ok?"Correct.":"Not quite. Answer: "+L[it.a]+"."}</strong>${esc(it.e)}</div>`;
+  const nb=document.createElement("button");nb.className="btn";nb.id="next";nb.textContent=i<Q.length-1?"Next question":"See my score";
+  nb.style.marginTop="14px";nb.style.width="100%";nb.onclick=()=>{i++;i<Q.length?show():end()};
+  $("after").appendChild(nb);$("score").textContent="Score: "+score;nb.focus({preventScroll:true});
+}
+function end(){
+  $("bar").style.width="100%";$("count").textContent=Q.length+" / "+Q.length;$("score").textContent="Score: "+score;
+  const pct=score/Q.length;
+  const v=pct>=.85?"Front office ready. Excellent work.":pct>=.6?"Good. Review the ones you missed.":"Revisit the unit and try again.";
+  stage.className="card end";
+  stage.innerHTML=`<span class="tag">Your result</span><div class="big">${score}/${Q.length}</div><p class="verdict">${v}</p>
+  ${missed.length?`<div class="review"><span class="eyebrow">Review these</span>${missed.map(n=>`<div><span class="x">${n+1}.</span> ${esc(Q[n].q)}<br><b>${esc(Q[n].o[Q[n].a])}</b></div>`).join("")}</div>`:""}
+  <p style="margin:0;color:var(--muted);font-size:15px">Show this screen to your teacher.</p>
+  <div class="row"><button class="btn" id="again">Try again</button></div>`;
+  $("again").onclick=()=>{i=0;score=0;missed=[];show()};
+}
+show();
+</script>
+
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body></html>

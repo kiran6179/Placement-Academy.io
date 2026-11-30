@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Models Quiz – CO3 &amp; CO4</title>
+<style>
+:root{--bg:#f5f7fa;--card-bg:#fff;--text:#1a1a2e;--subtext:#555577;--border:#dde1ea;--accent:#4361ee;--correct:#1b7a3e;--wrong:#c0392b;--correct-bg:#e8f5e9;--wrong-bg:#fdecea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+header{text-align:center;margin-bottom:20px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.by{color:var(--subtext);font-size:.9rem}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(30,40,80,.05)}
+.start p{color:var(--subtext)}
+.picks{display:grid;gap:12px;margin-top:16px}
+.pick{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.pick:hover{border-color:var(--accent);background:#f3f5ff}
+.pick b{display:block;font-size:1.05rem}
+.pick small{color:var(--subtext)}
+.pick span.n{font-weight:700;color:var(--accent);white-space:nowrap;margin-left:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.9rem;color:var(--subtext)}
+.score{background:var(--accent);color:#fff;border-radius:999px;padding:3px 12px;font-weight:600}
+.bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.03em;background:#eef1ff;color:var(--accent);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.qtext{font-size:1.15rem;font-weight:600;margin:0 0 16px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font:inherit;color:inherit;cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:#f7f8ff}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:var(--subtext);min-width:20px}
+.opt.right{border-color:var(--correct);background:var(--correct-bg)}
+.opt.right .l{color:var(--correct)}
+.opt.wrongpick{border-color:var(--wrong);background:var(--wrong-bg)}
+.opt.wrongpick .l{color:var(--wrong)}
+.reason{display:none;margin-top:6px;padding:14px;border-radius:10px;background:#f6f8fc;border-left:4px solid var(--accent);color:var(--subtext);font-size:.95rem}
+.reason.show{display:block}
+.reason strong{color:var(--text)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;cursor:pointer;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:disabled{color:#aab;border-color:#ccd;cursor:not-allowed}
+.report{text-align:center}
+.ring{width:150px;height:150px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{border:1px solid var(--border);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:1.4rem}
+.perf{font-weight:700;font-size:1.1rem;margin:6px 0}
+.perf-ex{color:var(--correct)}.perf-gd{color:var(--accent)}.perf-av{color:#b7791f}.perf-lo{color:var(--wrong)}
+.topicbox{text-align:left;margin:18px 0}
+.topicbox h3,.review h3{font-size:1rem;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--border)}
+.chip.ok{background:var(--correct-bg);border-color:#b6dfc0}
+.chip.mid{background:#fff6e0;border-color:#f0d58a}
+.chip.bad{background:var(--wrong-bg);border-color:#f2b8b0}
+.review{text-align:left;margin-top:18px}
+.ritem{border-top:1px solid var(--border);padding:10px 0;font-size:.92rem}
+.ritem .rq{font-weight:600}
+.ritem .ok{color:var(--correct)}.ritem .no{color:var(--wrong)}
+footer{text-align:center;color:var(--subtext);font-size:.8rem;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Business Models Quiz</h1>
+  <div class="by">CO3 &amp; CO4 · Prepared by Dr. Kiran Mayi Audina</div>
+</header>
+<div id="app"></div>
+<footer>Choose an option to see the answer and explanation. You can go back to review, but answers cannot be changed.</footer>
+</div>
+<script>
+const ALL = [{"co":"CO3","topic":"Uber","q":"What is Uber's main source of revenue from its ride-hailing business?","options":["Fixed monthly subscription fees paid by every driver","A commission retained from each completed trip fare","Selling anonymised rider data to advertising networks","Leasing company-owned vehicles to partner drivers"],"correct":1,"reasoning":"Uber keeps a service fee (commission) from every fare, typically in the 20–30% range, and the driver keeps the rest. Uber Eats works on the same take-rate logic with restaurants and delivery partners."},{"co":"CO3","topic":"Uber","q":"Uber does not own the cars on its platform. Which term best describes its business model?","options":["A vertically integrated transport operator","A franchise network of licensed taxi companies","An asset-light, two-sided digital marketplace","A direct-to-consumer subscription service"],"correct":2,"reasoning":"Uber is a platform that matches two sides — riders and independent drivers — without owning vehicles. Network effects (more drivers → shorter waits → more riders) and surge pricing keep both sides balanced."},{"co":"CO3","topic":"YouTube","q":"How do creators in the YouTube Partner Program earn from long-form videos?","options":["They receive a share of the ad revenue their videos generate","YouTube pays a fixed fee per thousand subscribers gained","Advertisers pay creators directly through YouTube Studio","They earn a flat royalty for each video hosted on the platform"],"correct":0,"reasoning":"YouTube splits advertising revenue with partner creators — for long-form videos creators receive 55% of net ad revenue. Memberships, Super Chat and Premium revenue add further income streams."},{"co":"CO3","topic":"YouTube","q":"YouTube offers ad-supported viewing alongside a paid, ad-free Premium tier. This model is known as:","options":["Razor-and-blade – cheap base, costly refills","Pay-per-view – a separate charge for each video watched","Bait-and-hook – hardware sold below cost","Freemium – basic access at no cost, paid upgrades"],"correct":3,"reasoning":"Freemium gives the core product away (funded by ads) and charges for an upgraded experience. YouTube Premium adds ad-free viewing, background play and YouTube Music."},{"co":"CO3","topic":"Netflix","q":"How did Netflix begin when it was founded in 1997?","options":["As a cable TV channel licensing older Hollywood films","As a video streaming app for early smartphones","As a DVD rental service that delivered discs by mail","As a chain of video rental stores across the US"],"correct":2,"reasoning":"Netflix started as a DVD-by-mail rental business and only launched streaming in 2007. Its willingness to cannibalise its own DVD model is a classic case of business model reinvention."},{"co":"CO3","topic":"Netflix","q":"Why has Netflix invested heavily in original content such as 'Stranger Things'?","options":["To reduce reliance on licensed titles that rivals can pull","To earn most of its revenue by selling shows to TV networks","To qualify for government subsidies on film production","To replace subscription income with box-office ticket sales"],"correct":0,"reasoning":"As studios launched their own streaming services (Disney+, etc.), they pulled licensed content. Owning originals gives Netflix exclusive, permanent content that differentiates it and supports subscriber retention."},{"co":"CO3","topic":"Spotify","q":"Which group generates the majority of Spotify's revenue?","options":["Advertisers buying audio ads on the free tier","Artists paying to promote their tracks on playlists","Record labels paying for distribution on the app","Premium subscribers paying a recurring monthly fee"],"correct":3,"reasoning":"Spotify is freemium, but Premium subscriptions bring in close to 90% of its revenue. The free, ad-supported tier mainly acts as a funnel that converts listeners into paying subscribers."},{"co":"CO3","topic":"Spotify","q":"What is the single largest cost in Spotify's business model?","options":["Building and running its own network of global data centres","Royalties paid to labels, publishers and rights holders","Marketing spend on celebrity brand ambassadors","Salaries for its in-house music production teams"],"correct":1,"reasoning":"Most of every revenue rupee goes out as royalties to rights holders, which is why Spotify's gross margins are thin. It pushes podcasts and audiobooks partly to improve margins. (It runs on Google Cloud rather than its own data centres.)"},{"co":"CO3","topic":"Coursera","q":"Where does most of Coursera's course content come from?","options":["Partner universities and companies such as Google and IBM","A large in-house team of full-time Coursera faculty","Independent instructors who upload and sell their own video courses","Government education boards that license their syllabi"],"correct":0,"reasoning":"Coursera (founded 2012 by Stanford's Andrew Ng and Daphne Koller) is a partnership model — universities and companies create the content and share revenue. Open instructor uploads describe Udemy, not Coursera."},{"co":"CO3","topic":"Coursera","q":"On Coursera, many courses can be audited free of charge. What do learners usually pay for?","options":["Access to the first week of video lectures","Priority access to live sessions with professors","Downloading course videos for offline viewing","Graded assignments and a shareable certificate"],"correct":3,"reasoning":"Coursera's freemium model lets learners audit content, but graded work and certificates are paid — individually or through the Coursera Plus subscription. Degrees and Coursera for Business/Campus are further revenue streams."},{"co":"CO3","topic":"Nykaa","q":"Nykaa's beauty business mainly follows an inventory-led model. What is the key advantage of this?","options":["Zero working capital, since third-party sellers hold all stock","Greater control over product authenticity and quality","Lower prices because brands pay Nykaa listing fees","No need for warehouses or last-mile logistics"],"correct":1,"reasoning":"By buying stock directly from brands or authorised distributors, Nykaa can guarantee genuine products — crucial for building trust in beauty. The trade-off is higher working capital and warehousing needs."},{"co":"CO3","topic":"Nykaa","q":"Why does Nykaa promote private labels like Nykaa Cosmetics and Kay Beauty?","options":["Indian law caps the number of brands a retailer can sell","They are mandatory for display in Nykaa's physical retail stores","They earn higher gross margins than third-party brands","They are made mainly for export markets, not India"],"correct":2,"reasoning":"Owned brands cut out the brand owner's margin, so Nykaa keeps more profit per sale and builds customer loyalty that competitors cannot copy."},{"co":"CO3","topic":"Myntra","q":"Which company owns Myntra?","options":["Reliance Retail, through its AJIO platform","Tata Digital, as part of the Tata Neu ecosystem","Amazon India, following a 2016 acquisition","Flipkart, which is majority-owned by Walmart"],"correct":3,"reasoning":"Flipkart acquired Myntra in 2014, and Walmart bought a majority stake in Flipkart in 2018. AJIO (Reliance) and Tata CLiQ are Myntra's competitors."},{"co":"CO3","topic":"Myntra","q":"As a foreign-investment-backed e-commerce company in India, Myntra operates a marketplace model. What does this mean?","options":["Myntra buys all stock upfront and resells at a markup","Third-party sellers own the stock; Myntra earns fees","Brands pay Myntra a fixed yearly rent for a virtual shop","Myntra only sells its own in-house fashion labels"],"correct":1,"reasoning":"India's FDI rules allow foreign-owned e-commerce firms only the marketplace model. Myntra earns commissions, fulfilment and advertising fees from sellers, while its own labels (Roadster, HRX) add margin."},{"co":"CO3","topic":"Novartis","q":"What major strategic change did Novartis complete in 2023?","options":["It merged with Roche to form Europe's biggest drugmaker","It sold its entire oncology unit to concentrate on generic medicines","It spun off Sandoz to focus purely on innovative medicines","It moved its headquarters from Basel to New York City"],"correct":2,"reasoning":"Novartis spun off its generics business Sandoz in October 2023 (after spinning off Alcon eye care in 2019), becoming a focused innovative-medicines company headquartered in Basel."},{"co":"CO3","topic":"Novartis","q":"Why are patents central to Novartis's revenue model?","options":["They allow premium pricing to recover high R&D costs","They let it charge royalties on all generic drug sales","They guarantee state purchase of every new drug","They exempt its products from clinical trial requirements"],"correct":0,"reasoning":"Developing a new drug costs billions and takes years. Patent exclusivity lets Novartis price drugs like Entresto at a premium until generics enter — so a strong R&D pipeline is vital to replace drugs losing patent protection."},{"co":"CO4","topic":"Microsoft","q":"What shift has defined Microsoft's Office business over the past decade?","options":["Moving Office from paid software to a fully advertising-funded model","Selling Office only as pre-installed software on Surface","Moving from one-time licences to Microsoft 365 subscriptions","Licensing the Office brand to third-party software makers"],"correct":2,"reasoning":"Microsoft moved from selling perpetual Office licences to recurring Microsoft 365 subscriptions, creating predictable revenue and higher customer lifetime value."},{"co":"CO4","topic":"Microsoft","q":"How do businesses typically pay for Microsoft Azure cloud services?","options":["Pay-as-you-go, based on the computing resources they use","A one-time perpetual licence fee per physical server","A fixed annual fee regardless of how much they use","Free usage, funded entirely by advertising shown on the Azure portal"],"correct":0,"reasoning":"Azure uses consumption-based pricing — customers pay for compute, storage and AI services as they use them, with discounts for reserved capacity. Cloud is now one of Microsoft's main growth engines."},{"co":"CO4","topic":"ITC","q":"Which ITC segment contributes the largest share of its profits and funds diversification?","options":["Packaged foods, under brands like Aashirvaad and Sunfeast","Paperboards and packaging, led by its Bhadrachalam unit","Agri-business, led by leaf tobacco exports","Cigarettes, under brands like Gold Flake and Classic"],"correct":3,"reasoning":"Cigarettes remain ITC's cash cow, and those profits have funded its growth in FMCG foods, personal care, paperboards and agri-business — a classic conglomerate cross-subsidy model."},{"co":"CO4","topic":"ITC","q":"What did ITC do with its hotels business in January 2025?","options":["Sold the entire hotel portfolio to Marriott International","Demerged it into ITC Hotels Ltd, keeping about a 40% stake","Merged it with IHCL to form India's single largest hotel chain","Converted all its hotels into franchised Hyatt properties"],"correct":1,"reasoning":"ITC demerged its hotels into a separately listed company, ITC Hotels Ltd, effective 1 January 2025. ITC retains roughly 40% and shareholders hold the rest directly. ITC Hotels is pursuing an asset-right, management-contract-led growth model."},{"co":"CO4","topic":"WhatsApp","q":"How does Meta mainly earn money from WhatsApp today?","options":["Charging users a small annual subscription fee","Charging businesses to message customers via its API","Selling the content of private chats to advertisers","Taking a commission on every WhatsApp Pay transaction in India"],"correct":1,"reasoning":"WhatsApp is free for users. Meta monetises through the WhatsApp Business Platform, charging businesses for messages, plus Click-to-WhatsApp ads on Facebook/Instagram. Chats are end-to-end encrypted, so content is not sold."},{"co":"CO4","topic":"WhatsApp","q":"What change did WhatsApp make to its pricing in 2016?","options":["It began charging users per message sent abroad","It introduced paid stickers and premium chat themes","It launched a premium tier with ad-free messaging for a fee","It dropped its US$1 annual subscription fee for users"],"correct":3,"reasoning":"Two years after Facebook bought it (2014, about US$19 billion), WhatsApp scrapped its $1/year fee to make the app fully free and shifted towards monetising businesses instead of users."},{"co":"CO4","topic":"Nike","q":"How does Nike produce most of its footwear and apparel?","options":["Through independent contract factories, mostly in Asia","In company-owned factories across the United States","Through a joint manufacturing venture with Foxconn in China","By licensing its designs to retailers who make their own"],"correct":0,"reasoning":"Nike outsources manufacturing to contract factories (largely in Vietnam, China and Indonesia) and concentrates on design, innovation and brand marketing — where most of its value is created."},{"co":"CO4","topic":"Nike","q":"What does Nike's 'Nike Direct' channel refer to?","options":["Wholesale supply to retailers such as Foot Locker","Sponsorship and endorsement deals with athletes like Michael Jordan","Selling through its own stores, website and SNKRS app","Bulk sales of team kits to schools and sports clubs"],"correct":2,"reasoning":"Nike Direct is its direct-to-consumer channel — owned stores, nike.com and apps. Nike pushed hard into DTC from 2017, then from late 2024 began rebuilding wholesale partnerships to balance the two channels."},{"co":"CO4","topic":"IndiGo","q":"Why does IndiGo operate a fleet built mainly around the Airbus A320 family?","options":["Airbus pays the leasing costs for airlines with all-Airbus fleets","Indian aviation rules require domestic airlines to fly only Airbus jets","A320 jets are the only ones able to land at Indian airports","A single aircraft family cuts training and maintenance costs"],"correct":3,"reasoning":"A largely standardised fleet means common pilot training, shared spare parts and simpler maintenance — core low-cost carrier (LCC) principles alongside quick turnarounds and high aircraft utilisation."},{"co":"CO4","topic":"IndiGo","q":"IndiGo widely uses sale-and-leaseback for its aircraft. What is the main benefit?","options":["It lets IndiGo avoid all aircraft maintenance obligations","It frees up capital and keeps the fleet young and efficient","It transfers pilot and crew costs to the leasing company","It gives IndiGo tax-free status on all of its international routes"],"correct":1,"reasoning":"IndiGo orders aircraft in bulk at a discount, sells them to lessors and leases them back. This releases cash, avoids heavy ownership on the balance sheet and lets it return older aircraft for new, fuel-efficient ones."},{"co":"CO4","topic":"Lenskart","q":"What makes Lenskart's business model vertically integrated?","options":["It sources all frames from Luxottica and resells them online only","It franchises its brand to independent opticians nationwide","It designs, makes and sells eyewear through its own channels","It sells only through marketplaces such as Amazon and Flipkart"],"correct":2,"reasoning":"Lenskart controls the chain from design and manufacturing (large automated facility in Bhiwadi, Rajasthan) to omnichannel retail (online + thousands of stores), which lowers costs and controls quality."},{"co":"CO4","topic":"Lenskart","q":"What is 'Lenskart Gold' in Lenskart's business model?","options":["A paid membership offering discounts and extra free frames","A premium range of gold-plated designer frames for luxury buyers","A loyalty tier earned automatically after five purchases","A warranty plan that replaces lost spectacles for free"],"correct":0,"reasoning":"Lenskart Gold is a paid membership with offers such as buy-one-get-one. It locks in repeat purchases and raises customer lifetime value — a subscription layer on top of retail."},{"co":"CO4","topic":"Marriott","q":"Marriott International follows an 'asset-light' strategy. What does this mean?","options":["It earns management and franchise fees from owners' hotels","It owns most of its hotels and earns from room revenue directly","It rents hotel rooms in bulk and resells them through OTAs","It leases land from governments to build its own resorts"],"correct":0,"reasoning":"Most Marriott hotels are owned by third-party investors. Marriott earns franchise fees and management fees for operating them under its brands, which allows rapid growth with little capital."},{"co":"CO4","topic":"Marriott","q":"In a hotel management contract, the incentive management fee paid to Marriott is usually based on:","options":["A fixed percentage of the hotel's gross room revenue","The number of Marriott Bonvoy members who stay at the property","The hotel's operating profit above an agreed threshold","The original construction cost of the hotel property"],"correct":2,"reasoning":"The base management fee is a percentage of gross revenue; the incentive fee rewards profitability — paid on operating profit (GOP) above a level agreed with the owner. This aligns operator and owner interests."},{"co":"CO4","topic":"TCS","q":"What is the core idea behind TCS's Global Network Delivery Model?","options":["Placing all its engineers permanently on-site at each client's office","Delivering work from global centres, with most of it in India","Licensing proprietary software products to global clients","Outsourcing its projects to smaller IT firms in each country"],"correct":1,"reasoning":"TCS's GNDM blends onsite teams with offshore and nearshore delivery centres, mostly in India, to give clients 24x7 delivery and cost advantage at scale."},{"co":"CO4","topic":"TCS","q":"Which industry vertical contributes the largest share of TCS's revenue?","options":["Retail and consumer packaged goods (CPG)","Manufacturing, including automotive and aerospace","Life sciences, healthcare and pharma","Banking, financial services and insurance (BFSI)"],"correct":3,"reasoning":"BFSI is TCS's biggest vertical (roughly a third of revenue), and North America is its biggest market. TCS earns through time-and-material and fixed-price service contracts."}];
+const L=['A','B','C','D'];
+const app=document.getElementById('app');
+let qs=[], cur=0, ans=[], setName='';
+
+function start(){
+  const n3=ALL.filter(q=>q.co==='CO3').length, n4=ALL.filter(q=>q.co==='CO4').length;
+  app.innerHTML=`<div class="card start">
+    <h2 style="margin-top:0">Pick a quiz set</h2>
+    <p>Test what you know about how leading global and Indian companies create, deliver and capture value.</p>
+    <div class="picks">
+      <button class="pick" data-s="CO3"><div><b>CO 3</b><small>Uber · YouTube · Netflix · Spotify · Coursera · Nykaa · Myntra · Novartis</small></div><span class="n">${n3} Qs</span></button>
+      <button class="pick" data-s="CO4"><div><b>CO 4</b><small>Microsoft · ITC · WhatsApp · Nike · IndiGo · Lenskart · Marriott · TCS</small></div><span class="n">${n4} Qs</span></button>
+      <button class="pick" data-s="ALL"><div><b>Full quiz</b><small>All 16 companies from CO 3 and CO 4</small></div><span class="n">${ALL.length} Qs</span></button>
+    </div></div>`;
+  app.querySelectorAll('.pick').forEach(b=>b.onclick=()=>begin(b.dataset.s));
+}
+function begin(s){
+  setName = s==='ALL'?'Full quiz (CO 3 + CO 4)':(s==='CO3'?'CO 3':'CO 4');
+  qs = s==='ALL'?ALL.slice():ALL.filter(q=>q.co===s);
+  ans = new Array(qs.length).fill(null); cur=0; render();
+}
+function score(){return ans.reduce((t,a,i)=>t+(a===qs[i].correct?1:0),0)}
+function render(){
+  const q=qs[cur], a=ans[cur], done=a!==null;
+  const answered=ans.filter(x=>x!==null).length;
+  app.innerHTML=`
+  <div class="topbar"><span>${setName} · Question ${cur+1} of ${qs.length}</span><span class="score">Score ${score()}/${answered}</span></div>
+  <div class="bar"><i style="width:${(cur+(done?1:0))/qs.length*100}%"></i></div>
+  <div class="card">
+    <span class="tag">${q.co} · ${q.topic}</span>
+    <p class="qtext"></p>
+    <div id="opts"></div>
+    <div class="reason ${done?'show':''}"><strong>${done?(a===q.correct?'✔ Correct. ':'✘ Not quite — the answer is '+L[q.correct]+'. '):''}</strong>${q.reasoning}</div>
+    <div class="nav">
+      <button class="btn ghost" id="back" ${cur===0?'disabled':''}>← Back</button>
+      <button class="btn primary" id="next" ${done?'':'disabled'}>${cur===qs.length-1?'See Results 🏆':'Next Question →'}</button>
+    </div>
+  </div>`;
+  app.querySelector('.qtext').innerHTML=q.q;
+  const box=app.querySelector('#opts');
+  q.options.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.innerHTML=`<span class="l">${L[i]})</span><span></span>`;
+    b.lastChild.textContent=o;
+    if(done){ b.disabled=true; if(i===q.correct)b.classList.add('right'); else if(i===a)b.classList.add('wrongpick'); }
+    else b.onclick=()=>{ans[cur]=i;render();};
+    box.appendChild(b);
+  });
+  app.querySelector('#back').onclick=()=>{if(cur>0){cur--;render();}};
+  app.querySelector('#next').onclick=()=>{ if(cur<qs.length-1){cur++;render();} else report(); };
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function report(){
+  const s=score(), n=qs.length, pct=Math.round(s/n*100);
+  let e,lab,cls;
+  if(pct===100){e='🏆';lab='Outstanding — full marks!';cls='perf-ex'}
+  else if(pct>=75){e='🥈';lab='Great work — strong grasp of business models';cls='perf-gd'}
+  else if(pct>=50){e='🥉';lab='Good effort — revise the topics marked below';cls='perf-av'}
+  else {e='📖';lab='Keep going — revisit the case notes and try again';cls='perf-lo'}
+  const C=2*Math.PI*62, col=pct>=75?'#1b7a3e':pct>=50?'#b7791f':'#c0392b';
+  const topics={}; qs.forEach((q,i)=>{(topics[q.topic]=topics[q.topic]||[0,0]); topics[q.topic][1]++; if(ans[i]===q.correct)topics[q.topic][0]++;});
+  const chips=Object.entries(topics).map(([t,[c,tot]])=>`<span class="chip ${c===tot?'ok':c===0?'bad':'mid'}">${t} ${c}/${tot}</span>`).join('');
+  const rev=qs.map((q,i)=>{const ok=ans[i]===q.correct;return `<div class="ritem"><div class="rq">${i+1}. ${q.q.replace(/<[^>]+>/g,'')}</div>
+    <div class="${ok?'ok':'no'}">${ok?'✔':'✘'} Your answer: ${L[ans[i]]}) ${esc(q.options[ans[i]])}</div>
+    ${ok?'':`<div class="ok">Correct: ${L[q.correct]}) ${esc(q.options[q.correct])}</div>`}</div>`}).join('');
+  app.innerHTML=`<div class="card report">
+    <div style="font-size:2.4rem">${e}</div>
+    <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="62" stroke="#dde1ea" stroke-width="12" fill="none"/>
+      <circle id="arc" cx="75" cy="75" r="62" stroke="${col}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.2s ease"/></svg>
+      <div class="pct">${pct}%</div></div>
+    <div class="perf ${cls}">${lab}</div>
+    <div class="stats"><div class="stat"><b style="color:var(--correct)">${s}</b>Correct</div><div class="stat"><b style="color:var(--wrong)">${n-s}</b>Wrong</div><div class="stat"><b>${s}/${n}</b>Points</div></div>
+    <div class="topicbox"><h3>Score by company</h3><div class="chips">${chips}</div></div>
+    <div class="review"><h3>Answer review</h3>${rev}</div>
+    <div class="nav" style="justify-content:center;gap:12px"><button class="btn ghost" id="menu">Choose another set</button><button class="btn primary" id="again">Retry this set</button></div>
+  </div>`;
+  requestAnimationFrame(()=>setTimeout(()=>{document.getElementById('arc').style.strokeDashoffset=C*(1-s/n)},50));
+  document.getElementById('again').onclick=()=>{ans=new Array(qs.length).fill(null);cur=0;render();};
+  document.getElementById('menu').onclick=start;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function esc(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+start();
+</script>
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body>
+</html>

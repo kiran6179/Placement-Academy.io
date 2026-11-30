@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script>
+<title>BHA509 · Revision with MCQ's – Preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+  :root{--teal:#0f4c5c;--teal2:#16697a;--gold:#e8a33d;--bg:#f4f7f8;--ink:#1d2b30;--muted:#5f6f75;--ok:#2e8b57;--bad:#c0392b;--card:#fff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+  header{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+  header .logo{float:left;width:44px;height:44px;border-radius:50%;background:#fff;margin-right:10px;border:2px solid var(--gold)}
+  header .t{font-weight:700;font-size:17px} header .s{font-size:12px;opacity:.85}
+  header .xp{float:right;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:600}
+  main{max-width:560px;margin:0 auto;padding:14px}
+  .card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+  h2{font-size:19px;margin:0 0 8px} h3{font-size:16px;margin:12px 0 6px}
+  label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:11px;border:1.5px solid #cfd8dc;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+  textarea{min-height:70px}
+  .btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer}
+  .btn.gold{background:var(--gold);color:#1d2b30} .btn.ghost{background:#e3ecee;color:var(--teal)}
+  .btn:disabled{opacity:.5}
+  .row{display:flex;gap:8px} .row .btn{margin-top:10px}
+  .scale{display:flex;gap:6px} .scale button{flex:1;padding:10px 0;border:1.5px solid #cfd8dc;background:#fff;border-radius:10px;font-size:20px;cursor:pointer}
+  .scale small{display:block;font-size:10px;color:var(--muted)}
+  .scale button.on,.chip.on{border-color:var(--teal);background:#dff0f2}
+  .chips{display:flex;flex-wrap:wrap;gap:8px} .chip{padding:9px 12px;border:1.5px solid #cfd8dc;border-radius:20px;background:#fff;font-size:14px;cursor:pointer}
+  .unit{display:block;width:100%;text-align:left;padding:12px;border:1.5px solid #cfd8dc;border-radius:12px;background:#fff;margin-bottom:8px;font-size:15px;cursor:pointer}
+  .unit.on{border-color:var(--teal);background:#dff0f2}
+  .lvl{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#fff;margin-bottom:10px;border:1.5px solid #dde5e7;cursor:pointer}
+  .lvl .n{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--teal);color:#fff;flex-shrink:0}
+  .lvl.locked{opacity:.55;cursor:not-allowed} .lvl.locked .n{background:#9aa9ad}
+  .lvl.done .n{background:var(--ok)} .lvl .m{font-size:12px;color:var(--muted)}
+  .bar{height:8px;background:#e1e8ea;border-radius:8px;overflow:hidden;margin:8px 0} .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+  ul.pts{padding-left:18px;margin:6px 0} ul.pts li{margin-bottom:7px}
+  .hook{background:#fff6e6;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin:10px 0;font-weight:600}
+  .ex{background:#eef6f7;border-left:4px solid var(--teal2);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+  .tip{font-size:14px;color:var(--muted)}
+  .opt{display:block;width:100%;text-align:left;padding:13px;border:1.5px solid #cfd8dc;border-radius:12px;background:#fff;margin-bottom:9px;font-size:15px;cursor:pointer}
+  .opt.on{border-color:var(--teal);background:#dff0f2;font-weight:600}
+  .qn{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .big{font-size:44px;font-weight:800;text-align:center;color:var(--teal)} .stars{text-align:center;font-size:30px}
+  .rv{border-left:4px solid var(--ok);padding:8px 10px;margin:8px 0;background:#f7fbf8;border-radius:6px;font-size:14px}
+  .rv.x{border-color:var(--bad);background:#fdf5f4} .rv b{display:block;margin-bottom:3px}
+  .lock{background:#fff3cd;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+  .err{color:var(--bad);font-size:14px;margin-top:8px;min-height:18px}
+  .lb{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef2f3;font-size:14px}
+  .badge{text-align:center;font-size:20px;font-weight:800;color:var(--gold);margin:6px 0}
+  .hide{display:none} .center{text-align:center} .muted{color:var(--muted);font-size:13px}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+  .spin.hide{display:none}
+  .spin{position:fixed;inset:0;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;z-index:30;font-weight:700;color:var(--teal)}
+</style>
+</head>
+<body>
+<header><span class="xp" id="xp">⭐ 0 XP</span><img class="logo" alt="IHM Shri Shakti" src="data:image/jpeg;base64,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"><div class="t">BHA509 · Marketing Skills</div><div class="s">IHM Shri Shakti · Revision with MCQ's</div></header>
+<canvas id="confetti"></canvas>
+<div class="spin hide" id="spin">Please wait…</div>
+<div style="background:#fff3cd;color:#6b4e00;font-size:13px;padding:8px 14px;text-align:center"><b>Preview mode</b> – try the full student flow. Answers here are not saved; students use the Google Apps Script link, which records feedback in your Sheet.</div>
+<main id="app"></main>
+
+<script>
+class Range{constructor(sh,r,c,nr,nc){Object.assign(this,{sh,r,c,nr,nc})}
+ getValues(){const o=[];for(let i=0;i<this.nr;i++){const row=[];for(let j=0;j<this.nc;j++){row.push(((this.sh.d[this.r-1+i]||[])[this.c-1+j])??'')}o.push(row)}return o}
+ setValues(v){v.forEach((row,i)=>row.forEach((x,j)=>{this.sh.d[this.r-1+i]=this.sh.d[this.r-1+i]||[];this.sh.d[this.r-1+i][this.c-1+j]=x}));return this}
+ setValue(x){return this.setValues([[x]])} setFontWeight(){return this}setBackground(){return this}setFontColor(){return this}}
+class Sheet{constructor(){this.d=[]}getLastRow(){return this.d.length}getRange(r,c,nr=1,nc=1){return new Range(this,r,c,nr,nc)}appendRow(a){this.d.push(a.slice())}setFrozenRows(){}}
+const sheets={};const SS={getSheetByName:n=>sheets[n]||null,insertSheet:n=>(sheets[n]=new Sheet())};
+var SpreadsheetApp={getActiveSpreadsheet:()=>SS,getUi:()=>{throw 1}},CacheService={getScriptCache:()=>({get:()=>null,put(){},remove(){},removeAll(){}})},
+LockService={getScriptLock:()=>({waitLock(){},releaseLock(){}})},k=0,Utilities={getUuid:()=>'id'+(++k)+'xxxxxxxxxxxxx'};
+</script><script>/**
+ * BHA509 Fundamentals of Marketing Skills – "Revision with MCQ's" app
+ * Units 3, 4 and 5 (updated 20 Nov 2026: 64 more MCQs + 3 case-booster sections) · free practice with a 2-question feedback after each section
+ * Prepared by Dr. Kiran Mayi Audina, IHM Shri Shakti
+ *
+ * HOW IT WORKS
+ *  - Students choose their batch, pick their own name from the Roster list and enter their 4-digit PIN
+ *    (last 4 digits of their NCHMCT council/roll number, kept in the Roster sheet). Only students on the
+ *    Roster can open the material. 5 wrong PINs lock that name for 15 minutes.
+ *  - Then they practise any unit and section, in any order, as often as they like. After the MCQs of a section they answer the feedback
+ *    (Q1 and Q2 compulsory, Q3 optional); the section score is shown right after it.
+ *  - When every section of a unit is done, the total score, badge and leaderboard appear.
+ *  - Answer keys never leave the server.
+ *  - Everything is logged in this Google Sheet. Menu: Revision App → Refresh dashboard.
+ */
+
+const APP_TITLE = "BHA509 · Revision with MCQ's";
+
+const SHEETS = {  // 'roll' columns hold the student's name in capitals (used as the student key)
+  Sections:      ['unit','sectionId','title','outcome','points','hook','example','examTip','confusionOptions'],
+  Questions:     ['qid','unit','sectionId','level','question','A','B','C','D','answer','explanation','active'],
+  Sessions:      ['timestamp','sessionId','roll','name','batch','unit'],
+  Responses:     ['timestamp','attemptId','sessionId','roll','name','batch','unit','sectionId','qid','chosen','correct'],
+  SectionScores: ['timestamp','attemptId','sessionId','roll','name','batch','unit','sectionId','score','total','percent','exitDone'],
+  SectionExit:   ['timestamp','attemptId','sessionId','roll','name','batch','unit','sectionId','helped(1-5)','confidence','oneThingLearnt'],
+  UnitResults:   ['timestamp','sessionId','roll','name','batch','unit','score','total','percent','badge'],
+  Roster:        ['name','batch','pin'],   // pin = last 4 digits of the student's NCHMCT council/roll number
+  Dashboard:     []
+};
+
+const CONFIDENCE_OPTIONS = ['Need help','Getting there','Confident'];
+
+/* ---------------- Seed content (edit later in the Sections / Questions sheets) ---------------- */
+const SEED = [{"unit": 3, "title": "Scanning the Market Environment", "sections": [{"id": "3A", "title": "Methods of Market Research", "outcome": "I can explain primary and secondary research methods with hotel examples.", "points": ["Market research = systematic collection and analysis of information to take better marketing decisions.", "Process: Define problem → Plan research design → Collect data → Analyse → Present findings → Decide.", "PRIMARY data (collected first-hand, for this purpose): surveys/questionnaires, personal interviews, focus groups, observation, experiments and test marketing, mystery shopping.", "SECONDARY data (already exists): internal – PMS reports, guest history, sales records; external – Ministry of Tourism statistics, industry reports, journals, OTA data, competitor websites.", "Research types: Exploratory (find the problem), Descriptive (describe who/what/how many), Causal (cause and effect, e.g. does a price cut increase bookings?)."], "hook": "SIFO-ET for primary methods: Survey, Interview, Focus group, Observation, Experiment, Test-market.", "example": "Hotel Deccan Pearl reads India Tourism Statistics (secondary), then runs a 10-question guest survey at checkout (primary) before redesigning its breakfast buffet.", "examTip": "For 5 marks: definition (1) + Primary vs Secondary with 3 methods each (3) + one hotel example (1).", "confusion": ["Primary vs secondary data", "Focus group vs interview", "Experiment / test marketing", "Steps of research process", "Exploratory, descriptive, causal"], "questions": [["U3-01", "R", "Data collected first-hand by the researcher for a specific purpose is called:", ["Secondary data", "Primary data", "Census data", "Published data"], "B", "Primary data is fresh, first-hand data collected for the current problem, e.g. a guest survey."], ["U3-02", "A", "A hotel uses India Tourism Statistics published by the Ministry of Tourism to estimate foreign tourist arrivals. This is:", ["Primary research", "An experiment", "Secondary research", "A focus group"], "C", "The data already exists and was collected by someone else, so it is secondary research."], ["U3-03", "U", "Eight guests discuss a new Sunday brunch concept, guided by a moderator. This method is a:", ["Focus group", "Structured survey", "Observation", "Mystery shopping"], "A", "A focus group is a small group (6–10) discussion led by a moderator to explore opinions."], ["U3-04", "A", "A researcher stays as a normal guest to check check-in time and staff courtesy. This is:", ["Depth interview", "Test marketing", "Consumer panel", "Mystery shopping"], "D", "Mystery shopping (mystery guest audit) is a hidden observation of service as a real customer would experience it."], ["U3-05", "R", "The FIRST step of the marketing research process is:", ["Collecting data", "Defining the problem and research objectives", "Analysing data", "Presenting the report"], "B", "Research starts by defining the problem clearly; all other steps depend on it."], ["U3-06", "A", "A restaurant sells a new dessert in only one outlet for a month before launching it in all outlets. This is:", ["Desk research", "Observation", "Test marketing (experimental research)", "Secondary research"], "C", "Trying a product in a limited market to measure response before full launch is test marketing, a form of experiment."], ["U3-19", "R", "A hotel's own PMS reports, guest history and past sales records are examples of:", ["Internal secondary data", "External primary data", "Experimental data", "Focus group data"], "A", "The data already exists inside the hotel, so it is internal secondary data."], ["U3-20", "U", "Research done at the very start to understand an unclear problem (e.g. 'Why have weekend bookings dropped?') is:", ["A census", "Exploratory research", "Descriptive research", "Causal research"], "B", "Exploratory research helps you find and define the problem before deeper study."], ["U3-21", "A", "A hotel checks whether a 10% weekday price cut really increases bookings by comparing two similar months. This is:", ["Causal research", "Exploratory research", "Descriptive research", "Secondary research"], "A", "Testing cause and effect (price cut → bookings) is causal research."], ["U3-22", "U", "A disadvantage of PRIMARY research compared with secondary research is that it is:", ["Not specific to the problem", "Outdated", "Collected by someone else", "Costly and time-consuming"], "D", "Primary data is fresh and specific, but it takes more money and time to collect."]]}, {"id": "3B", "title": "Qualitative vs Quantitative Research", "outcome": "I can compare qualitative and quantitative research and state their advantages and disadvantages.", "points": ["QUALITATIVE = explores WHY and HOW (feelings, motives, opinions). Small sample, open-ended questions, non-numeric data. Tools: depth interviews, focus groups, review analysis, observation.", "QUANTITATIVE = measures HOW MANY / HOW MUCH. Large sample, structured questions, numeric data, statistical analysis. Tools: questionnaires with rating scales, online surveys, booking data.", "Qualitative + : rich, deep insights; flexible; good for new ideas. − : small sample, subjective, cannot be generalised, time-consuming to interpret.", "Quantitative + : measurable, objective, can be generalised, easy to compare over time. − : misses the 'why', rigid questions, needs large sample and cost.", "Best practice: mixed method – explore with qualitative first, then measure with quantitative."], "hook": "QUAL = Quality of feelings (Why?). QUANT = Quantity in numbers (How many?).", "example": "Why are corporate guests moving to a competitor? Start with depth interviews of 8 travel managers (qual), then survey 300 corporate guests on the reasons found (quant).", "examTip": "Draw a 2-column table: Purpose, Sample, Questions, Data, Analysis, Tools, Advantage, Disadvantage. Tables score well.", "confusion": ["Which tool is qualitative or quantitative", "Advantages and disadvantages", "When to use which", "Mixed method"], "questions": [["U3-07", "U", "Qualitative research mainly answers:", ["How many guests visited", "The exact percentage of repeat guests", "Why and how guests feel or behave", "The average room rate"], "C", "Qualitative research explores reasons, feelings and motives – the 'why' and 'how'."], ["U3-08", "U", "Which of these is a QUANTITATIVE research tool?", ["Depth interview with a GM", "Structured questionnaire with a 1–5 rating scale given to 400 guests", "Focus group of 8 guests", "Open-ended guest diary"], "B", "Structured questions, large sample and numeric ratings make it quantitative."], ["U3-09", "U", "A key ADVANTAGE of quantitative research is:", ["It gives deep emotional insights", "It needs a very small sample", "Results can be measured and generalised to a larger population", "No statistics are needed"], "C", "Numbers from a large sample can be measured, compared and generalised."], ["U3-10", "U", "A key DISADVANTAGE of qualitative research is:", ["Small samples make results subjective and hard to generalise", "It ignores guest feelings", "It only uses numbers", "It cannot be used in hotels"], "A", "Qualitative findings come from few people and depend on the researcher's interpretation."], ["U3-11", "A", "A hotel wants to know WHY corporate guests are shifting to a competitor. The best starting method is:", ["Counting room nights only", "Depth interviews with corporate travel managers", "Checking the tariff card", "A census of all Indian hotels"], "B", "A 'why' question is best explored first through qualitative depth interviews."], ["U3-12", "A", "Using focus groups to find ideas and then a large survey to measure them is called:", ["Mixed-method research", "Secondary research", "Mystery shopping", "Rate shopping"], "A", "Combining qualitative exploration with quantitative measurement is mixed-method research."], ["U3-23", "R", "Open-ended questions such as 'Tell us about your stay' mainly produce:", ["Qualitative data", "Financial data", "Numeric data", "Census data"], "A", "Open answers in guests' own words are qualitative (non-numeric)."], ["U3-24", "A", "A hotel analyses 500 guest ratings (1–5) and finds the average cleanliness score is 4.2. This is:", ["Mystery shopping", "Qualitative research", "Quantitative research", "A focus group"], "C", "Large sample + numbers + average = quantitative."], ["U3-25", "U", "Which statement about sample size is TRUE?", ["Qualitative uses large samples; quantitative uses small samples", "Both always use exactly 100 people", "Sample size does not matter in research", "Qualitative uses small samples; quantitative uses large samples"], "D", "Qual goes deep with few people; quant measures many people to generalise."], ["U3-26", "A", "Reading 200 TripAdvisor reviews to find common themes like 'friendly staff' or 'noisy rooms' is mainly:", ["A quantitative experiment", "Qualitative analysis", "PPC advertising", "Rate shopping"], "B", "Finding themes and meanings in words is qualitative analysis."]]}, {"id": "3C", "title": "Competitive Intelligence", "outcome": "I can define competitive intelligence, list its sources and explain the CI cycle and ethics.", "points": ["Competitive Intelligence (CI) = the systematic and ETHICAL collection and analysis of information about competitors and the market to support business decisions.", "Purpose: anticipate competitor moves, spot their weaknesses, set prices, improve products, avoid surprises.", "Sources: competitor websites and social media, OTA rates (rate shopping), guest reviews (TripAdvisor, Google), annual reports, press releases, trade fairs, industry reports, mystery guest visits, sales team feedback.", "CI cycle: Planning → Collection → Analysis → Dissemination (share with managers) → Feedback / Action.", "Comp set = the group of 4–6 hotels a property benchmarks itself against (rate, occupancy, RevPAR).", "Ethics: legal public sources are fine. Bribery, stealing data, hacking or lying about identity to get secrets are unethical and illegal."], "hook": "CI is detective work, not spying: Public sources = OK, Private secrets = NO.", "example": "The revenue manager of Hotel Deccan Pearl checks its comp set's rates on OTAs every morning and reads their reviews. Rivals get complaints about slow room service, so Deccan Pearl promotes a '30-minute in-room dining promise'.", "examTip": "Short note (3 marks): definition + 3 sources + one line on ethics. Add the CI cycle as a flow diagram for 5 marks.", "confusion": ["Definition of CI", "Sources of CI", "CI cycle steps", "Ethical vs unethical CI", "Comp set and rate shopping"], "questions": [["U3-13", "R", "Competitive intelligence is best defined as:", ["Stealing a competitor's trade secrets", "The systematic and ethical collection and analysis of information about competitors to support decisions", "An internal financial audit", "A type of advertising"], "B", "CI is systematic, ethical and decision-oriented."], ["U3-14", "U", "Which is an UNETHICAL competitive intelligence practice?", ["Checking competitor rates on OTAs", "Reading a competitor's annual report", "Bribing a competitor's employee for their pricing strategy", "Visiting a competitor's stall at a trade fair"], "C", "Bribery to obtain confidential information is unethical and illegal."], ["U3-15", "A", "A revenue manager checks competitors' room rates on Booking.com and MakeMyTrip every day. This is called:", ["Rate shopping", "Affiliate marketing", "SEO", "Test marketing"], "A", "Rate shopping means monitoring competitor prices across channels."], ["U3-16", "U", "The correct order of the competitive intelligence cycle is:", ["Collection → Planning → Feedback → Analysis → Dissemination", "Analysis → Collection → Planning → Dissemination → Feedback", "Planning → Collection → Analysis → Dissemination → Feedback", "Dissemination → Planning → Analysis → Collection → Feedback"], "C", "Plan what you need, collect, analyse, share with decision makers, then act and review."], ["U3-17", "R", "The group of hotels a property compares its performance against is called its:", ["Target market", "Competitive set (comp set)", "Buying centre", "Focus group"], "B", "The comp set is the benchmark group for rate, occupancy and RevPAR comparison."], ["U3-18", "A", "Competitor reviews show repeated complaints about slow room service, so your hotel launches a '30-minute in-room dining promise'. CI was used to:", ["Copy the competitor exactly", "Turn a competitor's weakness into your advantage", "Reduce your room rates", "Hire the competitor's staff"], "B", "Good CI converts competitor weaknesses into your positioning."], ["U3-27", "R", "The step of the CI cycle in which findings are shared with managers is:", ["Planning", "Collection", "Analysis", "Dissemination"], "D", "Dissemination = sharing the intelligence with the people who take decisions."], ["U3-28", "U", "Which is a LEGITIMATE source of competitive intelligence?", ["Pretending to be a journalist to get confidential plans", "Buying a guest list from a competitor's ex-employee", "Hacking the competitor's email", "The competitor's press releases and website"], "D", "Public, legal sources are ethical CI; the others are unethical or illegal."], ["U3-29", "A", "At a trade fair, your sales team learns that a rival will open a rooftop restaurant next year. This CI came from:", ["Test marketing", "Web hosting", "Field sources – trade fairs and the sales team", "Affiliate links"], "C", "Sales staff and trade fairs are valuable field sources of CI."], ["U3-30", "U", "The main PURPOSE of competitive intelligence is to:", ["Harm competitors", "Support better decisions by anticipating competitor moves", "Replace all market research", "Increase staff salaries"], "B", "CI is decision-oriented: see rivals' moves early and respond smartly."]]}, {"id": "3D", "title": "Case Booster – Research in Action", "outcome": "I can pick the right research method for a hotel problem and avoid common research mistakes.", "points": ["Match the method to the question: WHY? → qualitative (focus group, depth interview). HOW MANY? → quantitative (survey). ALREADY AVAILABLE? → secondary data first. WHAT ARE RIVALS DOING? → competitive intelligence.", "Start with secondary data – it is cheaper and quicker and may answer part of the question. Then collect primary data for what is still missing.", "Research tools: questionnaire (closed and open questions), interview guide, observation checklist, mystery guest audit form.", "A good questionnaire is short, simple, in clear language and unbiased – no leading questions like 'Don't you agree our food is the best?'", "Population = everyone you want to study (all 2026 guests). Sample = the smaller group you actually ask (300 guests).", "Research ethics: take consent, keep answers confidential, do not mislead respondents."], "hook": "Ask the question first, then pick the tool: WHY → Qual · HOW MANY → Quant · ALREADY THERE → Secondary · RIVALS → CI.", "example": "Hotel Deccan Pearl plans a rooftop café: reads Zomato and industry reports (secondary), runs two focus groups (qual), surveys 300 guests on price (quant), studies rival cafés' menus and reviews (CI) and runs a one-month pop-up (test marketing).", "examTip": "Q4 OR (5 marks) 'Explain different methods of market research': write the primary methods with one hotel line each + secondary sources. CI is a frequent 3-mark short note (Q1 h).", "confusion": ["Matching method to question", "Questionnaire design / leading questions", "Population vs sample", "Research ethics"], "questions": [["U3-31", "A", "Deccan Pearl wants to know HOW MANY guests would pay ₹500 for a rooftop café buffet. The best method is:", ["A structured survey of 300 guests", "A focus group of 6 guests", "Reading a competitor's menu", "One depth interview with the GM"], "A", "A “how many” question needs numbers from a large sample – a survey."], ["U3-32", "U", "Before paying for a survey, the café team first reads Zomato trend reports and industry data. Why start with secondary data?", ["The law requires it", "It is cheaper and quicker, and may already answer part of the question", "It is collected first-hand", "It is always more accurate than primary data"], "B", "Smart researchers check what already exists before spending on primary data."], ["U3-33", "U", "Which questionnaire item is a LEADING (biased) question that should be avoided?", ["“How would you rate our breakfast on a 1–5 scale?”", "“Don't you agree our breakfast is the best in the city?”", "“How many nights did you stay?”", "“Which meal did you have with us?”"], "B", "A leading question pushes the guest towards one answer, so results become biased."], ["U3-34", "R", "The full group of people a researcher wants to study (e.g. all guests who stayed in 2026) is called the:", ["Sample", "Panel", "Comp set", "Population"], "D", "Population = everyone; sample = the part you actually ask."], ["U3-35", "U", "Taking guests' consent and keeping their answers confidential is part of:", ["Research ethics", "Rate shopping", "Off-page SEO", "Test marketing"], "A", "Ethical research respects respondents' consent and privacy."], ["U3-36", "A", "The café runs as a one-month pop-up on the rooftop to see real sales before the final investment. This is:", ["Desk research", "Secondary research", "Content marketing", "Test marketing"], "D", "Trying the product in a small real market first is test marketing."], ["U3-37", "A", "The team reads rival rooftop cafés' Google reviews to find what guests dislike there. This is:", ["Competitive intelligence from public sources", "Affiliate marketing", "Unethical spying", "Technical SEO"], "A", "Public reviews are a legal, ethical CI source."], ["U3-38", "U", "Which pairing of question and method is CORRECT?", ["“Why do guests skip breakfast?” – focus group", "“What do rivals charge?” – focus group of our own staff", "“How many guests skip breakfast?” – one depth interview", "“Why do guests skip breakfast?” – census of all hotels"], "A", "A 'why' question is explored best with qualitative methods like focus groups."]]}]}, {"unit": 4, "title": "Consumer Product Acquisition Process", "sections": [{"id": "4A", "title": "Types of Customers and the Buying Process", "outcome": "I can classify customers and explain the 5-stage consumer buying process.", "points": ["Individual (B2C) customer: buys for personal or family use – a couple booking a weekend stay, a family ordering dinner.", "Organisational (B2B) customer: buys for business use or resale – corporates, travel agents, MICE planners, airlines (crew rooms), government and institutions.", "Consumer buying process: Need recognition → Information search → Evaluation of alternatives → Purchase decision → Post-purchase behaviour.", "Post-purchase behaviour: satisfaction leads to repeat visits and good reviews; dissatisfaction leads to complaints, bad reviews (cognitive dissonance).", "Factors influencing consumers: Cultural, Social (family, reference groups), Personal (age, income, lifestyle), Psychological (motivation, perception, learning, attitudes)."], "hook": "No Indian Eats Plain Pizza → Need, Information, Evaluation, Purchase, Post-purchase.", "example": "Riya feels she needs a break (need), checks Instagram and reviews (information), compares three Goa resorts (evaluation), books one on MakeMyTrip (purchase) and posts a 5-star review (post-purchase).", "examTip": "Draw the 5 stages as a flow chart with one hotel line under each box – quick marks.", "confusion": ["B2C vs B2B customers", "Order of the 5 stages", "Post-purchase behaviour", "Factors influencing consumers"], "questions": [["U4-01", "R", "A family booking a holiday package for its own vacation is an example of:", ["Individual (B2C) customer", "Organisational customer", "Reseller", "Government buyer"], "A", "They buy for personal use, so they are individual consumers."], ["U4-02", "R", "Infosys signing an annual corporate room-rate contract with a hotel for its employees is an example of:", ["Impulse buying", "Individual customer", "Organisational (B2B) customer", "Post-purchase behaviour"], "C", "A company buying for business use is an organisational customer."], ["U4-03", "R", "The correct order of the consumer buying decision process is:", ["Purchase → Need → Search → Evaluation → Post-purchase", "Need recognition → Information search → Evaluation of alternatives → Purchase decision → Post-purchase behaviour", "Search → Need → Purchase → Evaluation → Post-purchase", "Evaluation → Need → Search → Post-purchase → Purchase"], "B", "Remember: No Indian Eats Plain Pizza."], ["U4-04", "U", "A guest compares three hotels on price, reviews and location before booking. This stage is:", ["Need recognition", "Post-purchase behaviour", "Evaluation of alternatives", "Information search"], "C", "Comparing options on criteria is evaluation of alternatives."], ["U4-05", "A", "After checkout, a guest posts a 1-star review because the AC did not work. This shows:", ["Post-purchase behaviour", "Need recognition", "Information search", "Purchase decision"], "A", "Reactions after use – satisfaction or dissatisfaction – are post-purchase behaviour."], ["U4-06", "U", "Which of these is a PSYCHOLOGICAL factor influencing consumer buying?", ["Social class", "Culture", "Family", "Perception and motivation"], "D", "Motivation, perception, learning and attitudes are psychological factors."], ["U4-19", "U", "A guest feels hungry late at night after a long flight. In the buying process this is:", ["Evaluation of alternatives", "Need recognition", "Purchase decision", "Post-purchase behaviour"], "B", "The process starts when the customer feels a need."], ["U4-20", "A", "Riya reads Google reviews, watches YouTube vlogs and asks friends about Goa resorts. This stage is:", ["Need recognition", "Purchase decision", "Information search", "Post-purchase behaviour"], "C", "Collecting information from many sources is information search."], ["U4-21", "U", "The feeling of doubt after an expensive purchase ('Did I choose the right resort?') is called:", ["Derived demand", "Brand loyalty", "Cognitive dissonance", "Impulse buying"], "C", "Post-purchase doubt is cognitive dissonance – good service and follow-up reduce it."], ["U4-22", "R", "Family, friends and reference groups are ___ factors influencing consumer buying.", ["Psychological", "Social", "Technical", "Legal"], "B", "People around us shape our choices – these are social factors."]]}, {"id": "4B", "title": "Buying Roles", "outcome": "I can identify the buying roles – Initiator, Influencer, Decider, Buyer, User and Gatekeeper.", "points": ["INITIATOR – first suggests the idea of buying ('Let's have our annual meet in a resort').", "INFLUENCER – whose views affect the choice (a friend's review, a colleague, a travel blogger).", "DECIDER – makes the final yes/no decision (the MD / father / HR head).", "BUYER – actually places the order, negotiates and pays (admin or purchase officer).", "USER – actually consumes the product or service (the employees who stay, the family members).", "GATEKEEPER (mainly in organisations) – controls information flow to the buying centre (secretary, receptionist, purchase assistant)."], "hook": "I Infer, Decide, Buy, Use – and the Gatekeeper guards the door.", "example": "Annual sales conference: Sales head suggests it (Initiator), an event agency recommends Hotel Deccan Pearl (Influencer), the MD approves (Decider), the admin manager signs the contract (Buyer), 150 sales staff attend (Users), the MD's secretary filters hotel proposals (Gatekeeper).", "examTip": "For 5 marks: list 5–6 roles with one line meaning + one hotel example each. A table works best.", "confusion": ["Influencer vs Decider", "Buyer vs User", "Gatekeeper", "Roles in family vs company"], "questions": [["U4-07", "R", "The person who FIRST suggests the idea of buying a product or service is the:", ["Decider", "Initiator", "Buyer", "Gatekeeper"], "B", "The initiator starts the buying process by suggesting the need."], ["U4-08", "A", "A friend's Instagram post praising a resort affects your choice of holiday. The friend plays the role of:", ["Influencer", "User", "Buyer", "Decider"], "A", "Anyone whose opinion shapes the choice is an influencer."], ["U4-09", "R", "The person who makes the FINAL decision to buy or not is the:", ["User", "Initiator", "Decider", "Gatekeeper"], "C", "The decider gives the final approval."], ["U4-10", "A", "The MD's secretary decides which hotel sales brochures reach the MD's table. She is the:", ["Influencer", "Buyer", "User", "Gatekeeper"], "D", "A gatekeeper controls the flow of information to decision makers."], ["U4-11", "A", "In a company's annual offsite, the employees who actually stay in the hotel rooms are the:", ["Deciders", "Users", "Gatekeepers", "Initiators"], "B", "Users consume the product or service."], ["U4-12", "U", "The purchase officer who negotiates rates and signs the hotel contract is the:", ["Buyer", "Influencer", "User", "Initiator"], "A", "The buyer handles the actual purchase – negotiation, order and payment."], ["U4-23", "A", "In a family, the child who says 'Let's go to Wonderla this Sunday!' is the:", ["Gatekeeper", "Decider", "Buyer", "Initiator"], "D", "The person who first suggests the idea is the initiator."], ["U4-24", "A", "The father who finally says yes and fixes the budget for the family trip is the:", ["Influencer", "Decider", "User", "Initiator"], "B", "The person with final say is the decider."], ["U4-25", "U", "Which buying role is found MAINLY in organisational buying?", ["User", "Influencer", "Gatekeeper", "Initiator"], "C", "Gatekeepers control information flow in companies – secretaries, purchase assistants."], ["U4-26", "A", "In a hospital buying purifiers, the biomedical engineer who checks technical specifications and recommends a model is the:", ["Buyer", "User", "Influencer", "Gatekeeper"], "C", "Experts whose opinion shapes the choice are influencers."]]}, {"id": "4C", "title": "Individual vs Organisational Purchase", "outcome": "I can state the key differences between individual and organisational purchases and the organisational buying process.", "points": ["Organisational purchases: fewer but larger buyers, bulk volume, many people involved (buying centre / DMU), rational and formal decisions, written contracts, negotiation, long-term relationships, credit terms.", "Individual purchases: many small buyers, small quantity, one person or family decides, often emotional or impulse, simple process, cash/card payment.", "Derived demand: organisational demand comes from the demand for their own business (more conferences → more banquet bookings).", "Buying situations: Straight rebuy (repeat same order), Modified rebuy (change price/specs/supplier), New task (first-time purchase – longest process).", "Organisational buying process: Problem recognition → General need description → Product specification → Supplier search → Proposal solicitation → Supplier selection → Order-routine specification → Performance review."], "hook": "B2B = Big, Bulk, Buying centre, Bargaining, Bonds (contracts). B2C = Small, Self, Swift, Sentiment.", "example": "AquaPure: a household buys a purifier on design, brand and price (individual, emotional). A hospital floats a tender, compares AMC, service support and bulk pricing, and signs a 3-year contract (organisational, rational).", "examTip": "3 marks: a 6-point difference table. 15-mark case: process for both buyers + buying roles table + conclusion.", "confusion": ["Key differences table", "Derived demand", "Straight / modified rebuy / new task", "Organisational buying process steps", "Buying centre (DMU)"], "questions": [["U4-13", "U", "Compared with individual purchases, organisational purchases are generally:", ["Small, impulsive and made by one person", "Larger in volume, more rational and involve several people with formal contracts", "Always paid in cash", "Based only on emotions"], "B", "Organisational buying is bulk, rational, group-based and contract-driven."], ["U4-14", "U", "Demand for hotel banquet halls rises when companies plan more conferences. This is called:", ["Impulse demand", "Derived demand", "Seasonal demand", "Negative demand"], "B", "Organisational demand is derived from the demand for the buyer's own business activities."], ["U4-15", "A", "A company re-books the same hotel for its monthly meeting with no changes. This buying situation is a:", ["New task", "Modified rebuy", "Straight rebuy", "Impulse purchase"], "C", "Routine repeat ordering without change is a straight rebuy."], ["U4-16", "R", "The group of all people involved in an organisational buying decision is called the:", ["Comp set", "Focus group", "Target market", "Buying centre (Decision Making Unit)"], "D", "The buying centre or DMU includes initiators, influencers, deciders, buyers, users and gatekeepers."], ["U4-17", "R", "The FIRST stage of the organisational buying process is:", ["Supplier selection", "Problem recognition", "Performance review", "Proposal solicitation"], "B", "It starts when someone recognises a problem or need that a purchase can solve."], ["U4-18", "A", "A hospital buying AquaPure purifiers asks for an AMC, service support and bulk pricing. This shows that organisational buyers focus mainly on:", ["Product colour and design", "Long-term value, service and contract terms", "Celebrity endorsements", "Impulse discounts"], "B", "Institutions look for total value, service support and long-term contracts."], ["U4-27", "R", "A first-time, complex, high-risk purchase (e.g. choosing a hotel for a company's first international conference) is a:", ["New task purchase", "Modified rebuy", "Impulse purchase", "Straight rebuy"], "A", "New task = first-time buying; the longest and most careful process."], ["U4-28", "U", "A company keeps the same hotel but asks for a lower rate and free airport transfers. This is a:", ["New task", "Impulse purchase", "Modified rebuy", "Straight rebuy"], "C", "Same supplier but changed terms = modified rebuy."], ["U4-29", "U", "Which is a feature of INDIVIDUAL purchases?", ["A large buying centre", "Derived demand", "Often emotional, quick and decided by one person or a family", "Formal tenders and written contracts"], "C", "Individual buying is simple, personal and often emotional."], ["U4-30", "R", "The LAST stage of the organisational buying process is:", ["Supplier search", "Proposal solicitation", "Performance review", "Problem recognition"], "C", "The buyer reviews the supplier's performance before re-ordering."]]}, {"id": "4D", "title": "Case Booster – AquaPure and Hotel Buyers", "outcome": "I can apply the individual and organisational buying processes and buying roles to a case.", "points": ["AquaPure household buyer: Need (unsafe tap water) → Search (ads, reviews, store visit) → Evaluate (design, brand, price) → Buy (online or store) → Post-purchase (service, review, word of mouth).", "AquaPure institutional buyer (hospital/school/restaurant): Problem recognition → Need description → Product specification (capacity, RO+UV, AMC) → Supplier search → Proposal solicitation (tender/quotations) → Supplier selection → Order with contract → Performance review.", "Hospital buying roles: Initiator – ward in-charge reports failing purifiers · Influencer – biomedical engineer · Decider – medical director · Buyer – purchase manager · User – patients and staff · Gatekeeper – purchase assistant who filters vendor calls.", "Households look at design, brand reputation and price (emotional + quick). Institutions look at long-term contracts, AMC, service support and bulk pricing (rational + formal).", "Hotel link: a family booking a wedding banquet = individual buying; an IT company booking a 3-day conference after comparing proposals = organisational buying."], "hook": "One product, two journeys: Home buyer = Heart + Price. Hospital buyer = Head + Contract.", "example": "Mr Rao buys an AquaPure purifier for his flat after an Instagram ad and a store demo. KIMS Hospital floats a tender, compares five suppliers' AMC terms and signs a 3-year contract for 40 units.", "examTip": "Section C OR (15 marks): (a) draw two flow charts side by side – 5 consumer stages vs 8 organisational stages (8 marks); (b) buying-roles table for the hospital (5 marks); 2-line conclusion (2 marks).", "confusion": ["Consumer vs organisational process", "Roles in the hospital case", "Why institutions want AMC", "Writing the 15-mark case answer"], "questions": [["U4-31", "A", "A household buys an AquaPure purifier mainly because it looks stylish and comes from a trusted brand. Its decision is driven by:", ["AMC contract terms", "Derived demand", "A formal tender", "Design, brand and price – typical individual buying"], "D", "Individual buyers are influenced by design, brand reputation and price."], ["U4-32", "A", "A school invites quotations from five purifier companies. This stage of organisational buying is:", ["Proposal solicitation", "Post-purchase behaviour", "Performance review", "Problem recognition"], "A", "Asking suppliers for proposals or quotations is proposal solicitation."], ["U4-33", "A", "The hospital's ward in-charge reports that the old purifiers keep breaking down. Her buying role is:", ["Gatekeeper", "Decider", "Buyer", "Initiator"], "D", "She first raises the need, so she is the initiator."], ["U4-34", "A", "The hospital's purchase manager negotiates the bulk price and issues the purchase order. His role is:", ["Influencer", "User", "Initiator", "Buyer"], "D", "The buyer handles negotiation, ordering and paperwork."], ["U4-35", "A", "Patients and nurses who drink the purified water play the role of:", ["Deciders", "Users", "Gatekeepers", "Buyers"], "B", "Users actually consume the product."], ["U4-36", "U", "After one year, the hospital checks AquaPure's service response time before renewing the AMC. This stage is:", ["Supplier search", "Need recognition", "Performance review", "Information search"], "C", "Reviewing the supplier's performance is the last organisational stage."], ["U4-37", "U", "Why do institutions care more about AMC and service support than households?", ["They never pay for products", "The law bans household buyers from AMCs", "They prefer bright colours", "Continuous large-scale use makes breakdowns costly, so long-term value matters"], "D", "Institutions buy for long-term, heavy use – service and contracts protect them."], ["U4-38", "A", "A family books a wedding banquet based on décor; an IT company books a conference after comparing four proposals and signing a contract. The IT company's buying is:", ["Impulse buying", "Organisational and rational", "Post-purchase dissonance", "Individual and emotional"], "B", "Comparing proposals and signing contracts is formal, rational organisational buying."]]}]}, {"unit": 5, "title": "Digital Marketing", "sections": [{"id": "5A", "title": "SEO and Content Marketing", "outcome": "I can explain the types of SEO and how content marketing attracts guests.", "points": ["SEO (Search Engine Optimisation) = improving a website so it ranks higher in organic (unpaid) search results.", "On-page SEO: keywords in title, meta description, headings, URL, image alt text, quality content.", "Off-page SEO: backlinks from trusted sites, Google Business Profile, reviews, social signals.", "Technical SEO: fast page speed, mobile-friendly design, HTTPS, sitemap, no broken links.", "Content marketing = creating and sharing valuable, relevant content (blogs, videos, guides) to attract and keep a defined audience – it informs first, sells later."], "hook": "SEO = ON (your page), OFF (other sites talk about you), TECH (your site runs smoothly).", "example": "Hotel Deccan Pearl uses 'luxury hotel near Charminar' in its page title (on-page), gets a travel blogger to link to it (off-page), compresses images for speed (technical) and posts a '10 must-try Hyderabadi dishes' blog (content).", "examTip": "TrendyThreads 15-mark case: write SEO steps as Keyword research → On-page → Technical → Off-page → Local SEO → Track with analytics.", "confusion": ["On-page vs off-page SEO", "Technical SEO", "Keywords", "Content marketing vs advertising"], "questions": [["U5-01", "R", "The main aim of SEO is to:", ["Pay for every click on an ad", "Improve a website's ranking in organic (unpaid) search results", "Send emails to customers", "Pay commission to partners"], "B", "SEO improves free, organic visibility on search engines."], ["U5-02", "A", "Adding 'luxury hotel in Hyderabad' to the page title and meta description is an example of:", ["Off-page SEO", "PPC", "On-page SEO", "Affiliate marketing"], "C", "Optimising elements on your own page is on-page SEO."], ["U5-03", "U", "Getting backlinks from popular travel blogs is part of:", ["Off-page SEO", "Technical SEO", "Email marketing", "CRO"], "A", "Links and mentions from other sites are off-page SEO."], ["U5-04", "U", "Improving page loading speed and mobile-friendliness is called:", ["Content marketing", "Technical SEO", "Influencer marketing", "Rate shopping"], "B", "Technical SEO makes the site fast, secure and easy for search engines to crawl."], ["U5-05", "R", "Content marketing is best described as:", ["Creating and sharing valuable, relevant content to attract and retain a defined audience", "Paying per click on search ads", "Buying email lists", "Hard selling through pop-ups"], "A", "Content marketing gives value first and builds trust before selling."], ["U5-06", "A", "A hotel publishes a blog '10 Must-Try Hyderabadi Dishes'. This is mainly:", ["PPC advertising", "Affiliate marketing", "Email marketing", "Content marketing"], "D", "Useful, non-salesy content that attracts readers is content marketing."], ["U5-26", "R", "Words or phrases people type into a search engine (e.g. 'hotels near Hitech City') are called:", ["Cookies", "Hashtags", "Keywords", "Backlinks"], "C", "Keywords connect what people search with your web pages."], ["U5-27", "U", "Creating and verifying a Google Business Profile so a hotel shows on Google Maps is part of:", ["Affiliate marketing", "Email marketing", "Local SEO", "PPC advertising"], "C", "Local SEO helps nearby searchers find you on Maps and 'near me' searches."], ["U5-28", "A", "Adding alt text like 'rooftop pool at Deccan Pearl Hyderabad' to website images mainly helps:", ["Reduce PPC bills", "Search engines understand the images (on-page SEO)", "Increase room rates", "Deliver emails faster"], "B", "Alt text describes images for search engines and visually impaired users."], ["U5-29", "U", "SEO results are called 'organic' because:", ["The hotel does not pay for each click on them", "They are about organic food", "They appear only on social media", "They need an influencer"], "A", "Organic = earned, unpaid listings, unlike paid ads."]]}, {"id": "5B", "title": "Social Media, PPC and Email Marketing", "outcome": "I can explain social media marketing with an example, PPC basics and email marketing.", "points": ["Social Media Marketing (SMM) = using platforms like Instagram, Facebook, YouTube and LinkedIn to build brand awareness, engagement and bookings.", "SMM tools: Reels, stories, contests, user-generated content (UGC), live videos, paid social ads, quick replies to comments.", "Engagement rate = (Likes + Comments + Shares) ÷ Followers × 100.", "PPC (Pay-Per-Click) = paid ads (e.g. Google Ads) where the advertiser pays only when someone clicks. CTR = Clicks ÷ Impressions × 100.", "Email marketing = sending permission-based (opt-in), personalised messages – welcome, pre-arrival, offers, newsletters, birthday/anniversary mails."], "hook": "SMM = Talk with guests. PPC = Pay to be seen. Email = Personal letter to people who said yes.", "example": "Hotel Deccan Pearl runs a 'Chef's Biryani Secret' Reel series, reposts guest photos (UGC), runs a Google Ad for 'banquet hall Hyderabad' and emails past guests an anniversary offer.", "examTip": "SMM with example (5 marks): definition + 4 platforms with use + 3 strategies + one complete hotel example.", "confusion": ["Engagement rate", "PPC and CTR", "Permission-based email", "UGC and contests"], "questions": [["U5-07", "R", "Engagement rate on social media is calculated as:", ["Followers ÷ Posts × 100", "(Likes + Comments + Shares) ÷ Followers × 100", "Clicks ÷ Impressions × 100", "Bookings ÷ Visitors × 100"], "B", "Engagement rate shows how actively followers interact with content."], ["U5-08", "A", "A hotel posts chef Reels and runs a contest asking guests to share their food photos with a hashtag. This is:", ["PPC advertising", "Social media marketing using user-generated content", "Affiliate marketing", "Technical SEO"], "B", "Reels plus guest-shared content is SMM using UGC to build engagement."], ["U5-09", "R", "In PPC advertising, the advertiser pays:", ["A fixed monthly salary", "Only when a booking is made", "Each time someone clicks on the ad", "Nothing at all"], "C", "Pay-Per-Click: the cost is charged per click."], ["U5-10", "U", "Click-Through Rate (CTR) is calculated as:", ["Clicks ÷ Impressions × 100", "Impressions ÷ Clicks × 100", "Conversions ÷ Clicks × 100", "Followers ÷ Likes × 100"], "A", "CTR shows what share of people who saw the ad clicked it."], ["U5-11", "A", "Sending past guests an 'anniversary offer' email on the date of their last stay is an example of:", ["Mass cold emailing", "Rate shopping", "Off-page SEO", "Personalised, segmented email marketing"], "D", "Using guest data to send timely, relevant emails is personalised email marketing."], ["U5-12", "U", "Permission-based email marketing means:", ["Emails go only to people who have opted in to receive them", "Emails are sent to purchased lists", "The manager must approve every email", "Emails contain no offers"], "A", "Opt-in consent builds trust and avoids spam."], ["U5-30", "R", "The number of times an ad or post is displayed on screens is called:", ["Impressions", "Conversions", "Clicks", "Followers"], "A", "Every display counts as one impression, whether clicked or not."], ["U5-31", "A", "An ad gets 20,000 impressions and 400 clicks. The CTR is:", ["20% CTR", "5% CTR", "0.2% CTR", "2% CTR"], "D", "CTR = 400 ÷ 20,000 × 100 = 2%."], ["U5-32", "A", "A hotel page has 2,000 followers. A Reel gets 150 likes, 30 comments and 20 shares. The engagement rate is:", ["20% engagement rate", "10% engagement rate", "7.5% engagement rate", "1% engagement rate"], "B", "(150 + 30 + 20) ÷ 2,000 × 100 = 200 ÷ 2,000 × 100 = 10%."], ["U5-33", "U", "Which platform is MOST suitable for reaching corporate travel and HR managers for B2B hotel deals?", ["LinkedIn", "Pinterest", "Snapchat", "ShareChat"], "A", "LinkedIn is the professional network – best for B2B and corporate sales."]]}, {"id": "5C", "title": "Affiliate and Influencer Marketing", "outcome": "I can differentiate affiliate and influencer marketing with examples.", "points": ["Affiliate marketing = a partner (affiliate) promotes your product using a unique link or code and earns a COMMISSION for each sale or booking (performance-based).", "Players: Merchant (hotel) – Affiliate (blogger, coupon site, travel portal) – Customer – Network/tracking link.", "Influencer marketing = partnering with people who have a loyal following to create content about your brand – builds awareness and trust.", "Influencer tiers: Nano (1k–10k), Micro (10k–100k), Macro (100k–1M), Mega (1M+). Micro-influencers often give higher engagement.", "In India, ASCI guidelines require paid partnerships to be clearly disclosed (e.g. #ad, #collab). Risks: fake followers, poor brand fit."], "hook": "Affiliate = Paid per Sale. Influencer = Paid for Trust and Reach.", "example": "A travel blogger earns 8% on every Deccan Pearl booking through her link (affiliate). A Hyderabad food creator with 40k followers posts a Reel of the hotel's Sunday brunch marked #ad (micro-influencer).", "examTip": "Affiliate short note (3 marks): definition + how it works (merchant–affiliate–customer) + one example + one advantage (pay only for results).", "confusion": ["Affiliate vs influencer", "How commission works", "Influencer tiers", "Disclosure rules"], "questions": [["U5-13", "R", "In affiliate marketing, the partner is paid:", ["A fixed fee regardless of results", "A commission for each sale or booking made through their link", "Only for likes", "Per impression shown"], "B", "Affiliate marketing is performance-based."], ["U5-14", "A", "A travel blogger earns 8% on each booking made through her unique link. This is:", ["Affiliate marketing", "Email marketing", "Technical SEO", "PPC"], "A", "A unique link with commission per booking is affiliate marketing."], ["U5-15", "R", "An influencer with 10,000 to 100,000 followers is usually called a:", ["Mega-influencer", "Celebrity", "Micro-influencer", "Nano-influencer"], "C", "Micro-influencers fall roughly in the 10k–100k range."], ["U5-16", "U", "The key difference between affiliate and influencer marketing is:", ["There is no difference", "Influencers are paid only per sale", "Affiliates are paid mainly on performance (sales); influencers mainly for reach, content and trust", "Affiliates never use links"], "C", "Affiliate = paid on results; influencer = paid for reach and credibility."], ["U5-17", "U", "Writing #ad or #collab on a paid influencer post is required mainly for:", ["Better SEO", "Transparency with followers as per advertising guidelines (ASCI)", "Increasing CTR", "Technical security"], "B", "Disclosure keeps advertising honest and follows ASCI guidelines in India."], ["U5-18", "U", "A major risk in influencer marketing is:", ["Too much organic traffic", "Fake followers and poor brand fit", "Low page speed", "Too many backlinks"], "B", "Brands must check genuine engagement and brand fit before partnering."], ["U5-34", "U", "The biggest ADVANTAGE of affiliate marketing for a hotel is that it:", ["Is completely free", "Guarantees viral videos", "Pays only when a booking or sale actually happens", "Needs no tracking"], "C", "Performance-based payment keeps the risk low."], ["U5-35", "R", "An influencer with more than 1 million followers is called a:", ["Micro-influencer", "Affiliate", "Mega-influencer", "Nano-influencer"], "C", "Mega = 1M+ followers, usually celebrities."], ["U5-36", "A", "A coupon website promotes the code 'DECCAN10'; the hotel pays the site 6% on every booking made with it. The code is used to:", ["Track affiliate bookings so commission can be paid", "Improve page speed", "Register the domain", "Calculate bounce rate"], "A", "Unique links and codes track which affiliate brought the sale."], ["U5-37", "A", "A small Hyderabad homestay with a low budget wants strong engagement with local food lovers. The best choice is:", ["A Bollywood mega-celebrity", "Buying fake followers", "Paid posts without #ad disclosure", "Nano or micro food influencers from the city"], "D", "Small local creators are affordable, trusted and highly engaged."]]}, {"id": "5D", "title": "CRO, Web Analytics and the Website", "outcome": "I can explain conversion rate optimisation, key web analytics elements and the steps in building a website.", "points": ["Conversion Rate = Conversions ÷ Visitors × 100. CRO = improving the website so more visitors book or enquire.", "CRO tools: clear 'Book Now' button, fewer booking steps, A/B testing, fast pages, trust signals (reviews, secure payment), live chat.", "Web analytics key elements: Traffic sources, Users/Sessions, Bounce rate, Average session duration, Pages per session, Conversion rate, Goals/Events. Tool: Google Analytics (GA4).", "Website steps: Strategy & planning (goal, audience) → Domain name → Hosting → Design (mobile-first, easy navigation) → Content creation → Security & compliance (HTTPS/SSL, privacy policy, DPDP Act 2023) → Launch, track and improve.", "Hosting = renting server space where website files are stored so the site is live on the internet; Domain = the website's address (e.g. deccanpearl.com)."], "hook": "Website journey: Plan → Name → Home → Look → Words → Lock → Learn (strategy, domain, hosting, design, content, security, analytics).", "example": "Deccan Pearl gets 1,000 visitors and 30 bookings (3%). After cutting booking steps from 6 to 3 and A/B testing a red vs gold 'Book Now' button, bookings rise to 45 (4.5%).", "examTip": "Web analytics (5 marks): define + 6 key elements with one-line meaning + name GA4 + one hotel use.", "confusion": ["Conversion rate calculation", "A/B testing", "Bounce rate", "Key web analytics elements", "Domain vs hosting", "Website security"], "questions": [["U5-19", "R", "Conversion rate is calculated as:", ["Visitors ÷ Conversions × 100", "Clicks ÷ Impressions × 100", "Conversions ÷ Visitors × 100", "Followers ÷ Posts × 100"], "C", "It shows what percentage of visitors complete the desired action."], ["U5-20", "A", "A hotel website gets 1,000 visitors and 30 bookings. The conversion rate is:", ["30% conversion rate", "0.3% conversion rate", "33% conversion rate", "3% conversion rate"], "D", "30 ÷ 1,000 × 100 = 3%."], ["U5-21", "U", "A/B testing means:", ["Comparing two versions of a page to see which converts better", "Testing a website for viruses", "Asking two guests for feedback", "Buying two domain names"], "A", "Visitors are split between version A and B and results are compared."], ["U5-22", "R", "Bounce rate refers to the percentage of visitors who:", ["Book a room", "Leave after viewing only one page without interacting", "Click on a PPC ad", "Subscribe to emails"], "B", "A high bounce rate signals the page did not meet visitor expectations."], ["U5-23", "U", "Installing an SSL certificate (HTTPS) on a hotel website mainly ensures:", ["Higher room rates", "More Instagram followers", "Secure, encrypted transfer of guest data", "Free hosting"], "C", "SSL encrypts data such as card details – part of security and compliance."], ["U5-24", "R", "A free Google tool used to track website visitors and their behaviour is:", ["Google Analytics", "Google Ads", "Google Translate", "Google Pay"], "A", "Google Analytics (GA4) is the standard web analytics tool."], ["U5-25", "U", "Web hosting means:", ["The name of the website", "Renting server space where the website's files are stored so it is live online", "Designing a logo", "Writing blog posts"], "B", "The domain is the address; hosting is the 'home' where the site lives."], ["U5-38", "R", "The website address that users type, e.g. www.deccanpearl.com, is the:", ["Domain name", "Sitemap", "SSL certificate", "Hosting server"], "A", "Domain = address; hosting = where the files live."], ["U5-39", "U", "In web analytics, 'traffic sources' tell you:", ["The hotel's room rates", "Staff attendance", "How fast the server is", "Where visitors came from – Google search, social media, direct, email or ads"], "D", "Traffic sources show which channels bring visitors."], ["U5-40", "A", "Bookings drop because the hotel's online booking takes 7 steps. The best CRO fix is to:", ["Add more pop-ups", "Remove room photos", "Cut the steps and keep a clear 'Book Now' button", "Hide the prices"], "C", "Fewer steps and a clear call to action raise the conversion rate."], ["U5-41", "U", "A privacy policy and guest consent for collecting data on a hotel website are needed mainly for:", ["Better Instagram reach", "Security and compliance with data protection law (DPDP Act 2023)", "Higher CTR", "Cheaper hosting"], "B", "Websites must protect guest data and follow India's DPDP Act 2023."]]}, {"id": "5E", "title": "Digital Marketing – Concept, Evolution and the TrendyThreads Case", "outcome": "I can define digital marketing, trace its evolution, compare it with traditional marketing and plan an SEO + SMM case answer.", "points": ["Digital marketing = promoting products and brands through digital channels – search engines, websites, social media, email and mobile apps – to reach, engage and convert customers.", "Evolution: Traditional era (print, radio, TV, hoardings) → 1990s static websites and email → 2000s search engines and Google Ads → 2010s social media and smartphones → today: AI, data, short video (Reels) and personalisation.", "Traditional vs digital: one-way vs two-way · hard vs easy to measure · costly mass reach vs precise targeting on any budget · slow vs real-time changes.", "Inbound marketing = attract (pull) customers with useful content, SEO and social media. Outbound marketing = push messages out (TV ads, hoardings, cold calls).", "TrendyThreads SEO steps: Keyword research → On-page (titles, meta, product descriptions) → Technical (speed, mobile, HTTPS) → Off-page (backlinks, reviews) → Content (style blogs) → Track in Google Analytics.", "TrendyThreads SMM: choose Instagram and Pinterest → Reels and styling tips → UGC contests with a hashtag → micro-influencers → shoppable posts and links → track engagement rate and conversions."], "hook": "Digital marketing = 4 Ms: Measurable, Mobile, Multi-channel, Made-for-you (personalised).", "example": "TrendyThreads targets 'kurta sets under ₹999' as a keyword, speeds up its site, gets fashion bloggers to link to it, runs an #MyTrendyLook Reel contest with micro-influencers and adds 'Shop now' links. Engagement and sales both rise.", "examTip": "Section C (15 marks) TrendyThreads: (a) SEO – 6 steps, one line each, with a fashion example (8 marks); (b) SMM – platforms, content, UGC/influencers, ads and how to measure engagement and conversions (7 marks).", "confusion": ["Definition of digital marketing", "Evolution stages", "Traditional vs digital", "Inbound vs outbound", "Writing the TrendyThreads answer"], "questions": [["U5-42", "R", "Digital marketing is best defined as:", ["Door-to-door selling", "Promoting products through digital channels such as search engines, websites, social media, email and apps", "Printing brochures for trade fairs", "Selling only through newspapers and TV"], "B", "Digital marketing uses online and mobile channels to reach, engage and convert customers."], ["U5-43", "U", "A key advantage of digital marketing over traditional marketing is that:", ["It needs no planning", "It never costs any money", "It is always one-way communication", "Results can be measured in real time and audiences targeted precisely"], "D", "Clicks, engagement and conversions are measurable, and ads can target exact audiences."], ["U5-44", "R", "Which shows the CORRECT evolution of marketing channels?", ["Print/TV → static websites and email → search engines and Google Ads → social media and smartphones → AI and personalisation", "Email → AI → print/TV → social media → search engines", "Social media → print/TV → email → search engines → AI", "AI → search engines → print/TV → websites → social media"], "A", "Marketing moved from traditional media to the web, search, social and now AI-driven personalisation."], ["U5-45", "U", "Attracting customers with useful content, SEO and social media (pull) is called:", ["Inbound marketing", "Cold calling", "Outbound marketing", "Rate shopping"], "A", "Inbound pulls customers in; outbound pushes messages out."], ["U5-46", "A", "TrendyThreads has good products but very low Google visibility. Its FIRST SEO step should be:", ["Removing product descriptions", "Stopping all social media", "Keyword research – finding what shoppers actually search for", "Buying fake followers"], "C", "Every SEO plan starts with keyword research."], ["U5-47", "A", "To increase engagement on Instagram, TrendyThreads should:", ["Only post price lists", "Turn off comments", "Post once a month with no captions", "Post Reels, run a styling contest with a hashtag and repost customer photos (UGC)"], "D", "Interactive content and UGC drive likes, comments and shares."], ["U5-48", "A", "To turn social media engagement into SALES, TrendyThreads should:", ["Focus only on follower count", "Add shoppable posts and product links, then track conversions in analytics", "Stop running offers", "Remove the website link from its bio"], "B", "Engagement becomes revenue when posts link to products and conversions are tracked."], ["U5-49", "U", "A highway hoarding vs an Instagram ad shown only to 18–30-year-olds in Hyderabad interested in fashion. The Instagram ad shows digital marketing's strength in:", ["Higher printing quality", "Precise targeting", "Permanent display", "Mass one-way broadcasting"], "B", "Digital ads can be targeted by age, location and interests."]]}]}];
+
+/* ---------------- Menu, setup, web app ---------------- */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Revision App')
+    .addItem('1. Set up sheets (run once)', 'setup')
+    .addItem('2. Refresh dashboard', 'refreshDashboard')
+    .addItem('Add hourly dashboard refresh', 'addHourlyTrigger')
+    .addToUi();
+}
+
+function setup() {
+  const ss = ss_();
+  Object.keys(SHEETS).forEach(function (name) {
+    let sh = ss.getSheetByName(name);
+    if (!sh) sh = ss.insertSheet(name);
+    const head = SHEETS[name];
+    if (head.length && sh.getLastRow() === 0) {
+      sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#0f4c5c').setFontColor('#ffffff');
+      sh.setFrozenRows(1);
+    }
+  });
+  const secSh = ss.getSheetByName('Sections');
+  if (secSh.getLastRow() < 2) {
+    const rows = [];
+    SEED.forEach(function (u) {
+      u.sections.forEach(function (s) {
+        rows.push([u.unit, s.id, s.title, s.outcome, s.points.join('\n'), s.hook, s.example, s.examTip, s.confusion.join(' | ')]);
+      });
+    });
+    secSh.getRange(2, 1, rows.length, rows[0].length).setValues(rows);
+  }
+  const qSh = ss.getSheetByName('Questions');
+  if (qSh.getLastRow() < 2) {
+    const rows = [];
+    SEED.forEach(function (u) {
+      u.sections.forEach(function (s) {
+        s.questions.forEach(function (q) {
+          rows.push([q[0], u.unit, s.id, q[1], q[2], q[3][0], q[3][1], q[3][2], q[3][3], q[4], q[5], 'Y']);
+        });
+      });
+    });
+    qSh.getRange(2, 1, rows.length, rows[0].length).setValues(rows);
+  }
+  CacheService.getScriptCache().removeAll(['content']);
+  try { SpreadsheetApp.getUi().alert('Setup done. Now: Deploy → New deployment → Web app (Execute as: Me, Access: Anyone).'); } catch (e) {}
+}
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle(APP_TITLE)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function addHourlyTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'refreshDashboard') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('refreshDashboard').timeBased().everyHours(1).create();
+}
+
+/* ---------------- Helpers ---------------- */
+function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+function sh_(name) { return ss_().getSheetByName(name); }
+function uid_() { return Utilities.getUuid().replace(/-/g, '').slice(0, 12); }
+function clean_(v, max) { return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, max || 300); }
+function rows_(name) {
+  const sh = sh_(name);
+  const last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, SHEETS[name].length).getValues();
+}
+function withLock_(fn) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+function fail_(msg) { throw new Error(msg); }
+function shuffle_(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+/** Content (sections + questions incl. answers) – server side only. Cached for 10 min. */
+function content_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('content');
+  if (hit) return JSON.parse(hit);
+  const units = {};
+  rows_('Sections').forEach(function (r) {
+    const u = String(r[0]);
+    if (!units[u]) units[u] = { unit: u, sections: [] };
+    units[u].sections.push({
+      id: String(r[1]), title: r[2], outcome: r[3],
+      points: String(r[4]).split('\n').filter(String), hook: r[5], example: r[6], examTip: r[7],
+      confusion: String(r[8]).split('|').map(function (x) { return x.trim(); }).filter(String),
+      questions: []
+    });
+  });
+  rows_('Questions').forEach(function (r) {
+    if (String(r[11]).toUpperCase() !== 'Y') return;
+    const u = units[String(r[1])]; if (!u) return;
+    const s = u.sections.filter(function (x) { return x.id === String(r[2]); })[0]; if (!s) return;
+    s.questions.push({ qid: String(r[0]), level: r[3], q: r[4], opts: { A: r[5], B: r[6], C: r[7], D: r[8] }, ans: String(r[9]).trim().toUpperCase(), exp: r[10] });
+  });
+  try { cache.put('content', JSON.stringify(units), 600); } catch (e) {}
+  return units;
+}
+
+function unitTitle_(u) {
+  const hit = (SEED || []).filter(function (x) { return String(x.unit) === String(u); })[0];
+  return hit ? hit.title : 'Unit ' + u;
+}
+
+function badge_(pct) {
+  if (pct >= 80) return 'Gold Star Marketer';
+  if (pct >= 60) return 'Silver Strategist';
+  if (pct >= 40) return 'Bronze Explorer';
+  return 'Rising Learner – practise again';
+}
+
+/** All section score rows for a session, keyed by sectionId (latest attempt wins). */
+function sessionProgress_(sessionId) {
+  const out = {};
+  rows_('SectionScores').forEach(function (r) {
+    if (String(r[2]) !== sessionId) return;
+    out[String(r[7])] = { attemptId: String(r[1]), score: Number(r[8]), total: Number(r[9]), exitDone: String(r[11]) === 'Y' };
+  });
+  return out;
+}
+
+function findSession_(sessionId) {
+  const r = rows_('Sessions').filter(function (x) { return String(x[1]) === sessionId; })[0];
+  if (!r) fail_('Session not found. Please start again.');
+  return { sessionId: sessionId, roll: String(r[2]), name: String(r[3]), batch: String(r[4]), unit: String(r[5]) };
+}
+
+/* ---------------- API used by Index.html ---------------- */
+function getUnits() {
+  const c = content_();
+  return Object.keys(c).sort().map(function (u) {
+    return { unit: u, title: unitTitle_(u), sections: c[u].sections.map(function (s) { return { id: s.id, title: s.title }; }) };
+  });
+}
+
+/* ---------------- Student login (Roster: name, batch, PIN) ---------------- */
+function pin_(v) { const d = String(v == null ? '' : v).replace(/\D/g, ''); return d ? ('0000' + d).slice(-4) : ''; }
+
+/** Names only (never PINs) for the chosen batch, A–Z. */
+function getRoster(batch) {
+  const b = String(batch || '').trim().toUpperCase();
+  return rows_('Roster')
+    .filter(function (r) { return String(r[0]).trim() && String(r[1]).trim().toUpperCase() === b; })
+    .map(function (r) { return String(r[0]).trim(); })
+    .sort(function (a, c) { return a.localeCompare(c); });
+}
+
+function checkLogin_(name, batch, pin) {
+  const key = 'fail_' + batch + '_' + name.toUpperCase();
+  const cache = CacheService.getScriptCache();
+  const fails = Number(cache.get(key) || 0);
+  if (fails >= 5) fail_('Too many wrong PINs. Please wait 15 minutes and try again, or see your teacher.');
+  const row = rows_('Roster').filter(function (r) {
+    return String(r[0]).trim().toUpperCase() === name.toUpperCase() && String(r[1]).trim().toUpperCase() === batch;
+  })[0];
+  if (!row) fail_('Your name is not on the class list. Please see your teacher.');
+  if (!pin_(row[2])) fail_('Your PIN has not been set yet. Please see your teacher.');
+  if (pin_(pin) !== pin_(row[2])) {
+    cache.put(key, String(fails + 1), 900);
+    fail_('Wrong PIN. Use the last 4 digits of your council (roll) number. ' + (4 - fails > 0 ? (4 - fails) + ' tries left.' : 'Locked for 15 minutes.'));
+  }
+  cache.remove(key);
+  return String(row[0]).trim();
+}
+
+function startSession(info) {
+  const batch = clean_(info.batch, 10).toUpperCase();
+  const unit = String(info.unit);
+  if (!batch || !clean_(info.name, 60)) fail_('Please choose your batch and your name.');
+  if (!/^\d{4}$/.test(String(info.pin || '').trim())) fail_('Please enter your 4-digit PIN.');
+  const name = checkLogin_(clean_(info.name, 60), batch, String(info.pin).trim());
+  const roll = name.toUpperCase().replace(/\s+/g, ' ');  // student key = name from the Roster
+  const c = content_()[unit];
+  if (!c) fail_('Unit not found.');
+  const sessionId = uid_();
+  withLock_(function () { sh_('Sessions').appendRow([new Date(), sessionId, roll, name, batch, unit]); });
+  const pastBest = bestPercent_(roll, unit);
+  return {
+    sessionId: sessionId, unit: unit, title: unitTitle_(unit), pastBest: pastBest,
+    sections: c.sections.map(function (s) {
+      return { id: s.id, title: s.title, outcome: s.outcome, points: s.points, hook: s.hook, example: s.example, examTip: s.examTip, confusion: s.confusion, count: s.questions.length };
+    }),
+    confidence: CONFIDENCE_OPTIONS
+  };
+}
+
+function bestPercent_(roll, unit) {
+  let best = null;
+  rows_('UnitResults').forEach(function (r) {
+    if (String(r[2]) === roll && String(r[5]) === unit) best = Math.max(best || 0, Number(r[8]));
+  });
+  return best;
+}
+
+/** Questions WITHOUT answers, shuffled order and shuffled options. */
+function getQuestions(sessionId, sectionId) {
+  const s = findSession_(sessionId);
+  const sec = sectionOf_(s.unit, sectionId);
+  assertUnlocked_(s, sectionId);
+  return shuffle_(sec.questions.slice()).map(function (q) {
+    return { qid: q.qid, q: q.q, options: shuffle_(['A', 'B', 'C', 'D']).map(function (k) { return { key: k, text: q.opts[k] }; }) };
+  });
+}
+
+function sectionOf_(unit, sectionId) {
+  const sec = content_()[unit].sections.filter(function (x) { return x.id === sectionId; })[0];
+  if (!sec) fail_('Section not found.');
+  return sec;
+}
+
+/** Students may practise sections in any order – no locks. */
+function assertUnlocked_() { return true; }
+
+function submitSection(p) {
+  const s = findSession_(String(p.sessionId));
+  const sec = sectionOf_(s.unit, String(p.sectionId));
+  assertUnlocked_(s, sec.id);
+  const answers = p.answers || {};
+  const missing = sec.questions.filter(function (q) { return !/^[ABCD]$/.test(String(answers[q.qid] || '')); });
+  if (missing.length) fail_('Please answer all ' + sec.questions.length + ' questions.');
+  const attemptId = uid_();
+  const now = new Date();
+  let score = 0;
+  const rows = sec.questions.map(function (q) {
+    const ok = answers[q.qid] === q.ans ? 1 : 0;
+    score += ok;
+    return [now, attemptId, s.sessionId, s.roll, s.name, s.batch, s.unit, sec.id, q.qid, answers[q.qid], ok];
+  });
+  const total = sec.questions.length;
+  withLock_(function () {
+    const r = sh_('Responses');
+    r.getRange(r.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+    sh_('SectionScores').appendRow([now, attemptId, s.sessionId, s.roll, s.name, s.batch, s.unit, sec.id, score, total, Math.round(score / total * 100), 'N']);
+  });
+  // Score is NOT returned here – it is released only after the exit ticket.
+  return { attemptId: attemptId, answered: total };
+}
+
+function submitSectionExit(p) {
+  const attemptId = String(p.attemptId);
+  const helped = Number(p.helped);
+  const conf = String(p.confidence);
+  const learnt = clean_(p.learnt, 300);
+  if (!(helped >= 1 && helped <= 5)) fail_('Q1: please rate how much this section helped.');
+  if (CONFIDENCE_OPTIONS.indexOf(conf) < 0) fail_('Q2: please choose how confident you feel.');
+
+  return withLock_(function () {
+    const sc = sh_('SectionScores');
+    const data = rows_('SectionScores');
+    let idx = -1;
+    for (let i = 0; i < data.length; i++) if (String(data[i][1]) === attemptId) { idx = i; break; }
+    if (idx < 0) fail_('Attempt not found.');
+    const r = data[idx];
+    if (String(r[11]) === 'Y') fail_('Feedback already submitted for this attempt.');
+    sh_('SectionExit').appendRow([new Date(), attemptId, r[2], r[3], r[4], r[5], r[6], r[7], helped, conf, learnt]);
+    sc.getRange(idx + 2, 12).setValue('Y');
+    return sectionResult_(attemptId, String(r[6]), String(r[7]), Number(r[8]), Number(r[9]));
+  });
+}
+
+function sectionResult_(attemptId, unit, sectionId, score, total) {
+  const sec = sectionOf_(unit, sectionId);
+  const byQ = {};
+  sec.questions.forEach(function (q) { byQ[q.qid] = q; });
+  const review = rows_('Responses').filter(function (r) { return String(r[1]) === attemptId; }).map(function (r) {
+    const q = byQ[String(r[8])] || { q: '', opts: {}, ans: '', exp: '' };
+    return { q: q.q, yours: q.opts[String(r[9])] || '', correctAns: q.opts[q.ans] || '', ok: Number(r[10]) === 1, exp: q.exp };
+  });
+  const pct = Math.round(score / total * 100);
+  return { score: score, total: total, percent: pct, xp: score * 10 + (score === total ? 20 : 0), stars: pct >= 80 ? 3 : pct >= 50 ? 2 : 1, review: review };
+}
+
+/** Called automatically when every section of the unit has been done in this session. */
+function finishUnit(p) {
+  const s = findSession_(String(p.sessionId));
+  const order = content_()[s.unit].sections.map(function (x) { return x.id; });
+  const prog = sessionProgress_(s.sessionId);
+  order.forEach(function (id) { if (!prog[id] || !prog[id].exitDone) fail_('Finish every section first.'); });
+  let score = 0, total = 0;
+  order.forEach(function (id) { score += prog[id].score; total += prog[id].total; });
+  const pct = Math.round(score / total * 100);
+  const badge = badge_(pct);
+  const prevBest = bestPercent_(s.roll, s.unit);
+  withLock_(function () {
+    sh_('UnitResults').appendRow([new Date(), s.sessionId, s.roll, s.name, s.batch, s.unit, score, total, pct, badge]);
+  });
+  return { score: score, total: total, percent: pct, badge: badge, xp: score * 10, prevBest: prevBest, improved: prevBest !== null && pct > prevBest, leaderboard: leaderboard_(s.unit) };
+}
+
+function leaderboard_(unit) {
+  const best = {};
+  rows_('UnitResults').forEach(function (r) {
+    if (String(r[5]) !== unit) return;
+    const k = String(r[2]);
+    if (!best[k] || Number(r[8]) > best[k].pct) best[k] = { name: String(r[3]) + ' (' + String(r[4]) + ')', pct: Number(r[8]) };
+  });
+  return Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.pct - a.pct; }).slice(0, 10);
+}
+
+/* ---------------- Teacher dashboard ---------------- */
+function refreshDashboard() {
+  const sh = sh_('Dashboard');
+  sh.clear();
+  const c = content_();
+  const sessions = rows_('Sessions'), scores = rows_('SectionScores'), sx = rows_('SectionExit'), ur = rows_('UnitResults'), resp = rows_('Responses'), roster = rows_('Roster');
+  const rosterSize = roster.filter(function (r) { return r[0]; }).length;
+  const avg = function (a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + Number(y); }, 0) / a.length * 10) / 10 : ''; };
+  const pctOf = function (n, d) { return d ? Math.round(n / d * 100) + '%' : ''; };
+  const helpedPct = function (rows) { return pctOf(rows.filter(function (r) { return Number(r[8]) >= 4; }).length, rows.length); };
+  let row = 1;
+  const block = function (title, head, data, note) {
+    sh.getRange(row, 1).setValue(title).setFontWeight('bold').setFontSize(12).setFontColor('#0f4c5c');
+    if (note) sh.getRange(row, 4).setValue(note).setFontStyle('italic').setFontColor('#666666');
+    row++;
+    sh.getRange(row, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#e8f1f2');
+    row++;
+    if (data.length) { sh.getRange(row, 1, data.length, head.length).setValues(data); row += data.length; }
+    else { sh.getRange(row, 1).setValue('No data yet'); row++; }
+    row++;
+  };
+
+  sh.getRange(row, 1).setValue('BHA509 Revision with MCQ\'s – Teacher Dashboard  (updated ' + new Date().toLocaleString() + ')').setFontWeight('bold').setFontSize(14);
+  row += 2;
+
+  // A. Unit summary
+  const A = Object.keys(c).sort().map(function (u) {
+    const studs = {}; sessions.forEach(function (r) { if (String(r[5]) === u) studs[r[2]] = 1; });
+    const ex = sx.filter(function (r) { return String(r[6]) === u; });
+    const done = ur.filter(function (r) { return String(r[5]) === u; });
+    const first = {}, latest = {};
+    done.forEach(function (r) { const k = r[2]; if (!(k in first)) first[k] = Number(r[8]); latest[k] = Number(r[8]); });
+    const cnt = function (v) { return ex.filter(function (r) { return String(r[9]) === v; }).length; };
+    return ['Unit ' + u, Object.keys(studs).length, rosterSize ? pctOf(Object.keys(studs).length, rosterSize) : '(add Roster)', done.length,
+      avg(Object.keys(first).map(function (k) { return first[k]; })), avg(Object.keys(latest).map(function (k) { return latest[k]; })),
+      helpedPct(ex), cnt('Need help'), cnt('Getting there'), cnt('Confident')];
+  });
+  block('A. Is it being used and is it helping? (unit level)',
+    ['Unit','Students practised','Participation','Units fully completed','Avg score % (1st try)','Avg score % (latest)','Said it helped (4-5)','Need help','Getting there','Confident'], A,
+    'Helping = high "Said it helped" %, latest score above 1st try, and more "Confident" over time');
+
+  // B. Section level
+  const B = [];
+  Object.keys(c).sort().forEach(function (u) {
+    c[u].sections.forEach(function (s) {
+      const sc = scores.filter(function (r) { return String(r[6]) === u && String(r[7]) === s.id; });
+      const ex = sx.filter(function (r) { return String(r[6]) === u && String(r[7]) === s.id; });
+      const cnt = function (v) { return ex.filter(function (r) { return String(r[9]) === v; }).length; };
+      B.push([s.id, s.title, sc.length, avg(sc.map(function (r) { return r[10]; })), helpedPct(ex), avg(ex.map(function (r) { return r[8]; })), cnt('Need help'), cnt('Getting there'), cnt('Confident')]);
+    });
+  });
+  block('B. Section-wise performance and feedback', ['Section','Title','Attempts','Avg score %','Said it helped (4-5)','Avg help rating (1-5)','Need help','Getting there','Confident'], B);
+
+  // C. Students who need support (latest attempt per student per section)
+  const latestSec = {};
+  scores.forEach(function (r) { latestSec[r[3] + '|' + r[7]] = r; });
+  const exitBy = {}; sx.forEach(function (r) { exitBy[String(r[1])] = r; });
+  const C = [];
+  Object.keys(latestSec).forEach(function (k) {
+    const r = latestSec[k]; const e = exitBy[String(r[1])];
+    const reasons = [];
+    if (Number(r[10]) < 50) reasons.push('Score below 50%');
+    if (e && String(e[9]) === 'Need help') reasons.push('Said "Need help"');
+    if (e && Number(e[8]) <= 2) reasons.push('Felt it did not help');
+    if (reasons.length) C.push([r[4], r[5], 'Unit ' + r[6], r[7], r[10], e ? e[9] : '-', reasons.join('; ')]);
+  });
+  block('C. Students who need support', ['Name','Batch','Unit','Section','Latest score %','Confidence','Reason'], C);
+
+  // D. Weakest questions
+  const qs = {};
+  Object.keys(c).forEach(function (u) { c[u].sections.forEach(function (s) { s.questions.forEach(function (q) { qs[q.qid] = { u: u, s: s.id, q: q.q, n: 0, ok: 0 }; }); }); });
+  resp.forEach(function (r) { const q = qs[String(r[8])]; if (q) { q.n++; q.ok += Number(r[10]); } });
+  const D = Object.keys(qs).filter(function (k) { return qs[k].n > 0; }).map(function (k) { const q = qs[k]; return [k, 'Unit ' + q.u, q.s, q.q, q.n, Math.round(q.ok / q.n * 100)]; })
+    .sort(function (a, b) { return a[5] - b[5]; }).slice(0, 12);
+  block('D. Questions most students got wrong (re-teach these)', ['QID','Unit','Section','Question','Answered','% correct'], D);
+
+  // E. What stuck – one thing learnt (latest 40)
+  const E = sx.filter(function (r) { return String(r[10]).trim(); }).slice(-40).reverse()
+    .map(function (r) { return [r[0], r[4], r[5], r[7], r[10]]; });
+  block('E. "One thing I learnt" – what stuck', ['Date','Name','Batch','Section','What they wrote'], E);
+
+  // F. Not attempted
+  if (rosterSize) {
+    const F = [];
+    roster.forEach(function (r) {
+      if (!r[0]) return;
+      const roll = String(r[0]).toUpperCase().trim().replace(/\s+/g, ' ');
+      const miss = Object.keys(c).sort().filter(function (u) { return !sessions.some(function (x) { return String(x[2]) === roll && String(x[5]) === u; }); });
+      if (miss.length) F.push([r[0], r[1], miss.map(function (u) { return 'Unit ' + u; }).join(', ')]);
+    });
+    block('F. Not practised yet (from Roster)', ['Name','Batch','Units not opened'], F);
+  }
+  sh.setColumnWidth(4, 360);
+  sh.setColumnWidth(5, 300);
+}
+</script><script>setup();sheets.Roster.appendRow(['Demo Student','A','1234']);sheets.Roster.appendRow(['Demo Student B','B','5678']);
+var google={script:{run:(function mk(ok,fail){return new Proxy({},{get(t,p){if(p==='withSuccessHandler')return f=>mk(f,fail);if(p==='withFailureHandler')return f=>mk(ok,f);
+ return (...a)=>setTimeout(()=>{try{ok(window[p](...a))}catch(e){fail(e)}},50)}})})()}};</script><script>
+var S = {xp:0, units:[], unit:null, sess:null, idx:0, done:{}, qs:[], ans:{}, qi:0, attemptId:null};
+var app = document.getElementById('app');
+var FACES = ['😟','🙁','😐','🙂','🤩'];
+
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function busy(on){document.getElementById('spin').className = on ? 'spin' : 'spin hide';}
+function call(fn, arg, ok, errEl){
+  busy(true);
+  var r = google.script.run.withSuccessHandler(function(x){busy(false);ok(x);}).withFailureHandler(function(e){busy(false);
+    var m = (e && e.message ? e.message : String(e)).replace(/^Error:\s*/,'');
+    if (errEl) errEl.textContent = m; else alert(m);});
+  if (Array.isArray(arg)) r[fn].apply(r, arg); else r[fn](arg);
+}
+function setXP(n){S.xp=n;document.getElementById('xp').textContent='⭐ '+n+' XP';}
+function scaleHTML(id, labels){
+  return '<div class="scale" id="'+id+'">'+[1,2,3,4,5].map(function(v){return '<button type="button" data-v="'+v+'">'+FACES[v-1]+'<small>'+(labels?labels[v-1]:v)+'</small></button>';}).join('')+'</div>';
+}
+function bindScale(id){var el=document.getElementById(id);el.onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(el.children,function(c){c.classList.remove('on');});b.classList.add('on');el.dataset.val=b.dataset.v;};}
+function chipsHTML(id, list, multi){return '<div class="chips" id="'+id+'" data-multi="'+(multi?1:0)+'">'+list.map(function(t){return '<button type="button" class="chip" data-v="'+esc(t)+'">'+esc(t)+'</button>';}).join('')+'</div>';}
+function bindChips(id, exclusive){
+  var el=document.getElementById(id), multi=el.dataset.multi==='1';
+  el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;
+    if(!multi){[].forEach.call(el.children,function(c){c.classList.remove('on');});b.classList.add('on');return;}
+    if(exclusive && b.dataset.v===exclusive){[].forEach.call(el.children,function(c){c.classList.remove('on');});b.classList.add('on');return;}
+    [].forEach.call(el.children,function(c){if(c.dataset.v===exclusive)c.classList.remove('on');});
+    b.classList.toggle('on');};
+}
+function picked(id){return [].filter.call(document.getElementById(id).children,function(c){return c.classList.contains('on');}).map(function(c){return c.dataset.v;});}
+function toTop(){window.scrollTo(0,0);}
+
+/* ---------- 1. Start ---------- */
+function startScreen(preUnit){
+  S.unit=preUnit||null;
+  var saved={}; try{saved=JSON.parse(localStorage.getItem('bha509_me')||'{}');}catch(e){}
+  app.innerHTML='<div class="card"><h2>Welcome! 👋</h2><p class="muted"><b>Revision with MCQ\'s · BHA509 Fundamentals of Marketing Skills.</b> Log in with your batch, your name and your PIN, then practise any unit and any section, as often as you like. In each section: read the recap → answer the MCQs → answer 2 quick feedback questions → see your score with explanations. Read every instruction carefully before you tap.</p>'+
+    '<label>Batch</label><select id="batch"><option value="">Select</option>'+['A','B'].map(function(b){return '<option'+(saved.batch===b?' selected':'')+'>'+b+'</option>';}).join('')+'</select>'+
+    '<label>Your name</label><select id="name"><option value="">Choose your batch first</option></select>'+
+    '<label>PIN <span class="muted">(last 4 digits of your council / roll number)</span></label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">'+
+    '<label>Choose your unit</label><div id="units"></div>'+
+    '<div class="err" id="err"></div><button class="btn" id="go">Start revision 🚀</button></div>';
+  if(S.units.length) drawUnits(); else call('getUnits',[],function(u){S.units=u;drawUnits();});
+  var loadNames=function(){
+    var b=val('batch'), sel=document.getElementById('name');
+    if(!b){sel.innerHTML='<option value="">Choose your batch first</option>';return;}
+    sel.innerHTML='<option value="">Loading names…</option>';
+    call('getRoster',[b],function(list){
+      sel.innerHTML=list.length?'<option value="">Select your name</option>'+list.map(function(n){return '<option'+(saved.name===n?' selected':'')+'>'+esc(n)+'</option>';}).join(''):'<option value="">No names yet – see your teacher</option>';
+    },document.getElementById('err'));
+  };
+  document.getElementById('batch').onchange=loadNames; loadNames();
+  document.getElementById('go').onclick=function(){
+    var info={name:val('name'),batch:val('batch'),pin:val('pin'),unit:S.unit};
+    var err=document.getElementById('err');
+    if(!info.batch||!info.name){err.textContent='Please choose your batch and your name.';return;}
+    if(!/^\d{4}$/.test(info.pin)){err.textContent='Please enter your 4-digit PIN.';return;}
+    if(!info.unit){err.textContent='Please choose a unit.';return;}
+    try{localStorage.setItem('bha509_me',JSON.stringify({name:info.name,batch:info.batch}));}catch(e){}
+    call('startSession', info, function(s){S.sess=s;S.done={};setXP(0);mapScreen();}, err);
+  };
+}
+function drawUnits(){
+  var el=document.getElementById('units');
+  el.innerHTML=S.units.map(function(x){return '<button type="button" class="unit'+(String(S.unit)===String(x.unit)?' on':'')+'" data-u="'+x.unit+'"><b>Unit '+x.unit+'</b> · '+esc(x.title)+'<div class="muted">'+x.sections.length+' sections</div></button>';}).join('');
+  el.onclick=function(e){var b=e.target.closest('.unit');if(!b)return;[].forEach.call(this.children,function(c){c.classList.remove('on');});b.classList.add('on');S.unit=b.dataset.u;};
+}
+function val(id){return document.getElementById(id).value.trim();}
+
+/* ---------- 2. Level map ---------- */
+function mapScreen(){
+  var s=S.sess, n=s.sections.length, doneN=Object.keys(S.done).length;
+  var html='<div class="card"><h2>Unit '+s.unit+': '+esc(s.title)+'</h2><div class="muted">'+doneN+' of '+n+' sections done · pick any section'+(s.pastBest!==null?' · Your best so far: '+s.pastBest+'%':'')+'</div><div class="bar"><i style="width:'+Math.round(doneN/n*100)+'%"></i></div></div>';
+  s.sections.forEach(function(sec,i){
+    var d=S.done[sec.id], open=true;
+    var cls=d?'done':(open?'':'locked');
+    html+='<div class="lvl '+cls+'" data-i="'+i+'"><div class="n">'+(d?'✓':(open?(i+1):'🔒'))+'</div><div><b>Section '+(i+1)+' · '+esc(sec.title)+'</b><div class="m">'+
+      (d?('Score '+d.score+'/'+d.total+' · '+'⭐'.repeat(d.stars)):(open?sec.count+' MCQs + 2 quick questions':'Finish the previous level\'s exit ticket to unlock'))+'</div></div></div>';
+  });
+  if(doneN===n) html+='<button class="btn gold" id="fin">See my unit total & badge 🏆</button>';
+  html+='<button class="btn ghost" id="home">Change unit</button>';
+  app.innerHTML=html; toTop();
+  [].forEach.call(document.querySelectorAll('.lvl'),function(el){el.onclick=function(){
+    var i=+el.dataset.i; if(el.classList.contains('locked'))return; S.idx=i; learnScreen();};});
+  var f=document.getElementById('fin'); if(f) f.onclick=unitTotal;
+  document.getElementById('home').onclick=function(){startScreen();};
+}
+
+/* ---------- 3. Recap card ---------- */
+function learnScreen(){
+  var sec=S.sess.sections[S.idx];
+  app.innerHTML='<div class="card"><div class="qn">Section '+(S.idx+1)+' · Quick recap (2 min)</div><h2>'+esc(sec.title)+'</h2>'+
+    '<div class="tip">🎯 '+esc(sec.outcome)+'</div><ul class="pts">'+sec.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'+
+    '<div class="hook">🧠 Memory hook: '+esc(sec.hook)+'</div><div class="ex">🏨 '+esc(sec.example)+'</div><div class="tip">📝 Exam tip: '+esc(sec.examTip)+'</div>'+
+    '<button class="btn" id="q">I\'m ready – start MCQs</button><button class="btn ghost" id="b">Back to sections</button></div>';
+  toTop();
+  document.getElementById('b').onclick=mapScreen;
+  document.getElementById('q').onclick=function(){
+    call('getQuestions',[S.sess.sessionId,sec.id],function(qs){S.qs=qs;S.ans={};S.qi=0;quizScreen();});
+  };
+}
+
+/* ---------- 4. MCQs (no score shown yet) ---------- */
+function quizScreen(){
+  var q=S.qs[S.qi], n=S.qs.length, answered=Object.keys(S.ans).length;
+  app.innerHTML='<div class="card"><div class="qn">Question '+(S.qi+1)+' of '+n+' · answered '+answered+'/'+n+'</div><div class="bar"><i style="width:'+Math.round(answered/n*100)+'%"></i></div>'+
+    '<h3>'+esc(q.q)+'</h3><div id="opts">'+q.options.map(function(o,i){return '<button type="button" class="opt'+(S.ans[q.qid]===o.key?' on':'')+'" data-k="'+o.key+'">'+'abcd'[i]+') '+esc(o.text)+'</button>';}).join('')+'</div>'+
+    '<div class="row"><button class="btn ghost" id="prev"'+(S.qi===0?' disabled':'')+'>← Back</button>'+
+    (S.qi<n-1?'<button class="btn" id="next">Next →</button>':'<button class="btn gold" id="sub">Submit answers</button>')+'</div><div class="err" id="err"></div></div>';
+  toTop();
+  document.getElementById('opts').onclick=function(e){var b=e.target.closest('.opt');if(!b)return;S.ans[q.qid]=b.dataset.k;
+    [].forEach.call(this.children,function(c){c.classList.remove('on');});b.classList.add('on');
+    if(S.qi<n-1) setTimeout(function(){S.qi++;quizScreen();},250);};
+  document.getElementById('prev').onclick=function(){if(S.qi>0){S.qi--;quizScreen();}};
+  var nx=document.getElementById('next'); if(nx) nx.onclick=function(){S.qi++;quizScreen();};
+  var sb=document.getElementById('sub'); if(sb) sb.onclick=function(){
+    var miss=S.qs.filter(function(x){return !S.ans[x.qid];});
+    if(miss.length){document.getElementById('err').textContent='Please answer all questions ('+miss.length+' left). Use Back to check.';return;}
+    var sec=S.sess.sections[S.idx];
+    call('submitSection',{sessionId:S.sess.sessionId,sectionId:sec.id,answers:S.ans},function(r){S.attemptId=r.attemptId;exitScreen();},document.getElementById('err'));
+  };
+}
+
+/* ---------- 5. Section feedback (Q1, Q2 compulsory) ---------- */
+function exitScreen(){
+  var sec=S.sess.sections[S.idx];
+  app.innerHTML='<div class="card"><div class="lock">✅ Answers submitted! Answer Q1 and Q2 to <b>see your score</b> and the answer explanations.</div><h2>Quick feedback · '+esc(sec.title)+'</h2>'+
+    '<label>1. Did this section help you revise the key topics? *</label>'+scaleHTML('helped',['Not at all','A little','Somewhat','Quite a lot','A lot'])+
+    '<label>2. After this practice, how confident do you feel about this topic? *</label>'+chipsHTML('conf',S.sess.confidence,false)+
+    '<label>3. Write one thing you learnt from this section <span class="muted">(optional)</span></label><textarea id="tk" placeholder="In my own words…"></textarea>'+
+    '<div class="muted">* compulsory</div><div class="err" id="err"></div><button class="btn gold" id="go">Submit & see my score</button></div>';
+  toTop(); bindScale('helped'); bindChips('conf');
+  document.getElementById('go').onclick=function(){
+    var err=document.getElementById('err');
+    var p={attemptId:S.attemptId,helped:document.getElementById('helped').dataset.val,confidence:picked('conf')[0],learnt:val('tk')};
+    if(!p.helped){err.textContent='Q1: please tap how much this section helped.';return;}
+    if(!p.confidence){err.textContent='Q2: please choose how confident you feel.';return;}
+    call('submitSectionExit',p,function(r){S.done[sec.id]=r;setXP(S.xp+r.xp);resultScreen(r);},err);
+  };
+}
+
+/* ---------- 6. Section result ---------- */
+function resultScreen(r){
+  var last=Object.keys(S.done).length===S.sess.sections.length;
+  var msg=r.percent>=80?'Excellent! 🎉':r.percent>=50?'Good going! 👍':'Keep practising – you\'ll get there 💪';
+  app.innerHTML='<div class="card center"><div class="qn">Section '+(S.idx+1)+' result</div><div class="big">'+r.score+'/'+r.total+'</div><div class="stars">'+'⭐'.repeat(r.stars)+'</div><b>'+msg+'</b><div class="muted">+'+r.xp+' XP'+(r.score===r.total?' (includes +20 perfect-score bonus)':'')+'</div></div>'+
+    '<div class="card"><h3>Review your answers</h3>'+r.review.map(function(x){return '<div class="rv'+(x.ok?'':' x')+'"><b>'+(x.ok?'✅ ':'❌ ')+esc(x.q)+'</b>'+(x.ok?'':'Your answer: '+esc(x.yours)+'<br>')+'Correct: <b style="display:inline">'+esc(x.correctAns)+'</b><div class="muted">'+esc(x.exp)+'</div></div>';}).join('')+
+    (last?'<button class="btn gold" id="nx">See my unit total & badge 🏆</button>':'<button class="btn" id="nx">Back to sections</button>')+
+    '<button class="btn ghost" id="rt">Retry this section</button></div>';
+  toTop(); if(r.percent>=80) confetti();
+  document.getElementById('nx').onclick=function(){ if(last) unitTotal(); else mapScreen(); };
+  document.getElementById('rt').onclick=function(){ delete S.done[S.sess.sections[S.idx].id]; learnScreen(); };
+}
+
+/* ---------- 7. Unit total (no form) ---------- */
+function unitTotal(){ call('finishUnit',{sessionId:S.sess.sessionId},doneScreen); }
+
+/* ---------- 8. Final result ---------- */
+function doneScreen(r){
+  var imp=r.prevBest===null?'First full attempt – well done!':(r.improved?'📈 You beat your previous best of '+r.prevBest+'%!':'Your best is '+r.prevBest+'% – try again to beat it!');
+  app.innerHTML='<div class="card center"><div class="qn">Unit '+S.sess.unit+' complete</div><div class="big">'+r.percent+'%</div><div>'+r.score+' / '+r.total+' correct · '+S.xp+' XP</div><div class="badge">🏅 '+esc(r.badge)+'</div><div class="muted">'+imp+'</div></div>'+
+    '<div class="card"><h3>🏆 Class leaderboard – Unit '+S.sess.unit+' (best score)</h3>'+(r.leaderboard.length?r.leaderboard.map(function(x,i){return '<div class="lb"><span>'+(['🥇','🥈','🥉'][i]||(i+1)+'.')+'</span><span style="flex:1;margin-left:8px">'+esc(x.name)+'</span><b>'+x.pct+'%</b></div>';}).join(''):'<div class="muted">You are the first!</div>')+
+    '<button class="btn" id="again">Practise this unit again</button><button class="btn ghost" id="other">Choose another unit</button></div>';
+  toTop(); if(r.percent>=60) confetti();
+  document.getElementById('again').onclick=function(){startScreen(S.sess.unit);};
+  document.getElementById('other').onclick=function(){startScreen();};
+}
+
+/* ---------- confetti ---------- */
+function confetti(){
+  var c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  var P=[];for(var i=0;i<120;i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*5,v:2+Math.random()*3,c:['#e8a33d','#0f4c5c','#2e8b57','#16697a','#f2c94c'][i%5]});
+  var t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.y+=p.v;p.x+=Math.sin((p.y+t)/20);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6);});t++;if(t<160)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);})();
+}
+
+if(typeof google==='undefined'||!google.script){app.innerHTML='<div class="card"><h2>Open the class link 🔗</h2><p>This page works only through the <b>Web app link</b> shared by ma\'am (it starts with <i>script.google.com/macros/s/…</i>). Please open that link instead of this file.</p></div>';}
+else startScreen();
+</script>
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body>
+</html>

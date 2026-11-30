@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process & Contract Costing Pro Forma Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#1f3864;--ink:#1d2433;--mute:#5d6678;--line:#d9dee8;--soft:#f4f6fa;--in:#fff8e1;--inb:#e6c96a;--sel:#e3ecfb;--good:#2e7d4f;--bad:#b3261e;--bg:#fbfcfe}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Sans 3",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+header{background:var(--navy);color:#fff;padding:18px 24px 0}
+header h1{margin:0;font-size:22px;font-weight:700}
+header p{margin:4px 0 14px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#cfd8ea;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-radius:8px 8px 0 0}
+.tabs button.on{background:var(--bg);color:var(--navy)}
+.excelbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;background:#eef2f9;border-bottom:1px solid var(--line);font-size:14px}
+.excelbar label.file{background:#1d6f42;color:#fff;padding:7px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+.excelbar input[type=file]{display:none}
+.excelbar .msg{color:var(--mute)}
+.excelbar .msg.ok{color:var(--good)}.excelbar .msg.err{color:var(--bad)}
+main{display:grid;grid-template-columns:300px 1fr 380px;gap:20px;padding:20px 24px 40px;max-width:1500px;margin:0 auto}
+@media(max-width:1200px){main{grid-template-columns:280px 1fr}#explain{grid-column:1/-1;position:static!important}}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:14px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+h2{font-size:16px;margin:0 0 10px;color:var(--navy)}
+h3{font-size:14px;margin:18px 0 8px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+.field{display:grid;grid-template-columns:1fr 92px;gap:6px;align-items:center;margin-bottom:7px;font-size:13.5px}
+.field .lbl{display:flex;flex-direction:column}
+.field .cell{font-family:"Source Code Pro",monospace;font-size:11px;color:var(--mute)}
+.field input{width:100%;padding:5px 7px;border:1px solid var(--inb);background:var(--in);color:#0000c8;border-radius:5px;font:inherit;font-size:13.5px;text-align:right}
+.field input:disabled{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.field .unit{font-size:11px;color:var(--mute)}
+select{font:inherit;padding:5px 8px;border-radius:6px;border:1px solid var(--line);margin-bottom:12px;width:100%}
+.legend{font-size:12.5px;color:var(--mute);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.tacc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+@media(max-width:900px){.tacc{grid-template-columns:1fr}}
+.tacc>div:first-child{border-right:1px solid var(--line)}
+.side-h{display:flex;justify-content:space-between;background:var(--soft);padding:6px 10px;font-weight:700;font-size:13px;color:var(--navy)}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:7px 10px;border-bottom:1px solid #eef0f4}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f3f7fe}
+tr.sel td{background:var(--sel)!important}
+tr.tot td{font-weight:700;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.ptitle:first-child{margin-top:0}
+.ptitle b{font-size:15px;color:var(--navy)}
+.hint{font-size:12.5px;color:var(--mute)}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.wk button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;display:flex;flex-direction:column}
+.wk button:hover{border-color:#9db4dd}
+.wk button.sel{background:var(--sel);border-color:#6f93d1}
+.wk small{color:var(--mute);font-size:12px}
+.wk strong{font-variant-numeric:tabular-nums;font-size:16px}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;background:#e8f3ec;color:var(--good)}
+.badge.warn{background:#fdecea;color:var(--bad)}
+#explain{position:sticky;top:12px;align-self:start}
+#explain .empty{color:var(--mute);font-size:14px}
+#explain h2{font-size:19px;margin-bottom:4px}
+#explain .kind{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700}
+#explain .sec{margin-top:14px}
+#explain .sec h4{margin:0 0 4px;font-size:13px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+#explain .sec p{margin:0}
+.calc{background:var(--soft);border-left:4px solid var(--navy);padding:10px 12px;border-radius:0 6px 6px 0;font-variant-numeric:tabular-nums}
+.calc .res{font-weight:700;font-size:16px;margin-top:4px}
+.xl{background:#eaf5ee;border:1px solid #b9dcc6;border-radius:8px;padding:10px 12px}
+.xl code{font-family:"Source Code Pro",monospace;font-size:13px;display:block;word-break:break-all;margin-top:4px;color:#14532d}
+.xl .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.xl button{border:1px solid #1d6f42;background:#fff;color:#1d6f42;border-radius:5px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer;font-weight:600}
+.tip{background:#fff8e1;border:1px solid #f0dc9a;border-radius:8px;padding:10px 12px;font-size:14px}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px;font:inherit;cursor:pointer}
+footer{text-align:center;color:var(--mute);font-size:12.5px;padding:0 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Process &amp; Contract Costing: Pro Forma Explorer</h1>
+  <p>Click any line in a pro forma to see what it means, why it sits there, how it's worked out with your numbers, and the matching Excel cell and formula.</p>
+  <div class="tabs" id="tabs">
+    <button data-t="process" class="on">Process Account</button>
+    <button data-t="ep">Equivalent Production</button>
+    <button data-t="contract">Contract Account</button>
+  </div>
+</header>
+<div class="excelbar">
+  <label class="file">Load my Excel workbook (.xlsx)<input type="file" id="file" accept=".xlsx,.xlsm,.xls"></label>
+  <span class="msg" id="msg">Reads the inputs from <b>Process_and_Contract_Costing.xlsx</b>, or from any copy you've edited. The cell references shown here match that workbook.</span>
+</div>
+<main>
+  <aside class="card" id="inputs"></aside>
+  <section class="card" id="proforma"></section>
+  <aside class="card" id="explain"></aside>
+</main>
+<footer>Prepared by Dr. Kiran Mayi Audina · Companion to the Process &amp; Contract Costing Excel workbook</footer>
+
+<script>
+const fmt=(v,d=2)=>{if(v===null||v===undefined||isNaN(v))return'–';if(Math.abs(v)<1e-9)return'–';const s=Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});return v<0?'('+s+')':s};
+const R=v=>'₹'+fmt(v);const U=v=>fmt(v,0);const P=v=>(v*100).toLocaleString('en-IN',{maximumFractionDigits:2})+'%';
+
+const S={tab:'process',proc:0,sel:null,
+ P:[{units:1000,rate:20,mat:0,lab:6000,oh:4000,nl:.10,scrap:5,out:880},
+    {mat:3000,lab:5000,oh:3500,nl:.05,scrap:8,out:850},
+    {mat:2000,lab:4500,oh:3000,nl:.04,scrap:10,out:816}],
+ E:{openU:400,openM:1,openL:.6,openO:.6,openCost:12000,intro:3600,comp:3000,closeU:500,closeM:1,closeL:.5,closeO:.5,nl:.10,scrap:4,matC:72000,labC:39000,ohC:29250},
+ C:{price:2000000,mat:450000,ret:10000,site:30000,wages:360000,wos:15000,dexp:40000,oh:60000,sub:0,plant:200000,dep:.10,months:9,cert:1200000,uncert:50000,cashPct:.80,est:0}};
+const PNAMES=['Process I','Process II','Process III'];const PROW=[4,25,46];
+
+/* ---------------- calculations ---------------- */
+function procCalc(i){const p=S.P[i];let units,rate;
+ if(i===0){units=p.units;rate=p.rate}else{const q=procCalc(i-1);units=p.out!==undefined?q.out:0;units=q.out;rate=q.cpu}
+ const nlU=units*p.nl,exp=units-nlU,inCost=units*rate,total=inCost+p.mat+p.lab+p.oh,scrapNL=nlU*p.scrap,
+ cpu=exp?(total-scrapNL)/exp:0,al=Math.max(0,exp-p.out),ag=Math.max(0,p.out-exp),net=(al-ag)*(cpu-p.scrap);
+ return{...p,units,rate,inCost,nlU,exp,total,scrapNL,cpu,al,ag,net,out:p.out,
+  drTot:inCost+p.mat+p.lab+p.oh+ag*cpu,crTot:scrapNL+al*cpu+p.out*cpu,drU:units+ag,crU:nlU+al+p.out}}
+function epCalc(){const e=S.E;const nl=e.intro*e.nl,sc=e.comp-e.openU,al=e.openU+e.intro-e.comp-e.closeU-nl;
+ const euO={m:e.openU*(1-e.openM),l:e.openU*(1-e.openL),o:e.openU*(1-e.openO)},euC={m:e.closeU*e.closeM,l:e.closeU*e.closeL,o:e.closeU*e.closeO};
+ const tot={m:euO.m+sc+al+euC.m,l:euO.l+sc+al+euC.l,o:euO.o+sc+al+euC.o};
+ const scrapV=nl*e.scrap,net={m:e.matC-scrapV,l:e.labC,o:e.ohC};
+ const cpu={m:tot.m?net.m/tot.m:0,l:tot.l?net.l/tot.l:0,o:tot.o?net.o/tot.o:0};const c=cpu.m+cpu.l+cpu.o;
+ const vOpen=euO.m*cpu.m+euO.l*cpu.l+euO.o*cpu.o,vOpenT=vOpen+e.openCost,vSc=sc*c,vAl=al*c,vClose=euC.m*cpu.m+euC.l*cpu.l+euC.o*cpu.o;
+ return{...e,nlU:nl,sc,al,euO,euC,tot,scrapV,net,cpu,c,vOpen,vOpenT,vSc,vAl,vClose,trans:vOpenT+vSc,
+  inU:e.openU+e.intro,outU:e.comp+nl+al+e.closeU,evalTot:vOpenT+vSc+vAl+vClose,netTot:net.m+net.l+net.o}}
+function ctCalc(){const c=S.C;const plantEnd=c.plant*(1-c.dep*c.months/12),cash=c.cert*c.cashPct,stage=c.price?c.cert/c.price:0,
+ costs=c.mat+c.wages+c.wos+c.dexp+c.oh+c.sub+c.plant,credits=c.ret+c.site+plantEnd+c.cert+c.uncert,np=credits-costs,
+ costToDate=costs-c.ret-c.site-plantEnd,estProfit=c.price-(costToDate+c.est);
+ let rule,pl;if(np<=0){rule='Notional loss: whole loss to P&L';pl=0}else if(stage<.25){rule='Below 25%: nil';pl=0}
+ else if(stage<.5){rule='25% to 50%: 1/3 rule';pl=np/3*c.cashPct}else if(stage<.9){rule='50% to 90%: 2/3 rule';pl=np*2/3*c.cashPct}
+ else{rule='90% and above: estimated profit';pl=estProfit*stage*c.cashPct}
+ const reserve=Math.max(0,np)-pl;return{...c,plantEnd,cash,stage,costs,credits,np,costToDate,estProfit,rule,pl,reserve,wip:c.cert+c.uncert-reserve-cash}}
+
+/* ---------------- input definitions ---------------- */
+function inputDefs(){
+ if(S.tab==='process'){const i=S.proc,r=PROW[i],first=i===0;const q=procCalc(i);
+  return[{h:'Units coming in'},
+   {k:'units',label:first?'Units introduced':`Units from ${PNAMES[i-1]}`,cell:'B'+(r+2),t:'u',ro:!first,val:q.units},
+   {k:'rate',label:first?'Cost per unit of material':'Cost per unit transferred in',cell:'B'+(r+3),t:'a',ro:!first,val:q.rate},
+   {h:'Costs added in this process'},
+   {k:'mat',label:'Additional materials',cell:'B'+(r+4),t:'a'},{k:'lab',label:'Direct labour',cell:'B'+(r+5),t:'a'},{k:'oh',label:'Overheads',cell:'B'+(r+6),t:'a'},
+   {h:'Loss and output'},
+   {k:'nl',label:'Normal loss',cell:'B'+(r+7),t:'p'},{k:'scrap',label:'Scrap value per lost unit',cell:'B'+(r+8),t:'a'},{k:'out',label:'Actual output',cell:'B'+(r+9),t:'u'}]}
+ if(S.tab==='ep')return[{h:'Opening work-in-progress'},
+   {k:'openU',label:'Opening WIP units',cell:'B6',t:'u'},{k:'openM',label:'Material already done',cell:'C6',t:'p'},{k:'openL',label:'Labour already done',cell:'E6',t:'p'},{k:'openO',label:'Overheads already done',cell:'G6',t:'p'},{k:'openCost',label:'Cost brought forward',cell:'I6',t:'a'},
+   {h:'Units this period'},
+   {k:'intro',label:'Units introduced',cell:'B7',t:'u'},{k:'comp',label:'Completed & transferred',cell:'B8',t:'u'},{k:'nl',label:'Normal loss (% of input)',cell:'B10',t:'p'},{k:'scrap',label:'Scrap value per unit',cell:'B11',t:'a'},
+   {h:'Closing work-in-progress'},
+   {k:'closeU',label:'Closing WIP units',cell:'B9',t:'u'},{k:'closeM',label:'Material completed',cell:'C9',t:'p'},{k:'closeL',label:'Labour completed',cell:'E9',t:'p'},{k:'closeO',label:'Overheads completed',cell:'G9',t:'p'},
+   {h:'Costs for the period'},
+   {k:'matC',label:'Material cost',cell:'I12',t:'a'},{k:'labC',label:'Labour cost',cell:'I13',t:'a'},{k:'ohC',label:'Overhead cost',cell:'I14',t:'a'}];
+ return[{h:'The contract'},{k:'price',label:'Contract price',cell:'B5',t:'a'},
+   {h:'Costs'},{k:'mat',label:'Materials issued',cell:'B6',t:'a'},{k:'wages',label:'Wages paid',cell:'B9',t:'a'},{k:'wos',label:'Wages outstanding',cell:'B10',t:'a'},{k:'dexp',label:'Direct expenses',cell:'B11',t:'a'},{k:'oh',label:'Overheads',cell:'B12',t:'a'},{k:'sub',label:'Sub-contract charges',cell:'B13',t:'a'},{k:'plant',label:'Plant issued (cost)',cell:'B14',t:'a'},
+   {h:'Year-end position'},{k:'ret',label:'Materials returned',cell:'B7',t:'a'},{k:'site',label:'Materials at site',cell:'B8',t:'a'},{k:'dep',label:'Plant depreciation p.a.',cell:'B15',t:'p'},{k:'months',label:'Months plant used',cell:'B16',t:'u'},
+   {h:'Work done and cash'},{k:'cert',label:'Work certified',cell:'B17',t:'a'},{k:'uncert',label:'Work uncertified',cell:'B18',t:'a'},{k:'cashPct',label:'Cash received (% of certified)',cell:'B19',t:'p'},{k:'est',label:'Est. further cost to complete',cell:'B20',t:'a'}]}
+function store(){return S.tab==='process'?S.P[S.proc]:S.tab==='ep'?S.E:S.C}
+
+function renderInputs(){const el=document.getElementById('inputs');const st=store();let h='<h2>Inputs</h2>';
+ if(S.tab==='process'){h+=`<select id="procSel">${PNAMES.map((n,i)=>`<option value="${i}" ${i===S.proc?'selected':''}>${n}</option>`).join('')}</select>`}
+ for(const d of inputDefs()){if(d.h){h+=`<h3>${d.h}</h3>`;continue}
+  const v=d.ro?d.val:st[d.k];const shown=d.t==='p'?+(v*100).toFixed(4):(d.ro?+v.toFixed(2):v);
+  h+=`<div class="field"><div class="lbl">${d.label}<span class="cell">Excel ${d.cell}${d.t==='p'?' · enter as %':''}${d.ro?' · linked to previous process':''}</span></div>
+  <input type="number" step="any" data-k="${d.k}" data-t="${d.t}" value="${shown}" ${d.ro?'disabled':''} aria-label="${d.label}"></div>`}
+ h+=`<div class="legend"><span style="background:var(--in);border:1px solid var(--inb)"></span>Yellow = input (same as the yellow cells in Excel). Change any figure and every line updates.</div>`;
+ el.innerHTML=h;
+ el.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',()=>{const n=parseFloat(inp.value);if(isNaN(n))return;store()[inp.dataset.k]=inp.dataset.t==='p'?n/100:n;renderBody()}));
+ const ps=document.getElementById('procSel');if(ps)ps.addEventListener('change',()=>{S.proc=+ps.value;S.sel=null;renderInputs();renderBody()})}
+
+/* ---------------- items (pro forma lines + explanations) ---------------- */
+let ITEMS={},ORDER=[];
+function item(id,o){ITEMS[id]=o;ORDER.push(id);return id}
+
+function buildProcess(){const i=S.proc,q=procCalc(i),r=PROW[i],a=r+11,name=PNAMES[i],next=i<2?PNAMES[i+1]:'Finished Stock',first=i===0;
+ const K='Process Account · '+name;
+ item('nlU',{kind:'Working',title:'Normal loss (units)',v:q.nlU,u:1,what:'The number of units you expect to lose in this process even when everything is working properly: evaporation, spillage, trimming and so on.',why:'It is worked out from the INPUT, not the output, because the loss rate is a technical standard set in advance.',calc:`${U(q.units)} units × ${P(q.nl)}`,res:U(q.nlU)+' units',cell:'F'+(r+2),f:`=B${r+2}*B${r+7}`});
+ item('exp',{kind:'Working',title:'Expected (normal) output',v:q.exp,u:1,what:'How many good units you should get if the loss is exactly normal.',why:'This is the divisor for cost per unit. Comparing it with actual output tells you whether there is an abnormal loss or gain.',calc:`${U(q.units)} − ${U(q.nlU)}`,res:U(q.exp)+' units',cell:'F'+(r+3),f:`=B${r+2}-F${r+2}`});
+ item('total',{kind:'Working',title:'Total cost charged to the process',v:q.total,what:'Everything debited to the process except abnormal gain: input cost, materials, labour and overheads.',why:'This is the pool of cost that has to be shared among the good units.',calc:`${R(q.inCost)} + ${R(q.mat)} + ${R(q.lab)} + ${R(q.oh)}`,res:R(q.total),cell:'F'+(r+4),f:`=B${r+2}*B${r+3}+B${r+4}+B${r+5}+B${r+6}`});
+ item('scrapNL',{kind:'Working',title:'Scrap value of normal loss',v:q.scrapNL,what:'The money you get by selling the normally lost units as scrap.',why:'This recovery reduces the cost the good units must carry, so it is deducted before working out cost per unit.',calc:`${U(q.nlU)} units × ${R(q.scrap)}`,res:R(q.scrapNL),cell:'F'+(r+5),f:`=F${r+2}*B${r+8}`});
+ item('cpu',{kind:'Working · the key figure',title:'Normal cost per unit',v:q.cpu,what:'The cost of one good unit when the process runs normally. Every other line (abnormal loss, abnormal gain, output) is valued at this rate.',why:'Notice that actual output is not used here. That is deliberate: abnormal loss or gain must not change the normal cost, or you would be hiding inefficiency inside product cost.',calc:`(${R(q.total)} − ${R(q.scrapNL)}) ÷ ${U(q.exp)} units`,res:R(q.cpu)+' per unit',cell:'F'+(r+6),f:`=IF(F${r+3}=0,0,(F${r+4}-F${r+5})/F${r+3})`,tip:'Exam formula: (Total cost − Scrap of normal loss) ÷ (Input − Normal loss units).'});
+ item('alU',{kind:'Working',title:'Abnormal loss (units)',v:q.al,u:1,what:'Units lost over and above the normal loss.',why:'Shows up only when actual output is LESS than expected output. MAX(0, …) makes it zero otherwise.',calc:`MAX(0, ${U(q.exp)} − ${U(q.out)})`,res:U(q.al)+' units',cell:'F'+(r+7),f:`=MAX(0,F${r+3}-B${r+9})`});
+ item('agU',{kind:'Working',title:'Abnormal gain (units)',v:q.ag,u:1,what:'Units by which actual output beat expected output: the loss was smaller than normal.',why:'Shows up only when actual output is MORE than expected output.',calc:`MAX(0, ${U(q.out)} − ${U(q.exp)})`,res:U(q.ag)+' units',cell:'F'+(r+8),f:`=MAX(0,B${r+9}-F${r+3})`});
+ item('net',{kind:'Working',title:'Net abnormal loss / (gain) to Costing P&L',v:q.net,what:'What finally hits Costing Profit & Loss after the Abnormal Loss or Gain Account is closed.',why:'For an abnormal loss, the lost units can still be sold as scrap, so the true loss is (cost per unit − scrap). For an abnormal gain, those units would have been scrap anyway, so the true gain is also (cost per unit − scrap). A positive figure is a loss; a figure in brackets is a gain.',calc:`(${U(q.al)} − ${U(q.ag)}) × (${R(q.cpu)} − ${R(q.scrap)})`,res:R(q.net),cell:'F'+(r+9),f:`=(F${r+7}-F${r+8})*(F${r+6}-B${r+8})`});
+ const dr=[
+  item('d_in',{kind:K+' · Debit',title:first?'To Raw materials introduced':`To Transfer from ${PNAMES[i-1]}`,units:q.units,rate:q.rate,v:q.inCost,
+   what:first?'The raw material put into the first process, at its purchase cost.':`The good output of ${PNAMES[i-1]} moves into ${name} at ${PNAMES[i-1]}'s normal cost per unit. For this process it acts as raw material.`,
+   why:first?'It is the starting cost, and every later cost builds on top of it.':'This is how cost flows through the chain: the credit "By transfer" in one process is the debit "To transfer" in the next.',
+   calc:`${U(q.units)} units × ${R(q.rate)}`,res:R(q.inCost),cell:'D'+(a+2),f:`=B${r+2}*B${r+3}`}),
+  item('d_mat',{kind:K+' · Debit',title:'To Additional materials',v:q.mat,what:'Any extra material added in this process, such as dyes, chemicals or packing.',why:'It can be traced directly to this process, so it is debited in full. No units are shown because it adds cost, not units.',calc:'Taken straight from input',res:R(q.mat),cell:'D'+(a+3),f:`=B${r+4}`}),
+  item('d_lab',{kind:K+' · Debit',title:'To Direct labour',v:q.lab,what:'Wages of the workers employed in this process.',why:'A direct cost of the process, so it is charged in full.',calc:'Taken straight from input',res:R(q.lab),cell:'D'+(a+4),f:`=B${r+5}`}),
+  item('d_oh',{kind:K+' · Debit',title:'To Overheads',v:q.oh,what:'Indirect costs apportioned to this process: power, supervision, depreciation, rent and so on.',why:'Products must carry their share of factory overheads to arrive at full cost.',calc:'Taken straight from input',res:R(q.oh),cell:'D'+(a+5),f:`=B${r+6}`}),
+  item('d_ag',{kind:K+' · Debit',title:'To Abnormal gain A/c',units:q.ag,rate:q.cpu,v:q.ag*q.cpu,what:'The extra good units produced because loss was less than normal.',why:'It goes on the DEBIT side so the units balance: output on the credit side includes these extra units. It is valued at normal cost per unit so the gain does not lower the cost of other units. The other half of the entry is credited to Abnormal Gain Account.',calc:`${U(q.ag)} units × ${R(q.cpu)}`,res:R(q.ag*q.cpu),cell:'D'+(a+6),f:`=F${r+8}*F${r+6}`})];
+ const cr=[
+  item('c_nl',{kind:K+' · Credit',title:'By Normal loss A/c',units:q.nlU,rate:q.scrap,v:q.scrapNL,what:'The normal loss in units, credited at SCRAP value only.',why:'The cost of normal loss has already been absorbed by the good units (it pushed up cost per unit). Only the scrap money is recovered here.',calc:`${U(q.nlU)} units × ${R(q.scrap)}`,res:R(q.scrapNL),cell:'H'+(a+2),f:`=F${r+2}*B${r+8}`,tip:'Common exam slip: valuing normal loss at cost per unit. It is always valued at scrap value.'}),
+  item('c_al',{kind:K+' · Credit',title:'By Abnormal loss A/c',units:q.al,rate:q.cpu,v:q.al*q.cpu,what:'Units lost beyond the normal level, removed from the process at full normal cost.',why:'Abnormal loss is avoidable (carelessness, breakdowns). Valuing it at normal cost takes it OUT of product cost so good units are not burdened. It then goes to Abnormal Loss A/c, and after the scrap is credited the net goes to Costing P&L.',calc:`${U(q.al)} units × ${R(q.cpu)}`,res:R(q.al*q.cpu),cell:'H'+(a+3),f:`=F${r+7}*F${r+6}`}),
+  item('c_out',{kind:K+' · Credit',title:`By Transfer to ${next}`,units:q.out,rate:q.cpu,v:q.out*q.cpu,what:`The actual good output, passed on to ${next} at normal cost per unit.`,why:i<2?`This amount becomes the first debit in ${next}.`:'This is the cost of finished goods.',calc:`${U(q.out)} units × ${R(q.cpu)}`,res:R(q.out*q.cpu),cell:'H'+(a+4),f:`=B${r+9}*F${r+6}`})];
+ item('tot',{kind:K,title:'Totals',v:q.drTot,what:'Both sides of the account must agree, in units AND in rupees.',why:'If they do not balance, an input is wrong or a loss has been valued at the wrong rate. In the Excel sheet the green check cell under the account shows the difference.',calc:`Debit ${U(q.drU)} units, ${R(q.drTot)}   |   Credit ${U(q.crU)} units, ${R(q.crTot)}`,res:Math.abs(q.drTot-q.crTot)<0.005?'Balanced ✓':'Not balanced',cell:`D${a+7} and H${a+7}`,f:`=SUM(D${a+2}:D${a+6})  and  =SUM(H${a+2}:H${a+6})`});
+ const row=(id,side)=>{const x=ITEMS[id];return`<tr class="click ${S.sel===id?'sel':''}" data-id="${id}"><td>${x.title}</td><td class="n">${x.units!==undefined?U(x.units):''}</td><td class="n">${x.rate!==undefined?fmt(x.rate):''}</td><td class="n">${fmt(x.v)}</td></tr>`};
+ const th='<tr><th>Particulars</th><th class="n">Units</th><th class="n">Rate ₹</th><th class="n">Amount ₹</th></tr>';
+ const flag=q.al>0?`<span class="badge warn">Abnormal loss: ${U(q.al)} units</span>`:q.ag>0?`<span class="badge">Abnormal gain: ${U(q.ag)} units</span>`:'<span class="badge">Loss exactly normal</span>';
+ return`<div class="ptitle"><b>${name} Account</b>${flag}</div>
+ <div class="tacc"><div><div class="side-h"><span>Dr.</span></div><table>${th}${dr.map(id=>row(id)).join('')}
+ <tr class="tot click ${S.sel==='tot'?'sel':''}" data-id="tot"><td>Total</td><td class="n">${U(q.drU)}</td><td></td><td class="n">${fmt(q.drTot)}</td></tr></table></div>
+ <div><div class="side-h"><span></span><span>Cr.</span></div><table>${th}${cr.map(id=>row(id)).join('')}<tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+ <tr class="tot click ${S.sel==='tot'?'sel':''}" data-id="tot"><td>Total</td><td class="n">${U(q.crU)}</td><td></td><td class="n">${fmt(q.crTot)}</td></tr></table></div></div>
+ <div class="ptitle"><b>Workings</b><span class="hint">Work these out before writing the account</span></div>
+ <div class="wk">${['nlU','exp','total','scrapNL','cpu','alU','agU','net'].map(id=>{const x=ITEMS[id];return`<button class="${S.sel===id?'sel':''}" data-id="${id}"><small>${x.title}</small><strong>${x.u?U(x.v):R(x.v)}</strong></button>`}).join('')}</div>`}
+
+function buildEP(){const q=epCalc();const K1='Statement of Equivalent Production',K2='Cost per Equivalent Unit',K3='Statement of Evaluation';
+ const eu=(id,o)=>item(id,{kind:K1,...o});
+ eu('ep_open',{title:'Opening WIP completed',units:q.openU,m:q.euO.m,l:q.euO.l,o:q.euO.o,what:'Units that were partly done at the start of the period and were finished this period.',why:'Under FIFO they are finished first. Only the work LEFT to do counts this period: units × (100% − degree already done). The work done last period is already in the cost brought forward.',calc:`Material ${U(q.openU)} × (100% − ${P(q.openM)}) = ${fmt(q.euO.m,0)}\nLabour ${U(q.openU)} × (100% − ${P(q.openL)}) = ${fmt(q.euO.l,0)}\nOverheads ${U(q.openU)} × (100% − ${P(q.openO)}) = ${fmt(q.euO.o,0)}`,res:'Equivalent units for the remaining work',cell:'D18, F18, H18',f:'=B18*C18   where C18 =1-C6',tip:'If material is 100% added at the start, opening WIP needs 0 equivalent units of material this period.'});
+ eu('ep_sc',{title:'Units started & completed',units:q.sc,m:q.sc,l:q.sc,o:q.sc,what:'Units both started and finished in this period.',why:'They received all three elements of cost this period, so they count 100% for each.',calc:`Completed ${U(q.comp)} − Opening WIP ${U(q.openU)}`,res:U(q.sc)+' units, 100% for each element',cell:'B19',f:'=B8-B6'});
+ eu('ep_nl',{title:'Normal loss',units:q.nlU,m:0,l:0,o:0,what:'The expected loss, calculated on units introduced.',why:'It gets ZERO equivalent units, so its cost is spread over the good units automatically. Its scrap value is deducted from material cost instead.',calc:`${U(q.intro)} × ${P(q.nl)}`,res:U(q.nlU)+' units, 0 equivalent units',cell:'B20',f:'=B7*B10'});
+ eu('ep_al',{title:'Abnormal loss / (gain)',units:q.al,m:q.al,l:q.al,o:q.al,what:'The balancing figure: what is left once completed units, normal loss and closing WIP are accounted for. A figure in brackets is an abnormal gain.',why:'Abnormal loss is treated as fully complete (100%) so it carries its full cost and can be written off. An abnormal gain shows as negative equivalent units.',calc:`(${U(q.openU)} + ${U(q.intro)}) − ${U(q.comp)} − ${U(q.closeU)} − ${U(q.nlU)}`,res:U(q.al)+' units',cell:'B21',f:'=B6+B7-B8-B9-B20'});
+ eu('ep_close',{title:'Closing WIP',units:q.closeU,m:q.euC.m,l:q.euC.l,o:q.euC.o,what:'Units still unfinished at the end of the period.',why:'They count only for the work actually done on them: units × degree of completion.',calc:`Material ${U(q.closeU)} × ${P(q.closeM)} = ${fmt(q.euC.m,0)}\nLabour ${U(q.closeU)} × ${P(q.closeL)} = ${fmt(q.euC.l,0)}\nOverheads ${U(q.closeU)} × ${P(q.closeO)} = ${fmt(q.euC.o,0)}`,res:'Equivalent units for work done',cell:'D22, F22, H22',f:'=B22*C22'});
+ item('ep_tot',{kind:K1,title:'Total equivalent units',units:q.outU,m:q.tot.m,l:q.tot.l,o:q.tot.o,what:'The total work done this period, expressed as finished units for each element.',why:'These totals are the divisors for cost per equivalent unit. Also check that output units = input units (opening WIP + introduced).',calc:`Output ${U(q.outU)} units vs input ${U(q.inU)} units`,res:Math.abs(q.outU-q.inU)<1e-6?'Units balance ✓':'Units do not balance',cell:'B23, D23, F23, H23',f:'=SUM(D18:D22)'});
+ const cp=(id,el,name,cost,scrap,net,euv,cpu,cell)=>item(id,{kind:K2,title:name,v:cpu,what:`Cost of one equivalent unit of ${name.toLowerCase()}.`,why:el==='m'?'Scrap value of normal loss is deducted from MATERIAL cost because it is the material that is recovered and sold.':'Period cost divided by the equivalent units for that element.',calc:el==='m'?`(${R(cost)} − scrap ${R(scrap)}) ÷ ${fmt(euv,0)} EU`:`${R(cost)} ÷ ${fmt(euv,0)} EU`,res:R(cpu)+' per EU',cell:'F'+cell,f:`=IF(E${cell}=0,0,D${cell}/E${cell})`});
+ cp('cp_m','m','Material',q.matC,q.scrapV,q.net.m,q.tot.m,q.cpu.m,28);cp('cp_l','l','Labour',q.labC,0,q.net.l,q.tot.l,q.cpu.l,29);cp('cp_o','o','Overheads',q.ohC,0,q.net.o,q.tot.o,q.cpu.o,30);
+ item('ev_open',{kind:K3,title:'Opening WIP (completed)',v:q.vOpenT,what:'The full value of the opening units now finished.',why:'Two parts: the cost brought forward from last period, plus this period\'s cost of finishing them.',calc:`Cost b/f ${R(q.openCost)} + (${fmt(q.euO.m,0)}×${fmt(q.cpu.m)} + ${fmt(q.euO.l,0)}×${fmt(q.cpu.l)} + ${fmt(q.euO.o,0)}×${fmt(q.cpu.o)})`,res:R(q.vOpenT),cell:'F35',f:'=SUM(B35:E35)'});
+ item('ev_sc',{kind:K3,title:'Units started & completed',v:q.vSc,what:'Value of units started and finished this period.',why:'Fully complete, so units × total cost per equivalent unit.',calc:`${U(q.sc)} × ${R(q.c)}`,res:R(q.vSc),cell:'F36',f:'=SUM(B36:E36)'});
+ item('ev_al',{kind:K3,title:'Abnormal loss / (gain)',v:q.vAl,what:'Value of abnormal loss, written off to Costing P&L (or abnormal gain, credited).',why:'100% complete, so units × total cost per equivalent unit.',calc:`${U(q.al)} × ${R(q.c)}`,res:R(q.vAl),cell:'F37',f:'=SUM(B37:E37)'});
+ item('ev_close',{kind:K3,title:'Closing WIP',v:q.vClose,what:'Value of unfinished units carried forward to next period.',why:'Each element\'s equivalent units × that element\'s cost per EU.',calc:`${fmt(q.euC.m,0)}×${fmt(q.cpu.m)} + ${fmt(q.euC.l,0)}×${fmt(q.cpu.l)} + ${fmt(q.euC.o,0)}×${fmt(q.cpu.o)}`,res:R(q.vClose),cell:'F38',f:'=SUM(B38:E38)'});
+ item('ev_tr',{kind:K3,title:'Value of units transferred',v:q.trans,what:'Cost of all finished output passed to the next process or finished stock.',why:'Opening WIP completed + units started & completed. This is the "By transfer" credit in the Process Account.',calc:`${R(q.vOpenT)} + ${R(q.vSc)}`,res:R(q.trans),cell:'F41',f:'=F35+F36',tip:`Check: evaluation total ${R(q.evalTot)} should equal cost b/f + net costs ${R(q.openCost+q.netTot)}.`});
+ const r1=id=>{const x=ITEMS[id];return`<tr class="click ${S.sel===id?'sel':''} ${id==='ep_tot'?'tot':''}" data-id="${id}"><td>${x.title}</td><td class="n">${U(x.units)}</td><td class="n">${fmt(x.m,0)}</td><td class="n">${fmt(x.l,0)}</td><td class="n">${fmt(x.o,0)}</td></tr>`};
+ const r2=id=>{const x=ITEMS[id];return`<tr class="click ${S.sel===id?'sel':''}" data-id="${id}"><td>${x.title}</td><td class="n">${fmt(x.v)}</td></tr>`};
+ return`<div class="ptitle"><b>1. Statement of Equivalent Production (FIFO)</b><span class="hint">Equivalent units</span></div>
+ <table><tr><th>Output</th><th class="n">Units</th><th class="n">Material</th><th class="n">Labour</th><th class="n">Overheads</th></tr>${['ep_open','ep_sc','ep_nl','ep_al','ep_close','ep_tot'].map(r1).join('')}</table>
+ <div class="ptitle"><b>2. Cost per Equivalent Unit</b><span class="hint">Net cost ÷ equivalent units</span></div>
+ <table><tr><th>Element</th><th class="n">₹ per EU</th></tr>${['cp_m','cp_l','cp_o'].map(r2).join('')}<tr class="tot"><td>Total cost per EU</td><td class="n">${fmt(q.c)}</td></tr></table>
+ <div class="ptitle"><b>3. Statement of Evaluation</b><span class="hint">Equivalent units × cost per EU</span></div>
+ <table><tr><th>Item</th><th class="n">Amount ₹</th></tr>${['ev_open','ev_sc','ev_al','ev_close'].map(r2).join('')}<tr class="tot"><td>Total</td><td class="n">${fmt(q.evalTot)}</td></tr>${r2('ev_tr')}</table>`}
+
+function buildCT(){const q=ctCalc();const K='Contract Account',D=K+' · Debit',C=K+' · Credit';
+ const dr=[
+  item('k_mat',{kind:D,title:'To Materials issued',v:q.mat,what:'All materials sent to the site, from stores or bought directly.',why:'A direct cost of the contract. Anything returned or still unused is credited back later, so the debit is the gross figure.',calc:'From input',res:R(q.mat),cell:'B24',f:'=B6'}),
+  item('k_wag',{kind:D,title:'To Wages',v:q.wages+q.wos,what:'Wages paid PLUS wages outstanding at year end.',why:'Accrual basis: wages earned for this year\'s work belong to this year even if they are not yet paid.',calc:`${R(q.wages)} + ${R(q.wos)} outstanding`,res:R(q.wages+q.wos),cell:'B25',f:'=B9+B10'}),
+  item('k_dx',{kind:D,title:'To Direct expenses',v:q.dexp,what:'Expenses traceable to this contract, such as hire charges, architect fees and site power.',why:'Direct to the contract, so debited in full.',calc:'From input',res:R(q.dexp),cell:'B26',f:'=B11'}),
+  item('k_oh',{kind:D,title:'To Overheads',v:q.oh,what:'Share of head-office or general overheads apportioned to the contract.',why:'Contracts carry their fair share of indirect costs.',calc:'From input',res:R(q.oh),cell:'B27',f:'=B12'}),
+  item('k_sub',{kind:D,title:'To Sub-contract charges',v:q.sub,what:'Payments to sub-contractors for specialised parts of the work (electrical, plumbing and so on).',why:'A direct cost of the contract.',calc:'From input',res:R(q.sub),cell:'B28',f:'=B13'}),
+  item('k_pl',{kind:D,title:'To Plant issued',v:q.plant,what:'Original cost of plant sent to the site.',why:'Debited at full cost; its written-down value at year end is credited back ("By Plant at site c/d"). The difference is the depreciation charged to the contract.',calc:'From input',res:R(q.plant),cell:'B29',f:'=B14'}),
+  item('k_np',{kind:D,title:'To Notional profit c/d',v:Math.max(0,q.np),what:'The balancing figure: profit earned on the work done so far.',why:'It is called "notional" because the contract is not finished, so this profit isn\'t yet certain. It is carried down to decide how much can be taken to P&L.',calc:`Credits before balancing ${R(q.credits)} − Costs ${R(q.costs)}`,res:R(q.np),cell:'B30',f:'=MAX(0,E31-B31)',tip:'Notional profit = Value of work done (certified + uncertified) − Cost of work done.'})];
+ const cr=[
+  item('k_ret',{kind:C,title:'By Materials returned',v:q.ret,what:'Materials sent back from site to stores.',why:'They were not used on the contract, so the debit is reduced.',calc:'From input',res:R(q.ret),cell:'E24',f:'=B7'}),
+  item('k_site',{kind:C,title:'By Materials at site c/d',v:q.site,what:'Unused materials lying at the site at year end.',why:'Not yet consumed, so they are carried down as an asset for next year.',calc:'From input',res:R(q.site),cell:'E25',f:'=B8'}),
+  item('k_pe',{kind:C,title:'By Plant at site c/d',v:q.plantEnd,what:'Written-down value of plant still on site at year end.',why:'Debiting cost and crediting closing value means only the depreciation is charged to the contract.',calc:`${R(q.plant)} × (1 − ${P(q.dep)} × ${q.months}/12)`,res:R(q.plantEnd)+` (depreciation ${R(q.plant-q.plantEnd)})`,cell:'E26',f:'=E5   where E5 =B14*(1-B15*B16/12)'}),
+  item('k_cert',{kind:C,title:'By WIP: Work certified',v:q.cert,what:'Value of work approved by the client\'s architect or engineer, at CONTRACT PRICE.',why:'It is the value of work done, which is why the account can show a profit. The client pays against certified work.',calc:'From input',res:R(q.cert),cell:'E27',f:'=B17'}),
+  item('k_unc',{kind:C,title:'By WIP: Work uncertified',v:q.uncert,what:'Work done since the last certificate, not yet approved.',why:'Valued at COST, never at contract price: you can\'t take profit on work the client hasn\'t accepted.',calc:'From input',res:R(q.uncert),cell:'E28',f:'=B18'})];
+ item('k_nl',{kind:C,title:'By Notional loss',v:Math.max(0,-q.np),what:'Appears instead of notional profit when costs exceed the value of work done.',why:'Conservatism: a loss is transferred to P&L IN FULL immediately, whatever the stage of completion.',calc:`Costs ${R(q.costs)} − Credits ${R(q.credits)}`,res:R(Math.max(0,-q.np)),cell:'E30',f:'=MAX(0,B31-E31)'});
+ item('k_stage',{kind:'Working',title:'Stage of completion',v:q.stage,pct:1,what:'How far the contract has progressed.',why:'It decides which rule applies for the profit taken to P&L.',calc:`Work certified ${R(q.cert)} ÷ Contract price ${R(q.price)}`,res:P(q.stage)+' → '+q.rule,cell:'E7',f:'=IF(B5=0,0,B17/B5)'});
+ item('k_cash',{kind:'Working',title:'Cash received',v:q.cash,what:'Money actually received from the client.',why:'Profit is taken only in the proportion that has been received in cash (Cash ÷ Work certified). A retention of usually 10–20% is held back by the client.',calc:`${R(q.cert)} × ${P(q.cashPct)}`,res:R(q.cash),cell:'E6',f:'=B17*B19'});
+ const rules={'Below 25%: nil':'Below 25% complete, the outcome is too uncertain, so no profit is taken.','25% to 50%: 1/3 rule':`1/3 × ${R(q.np)} × ${P(q.cashPct)} (cash ÷ certified)`,'50% to 90%: 2/3 rule':`2/3 × ${R(q.np)} × ${P(q.cashPct)} (cash ÷ certified)`,'90% and above: estimated profit':`Estimated profit ${R(q.estProfit)} × ${P(q.stage)} (certified ÷ price) × ${P(q.cashPct)} (cash ÷ certified)`,'Notional loss: whole loss to P&L':'A loss is taken to P&L in full (shown as notional loss).'};
+ item('k_pl2',{kind:K+' · Profit appropriation',title:'To Profit & Loss A/c',v:q.pl,what:'The part of notional profit that is safe to recognise this year.',why:'The contract is incomplete, so only a cautious share is taken. The rule depends on the stage of completion:\n• Below 25%: nil\n• 25% to 50%: 1/3 × NP × Cash/Certified\n• 50% to 90%: 2/3 × NP × Cash/Certified\n• 90%+: Estimated profit × Certified/Price × Cash/Certified',calc:`Stage ${P(q.stage)} → ${q.rule}\n${rules[q.rule]}`,res:R(q.pl),cell:'B34',f:'=IF(B30<=0,0,IF(E7<0.25,0,IF(E7<0.5,B30*1/3*B19,IF(E7<0.9,B30*2/3*B19,E9*E7*B19))))',tip:'Try changing Work certified to see the rule switch between nil, 1/3, 2/3 and estimated profit.'});
+ item('k_res',{kind:K+' · Profit appropriation',title:'To Reserve c/d',v:q.reserve,what:'Profit kept back for possible future losses or rectification on the contract.',why:'Reserve = Notional profit − Profit taken to P&L. It is deducted from WIP in the Balance Sheet.',calc:`${R(Math.max(0,q.np))} − ${R(q.pl)}`,res:R(q.reserve),cell:'B35',f:'=B30-B34'});
+ item('k_npbd',{kind:K+' · Profit appropriation',title:'By Notional profit b/d',v:Math.max(0,q.np),what:'Notional profit brought down from the first part of the account.',why:'This second section of the Contract Account splits it between P&L and Reserve.',calc:'Brought down',res:R(Math.max(0,q.np)),cell:'E34',f:'=B30'});
+ item('k_est',{kind:'Working',title:'Estimated total profit (90%+ rule)',v:q.estProfit,what:'Expected profit on the WHOLE contract when it is finished.',why:'Used only once the contract is 90% or more complete, when the final outcome can be estimated reliably.',calc:`${R(q.price)} − (cost to date ${R(q.costToDate)} + further cost ${R(q.est)})`,res:R(q.estProfit),cell:'E9',f:'=B5-(B31-E24-E25-E26+B20)'});
+ item('k_wip',{kind:'Balance Sheet',title:'Net Work-in-progress',v:q.wip,what:'How the contract appears on the assets side of the Balance Sheet.',why:'Value of work done, less the reserve (unrealised profit) and less cash already received from the client.',calc:`${R(q.cert)} + ${R(q.uncert)} − Reserve ${R(q.reserve)} − Cash ${R(q.cash)}`,res:R(q.wip),cell:'B44',f:'=SUM(B40:B43)'});
+ const row=id=>{const x=ITEMS[id];return`<tr class="click ${S.sel===id?'sel':''}" data-id="${id}"><td>${x.title}</td><td class="n">${fmt(x.v)}</td></tr>`};
+ const th='<tr><th>Particulars</th><th class="n">Amount ₹</th></tr>';const blank='<tr><td>&nbsp;</td><td></td></tr>';
+ const total=q.costs+Math.max(0,q.np);
+ return`<div class="ptitle"><b>Contract Account</b><span class="badge ${q.np<0?'warn':''}">${q.rule}</span></div>
+ <div class="tacc"><div><div class="side-h"><span>Dr.</span></div><table>${th}${dr.map(row).join('')}<tr class="tot"><td>Total</td><td class="n">${fmt(total)}</td></tr></table></div>
+ <div><div class="side-h"><span></span><span>Cr.</span></div><table>${th}${cr.map(row).join('')}${q.np<0?row('k_nl'):blank}${blank}<tr class="tot"><td>Total</td><td class="n">${fmt(q.credits+Math.max(0,-q.np))}</td></tr></table></div></div>
+ <div class="tacc" style="margin-top:10px"><div><table>${row('k_pl2')}${row('k_res')}<tr class="tot"><td>Total</td><td class="n">${fmt(Math.max(0,q.np))}</td></tr></table></div>
+ <div><table>${row('k_npbd')}${blank}<tr class="tot"><td>Total</td><td class="n">${fmt(Math.max(0,q.np))}</td></tr></table></div></div>
+ <div class="ptitle"><b>Workings</b><span class="hint">Click to see how each is found</span></div>
+ <div class="wk">${['k_stage','k_cash','k_est','k_wip'].map(id=>{const x=ITEMS[id];return`<button class="${S.sel===id?'sel':''}" data-id="${id}"><small>${x.title}</small><strong>${x.pct?P(x.v):R(x.v)}</strong></button>`}).join('')}</div>
+ <div class="ptitle"><b>Balance Sheet extract (Assets side)</b></div>
+ <table><tr><td>Work certified</td><td class="n">${fmt(q.cert)}</td></tr><tr><td>Add: Work uncertified</td><td class="n">${fmt(q.uncert)}</td></tr><tr><td>Less: Reserve</td><td class="n">${fmt(-q.reserve)}</td></tr><tr><td>Less: Cash received</td><td class="n">${fmt(-q.cash)}</td></tr>${row('k_wip').replace('<tr class="','<tr class="tot ')}<tr><td>Materials at site</td><td class="n">${fmt(q.site)}</td></tr><tr><td>Plant at site</td><td class="n">${fmt(q.plantEnd)}</td></tr></table>`}
+
+/* ---------------- render ---------------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+function renderExplain(){const el=document.getElementById('explain');const x=ITEMS[S.sel];
+ if(!x){el.innerHTML=`<h2>How to use</h2><p class="empty">Click any line in the pro forma, or any working tile, to see:</p><ul class="empty"><li><b>What it is</b></li><li><b>Why</b> it sits on that side, valued that way</li><li><b>How it's calculated</b>, with your numbers</li><li>The <b>Excel cell and formula</b> in your workbook</li></ul><p class="empty">Change any yellow input and watch every figure update. To work with your own figures, load your Excel file using the green button.</p>`;return}
+ const i=ORDER.indexOf(S.sel);
+ el.innerHTML=`<div class="kind">${esc(x.kind)}</div><h2>${esc(x.title)}</h2>
+ <div class="sec"><h4>What it is</h4><p>${esc(x.what)}</p></div>
+ <div class="sec"><h4>Why it's treated this way</h4><p>${esc(x.why)}</p></div>
+ <div class="sec"><h4>How it's calculated</h4><div class="calc">${esc(x.calc)}<div class="res">= ${esc(x.res)}</div></div></div>
+ <div class="sec"><h4>In your Excel workbook</h4><div class="xl"><div class="row"><span>Cell <b>${esc(x.cell)}</b> on the <b>${S.tab==='process'?'Process Costing':S.tab==='ep'?'Equivalent Production':'Contract Costing'}</b> sheet</span><button id="cp">Copy formula</button></div><code>${esc(x.f)}</code></div></div>
+ ${x.tip?`<div class="sec"><div class="tip">💡 ${esc(x.tip)}</div></div>`:''}
+ <div class="nav"><button id="prv" ${i<=0?'disabled':''}>← Previous line</button><button id="nxt" ${i>=ORDER.length-1?'disabled':''}>Next line →</button></div>`;
+ document.getElementById('cp').onclick=e=>{const b=e.target;navigator.clipboard.writeText(x.f.split('   ')[0]).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent='Select & copy below'})};
+ document.getElementById('prv').onclick=()=>{S.sel=ORDER[i-1];renderBody()};document.getElementById('nxt').onclick=()=>{S.sel=ORDER[i+1];renderBody()}}
+function renderBody(){ITEMS={};ORDER=[];const el=document.getElementById('proforma');
+ el.innerHTML=S.tab==='process'?buildProcess():S.tab==='ep'?buildEP():buildCT();
+ /* order for prev/next: follow on-screen order */
+ ORDER=[...new Set([...el.querySelectorAll('[data-id]')].map(n=>n.dataset.id))];
+ el.querySelectorAll('[data-id]').forEach(n=>n.addEventListener('click',()=>{S.sel=n.dataset.id;renderBody()}));
+ if(S.tab==='process'&&S.proc>0){document.querySelectorAll('#inputs input:disabled').forEach(inp=>{const q=procCalc(S.proc);inp.value=+(inp.dataset.k==='units'?q.units:q.rate).toFixed(2)})}
+ renderExplain()}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));S.tab=b.dataset.t;S.sel=null;renderInputs();renderBody()}));
+
+/* ---------------- Excel import ---------------- */
+document.getElementById('file').addEventListener('change',async ev=>{const f=ev.target.files[0];const msg=document.getElementById('msg');if(!f)return;
+ if(typeof XLSX==='undefined'){msg.className='msg err';msg.textContent='The Excel reader could not load. Check your connection and try again.';return}
+ try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const got=[];
+  const num=(ws,ref)=>{const c=ws[ref];return c&&typeof c.v==='number'?c.v:undefined};
+  const set=(obj,k,ws,ref)=>{const v=num(ws,ref);if(v!==undefined)obj[k]=v};
+  const ps=wb.Sheets['Process Costing'];
+  if(ps){PROW.forEach((r,i)=>{const p=S.P[i];if(i===0){set(p,'units',ps,'B'+(r+2));set(p,'rate',ps,'B'+(r+3))}
+   [['mat',4],['lab',5],['oh',6],['nl',7],['scrap',8],['out',9]].forEach(([k,o])=>set(p,k,ps,'B'+(r+o)))});got.push('Process Costing')}
+  const es=wb.Sheets['Equivalent Production'];
+  if(es){Object.entries({openU:'B6',openM:'C6',openL:'E6',openO:'G6',openCost:'I6',intro:'B7',comp:'B8',closeU:'B9',closeM:'C9',closeL:'E9',closeO:'G9',nl:'B10',scrap:'B11',matC:'I12',labC:'I13',ohC:'I14'}).forEach(([k,ref])=>set(S.E,k,es,ref));got.push('Equivalent Production')}
+  const cs=wb.Sheets['Contract Costing'];
+  if(cs){['price','mat','ret','site','wages','wos','dexp','oh','sub','plant','dep','months','cert','uncert','cashPct','est'].forEach((k,j)=>set(S.C,k,cs,'B'+(5+j)));got.push('Contract Costing')}
+  if(!got.length){msg.className='msg err';msg.textContent='No matching sheets found. The file needs sheets named "Process Costing", "Equivalent Production" or "Contract Costing", laid out like the workbook I made.'}
+  else{msg.className='msg ok';msg.textContent=`Loaded ${f.name}: inputs read from ${got.join(', ')}. Every pro forma now uses your figures.`}
+  renderInputs();renderBody()}catch(e){msg.className='msg err';msg.textContent='Could not read that file: '+e.message}
+ ev.target.value=''});
+
+renderInputs();renderBody();
+</script>
+<a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a></body>
+</html>
