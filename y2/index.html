@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../logo.jpg"></head><body><script>
 (function(){
   function h(s){var x=0x811c9dc5;var b=new TextEncoder().encode(s);for(var i=0;i<b.length;i++){x^=b[i];x=Math.imul(x,0x01000193)>>>0;}return ("0000000"+x.toString(16)).slice(-8);}
-  var OK=["01e301ae", "03463c03", "08e79ffe", "094040aa", "098daf94", "0e2a9736", "2f0108b0", "37261d46", "3c94f80a", "4c6c74b8", "5021c774", "52e09cc5", "5cc779d6", "646f5140", "64ed7667", "6b4fff4a", "6fbae848", "76fc8abd", "7737997c", "7b5e9511", "7c4dacfa", "81e86672", "847b42df", "89d7f3c5", "8f737c2c", "9114d5c2", "936fb387", "aa8b14d6", "b110e9e8", "b212f68a", "b2a9aa5f", "b9982056", "bb6ebcc5", "c6e83386", "c77b5d5c", "ca69a45a", "cc31c156", "cfeb40b1", "d5cef227", "d7165aeb", "e0022258", "e45728a5", "eafb9951", "ec65250e", "eeeb6da4", "f51ea5d3", "f7af2f14"],FAC="00738047",s=null;
+  var OK=["01e301ae", "03463c03", "08e79ffe", "094040aa", "098daf94", "0e2a9736", "2f0108b0", "37261d46", "3c94f80a", "4c6c74b8", "5021c774", "52e09cc5", "5cc779d6", "646f5140", "64ed7667", "6b4fff4a", "6fbae848", "76fc8abd", "7737997c", "7b5e9511", "7c4dacfa", "81e86672", "847b42df", "89d7f3c5", "8f737c2c", "9114d5c2", "936fb387", "aa8b14d6", "b110e9e8", "b212f68a", "b2a9aa5f", "b9982056", "bb6ebcc5", "c6e83386", "c77b5d5c", "ca69a45a", "cc31c156", "cfeb40b1", "d5cef227", "d7165aeb", "e0022258", "e45728a5", "eafb9951", "ec65250e", "eeeb6da4", "f51ea5d3", "f7af2f14"],FAC=["00738047", "c4d4b2ea"],s=null;
   try{s=JSON.parse(localStorage.getItem("pa-session")||"null");}catch(e){}
-  var hk=s&&s.k?h("ihmss-pa-2026"+s.k):"", fac=hk===FAC;
+  var hk=s&&s.k?h("ihmss-pa-2026"+s.k):"", fac=FAC.indexOf(hk)>-1;
   if(!s||!s.k||(!fac&&(false||OK.indexOf(hk)<0))){location.replace("../index.html");return;}
   document.documentElement.classList.add(fac?"is-fac":"is-stu");
   function out(){try{localStorage.removeItem("pa-session");}catch(e){}location.replace("../index.html");}
