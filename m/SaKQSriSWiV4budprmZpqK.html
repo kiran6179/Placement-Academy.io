@@ -1,0 +1,611 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../logo.jpg"></head><body><title>Unit 4 – Guest Arrival: Textbook Companion</title><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap"><style>section{padding:128px 128px 160px;background:#F3EDE2;color:#1B2A30;font-family:'DM Sans',Arial,sans-serif;display:flex;flex-direction:column;gap:40px}
+section.dark{background:#14303A;color:#F3EDE2}
+section.deep{background:#1D4450;color:#F3EDE2}
+section.accent{background:#A8452E;color:#FBF4EA}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:144px;font-weight:600;line-height:1}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:72px;font-weight:600;line-height:1.05}
+h3{font-size:32px;font-weight:700;line-height:1.2}
+p{font-size:28px;line-height:1.4}
+li{font-size:28px;line-height:1.4}
+.head{display:flex;flex-direction:column;gap:12px}
+.kicker{font-size:24px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:#A8452E}
+.dark .kicker{color:#E0B062}
+.deep .kicker{color:#E0B062}
+.accent .kicker{color:#FBE3C4}
+.lead{font-size:32px;line-height:1.4;color:#3E5058}
+.dark .lead{color:#BFD3D2}
+.deep .lead{color:#BFD3D2}
+.small{font-size:24px;line-height:1.4}
+.muted{color:#5A6A70}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot p{font-size:24px;color:#6B7A80}
+.dark .foot p{color:#8FAAAA}
+.deep .foot p{color:#9FB9B9}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:#FFFDF8;border:2px solid #E3D8C6;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;animation:rise .55s ease both}
+.dark .card{background:#1D4450;border-color:#2C5A66}
+.card:nth-child(2){animation-delay:.1s}
+.card:nth-child(3){animation-delay:.2s}
+.card:nth-child(4){animation-delay:.3s}
+.card:nth-child(5){animation-delay:.4s}
+.card:nth-child(6){animation-delay:.5s}
+.card .icon{color:#A8452E}
+.dark .card .icon{color:#E0B062}
+.tagline{font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.then{background:#E9DFCF;padding:40px;border-radius:16px 0 0 16px;display:flex;flex-direction:column;gap:16px}
+.now{background:#1D5C63;color:#F3EDE2;padding:40px;border-radius:0 16px 16px 0;display:flex;flex-direction:column;gap:16px;animation:rise .6s .2s ease both}
+.then .tagline{color:#7A5A2E}
+.now .tagline{color:#E0B062}
+.nowbox{background:#1D5C63;color:#F3EDE2;border-radius:16px;padding:28px 36px;display:flex;flex-direction:column;gap:10px;animation:rise .6s .3s ease both}
+.nowbox .tagline{color:#E0B062}
+.steps{display:grid;gap:24px}
+.step{display:flex;flex-direction:column;gap:16px;animation:rise .5s ease both}
+.step:nth-child(2){animation-delay:.1s}
+.step:nth-child(3){animation-delay:.2s}
+.step:nth-child(4){animation-delay:.3s}
+.step:nth-child(5){animation-delay:.4s}
+.step:nth-child(6){animation-delay:.5s}
+.num{width:80px;height:80px;border-radius:40px;background:#14303A;color:#E0B062;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dark .num{background:#E0B062;color:#14303A}
+table{border-collapse:collapse;width:100%}
+th{background:#14303A;color:#F3EDE2;font-size:24px;text-align:left;padding:16px 20px;font-weight:700}
+td{font-size:24px;line-height:1.35;padding:14px 20px;border-bottom:2px solid #E3D8C6;vertical-align:top;background:#FFFDF8}
+.form{background:#FFFDF8;border:3px solid #14303A;border-radius:8px;display:grid;grid-template-columns:repeat(4,1fr)}
+.field{border:1px solid #B9C2C4;padding:12px 16px;font-size:24px;line-height:1.3}
+.w2{grid-column:span 2}
+.w4{grid-column:span 4}
+.formtitle{grid-column:span 4;background:#14303A;color:#F3EDE2;padding:14px 16px;font-size:24px;font-weight:700;letter-spacing:2px}
+.bubble{border-radius:20px;padding:24px 32px;font-size:28px;line-height:1.4;max-width:1180px;animation:rise .5s ease both}
+.fa{background:#14303A;color:#F3EDE2;align-self:flex-start}
+.gu{background:#FFFDF8;border:2px solid #E3D8C6;align-self:flex-end}
+.bubble:nth-child(2){animation-delay:.4s}
+.bubble:nth-child(3){animation-delay:.8s}
+.bubble:nth-child(4){animation-delay:1.2s}
+.big{font-family:'Cormorant Garamond',Georgia,serif;font-size:200px;font-weight:700;line-height:1;color:#E0B062}
+.pill{display:inline-block;background:#E0B062;color:#14303A;font-size:24px;font-weight:700;padding:8px 20px;border-radius:999px}
+.fragment{opacity:0}
+.fragment.visible{opacity:1;transition:opacity .4s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+html,body{margin:0;height:100%;background:#111;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;overflow:hidden}
+#deck>section:not(.on){display:none!important}
+#deck>section.on{display:flex}
+#deck aside{display:none!important}
+:where(#deck) :where(h1,h2,h3,h4,h5,h6,p,figure,blockquote){margin:0}
+*{box-sizing:border-box}
+.bar{position:fixed;bottom:10px;right:10px;display:flex;gap:8px;z-index:9}
+.bar button{font:600 15px system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
+.bar span{font:600 14px system-ui,sans-serif;color:#fff;align-self:center;padding:8px 12px;border-radius:999px;background:rgba(17,17,17,.7)}
+.xi{display:inline-block;width:32px;height:32px;flex:none;line-height:0}.xi svg{width:100%;height:100%;display:block}
+x-shape{display:inline-block;width:48px;height:24px;background:currentColor;flex:none;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+iframe.xe{border:0;background:transparent;display:block}
+[data-build-in]{transition:opacity .35s,transform .35s}[data-build-in]:not(.visible){opacity:0;transform:scale(.85)}
+img.logo-ph{width:auto!important;height:120px;object-fit:contain}</style><div id="stage"><div id="deck"><section id="cover" class="dark" data-transition="fade" style="padding:128px;justify-content:space-between">
+<div style="position:absolute;left:1312px;top:0px;width:608px;height:1080px;background:#1D4450"></div>
+<img src="../logo.jpg" alt="IHM Shri Shakti logo" style="position:absolute;left:1424px;top:128px;width:352px;height:352px;object-fit:contain">
+<p class="kicker" style="width:1100px">Foundation Course in Rooms Division · Front Office · BHA105</p>
+<div style="display:flex;flex-direction:column;gap:28px;width:1100px">
+<p class="lead">Unit 4 · Textbook companion</p>
+<h1>Guest Arrival</h1>
+<p class="lead" style="width:1000px">From the porch to the room: bell desk, valet, registration, check-in types and upselling, as hotels do it today</p>
+</div>
+<p class="small" style="color:#BFD3D2">Prepared by Dr. Kiran Mayi Audina · IHM Shri Shakti</p>
+<aside>Ask students to open the textbook at Unit 4, Arrival I. This deck runs in the same order as the book, so they can read along. Each slide's small orange heading names the textbook topic it covers. The teal "In the industry now" boxes add what hotels actually do in 2026.</aside>
+</section>
+<section id="roadmap">
+<div class="head">
+<p class="kicker">Read along · Unit 4 map</p>
+<h2>Four stops on today's journey</h2>
+</div>
+<div class="grid4">
+<div class="card"><p class="tagline icon">Arrival I</p><h3>Bell desk &amp; valet</h3><p class="small">Functions, staff, luggage procedure, valet parking</p></div>
+<div class="card"><p class="tagline icon">Arrival II</p><h3>Registration in 5 steps</h3><p class="small">Record → room &amp; rate → payment → key → special requests</p></div>
+<div class="card"><p class="tagline icon">Check-in types</p><h3>Who is arriving?</h3><p class="small">DFIT, FFIT, walk-in, VIP, group, express and self check-in</p></div>
+<div class="card"><p class="tagline icon">Room selling</p><h3>Upselling</h3><p class="small">Techniques that raise revenue and guest delight</p></div>
+</div>
+<div class="nowbox"><p class="tagline">How to use this deck</p><p>Orange headings match your textbook topics. Teal boxes show what hotels do in the industry now.</p></div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Walk the class through the map. Tell them the textbook covers the procedure; the deck adds current formats and technology so they can link theory to what they will see in industrial training.</aside>
+</section>
+<section id="hook" class="accent" style="justify-content:center;gap:48px">
+<p class="kicker">Warm-up · Moment of truth</p>
+<h2 style="font-size:96px;width:1500px">You have 60 seconds at the porch. What does the guest decide about the hotel?</h2>
+<p class="lead" style="color:#FBE3C4;width:1400px">Think-pair-share: list three things a guest notices before reaching the front desk.</p>
+<aside>Give 60 seconds. Collect answers: doorman's greeting, car door opened, luggage taken, smile, eye contact, lobby smell and music, waiting time. Link back to Moments of Truth from the practical syllabus. Every one of these is handled by the uniformed services team, which is Arrival I.</aside>
+</section>
+<section id="secA" class="dark" data-transition="fade" style="justify-content:center;gap:32px">
+<p class="kicker">Textbook · Arrival I</p>
+<h1 style="font-size:128px">Bell desk &amp; valet services</h1>
+<p class="lead" style="width:1300px">Functions · Procedures · Formats used at the desk</p>
+<aside>Section opener. Students turn to Arrival I in the textbook.</aside>
+</section>
+<section id="belldesk">
+<div class="head">
+<p class="kicker">Arrival I · The uniformed services team</p>
+<h2>Who greets the guest first</h2>
+</div>
+<div class="grid4">
+<div class="card"><h3>Doorman</h3><p class="small">Greets at the porch, opens the car door, signals a bell attendant, keeps the driveway moving</p></div>
+<div class="card"><h3>Bell Captain</h3><p class="small">Supervises the shift, assigns errands, keeps the bell desk logs and luggage records</p></div>
+<div class="card"><h3>Bell attendant</h3><p class="small">Carries luggage, escorts the guest, explains the room, runs errands and paging</p></div>
+<div class="card"><h3>Valet attendant</h3><p class="small">Receives and parks the car, issues the valet ticket, returns the car on request</p></div>
+</div>
+<div class="nowbox"><p class="tagline">In the industry now</p><p>In many luxury hotels this team sits under the Chief Concierge and is called <b>Uniformed Services</b> or <b>Guest Services</b>. Bell attendants often double as "lobby ambassadors".</p></div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Point out where the bell desk is placed: near the entrance and in clear view of the front desk, so the bell captain can see arriving guests and the receptionist can signal for a front. Ask students which of these four roles they think is the hardest. Draw the hierarchy on the board: Front Office Manager → Chief Concierge / Bell Captain → Bell attendants, Doormen, Valet.</aside>
+</section>
+<section id="bellfunc">
+<div class="head">
+<p class="kicker">Arrival I · Functions of the bell desk</p>
+<h2>Seven jobs, one desk</h2>
+</div>
+<div class="grid3">
+<div class="card"><h3>1 · Luggage on arrival</h3><p class="small">Unload, tag and move baggage to the room</p></div>
+<div class="card"><h3>2 · Escort &amp; rooming</h3><p class="small">Walk the guest up and do the room orientation</p></div>
+<div class="card"><h3>3 · Luggage on departure</h3><p class="small">Collect bags, check with cashier, load the car</p></div>
+<div class="card"><h3>4 · Left luggage</h3><p class="small">Store bags safely against a claim tag and register</p></div>
+<div class="card"><h3>5 · Errands &amp; paging</h3><p class="small">Deliver mail, messages, newspapers and parcels; locate guests</p></div>
+<div class="card"><h3>6 · Room changes</h3><p class="small">Move the guest's belongings and update records</p></div>
+</div>
+<p class="small muted">7 · Information and help: directions, local tips, transport and taxi calls, umbrella service</p>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Ask students to underline these functions in the textbook. Quick check: which function links to Unit 5? Answer: errands, mail and messages, and room change, which come again under During the Stay.</aside>
+</section>
+<section id="bellproc">
+<div class="head">
+<p class="kicker">Arrival I · Luggage procedure on arrival</p>
+<h2>From the car boot to the room</h2>
+</div>
+<div class="steps" style="grid-template-columns:repeat(6,1fr)">
+<div class="step"><p class="num">1</p><h3>Greet</h3><p class="small">Welcome by name if known; open the car door</p></div>
+<div class="step"><p class="num">2</p><h3>Unload &amp; count</h3><p class="small">Check bags with the guest, note any damage</p></div>
+<div class="step"><p class="num">3</p><h3>Tag</h3><p class="small">Attach a luggage tag; wait near the desk</p></div>
+<div class="step"><p class="num">4</p><h3>Escort</h3><p class="small">Collect key packet, lead the way, call the lift</p></div>
+<div class="step"><p class="num">5</p><h3>Orient</h3><p class="small">Lights, AC, safe, Wi-Fi, TV, emergency exit</p></div>
+<div class="step"><p class="num">6</p><h3>Record</h3><p class="small">Log the "front" on the errand card or bell log</p></div>
+</div>
+<div class="nowbox"><p class="tagline">Watch for</p><p>Scanty baggage: a guest with little or no luggage. The bell attendant informs the front desk, which may ask for an advance payment.</p></div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Demonstrate the room orientation in 60 seconds. Remind students: never leave luggage unattended in the lobby, and keep the guest's bags in sight while they register. "Front" is the bell desk term for the next attendant in turn.</aside>
+</section>
+<section id="bellformats">
+<div class="head">
+<p class="kicker">Arrival I · Formats at the bell desk</p>
+<h2>The paperwork behind every bag</h2>
+</div>
+<div class="split">
+<div class="then"><p class="tagline">Textbook formats</p>
+<ul>
+<li><b>Errand card</b>: room no., time out, time in, attendant, purpose</li>
+<li><b>Bell desk control sheet / log</b>: every arrival and departure "front"</li>
+<li><b>Luggage tag</b>: two-part claim tag, one half to the guest</li>
+<li><b>Left luggage register</b>: tag no., pieces, date, signature</li>
+</ul></div>
+<div class="now"><p class="tagline">In the industry now</p>
+<ul>
+<li>Tablet or phone apps log each errand with a timestamp</li>
+<li>Barcode or QR luggage tags, scanned at drop and pick-up</li>
+<li>Tasks raised in a service app reach the right attendant instantly</li>
+<li>Photos of luggage condition stored with the record</li>
+</ul></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Pass round a printed errand card and luggage tag if you have them in the FO lab. Ask: what problem does each format solve? Answer: accountability, who did what and when, and proof if a bag is lost. Digital versions solve the same problem faster. The paper versions are still used in many Indian hotels and in the practical exam.</aside>
+</section>
+<section id="valet">
+<div class="head">
+<p class="kicker">Arrival I · Valet parking</p>
+<h2>Handing over the car keys</h2>
+</div>
+<div class="split">
+<div class="then"><p class="tagline">Procedure</p>
+<ol>
+<li>Greet, open the door, offer help with bags</li>
+<li>Walk round the car; note scratches or dents on the ticket</li>
+<li>Issue a numbered ticket; keep the matching stub on the key</li>
+<li>Park, record the bay, lock keys in the key box</li>
+<li>Return the car only against the ticket</li>
+</ol></div>
+<div class="now"><p class="tagline">In the industry now</p>
+<ul>
+<li><b>Ticketless valet</b>: the guest gives a mobile number and gets a digital ticket by SMS</li>
+<li>Guest taps a link or texts "CAR" to have it brought round</li>
+<li>Number-plate scan and condition photos at drop-off</li>
+<li>Pay and tip from the phone, or post to the room bill</li>
+</ul></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Systems such as SMS Valet and JustPark Valet send the guest a digital ticket by text, and the guest requests the car from that message, so the car is waiting when they reach the porch. Condition photos protect the hotel against false damage claims. Discuss: what could go wrong with a paper ticket? (Lost ticket, wrong car handed over, disputes about damage.)</aside>
+</section>
+<section id="secB" class="dark" data-transition="fade" style="justify-content:center;gap:32px">
+<p class="kicker">Textbook · Arrival II</p>
+<h1 style="font-size:128px">Registration</h1>
+<p class="lead" style="width:1300px">Five steps that turn a reservation into a guest in a room</p>
+<aside>Section opener. Students turn to Arrival II in the textbook. Registration is the legal and commercial heart of arrival.</aside>
+</section>
+<section id="fivesteps">
+<div class="head">
+<p class="kicker">Arrival II · The registration process</p>
+<h2>Five steps, in this order</h2>
+</div>
+<div class="steps" style="grid-template-columns:repeat(5,1fr)">
+<div class="step"><p class="num">a</p><h3>Create the registration record</h3><p class="small">Guest details, ID, signature</p></div>
+<div class="step"><p class="num">b</p><h3>Assign room &amp; rate</h3><p class="small">Ready room, right rate, guest's preference</p></div>
+<div class="step"><p class="num">c</p><h3>Establish method of payment</h3><p class="small">Cash, card, bill-to-company, voucher, UPI</p></div>
+<div class="step"><p class="num">d</p><h3>Issue the room key</h3><p class="small">Key card or mobile key, with security</p></div>
+<div class="step"><p class="num">e</p><h3>Fulfil special requests</h3><p class="small">Extra bed, high floor, allergy needs</p></div>
+</div>
+<div class="nowbox"><p class="tagline">Remember it</p><p style="font-size:36px;font-weight:700">"Really Rich People Keep Smiling"</p><p class="small">Record · Rate &amp; room · Payment · Key · Special requests</p></div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>This slide is the anchor for the whole of Arrival II. Ask students to write the mnemonic in the margin of the textbook. The next five slides take one step each.</aside>
+</section>
+<section id="stepa">
+<div class="head">
+<p class="kicker">Arrival II · Step a · Creating the registration record</p>
+<h2>Why we register every guest</h2>
+</div>
+<div class="grid3">
+<div class="card"><h3>Legal</h3><p class="small">The law requires a guest register for every guest. Foreign nationals must also be reported to the immigration authorities.</p></div>
+<div class="card"><h3>Security</h3><p class="small">Photo ID is checked and copied for every adult, Indian or foreign.</p></div>
+<div class="card"><h3>Commercial</h3><p class="small">The guest signs to accept the rate, dates and hotel policies. The record opens the guest folio.</p></div>
+</div>
+<div class="split">
+<div class="then"><p class="tagline">Then</p><p>Guest fills a paper Guest Registration Card (GRC); ID photocopied; details typed into the PMS.</p></div>
+<div class="now"><p class="tagline">Now</p><p>Pre-filled GRC from the booking; ID scanned with OCR; guest signs on a tablet; data flows straight into the PMS.</p></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Pre-registration: for guests with confirmed reservations, the front desk prints or pre-fills the GRC before arrival so the guest only checks and signs. Many Indian hotels now scan Aadhaar, passport or driving licence and auto-fill the PMS, but the guest must consent to the ID scan. Ask: which details on the GRC come from the reservation, and which only at arrival?</aside>
+</section>
+<section id="grc">
+<div class="head">
+<p class="kicker">Arrival II · Format · Guest Registration Card</p>
+<h2>A GRC as hotels use it today</h2>
+</div>
+<div class="form">
+<p class="formtitle">GUEST REGISTRATION CARD · Room No. ____ · Conf. No. ________</p>
+<p class="field w2">Guest name:</p>
+<p class="field">Nationality:</p>
+<p class="field">No. of guests: A__ C__</p>
+<p class="field w2">Address:</p>
+<p class="field">Mobile:</p>
+<p class="field">Email:</p>
+<p class="field">Arrival date &amp; time:</p>
+<p class="field">Departure date:</p>
+<p class="field">Room type:</p>
+<p class="field">Rate &amp; meal plan:</p>
+<p class="field w2">ID type &amp; no. (Aadhaar / DL / Passport):</p>
+<p class="field w2">Company / GSTIN (for tax invoice):</p>
+<p class="field w2">Coming from / Going to · Purpose of visit:</p>
+<p class="field w2">Method of payment:</p>
+<p class="field w4">I agree to the room rate, check-out time and hotel policies. Guest signature: ____________ · Clerk initials: ____</p>
+</div>
+<p class="small muted">Foreign guests add: passport no., visa no. &amp; type, date and port of arrival in India</p>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Ask students to compare this with the GRC in their textbook. What is new? GSTIN for business guests who need a tax invoice, mobile and email for e-folios and digital keys, and ID type. Activity: give each student a blank GRC and have a partner act as the guest.</aside>
+</section>
+<section id="formiii">
+<div class="head">
+<p class="kicker">Arrival II · Format · Foreign guests</p>
+<h2>Form C is now Form III</h2>
+</div>
+<div class="grid2">
+<div class="card"><h3>What changed</h3><p class="small">Your textbook calls it <b>C-Form</b>. Since 1 September 2025 the Immigration and Foreigners Act, 2025 and its Rules replace the Foreigners Act, 1946. The reporting form for accommodation is now <b>Form III</b>.</p></div>
+<div class="card"><h3>The rule</h3><p class="small">Within <b>24 hours</b> of a foreigner's arrival, the hotel sends the filled form electronically to the Registration Officer through the Bureau of Immigration portal or app. Departure is reported too.</p></div>
+</div>
+<div class="grid3">
+<div class="card"><p class="tagline icon">Needs</p><p class="small">Passport photo page and visa copy</p></div>
+<div class="card"><p class="tagline icon">Applies to</p><p class="small">Hotels, guest houses, homestays, any paid stay</p></div>
+<div class="card"><p class="tagline icon">Penalty</p><p class="small">Goa police warn of ₹50,000 per unreported guest</p></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>This is an important update to the textbook. The old C-Form came from the Foreigners Act 1946 and the Registration of Foreigners Rules 1992. Under Rule 17(5) of the Immigration and Foreigners Rules 2025, the accommodation keeper must transmit Form III within 24 hours of the foreigner's arrival. In exams, write "C-Form (now Form III under the Immigration and Foreigners Act, 2025)". Hotels also keep a guest register for every guest.</aside>
+</section>
+<section id="stepb">
+<div class="head">
+<p class="kicker">Arrival II · Step b · Assigning room &amp; rate</p>
+<h2>The right room at the right rate</h2>
+</div>
+<div class="grid2">
+<div class="card"><h3>Room: check status first</h3>
+<table>
+<tr><th>Code</th><th>Meaning</th><th>Sell?</th></tr>
+<tr><td>VC / VR</td><td>Vacant clean / ready</td><td>Yes</td></tr>
+<tr><td>VD</td><td>Vacant dirty</td><td>Not yet</td></tr>
+<tr><td>OC</td><td>Occupied</td><td>No</td></tr>
+<tr><td>OOO</td><td>Out of order</td><td>No</td></tr>
+</table></div>
+<div class="card"><h3>Rate: confirm and explain</h3>
+<ul>
+<li>Match the rate on the reservation</li>
+<li>State taxes and the meal plan (EP, CP, MAP, AP)</li>
+<li>Honour preferences: floor, view, bed type, smoking</li>
+<li>Block connecting rooms for families in advance</li>
+</ul></div>
+</div>
+<div class="nowbox"><p class="tagline">In the industry now</p><p>The room rack is now the PMS: live room status, and some apps let guests pick a room.</p></div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Link to Unit 2: room types, rates and meal plans. Never assign a room that housekeeping has not released as ready. If no ready room is available, offer to store bags, give a welcome drink, and call the guest when the room is ready. Hilton has offered room choice from digital floor plans in its app since 2015.</aside>
+</section>
+<section id="stepc">
+<div class="head">
+<p class="kicker">Arrival II · Step c · Establishing the method of payment</p>
+<h2>How will the guest settle the bill?</h2>
+</div>
+<table>
+<tr><th>Method</th><th>What the front desk does at check-in</th></tr>
+<tr><td><b>Cash</b></td><td>Collect an advance for the full stay plus a deposit for incidentals; issue a receipt</td></tr>
+<tr><td><b>Credit / debit card</b></td><td>Take a pre-authorisation: a hold on funds, not a charge; settled at check-out</td></tr>
+<tr><td><b>Bill to company</b></td><td>Verify the approved credit account or letter; note who pays room only or all charges</td></tr>
+<tr><td><b>Travel agent voucher</b></td><td>Check the voucher against the reservation: services covered, dates, agent name</td></tr>
+<tr><td><b>UPI / digital wallet</b></td><td>Take the advance by QR; record the transaction ID on the folio</td></tr>
+<tr><td><b>Foreign currency</b></td><td>Convert at the day's rate if the hotel is authorised; follow FEMA rules</td></tr>
+</table>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>The incidental hold is a pre-authorisation, not an actual charge. The PMS asks the card network to hold funds, and no money moves until the bill is settled. Tell the guest the hold amount at check-in; Marriott, for example, discloses the hold at the desk and releases it after check-out. A common guest complaint is a hold they were not told about.</aside>
+</section>
+<section id="stepd">
+<div class="head">
+<p class="kicker">Arrival II · Step d · Issuing the room key</p>
+<h2>Keys keep guests safe</h2>
+</div>
+<div class="split">
+<div class="then"><p class="tagline">Key card rules</p>
+<ul>
+<li>Encode the card for the stay dates only</li>
+<li>Never say the room number aloud; write it on the key folder</li>
+<li>Never write the room number on the card itself</li>
+<li>Issue duplicates only after checking ID</li>
+<li>Explain the key folder: Wi-Fi, breakfast timings, checkout time</li>
+</ul></div>
+<div class="now"><p class="tagline">In the industry now: mobile keys</p>
+<ul>
+<li>The phone unlocks the room over Bluetooth Low Energy</li>
+<li>IHCL's I-ZEST mobile key works from check-in to check-out, then switches off</li>
+<li>Marriott Bonvoy Mobile Key also opens lifts, gym and pool</li>
+<li>Apple and Google Wallet keys are spreading; no plastic card needed</li>
+</ul></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Ask why the room number is never spoken aloud: someone in the lobby may overhear. Mobile keys reduce lost cards and plastic waste. In India, ID verification and foreign guest reporting still need to happen, so mobile key usually comes after an online or desk-verified check-in.</aside>
+</section>
+<section id="stepe">
+<div class="head">
+<p class="kicker">Arrival II · Step e · Fulfilling special requests</p>
+<h2>Small requests, big impressions</h2>
+</div>
+<div class="grid3">
+<div class="card"><h3>Room</h3><p class="small">Extra bed, baby cot, connecting rooms, high floor, quiet side</p></div>
+<div class="card"><h3>Comfort</h3><p class="small">Feather-free pillows, allergy-friendly room, accessible room</p></div>
+<div class="card"><h3>Occasion</h3><p class="small">Birthday cake, anniversary décor, honeymoon turndown</p></div>
+<div class="card"><h3>Timing</h3><p class="small">Early check-in, late check-out, airport transfer</p></div>
+<div class="card"><h3>Food</h3><p class="small">Jain, vegan or diabetic meals; dietary notes to F&amp;B</p></div>
+<div class="card"><h3>Work</h3><p class="small">Desk setup, printer access, meeting room</p></div>
+</div>
+<div class="nowbox"><p class="tagline">Close the loop</p><p>Record the request in the PMS as a trace, assign it to the right department, then call the room to confirm it was done.</p></div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>A trace is a PMS reminder sent to a department at a set time. Link to interdepartmental cooperation in the course outcomes: housekeeping, F&amp;B, engineering and concierge all fulfil front office promises. Ask: what happens if the request is noted but never confirmed?</aside>
+</section>
+<section id="secC" class="dark" data-transition="fade" style="justify-content:center;gap:32px">
+<p class="kicker">Textbook · Arrival II · Check-in procedures</p>
+<h1 style="font-size:128px">Who is arriving?</h1>
+<p class="lead" style="width:1300px">DFIT · FFIT · Walk-in · VIP · Group · Express check-in · Self-registration</p>
+<aside>Section opener. Same five steps, but each guest type changes how we do them.</aside>
+</section>
+<section id="guesttypes">
+<div class="head">
+<p class="kicker">Arrival II · Check-in by guest type</p>
+<h2>Same steps, different handling</h2>
+</div>
+<table>
+<tr><th>Guest type</th><th>Who they are</th><th>What changes at check-in</th></tr>
+<tr><td><b>DFIT</b></td><td>Domestic free independent traveller</td><td>GRC with Indian photo ID; GST details if on business</td></tr>
+<tr><td><b>FFIT</b></td><td>Foreign free independent traveller</td><td>Passport and visa copied; Form III sent within 24 hours</td></tr>
+<tr><td><b>Walk-in</b></td><td>Arrives with no reservation</td><td>Check availability, sell the room, take an advance</td></tr>
+<tr><td><b>VIP</b></td><td>Very important person or repeat high-value guest</td><td>Pre-registered; often registered in the room; GM or FOM greets</td></tr>
+<tr><td><b>Group</b></td><td>Ten or more rooms on one booking (hotel policy may vary)</td><td>Rooming list, key packets ready, separate desk or lounge</td></tr>
+</table>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Quick revision of Unit 3 terms: FIT, DFIT, FFIT and groups. Ask students to add a column in their notebook: "Extra document". DFIT: photo ID. FFIT: passport, visa, Form III. Walk-in: advance receipt. VIP: VIP list and amenity voucher. Group: rooming list.</aside>
+</section>
+<section id="walkin">
+<div class="head">
+<p class="kicker">Arrival II · Walk-in guests</p>
+<h2>A walk-in is a sales opportunity</h2>
+</div>
+<div class="steps" style="grid-template-columns:repeat(5,1fr)">
+<div class="step"><p class="num">1</p><h3>Welcome</h3><p class="small">Greet warmly; never make the guest feel unexpected</p></div>
+<div class="step"><p class="num">2</p><h3>Check</h3><p class="small">Room availability and housekeeping status in the PMS</p></div>
+<div class="step"><p class="num">3</p><h3>Sell</h3><p class="small">Describe two room options; quote the rate with benefits</p></div>
+<div class="step"><p class="num">4</p><h3>Register</h3><p class="small">GRC, photo ID, Form III if foreign</p></div>
+<div class="step"><p class="num">5</p><h3>Secure</h3><p class="small">Full advance or card pre-authorisation</p></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>No room available?</h3><p class="small">Apologise, suggest a sister hotel nearby, and offer to call them for the guest.</p></div>
+<div class="card"><h3>Scanty baggage?</h3><p class="small">Inform the duty manager; collect a full advance; flag the record discreetly.</p></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Walk-ins usually pay the rack rate or a best available rate set by revenue management. Role play: one student is a tired walk-in at 11 pm, another is the front office assistant.</aside>
+</section>
+<section id="vip">
+<div class="head">
+<p class="kicker">Arrival II · VIP check-in</p>
+<h2>Planned before the car arrives</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="tagline icon">Day before</p><h3>Prepare</h3><p class="small">VIP list circulated; room blocked and inspected; amenity ordered; GRC pre-filled</p></div>
+<div class="card"><p class="tagline icon">On arrival</p><h3>Receive</h3><p class="small">Airport pick-up, porch welcome by GM or FOM, garland or welcome drink</p></div>
+<div class="card"><p class="tagline icon">In the room</p><h3>Register</h3><p class="small">Guest signs the GRC in the room; key handed over there; no queue</p></div>
+</div>
+<div class="nowbox"><p class="tagline">VIP categories in many hotels</p><p>VVIP (heads of state, ministers) · VIP (celebrities, senior executives) · CIP (commercially important person: company heads who bring business) · Loyalty top tier</p></div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>VIP categories and amenity levels vary by hotel; check the textbook's version. Security protocols apply for VVIPs: police liaison, floor blocking, lift control. Ask: what would make a VIP arrival go wrong? (Room not ready, wrong name on the welcome card, amenity missing.)</aside>
+</section>
+<section id="group">
+<div class="head">
+<p class="kicker">Arrival II · Group check-in</p>
+<h2>Forty guests, one bus, zero chaos</h2>
+</div>
+<div class="grid2">
+<div class="card"><h3>Before the group arrives</h3>
+<ul>
+<li>Get the rooming list from the group leader or agent</li>
+<li>Pre-assign rooms and pre-print GRCs</li>
+<li>Prepare key packets in envelopes by name</li>
+<li>Confirm the master bill: what the group pays, what guests pay</li>
+</ul></div>
+<div class="card"><h3>On arrival</h3>
+<ul>
+<li>Separate group desk or lounge with a welcome drink</li>
+<li>Group leader signs for the group; guests sign their own GRCs</li>
+<li>Bell team tags luggage with room numbers and delivers it</li>
+<li>Share meal times, meeting room and departure time</li>
+</ul></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>The master folio carries charges the group organiser pays, usually room and meals. Incidentals go on each guest's own folio. Foreign groups still need Form III for every guest within 24 hours.</aside>
+</section>
+<section id="express">
+<div class="head">
+<p class="kicker">Arrival II · Express check-in &amp; self-registration</p>
+<h2>Skipping the queue</h2>
+</div>
+<div class="grid3">
+<div class="card"><p class="tagline icon">Express check-in</p><h3>Pre-registered</h3><p class="small">GRC printed in advance from the reservation. The guest checks, signs, shows ID and collects a ready key packet.</p></div>
+<div class="card"><p class="tagline icon">Self-registration</p><h3>Kiosk</h3><p class="small">A lobby kiosk scans ID, takes payment and dispenses an encoded key card, linked live to the PMS.</p></div>
+<div class="card"><p class="tagline icon">Mobile check-in</p><h3>App or web link</h3><p class="small">Guest checks in on the phone before arrival, gets an alert when the room is ready, and may receive a mobile key.</p></div>
+</div>
+<div class="nowbox"><p class="tagline">The Indian picture</p><p>Global chains offer contactless check-in, but adoption in Indian hotels is still limited, partly because of ID and police reporting rules. HVS has proposed a "DigiStay" system modelled on DigiYatra at airports.</p></div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Debate prompt: will the front desk disappear? Most industry voices say no; technology removes the paperwork so staff can spend time on welcome and problem-solving. Marriott Bonvoy lets guests check in on the app and sends an alert when the room is ready. Ask students who has used DigiYatra at an airport, and how a hotel version could work.</aside>
+</section>
+<section id="secD" class="dark" data-transition="fade" style="justify-content:center;gap:32px">
+<p class="kicker">Textbook · Room selling techniques</p>
+<h1 style="font-size:128px">Upselling</h1>
+<p class="lead" style="width:1300px">Offering the guest something better, at the moment they are most open to it</p>
+<aside>Section opener. Upselling is offering a higher room category or add-on than the guest booked. Done well, it raises revenue and the guest's experience together.</aside>
+</section>
+<section id="upsell">
+<div class="head">
+<p class="kicker">Room selling · Techniques</p>
+<h2>Five ways to sell up</h2>
+</div>
+<div class="grid3">
+<div class="card"><h3>Top-down</h3><p class="small">Start with the best room and move down only if the guest hesitates</p></div>
+<div class="card"><h3>Bottom-up</h3><p class="small">Start with the booked room, then offer one step up with a clear benefit</p></div>
+<div class="card"><h3>Rate alternatives</h3><p class="small">Give two or three choices, never one: "Deluxe or Club, which suits you?"</p></div>
+<div class="card"><h3>Add-ons</h3><p class="small">Breakfast, late check-out, airport drop, spa credit</p></div>
+<div class="card"><h3>Cross-selling</h3><p class="small">Recommend the hotel's restaurant, bar or spa for later in the stay</p></div>
+<div class="card" style="background:#14303A;border-color:#14303A"><h3 style="color:#E0B062">Golden rule</h3><p class="small" style="color:#F3EDE2">Sell benefits, not features: "a quiet corner room with a lake view", not "Room 1204"</p></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Link to the course outcome "Determine the techniques of upselling". Read the guest first: a business traveller values a quiet room, Wi-Fi and lounge access; a family values space and breakfast. Never push; an upsell the guest regrets becomes a complaint at check-out.</aside>
+</section>
+<section id="script" style="gap:24px">
+<div class="head">
+<p class="kicker">Room selling · A model upsell at the desk</p>
+<h2>Listen to how it sounds</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<p class="bubble fa">Welcome, Ms Rao. I see you're with us for three nights on business. Your Deluxe room is ready.</p>
+<p class="bubble gu">Great. I have calls early every morning.</p>
+<p class="bubble fa">Then you might like our Club room: it's on a quiet high floor, and includes lounge breakfast from 6:30 and evening tea. It's ₹2,000 more per night. Would you like me to move you?</p>
+<p class="bubble gu">That sounds worth it. Yes, please.</p>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Point out the pattern: use the name, listen for a need (early calls), link a benefit to that need (quiet floor, early breakfast), state the price difference clearly, and close with a question. The figure of ₹2,000 is an example; use your hotel's rates. Pairs practise the same script with a family on holiday.</aside>
+</section>
+<section id="upselldata" class="deep" style="justify-content:center;gap:40px">
+<p class="kicker">Room selling · In the industry now</p>
+<div style="display:flex;gap:96px;align-items:center">
+<p class="big" style="width:720px">+381%</p>
+<div style="display:flex;flex-direction:column;gap:20px;width:840px">
+<p style="font-size:36px;line-height:1.35">Rise in upsell revenue at Clarion Hotel Sign, Stockholm, in the first months after it linked a front desk upsell tool to its PMS.</p>
+<p class="lead">Staff could see each offer, its availability and their own commission on screen, and team goals kept them motivated.</p>
+</div>
+</div>
+<p class="small" style="color:#BFD3D2;width:1500px">Takeaway: upselling works best when it is structured, easy for staff, and rewarded. Many Indian chains run monthly upsell incentives for front office teams.</p>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>Source: Hotel Tech Report, verified case study (Oaky)</p></div>
+<aside>A second case, Hotel Rival in Stockholm, reported a tenfold increase in upsell revenue with the same kind of tool. These are vendor case studies, verified by Hotel Tech Report, so treat the exact figures with some caution. The general lesson holds: a system plus incentives turns hesitant front desk agents into confident sellers. Ask: would you feel comfortable upselling? What would help?</aside>
+</section>
+<section id="activity" class="accent">
+<div class="head">
+<p class="kicker">Activity · Arrival relay (15 minutes)</p>
+<h2>Check in four guests, back to back</h2>
+</div>
+<div class="grid4">
+<div class="card" style="background:#FBF4EA;border-color:#FBF4EA;color:#1B2A30"><p class="tagline" style="color:#A8452E">Guest 1</p><h3>FFIT couple from France</h3><p class="small">Need: passport, visa, Form III fields</p></div>
+<div class="card" style="background:#FBF4EA;border-color:#FBF4EA;color:#1B2A30"><p class="tagline" style="color:#A8452E">Guest 2</p><h3>Walk-in at 11 pm</h3><p class="small">Small bag only; pays by UPI</p></div>
+<div class="card" style="background:#FBF4EA;border-color:#FBF4EA;color:#1B2A30"><p class="tagline" style="color:#A8452E">Guest 3</p><h3>CEO, VIP arrival</h3><p class="small">Registers in the room; birthday today</p></div>
+<div class="card" style="background:#FBF4EA;border-color:#FBF4EA;color:#1B2A30"><p class="tagline" style="color:#A8452E">Guest 4</p><h3>Business DFIT</h3><p class="small">Booked Deluxe; try an upsell</p></div>
+</div>
+<p style="color:#FBF4EA;width:1600px">Teams of four: doorman, bell attendant, front office assistant, guest. Use a blank GRC. Observers score greeting, the five steps, and the upsell.</p>
+<div class="foot"><p style="color:#FBE3C4">Unit 4 · Guest Arrival</p><p style="color:#FBE3C4">IHM Shri Shakti</p></div>
+<aside>Rotate roles after each guest. Scoring: 1 point each for greeting by name, each of the five registration steps done correctly, a correct guest-type action (Form III, advance, in-room registration, upsell), and a warm close. Debrief: which step was most often missed?</aside>
+</section>
+<section id="check">
+<div class="head">
+<p class="kicker">Quick check · Answer, then click to reveal</p>
+<h2>Four questions</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div class="card" style="padding:20px 32px;gap:6px"><h3>1. A foreign guest checks in at 10 pm. By when must the hotel report the stay?</h3><p class="small fragment"><b>Within 24 hours</b> of arrival, on Form III (formerly C-Form).</p></div>
+<div class="card" style="padding:20px 32px;gap:6px"><h3>2. Is a card pre-authorisation a charge?</h3><p class="small fragment"><b>No.</b> It is a hold on funds; the amount is settled at check-out.</p></div>
+<div class="card" style="padding:20px 32px;gap:6px"><h3>3. Give the five registration steps in order.</h3><p class="small fragment">Record → room &amp; rate → payment → key → special requests.</p></div>
+<div class="card" style="padding:20px 32px;gap:6px"><h3>4. A guest has very little luggage. Who acts, and how?</h3><p class="small fragment">The bell attendant informs the front desk, which collects a full advance.</p></div>
+</div>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Each answer appears on a click. Ask students to write answers first. Cold-call by roll number.</aside>
+</section>
+<section id="summary" class="dark">
+<div class="head">
+<p class="kicker">Summary · Unit 4</p>
+<h2>What to take away</h2>
+</div>
+<div class="grid2">
+<div class="card"><h3>Arrival I</h3><p class="small">The bell desk and valet create the first impression. Tag, escort, orient, record.</p></div>
+<div class="card"><h3>Arrival II</h3><p class="small">Five steps: record, room &amp; rate, payment, key, special requests.</p></div>
+<div class="card"><h3>Guest types</h3><p class="small">FFIT needs Form III within 24 hours; walk-ins pay in advance; VIPs and groups are planned ahead.</p></div>
+<div class="card"><h3>Selling</h3><p class="small">Upsell benefits that match the guest's need, and always offer a choice.</p></div>
+</div>
+<p class="lead">Next class: Unit 5 · During the Stay. Read the concierge and mail &amp; message sections.</p>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Close by asking each student to say one thing they will do differently when they face a guest in industrial training.</aside>
+</section>
+<section id="sources">
+<div class="head">
+<p class="kicker">Further reading · Sources used in this deck</p>
+<h2>Where the "industry now" facts come from</h2>
+</div>
+<ul style="display:flex;flex-direction:column;gap:10px">
+<li class="small">Immigration and Foreigners Act &amp; Rules, 2025: Morung Express; Navhind Times (Goa); Deccan Chronicle (Vizag), 2025–26</li>
+<li class="small">Bureau of Immigration, Online Form C: india.gov.in</li>
+<li class="small">IHCL press room: I-ZEST zero-touch service; IHCL I-ZEST Mobile Door Key (App Store)</li>
+<li class="small">Marriott Bonvoy app: Mobile Check-In and Mobile Key</li>
+<li class="small">HVS: Embracing Contactless Check-in with DigiStay in the Indian Hotel Sector (2023)</li>
+<li class="small">Canary Technologies and Hoteza: digital key and mobile check-in guides (2026)</li>
+<li class="small">SMS Valet and JustPark Valet: ticketless valet product pages</li>
+<li class="small">ChargeAutomation and Credit.com: how hotel pre-authorisation holds work</li>
+<li class="small">Hotel Tech Report: Clarion Hotel Sign and Hotel Rival upsell case studies (Oaky)</li>
+</ul>
+<div class="foot"><p>Unit 4 · Guest Arrival</p><p>IHM Shri Shakti</p></div>
+<aside>Use the textbook for definitions and procedures in exams. Use these sources for current practice and examples. Vendor sources (Canary, Hoteza, SMS Valet, Oaky) describe their own products, so their claims are promotional.</aside>
+</section>
+</div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+k+')';}
+function key(x,j){var b=x.getAttribute('data-build-in');if(b===null)return 1000+j;var m=b.match(/\d+/);return m?+m[0]:0;}
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment,[data-build-in]')).map(function(x,j){x._k=key(x,j);return x;});}
+function show(j){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,j));S[i].classList.add('on');n.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){var k=Math.min.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.add('visible')});return;}if(i<S.length-1)show(i+1);}
+function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){var k=Math.max.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.remove('visible')});return;}show(i-1);}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
+document.getElementById('fs').onclick=function(){var e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen());};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev)();x0=null;});
+d.addEventListener('click',function(e){if(!e.target.closest('a'))next();});
+addEventListener('resize',fit);fit();var h=parseInt(location.hash.slice(1));show(h>0?h-1:0);})();</script></body></html>

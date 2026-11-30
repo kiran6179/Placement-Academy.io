@@ -1,0 +1,453 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../logo.jpg"></head><body><title>Unit 1: Behavioural Skills</title><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;display=swap"><style>:root {
+  --ink: #1C2B3A;
+  --ivory: #F6F3EC;
+  --paper: #FFFDF8;
+  --terra: #B5472F;
+  --terra-soft: #F6E2DA;
+  --terra-light: #F2A88F;
+  --teal: #24706B;
+  --teal-soft: #DCEDEA;
+  --teal-light: #8FC7C1;
+  --muted: #56616E;
+  --rule: #D9D2C3;
+  --mist: #C9D1DA;
+}
+body { font-family: "Inter", sans-serif; color: var(--ink); }
+section {
+  counter-increment: page;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+section.dark { background: var(--ink); color: var(--ivory); }
+h1 { font-family: "Source Serif 4", serif; font-size: 80px; font-weight: 600; line-height: 1.1; color: var(--ivory); width: 1500px; }
+h2 { font-family: "Source Serif 4", serif; font-size: 60px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+h3 { font-family: "Inter", sans-serif; font-size: 32px; font-weight: 700; line-height: 1.2; }
+p { font-size: 28px; line-height: 1.4; }
+li { font-size: 26px; line-height: 1.4; margin-bottom: 8px; }
+b { font-weight: 700; }
+
+.kicker { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: -16px; }
+.kicker.light { color: var(--teal-light); }
+.lead { font-size: 30px; }
+.small { font-size: 24px; color: var(--muted); }
+.note { font-size: 24px; line-height: 1.4; background: var(--paper); border-left: 6px solid var(--terra); padding: 14px 24px; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1300px; font-size: 24px; color: var(--muted); }
+.pnum { position: absolute; left: 1592px; bottom: 64px; width: 200px; text-align: right; font-size: 24px; color: var(--muted); }
+.pnum::after { content: counter(page); }
+.foot.light { color: #9AA7B4; }
+.pnum.light { color: #9AA7B4; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cover-band { position: absolute; left: 0; top: 0; width: 28px; height: 1080px; background: var(--terra); }
+.logo-ph { position: absolute; left: 128px; top: 72px; width: 600px; font-size: 24px; color: #9AA7B4; }
+.cover-text { display: flex; flex-direction: column; gap: 32px; }
+.cover-sub { font-size: 30px; color: var(--mist); }
+.byline { font-size: 28px; color: var(--ivory); margin-top: 32px; border-top: 2px solid #3B4D60; padding-top: 28px; }
+
+/* statement */
+.statement { font-size: 68px; color: var(--ivory); line-height: 1.15; }
+.hl { color: var(--terra-light); }
+.trio { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-top: 24px; }
+.tri { border-top: 4px solid var(--terra-light); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.tri h3 { font-size: 40px; color: var(--ivory); }
+.tri p { font-size: 26px; color: var(--mist); }
+
+/* roadmap */
+.road { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 16px; }
+.road-item { background: var(--paper); border-radius: 14px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; border-top: 6px solid var(--teal); }
+.road-item .num { font-family: "Source Serif 4", serif; font-size: 48px; font-weight: 600; color: var(--terra); line-height: 1; }
+.road-item h3 { font-size: 30px; }
+.road-item p { font-size: 24px; color: var(--muted); }
+
+/* pipeline */
+.flow { display: flex; align-items: stretch; gap: 16px; margin-top: 24px; }
+.step { flex: 1; background: var(--paper); border: 2px solid var(--rule); border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; }
+.step.rec { background: var(--teal-soft); border-color: var(--teal); }
+.step.sel { background: var(--terra-soft); border-color: var(--terra); }
+.step-t { font-size: 30px; font-weight: 700; line-height: 1.2; }
+.step-d { font-size: 24px; color: var(--muted); }
+.arr { width: 40px; height: 24px; background: var(--ink); align-self: center; flex: none; }
+
+/* cards */
+.cards { display: grid; gap: 32px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.cards.three { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--paper); border-radius: 16px; padding: 36px 40px; border-top: 8px solid var(--teal); display: flex; flex-direction: column; gap: 16px; }
+.card.c-rec { border-top-color: var(--teal); }
+.card.c-sel { border-top-color: var(--ink); }
+.card.c-fix { border-top-color: var(--terra); }
+.card h3 { font-size: 32px; }
+.card p { font-size: 26px; }
+.card .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
+.card .eg { font-size: 24px; background: var(--ivory); padding: 16px 20px; border-radius: 10px; }
+
+/* tables */
+.tbl { width: 1664px; font-size: 26px; color: var(--ink); }
+.tbl-sm { font-size: 24px; }
+.hdr { background: var(--ink); color: var(--ivory); }
+.hdr th { color: var(--ivory); font-weight: 700; }
+
+/* corrections */
+.fixes { display: flex; flex-direction: column; gap: 20px; }
+.fix { background: var(--terra-soft); border-left: 8px solid var(--terra); border-radius: 10px; padding: 24px 32px; display: flex; flex-direction: column; gap: 8px; }
+.fix .fix-t { font-size: 28px; font-weight: 700; }
+.fix .fix-d { font-size: 26px; }
+
+/* funnel */
+.funnel { display: flex; flex-direction: column; gap: 10px; }
+.frow { display: flex; align-items: center; gap: 40px; }
+.fwrap { width: 860px; display: flex; justify-content: center; flex: none; }
+.fbar { background: var(--teal); border-radius: 10px; padding: 14px 20px; }
+.fbar .fbar-t { font-size: 26px; font-weight: 600; color: var(--paper); text-align: center; }
+.fdesc { font-size: 24px; color: var(--muted); }
+
+/* validity chart */
+.chart-wrap { display: grid; grid-template-columns: 3fr 2fr; gap: 64px; margin-top: 16px; }
+.bars { display: flex; flex-direction: column; gap: 36px; justify-content: center; }
+.brow { display: flex; align-items: center; gap: 24px; }
+.blab { width: 360px; font-size: 26px; flex: none; }
+.btrack { flex: 1; height: 48px; background: #E8E2D5; border-radius: 8px; overflow: hidden; display: flex; }
+.bfill { height: 48px; background: var(--teal); }
+.bfill.top { background: var(--terra); }
+.bval { width: 90px; font-size: 32px; font-weight: 700; flex: none; }
+.takeaway { background: var(--paper); border-radius: 16px; padding: 36px 40px; display: flex; flex-direction: column; gap: 18px; border-top: 8px solid var(--terra); }
+.takeaway p { font-size: 26px; }
+.takeaway .small { font-size: 24px; color: var(--muted); }
+
+/* phases */
+.phases { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 8px; }
+.phase { background: var(--paper); border-radius: 16px; padding: 36px; border-top: 8px solid var(--teal); display: flex; flex-direction: column; gap: 16px; }
+.phase .phase-n { font-size: 28px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 2px; }
+
+/* ethics */
+.ethics { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 8px; }
+.eth { background: var(--paper); border-radius: 14px; padding: 32px 26px; display: flex; flex-direction: column; gap: 14px; }
+.eicon { width: 52px; height: 52px; color: var(--teal); }
+.eth h3 { font-size: 26px; }
+.eth p { font-size: 24px; color: var(--muted); }
+
+/* resume anatomy */
+.anat { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; }
+.anat-doc { background: var(--paper); border: 2px solid var(--rule); border-radius: 12px; padding: 32px 40px; display: flex; flex-direction: column; gap: 14px; }
+.ad-h { border-bottom: 3px solid var(--ink); padding-bottom: 12px; }
+.ad-name { font-size: 26px; font-weight: 700; }
+.ad-s { border-left: 6px solid var(--teal); padding-left: 20px; }
+.ad-t { font-size: 26px; font-weight: 700; }
+.ad-d { font-size: 24px; color: var(--muted); }
+.anat-side { display: flex; flex-direction: column; gap: 24px; }
+.anat-side .card { padding: 28px 32px; gap: 10px; }
+
+/* six skills */
+.grid6 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.g6 { background: var(--paper); border-radius: 14px; padding: 30px 32px; display: flex; flex-direction: column; gap: 10px; }
+.g6 .g6n { font-family: "Source Serif 4", serif; font-size: 44px; font-weight: 600; color: var(--terra); line-height: 1; }
+.g6 h3 { font-size: 30px; }
+.g6 p { font-size: 26px; color: var(--muted); }
+
+/* before / after */
+.ba { display: flex; flex-direction: column; gap: 24px; margin-top: 8px; }
+.ba-row { display: flex; align-items: center; gap: 24px; }
+.ba-row .ba-weak { width: 560px; flex: none; font-size: 26px; color: var(--muted); background: #ECE6DA; padding: 22px 26px; border-radius: 10px; }
+.ba-row .ba-strong { flex: 1; font-size: 26px; background: var(--teal-soft); border-left: 6px solid var(--teal); padding: 22px 26px; border-radius: 10px; }
+
+/* gd types */
+.split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+.split .tbl { width: 700px; }
+.col { display: flex; flex-direction: column; gap: 20px; }
+.type { background: var(--paper); border-left: 6px solid var(--teal); border-radius: 12px; padding: 22px 28px; display: flex; flex-direction: column; gap: 6px; }
+.type h3 { font-size: 30px; }
+.type p { font-size: 24px; color: var(--muted); }
+
+/* recap and refs */
+.recap li { font-size: 30px; line-height: 1.4; margin-bottom: 18px; }
+.refs { display: flex; flex-direction: column; gap: 10px; }
+.refs p { font-size: 24px; line-height: 1.35; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.card, .step, .road-item, .phase, .eth, .g6, .fix, .ba-row, .type, .tri, .frow, .brow { animation: rise 500ms ease-out both; }
+
+/* ---- Unit 1 additions ---- */
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.g4 { background: var(--paper); border-radius: 14px; padding: 28px 28px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid var(--teal); }
+.g4 h3 { font-size: 28px; }
+.g4 p { font-size: 24px; color: var(--muted); }
+.g4 .g4-eg { font-size: 24px; color: var(--ink); }
+.stages { display: flex; align-items: stretch; gap: 14px; }
+.stage { flex: 1; background: var(--paper); border-radius: 14px; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid var(--teal); }
+.stage .st-n { font-family: "Source Serif 4", serif; font-size: 40px; font-weight: 600; color: var(--terra); line-height: 1; }
+.stage h3 { font-size: 28px; }
+.stage .st-d { font-size: 24px; color: var(--muted); }
+.stage .st-eg { font-size: 24px; background: var(--teal-soft); padding: 12px 14px; border-radius: 8px; }
+.zones { display: flex; flex-direction: column; gap: 14px; }
+.zone { display: flex; align-items: center; gap: 32px; }
+.zbar { border-radius: 10px; padding: 18px 24px; flex: none; }
+.zbar .z-t { font-size: 28px; font-weight: 700; color: var(--paper); }
+.zbar .z-d { font-size: 24px; color: var(--paper); }
+.z1 { width: 300px; background: var(--terra); }
+.z2 { width: 480px; background: #8E5A3C; }
+.z3 { width: 660px; background: var(--teal); }
+.z4 { width: 840px; background: var(--ink); }
+.zone .z-use { font-size: 26px; }
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sq { border-radius: 14px; padding: 28px 32px; display: flex; flex-direction: column; gap: 8px; }
+.sq h3 { font-size: 30px; }
+.sq p { font-size: 24px; }
+.sq-s { background: var(--teal-soft); }
+.sq-w { background: var(--terra-soft); }
+.sq-o { background: #E3E8EE; }
+.sq-t { background: #EDE6D6; }
+.axis { font-size: 24px; color: var(--muted); }
+.script { background: var(--paper); border-radius: 14px; padding: 28px 36px; display: flex; flex-direction: column; gap: 8px; }
+.script .ln { font-size: 25px; line-height: 1.4; }
+.script .why { font-size: 24px; color: var(--teal); }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.quote-box { background: var(--paper); border-radius: 14px; padding: 28px 32px; border-left: 8px solid var(--ink); }
+.quote-box p { font-size: 28px; }
+.myth { display: flex; align-items: center; gap: 40px; }
+.myth .big { font-family: "Source Serif 4", serif; font-size: 104px; font-weight: 600; color: var(--terra); line-height: 1; width: 600px; flex: none; white-space: nowrap; }
+.g4, .stage, .zone, .sq, .script { animation: rise 500ms ease-out both; }
+html,body{margin:0;height:100%;background:#111;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;overflow:hidden}
+#deck>section:not(.on){display:none!important}
+#deck>section.on{display:flex}
+#deck aside{display:none!important}
+:where(#deck) :where(h1,h2,h3,h4,h5,h6,p,figure,blockquote){margin:0}
+*{box-sizing:border-box}
+.bar{position:fixed;bottom:10px;right:10px;display:flex;gap:8px;z-index:9}
+.bar button{font:600 15px system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
+.bar span{font:600 14px system-ui,sans-serif;color:#fff;align-self:center;padding:8px 12px;border-radius:999px;background:rgba(17,17,17,.7)}
+.xi{display:inline-block;width:32px;height:32px;flex:none;line-height:0}.xi svg{width:100%;height:100%;display:block}
+x-shape{display:inline-block;width:48px;height:24px;background:currentColor;flex:none;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+iframe.xe{border:0;background:transparent;display:block}
+[data-build-in]{transition:opacity .35s,transform .35s}[data-build-in]:not(.visible){opacity:0;transform:scale(.85)}
+img.logo-ph{width:auto!important;height:120px;object-fit:contain}</style><div id="stage"><div id="deck"><section id="cover" class="dark cover">
+
+<div class="cover-band"></div>
+<img class="logo-ph" src="../logo.jpg" alt="IHM Shri Shakti logo">
+<div class="cover-text">
+<p class="kicker light">Employability Skills &#160;·&#160; Unit 1</p>
+<h1>Behavioural Skills for the Hospitality Professional</h1>
+<p class="cover-sub">Social skills &amp; etiquette &#160;·&#160; Listening &#160;·&#160; Non-verbal communication &#160;·&#160; Paraphrasing &#160;·&#160; SWOT &#160;·&#160; Role play &#160;·&#160; Interpersonal &amp; cross-cultural communication</p>
+<p class="byline">Prepared by Dr. Kiran Mayi Audina<br>Shri Shakti Institute of Hotel Management, Hyderabad</p>
+</div>
+<aside>Open with a question: think of the best and worst service you have received. Was the difference in technical skill or in behaviour? Usually behaviour.</aside>
+</section>
+<section id="roadmap">
+<p class="kicker">Unit roadmap</p><h2>What this unit covers</h2><div class="grid4"><div class="g4"><h3>1 · Social skills &amp; etiquette</h3><p>How we interact and the rules of polite conduct</p></div><div class="g4"><h3>2 · Effective listening</h3><p>Stages, types, barriers and how to improve</p></div><div class="g4"><h3>3 · Non-verbal communication</h3><p>Body, voice, touch, space and time</p></div><div class="g4"><h3>4 · Paraphrasing</h3><p>Restating accurately to confirm understanding</p></div><div class="g4"><h3>5 · SWOT analysis</h3><p>Knowing yourself to plan your growth</p></div><div class="g4"><h3>6 · Role play</h3><p>Practising real guest situations safely</p></div><div class="g4"><h3>7 · Interpersonal relationships</h3><p>The connections that make work and life go well</p></div><div class="g4"><h3>8 · Cross-cultural communication</h3><p>Serving guests from every culture with respect</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Slides marked 'Textbook correction' fix points in the NCHMCT chapter that are inaccurate or unclear.</aside>
+</section>
+<section id="why" class="dark">
+<p class="kicker light">Introduction</p>
+<h2 class="statement">In a hotel, the service <span class="hl">is</span> the people. Behavioural skills are what the guest actually experiences.</h2>
+<div class="trio">
+<div class="tri"><h3>Guests</h3><p>Warmth, attention and respect turn a stay into loyalty.</p></div>
+<div class="tri"><h3>Colleagues</h3><p>Clear communication keeps handovers and teamwork smooth.</p></div>
+<div class="tri"><h3>Employers</h3><p>Recruiters screen for these skills in GDs and interviews.</p></div>
+<div class="tri"><h3>You</h3><p>They are learned by practice, not overnight. Start now.</p></div>
+</div><p class="foot light">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum light"></p>
+<aside>Behavioural skills = the observable ways we communicate and conduct ourselves with others. They sit alongside technical skills like check-in procedure or cover layout.</aside>
+</section>
+<section id="social">
+<p class="kicker">1 · Social skills</p><h2>Social skills: the abilities that let us interact well with others</h2>
+<p class="lead">Two social skills matter most for a hotelier: <b>communication</b> and <b>etiquette</b>. Communication happens at four levels:</p><div class="grid4"><div class="g4"><h3>Interpersonal</h3><p>Between two people</p><p class="g4-eg"><b>Hotel:</b> A GSA confirming a guest's late check-out</p></div><div class="g4"><h3>Group</h3><p>Within a small group</p><p class="g4-eg"><b>Hotel:</b> The morning briefing with the F&amp;B team</p></div><div class="g4"><h3>Public speaking</h3><p>One speaker to a large audience</p><p class="g4-eg"><b>Hotel:</b> The GM addressing staff at a town hall</p></div><div class="g4"><h3>Mass</h3><p>Through media to the public</p><p class="g4-eg"><b>Hotel:</b> The hotel's Instagram post or press release</p></div></div>
+<div class="vs">
+<div class="quote-box"><p><b>Verbal</b> communication uses words: spoken, written or signed.</p></div>
+<div class="quote-box"><p><b>Non-verbal</b> communication uses everything else: face, body, voice, touch, space, time and appearance.</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Ask students to give one more hotel example for each level.</aside>
+</section>
+<section id="etiquette">
+<p class="kicker">1 · Etiquette</p><h2>Etiquette: the accepted rules of polite, respectful behaviour</h2><p class="lead">Etiquette helps people from different backgrounds interact comfortably. It varies across cultures and changes over time.</p><div class="grid4"><div class="g4"><h3>Communication</h3><p>Polite words, active listening, personal space</p></div><div class="g4"><h3>Greetings</h3><p>Handshake, namaste or bow, depending on culture</p></div><div class="g4"><h3>Dining</h3><p>Table manners and correct use of cutlery</p></div><div class="g4"><h3>Dress</h3><p>Grooming and dress suited to the occasion</p></div><div class="g4"><h3>Privacy</h3><p>Avoid sensitive topics; keep confidences</p></div><div class="g4"><h3>Technology</h3><p>No phone use in front of guests; considerate posting</p></div><div class="g4"><h3>Social events</h3><p>Thoughtful behaviour at functions and ceremonies</p></div><div class="g4"><h3>Workplace</h3><p>Professionalism and respect for colleagues</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+
+</section>
+<section id="etiquette-hotel">
+<p class="kicker">1 · Etiquette in the hotel</p><h2>Professional etiquette across the guest journey</h2><table class="tbl"><tr class="hdr"><th style="width:20%">Stage</th><th style="width:80%">What good etiquette looks like</th></tr><tr><td>Arrival</td><td>Warm greeting within seconds; eye contact and a smile; use the guest's name; smooth, efficient check-in</td></tr><tr><td>Appearance</td><td>Clean, well-fitted uniform; neat grooming; name badge visible</td></tr><tr><td>During the stay</td><td>Prompt response to requests; sound knowledge of hotel services and local attractions</td></tr><tr><td>Complaints</td><td>Listen with empathy, apologise, act quickly, follow up; stay calm and composed</td></tr><tr><td>Privacy &amp; safety</td><td>Never disclose a guest's room number or details; follow security protocols</td></tr><tr><td>Respect</td><td>Recognise cultural and dietary differences; avoid assumptions</td></tr><tr><td>Departure</td><td>Quick, accurate check-out; thank the guest and invite them back</td></tr></table><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>This regroups the textbook's 16 'guidelines for hoteliers' into the order a guest actually experiences them.</aside>
+</section>
+<section id="listening" class="dark">
+<p class="kicker light">2 · Effective listening</p>
+<h2 class="statement">Hearing is <span class="hl">physical</span>. Listening is <span class="hl">mental</span>: receiving, understanding and responding to a message.</h2>
+<div class="trio">
+<div class="tri"><h3>Hearing</h3><p>Sound reaches your ears: the hum of the lobby, a song in the background.</p></div>
+<div class="tri"><h3>Listening</h3><p>You focus, make sense of it and act: "Ma'am wants a vegetarian breakfast at 7."</p></div>
+<div class="tri"><h3>Why it matters</h3><p>Better service, fewer errors, stronger relationships, less stress.</p></div>
+<div class="tri"><h3>The hotel test</h3><p>Can you pass the guest's request to another department without changing it?</p></div>
+</div><p class="foot light">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum light"></p>
+<aside>Textbook correction: the chapter's first hearing/listening example puts 'not paying attention' under listening, which actually describes hearing. Hearing happens automatically; listening requires attention.</aside>
+</section>
+<section id="stages">
+<p class="kicker">2 · Effective listening</p><h2>The five stages of listening</h2><div class="stages"><div class="stage"><p class="st-n">1</p><h3>Receiving</h3><p class="st-d">Focus on the speaker and filter out noise</p><p class="st-eg">"Extra pillows… and a wake-up call at 5:30."</p></div><div class="stage"><p class="st-n">2</p><h3>Understanding</h3><p class="st-d">Work out the meaning, using words and non-verbal cues</p><p class="st-eg">She wants two things, tonight and tomorrow.</p></div><div class="stage"><p class="st-n">3</p><h3>Remembering</h3><p class="st-d">Hold the message until you act on it</p><p class="st-eg">Note it: Room 412, pillows, 5:30 a.m.</p></div><div class="stage"><p class="st-n">4</p><h3>Evaluating</h3><p class="st-d">Judge the message, keeping bias aside</p><p class="st-eg">Early flight? Offer a breakfast box too.</p></div><div class="stage"><p class="st-n">5</p><h3>Responding</h3><p class="st-d">Give feedback that shows you understood</p><p class="st-eg">"Certainly, Ms Rao. Pillows in 10 minutes, wake-up at 5:30."</p></div></div><p class="small">Model: Joseph DeVito (2000). Example: a guest calls the front desk from Room 412.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Walk the class through the example stage by stage. Then ask: at which stage do most errors in hotels happen? Usually understanding or remembering, when nothing is written down.</aside>
+</section>
+<section id="types">
+<p class="kicker">2 · Effective listening</p><h2>Four types of listening, and when to use each</h2><table class="tbl"><tr class="hdr"><th style="width:18%">Type</th><th style="width:44%">What you do</th><th style="width:38%">Hotel situation</th></tr><tr><td>Attentive</td><td>Give full attention: eye contact, nodding, no distractions</td><td>Taking instructions in the shift briefing</td></tr><tr><td>Active</td><td>Ask questions, paraphrase, give feedback</td><td>Taking a banquet booking with many details</td></tr><tr><td>Empathetic</td><td>Understand the speaker's feelings without judging</td><td>A guest upset that their anniversary dinner went wrong</td></tr><tr><td>Critical</td><td>Weigh evidence, strengths and weaknesses objectively</td><td>Evaluating a supplier's pitch or a colleague's proposal</td></tr></table><p class="note"><b>Correction:</b> the chapter lists "response skills" as a fifth type. Responding is a skill used in every type of listening, and it is the fifth <i>stage</i>, not a separate type.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+
+</section>
+<section id="barriers">
+<p class="kicker">2 · Effective listening</p><h2>Barriers to listening and how to overcome them</h2><table class="tbl"><tr class="hdr"><th style="width:18%">Barrier</th><th style="width:41%">Example in a hotel</th><th style="width:41%">How to overcome it</th></tr><tr><td>Physical</td><td>Noisy lobby, music, poor phone line</td><td>Move to a quieter spot; ask the guest to repeat</td></tr><tr><td>Psychological</td><td>Bias or a fixed opinion about the guest</td><td>Notice your bias; listen before judging</td></tr><tr><td>Cultural</td><td>Unfamiliar accent, language or communication style</td><td>Speak slowly, use simple words, check understanding</td></tr><tr><td>Cognitive</td><td>Fatigue at the end of a double shift</td><td>Write notes; repeat key details back</td></tr><tr><td>Message-related</td><td>Too much detail, jargon or a confusing speaker</td><td>Ask questions; summarise the main points</td></tr></table><p class="note"><b>Correction:</b> the chapter describes cultural barriers and then calls them "physical barriers". They are a separate category.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>The textbook calls the last one 'audience barriers'; message-related is clearer.</aside>
+</section>
+<section id="nv-codes">
+<p class="kicker">3 · Non-verbal communication</p><h2>Non-verbal communication has several distinct codes</h2><div class="grid4"><div class="g4"><h3>Kinesics</h3><p>Body movement: face, eyes, posture, gestures</p><p class="g4-eg"><b>Hotel:</b> A genuine smile at the door</p></div><div class="g4"><h3>Paralanguage (vocalics)</h3><p>Voice: tone, pitch, volume, speed, pauses</p><p class="g4-eg"><b>Hotel:</b> A calm, low tone with an angry guest</p></div><div class="g4"><h3>Haptics</h3><p>Touch</p><p class="g4-eg"><b>Hotel:</b> A professional handshake</p></div><div class="g4"><h3>Proxemics</h3><p>Use of space and distance</p><p class="g4-eg"><b>Hotel:</b> Not leaning over a seated diner</p></div><div class="g4"><h3>Chronemics</h3><p>Use of time</p><p class="g4-eg"><b>Hotel:</b> Arriving before your shift starts</p></div><div class="g4"><h3>Appearance &amp; artefacts</h3><p>Grooming, uniform, objects</p><p class="g4-eg"><b>Hotel:</b> A crisp uniform and name badge</p></div><div class="g4"><h3>Eye contact</h3><p>Often studied on its own (oculesics)</p><p class="g4-eg"><b>Hotel:</b> Steady but not staring</p></div><div class="g4"><h3>Environment</h3><p>The setting itself</p><p class="g4-eg"><b>Hotel:</b> A tidy, well-lit front desk</p></div></div><p class="note"><b>Correction:</b> the chapter places paralanguage and proxemics inside kinesics. They are separate codes. Kinesics covers body movement only.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Communication scholars (e.g. Burgoon) treat kinesics, vocalics, haptics, proxemics, chronemics and appearance as separate codes.</aside>
+</section>
+<section id="myth">
+<p class="kicker">3 · Non-verbal communication</p><h2>Myth check: "Only 7% of communication is words"</h2>
+<div class="myth"><p class="big">7 · 38 · 55</p><p class="lead">Often quoted as words 7%, voice 38%, face 55%. Albert Mehrabian's 1960s experiments were only about how people judge <b>feelings and attitudes</b> when the words and the tone or face <b>don't match</b>.</p></div>
+<div class="cards two">
+<div class="card c-fix"><h3>What it does NOT mean</h3><p>That words barely matter. Try giving a guest directions to the airport using only your face.</p></div>
+<div class="card c-sel"><h3>What it DOES mean</h3><p>When your words and body disagree, people believe the body. "Happy to help" said with a frown sounds like the opposite.</p></div>
+</div>
+<p class="lead">Lesson for hoteliers: keep words, voice and body <b>congruent</b>.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>The chapter says non-verbal communication 'can be more effective than verbal'. True for emotions; not for information like prices, directions or instructions.</aside>
+</section>
+<section id="kinesics">
+<p class="kicker">3 · Kinesics (body language)</p><h2>Body language at the front desk</h2><table class="tbl"><tr class="hdr"><th style="width:20%">Element</th><th style="width:40%">Positive signal</th><th style="width:40%">Negative signal</th></tr><tr><td>Eye contact</td><td>Steady, friendly eye contact while the guest speaks</td><td>Looking at the screen or phone throughout</td></tr><tr><td>Facial expression</td><td>Genuine smile that reaches the eyes</td><td>Blank or bored face; eye-rolling</td></tr><tr><td>Posture</td><td>Upright, shoulders back, facing the guest</td><td>Slouching, leaning on the counter</td></tr><tr><td>Gestures</td><td>Open palms; pointing directions with the whole hand</td><td>Crossed arms, finger-pointing, fidgeting</td></tr></table><p class="lead">Ray Birdwhistell coined the term <b>kinesics</b> in 1952. Remember: gestures are <b>culture-bound</b>. A thumbs-up or "OK" sign is friendly in some countries and offensive in others.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Example from the textbook: a receptionist notices a guest is tired and speeds up check-in, offering a warm drink. Reading body language enables personalised service.</aside>
+</section>
+<section id="proxemics">
+<p class="kicker">3 · Proxemics</p><h2>Hall's four zones of personal space</h2>
+<div class="zones">
+<div class="zone"><div class="zbar z1"><p class="z-t">Intimate</p><p class="z-d">0–45 cm (0–18 in)</p></div><p class="z-use">Family and close friends. Avoid with guests.</p></div>
+<div class="zone"><div class="zbar z2"><p class="z-t">Personal</p><p class="z-d">45 cm–1.2 m (1.5–4 ft)</p></div><p class="z-use">Friends; serving at the table.</p></div>
+<div class="zone"><div class="zbar z3"><p class="z-t">Social</p><p class="z-d">1.2–3.6 m (4–12 ft)</p></div><p class="z-use">Professional dealings: across the front desk.</p></div>
+<div class="zone"><div class="zbar z4"><p class="z-t">Public</p><p class="z-d">3.6 m and beyond (12 ft+)</p></div><p class="z-use">Speeches, presentations, announcements.</p></div>
+</div>
+<p class="lead">Comfortable distances vary with <b>culture</b>, context and the individual. Watch the guest: if they step back, you are too close.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Activity from the chapter: do the rules of table service follow proxemics? Yes: servers enter the guest's personal zone briefly and purposefully, serving from the correct side.</aside>
+</section>
+<section id="haptics-chron">
+<p class="kicker">3 · Haptics and chronemics</p><h2>Touch and time also send messages</h2>
+<div class="cards two">
+<div class="card c-rec"><p class="tag">Haptics: touch</p><h3>Use with care</h3><ul><li>A handshake signals greeting and trust</li><li>A pat on the back can encourage, between colleagues</li><li>With guests, touch only when expected, e.g. a handshake the guest offers</li><li>Norms differ: some cultures avoid touch between men and women</li></ul></div>
+<div class="card c-sel"><p class="tag">Chronemics: time</p><h3>Time speaks</h3><ul><li><b>Punctuality</b>: arriving late signals disrespect</li><li><b>Waiting time</b>: keeping a guest waiting signals they don't matter</li><li><b>Monochronic</b> cultures do one thing at a time and value schedules (e.g. Germany, USA)</li><li><b>Polychronic</b> cultures juggle tasks and value relationships over the clock (e.g. many Latin American, Arab and South Asian settings)</li></ul></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Textbook addition: Edward T. Hall's monochronic vs polychronic time is the central idea in chronemics and is missing from the chapter. Also link to mise-en-place: hoteliers arrive before time to set the scene.</aside>
+</section>
+<section id="paralanguage">
+<p class="kicker">3 · Paralanguage</p><h2>Paralanguage: it's not what you say, it's how you say it</h2><div class="grid4"><div class="g4"><h3>Tone</h3><p>Warm, flat or sharp</p></div><div class="g4"><h3>Pitch</h3><p>High or low</p></div><div class="g4"><h3>Volume</h3><p>Loud, soft or just right</p></div><div class="g4"><h3>Pace and pauses</h3><p>Fast, slow, hesitant</p></div></div>
+<div class="quote-box"><p>Say <b>"I'll look into it for you"</b> three ways: warmly and steadily, quickly and flatly, then with a sigh. Same words, three different messages.</p></div>
+<p class="lead">On the phone, paralanguage is almost all the guest has. Smile while you speak: it changes your voice.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Activity: pairs read the same sentence with different emotions; the partner guesses the emotion.</aside>
+</section>
+<section id="paraphrasing">
+<p class="kicker">4 · Paraphrasing</p><h2>Paraphrasing: restating someone's message in your own words, without changing it</h2>
+<div class="cards two">
+<div class="card c-sel"><p class="tag">Why it matters</p><ul><li>Confirms you understood correctly</li><li>Shows the guest you listened</li><li>Helps you remember and pass the message on</li></ul><p class="eg"><b>Guest:</b> "We're four people, two kids, arriving late, and we need a cot."<br><b>You:</b> "So, a family of four with a late arrival, and a cot in the room. Is that right?"</p></div>
+<div class="card c-fix"><p class="tag">Textbook correction</p><p>The chapter's examples add facts. "Close to major attractions" becomes "within walking distance". "Views of the city" becomes "stunning views". A true paraphrase keeps the <b>same meaning</b>: no additions, no exaggeration.</p><p class="eg"><b>Original:</b> "The hotel offers a fitness centre, a pool and a business centre."<br><b>Paraphrase:</b> "Guests can use the gym, the swimming pool and the business centre."</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Also clarify: paraphrasing is not paralanguage. Students confuse the two because the words look similar; the chapter even asks them to differentiate.</aside>
+</section>
+<section id="swot">
+<p class="kicker">5 · SWOT analysis</p><h2>Personal SWOT: a hotel management student's example</h2>
+<div class="swot">
+<div class="sq sq-s"><h3>Strengths <span class="axis">(internal, helpful)</span></h3><p>Fluent in English and Telugu; calm under pressure; good at Opera PMS from training</p></div>
+<div class="sq sq-w"><h3>Weaknesses <span class="axis">(internal, harmful)</span></h3><p>Nervous in GDs; weak in a foreign language; poor time management in exams</p></div>
+<div class="sq sq-o"><h3>Opportunities <span class="axis">(external, helpful)</span></h3><p>Campus placements; new hotels opening in Hyderabad; free SWAYAM courses</p></div>
+<div class="sq sq-t"><h3>Threats <span class="axis">(external, harmful)</span></h3><p>Many applicants for the same jobs; AI self check-in reducing front-desk roles</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Strengths and weaknesses are internal: things you control. Opportunities and threats are external: things in your environment.</aside>
+</section>
+<section id="swot-action">
+<p class="kicker">5 · SWOT analysis</p><h2>A SWOT is only useful if it leads to action</h2><table class="tbl"><tr class="hdr"><th style="width:24%">Combine</th><th style="width:38%">Question to ask</th><th style="width:38%">Example action</th></tr><tr><td>Strengths + Opportunities</td><td>How can my strengths help me grab this chance?</td><td>Use PMS skill to target front-office trainee roles at the new hotels</td></tr><tr><td>Weaknesses + Opportunities</td><td>Which opportunity helps me fix a weakness?</td><td>Take a free SWAYAM course in French</td></tr><tr><td>Strengths + Threats</td><td>How can my strengths protect me?</td><td>Highlight guest-handling skills that a kiosk cannot replace</td></tr><tr><td>Weaknesses + Threats</td><td>What must I fix first so it doesn't hurt me?</td><td>Join weekly mock GDs to overcome nervousness before placements</td></tr></table><p class="lead">Activity: complete your own SWOT, then write <b>one action</b> for each row.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>This matching approach is often called a TOWS matrix. It turns a list into a plan.</aside>
+</section>
+<section id="roleplay">
+<p class="kicker">6 · Role play</p><h2>Role play: rehearsing real situations in a safe space</h2><p class="lead">Role plays build communication, problem-solving, teamwork, interpersonal and conflict-resolution skills, and help us see situations from the guest's side.</p><div class="stages"><div class="stage"><p class="st-n">1</p><h3>Purpose</h3><p class="st-d">What skill or perspective?</p></div><div class="stage"><p class="st-n">2</p><h3>Scenario</h3><p class="st-d">A realistic guest situation</p></div><div class="stage"><p class="st-n">3</p><h3>Roles</h3><p class="st-d">Guest, staff, observer</p></div><div class="stage"><p class="st-n">4</p><h3>Brief</h3><p class="st-d">Goals and behaviours</p></div><div class="stage"><p class="st-n">5</p><h3>Act &amp; observe</h3><p class="st-d">Observers take notes</p></div><div class="stage"><p class="st-n">6</p><h3>Feedback</h3><p class="st-d">Strengths and one improvement</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Always include observers and a debrief. Without feedback, a role play is just acting.</aside>
+</section>
+<section id="script">
+<p class="kicker">6 · Role play</p><h2>A better check-in script: what good looks like</h2>
+<div class="script">
+<p class="ln"><b>GSA:</b> (stands, smiles, eye contact) "Good evening, and welcome to [Hotel name]. May I have your name, please?"</p>
+<p class="ln"><b>Guest:</b> "Arjun Mehta. I have a booking."</p>
+<p class="ln"><b>GSA:</b> "Thank you, Mr Mehta. I have a deluxe room for two nights, checking out Sunday. Is that correct?"</p><p class="why">→ Uses the name; paraphrases the booking to confirm it</p>
+<p class="ln"><b>GSA:</b> "You must be tired after your journey. Your room is 512, with breakfast from 7 to 10:30 in the café."</p><p class="why">→ Reads body language; gives useful information</p>
+<p class="ln"><b>GSA:</b> "Our associate will help with your luggage. Is there anything else I can arrange for you?"</p><p class="why">→ Offers help instead of waiting to be asked</p>
+<p class="ln"><b>GSA:</b> "Enjoy your stay, Mr Mehta."</p>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Compare with the textbook's sample: it asks 'What is your name?' bluntly and announces the room number aloud. Many hotels write the room number on the key folder rather than saying it, for guest security.</aside>
+</section>
+<section id="interpersonal">
+<p class="kicker">7 · Interpersonal relationships</p><h2>Interpersonal relationships: the social connections between people</h2>
+<div class="cards two">
+<div class="card c-rec"><p class="tag">Types</p><ul><li>Family</li><li>Friendships</li><li>Romantic relationships</li><li>Neighbourhood</li><li><b>Work relationships</b>: with supervisors, peers, other departments and guests</li></ul></div>
+<div class="card c-sel"><p class="tag">Why they matter</p><ul><li>A sense of belonging and support</li><li>Lower stress and better coping in tough shifts</li><li>Better physical and mental well-being</li><li>At work: smoother teamwork, faster problem-solving, better service</li></ul></div>
+</div>
+<p class="lead">At the workplace, the relationship that matters most is a <b>professional work relationship</b>: respectful, reliable and trusting.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>This answers review question 8 in the chapter. Link to the groups and teams unit.</aside>
+</section>
+<section id="crosscultural">
+<p class="kicker">8 · Cross-cultural communication</p><h2>Hall's lens: cultures differ in context, space and time</h2><table class="tbl"><tr class="hdr"><th style="width:16%">Dimension</th><th style="width:42%">One end</th><th style="width:42%">Other end</th></tr><tr><td>Context</td><td><b>Low-context:</b> meaning is in the words; direct and explicit (e.g. USA, Germany)</td><td><b>High-context:</b> meaning is in relationships, tone and body language; indirect (e.g. Japan, Arab countries)</td></tr><tr><td>Time</td><td><b>Monochronic:</b> one task at a time; schedules are firm</td><td><b>Polychronic:</b> many tasks at once; relationships come first</td></tr><tr><td>Space</td><td>Larger personal distance preferred</td><td>Closer distance is comfortable</td></tr></table><p class="note">These are tendencies, not rules about every individual. Researchers caution that country labels are generalisations. Treat each guest as a person, not a stereotype.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Edward T. Hall is cited in the chapter but his ideas aren't explained. This table fills the gap.</aside>
+</section>
+<section id="cc-practice">
+<p class="kicker">8 · Cross-cultural communication</p><h2>Serving guests from every culture: practical habits</h2><div class="grid4"><div class="g4"><h3>Learn a few phrases</h3><p>A greeting in the guest's language goes a long way</p></div><div class="g4"><h3>Check names</h3><p>Ask how to pronounce and address the guest</p></div><div class="g4"><h3>Watch gestures</h3><p>Avoid pointing with a finger; offer items with both hands to East Asian guests</p></div><div class="g4"><h3>Respect food rules</h3><p>Halal, kosher, Jain, vegan: ask, don't assume</p></div><div class="g4"><h3>Adapt your style</h3><p>Be more direct or more indirect to match the guest</p></div><div class="g4"><h3>Use visual aids</h3><p>Maps, pictures, translation apps</p></div><div class="g4"><h3>Avoid assumptions</h3><p>No stereotypes; treat each guest individually</p></div><div class="g4"><h3>Seek feedback</h3><p>Invite guests to share any misunderstanding</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+
+</section>
+<section id="case">
+<p class="kicker">Apply it: case let</p><h2>The Korean family at the front desk</h2>
+<div class="vs">
+<div class="quote-box"><p>A tired Korean family of five arrives with an online confirmation for a suite. The hotel is full, the booking can't be traced, and the parents speak very little English.</p></div>
+<div class="script">
+<p class="ln"><b>1. Empathy first:</b> calm voice, warm face, offer seats and water for the children</p>
+<p class="ln"><b>2. Non-verbal:</b> slight bow, both hands when handing items</p>
+<p class="ln"><b>3. Bridge the language:</b> translation app, written notes, a Korean-speaking colleague</p>
+<p class="ln"><b>4. Listen and paraphrase:</b> check the confirmation; restate what you understood</p>
+<p class="ln"><b>5. Solve:</b> best available room or a sister hotel, with transfer and an apology</p>
+<p class="ln"><b>6. Follow up:</b> trace the booking error; check on them later</p>
+</div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Run this as a role play: one student is the receptionist, two play the guests speaking only a few words of English, one observes.</aside>
+</section>
+<section id="recap">
+<p class="kicker">Recap</p><h2>Key takeaways from Unit 1</h2>
+<ol class="recap">
+<li><b>Social skills and etiquette</b> shape every guest interaction, from greeting to farewell.</li>
+<li><b>Listening</b> runs through five stages; most service errors happen when we hear but don't listen.</li>
+<li><b>Non-verbal codes</b> (body, voice, touch, space, time, appearance) must match your words.</li>
+<li><b>Paraphrasing</b> confirms understanding: same meaning, your words, nothing added.</li>
+<li>A <b>SWOT</b> becomes useful only when it leads to an action plan.</li>
+<li><b>Role plays</b> and <b>cross-cultural awareness</b> prepare you for real guests and real interviews.</li>
+</ol><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+<aside>Exit ticket: one skill from today you will practise this week, and how.</aside>
+</section>
+<section id="references">
+<p class="kicker">Sources</p><h2>References</h2>
+<div class="refs">
+<p>Birdwhistell, R. L. (1952). <i>Introduction to kinesics</i>. University of Louisville.</p>
+<p>Burgoon, J. K., Guerrero, L. K., &amp; Floyd, K. (2016). <i>Nonverbal communication</i>. Routledge.</p>
+<p>DeVito, J. A. (2000). <i>The elements of public speaking</i> (7th ed.). Longman.</p>
+<p>Hall, E. T. (1959). <i>The silent language</i>. Doubleday.</p>
+<p>Hall, E. T. (1966). <i>The hidden dimension</i>. Doubleday.</p>
+<p>Hall, E. T. (1976). <i>Beyond culture</i>. Anchor Books.</p>
+<p>Mehrabian, A. (1971). <i>Silent messages</i>. Wadsworth.</p>
+<p>Weihrich, H. (1982). The TOWS matrix: A tool for situational analysis. <i>Long Range Planning, 15</i>(2), 54–66.</p>
+<p>NCHMCT. (2023). <i>Employability skills</i>, Unit 1: Behavioural skills.</p>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 1 Behavioural Skills</p><p class="pnum"></p>
+
+</section>
+</div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+k+')';}
+function key(x,j){var b=x.getAttribute('data-build-in');if(b===null)return 1000+j;var m=b.match(/\d+/);return m?+m[0]:0;}
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment,[data-build-in]')).map(function(x,j){x._k=key(x,j);return x;});}
+function show(j){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,j));S[i].classList.add('on');n.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){var k=Math.min.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.add('visible')});return;}if(i<S.length-1)show(i+1);}
+function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){var k=Math.max.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.remove('visible')});return;}show(i-1);}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
+document.getElementById('fs').onclick=function(){var e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen());};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev)();x0=null;});
+d.addEventListener('click',function(e){if(!e.target.closest('a'))next();});
+addEventListener('resize',fit);fit();var h=parseInt(location.hash.slice(1));show(h>0?h-1:0);})();</script></body></html>

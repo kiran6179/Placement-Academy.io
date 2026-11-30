@@ -1,0 +1,606 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../logo.jpg"></head><body><title>Unit 4: Time Management</title><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;display=swap"><style>:root {
+  --ink: #1C2B3A;
+  --ivory: #F6F3EC;
+  --paper: #FFFDF8;
+  --terra: #B5472F;
+  --terra-soft: #F6E2DA;
+  --terra-light: #F2A88F;
+  --teal: #24706B;
+  --teal-soft: #DCEDEA;
+  --teal-light: #8FC7C1;
+  --muted: #56616E;
+  --rule: #D9D2C3;
+  --mist: #C9D1DA;
+}
+body { font-family: "Inter", sans-serif; color: var(--ink); }
+section {
+  counter-increment: page;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+section.dark { background: var(--ink); color: var(--ivory); }
+h1 { font-family: "Source Serif 4", serif; font-size: 80px; font-weight: 600; line-height: 1.1; color: var(--ivory); width: 1500px; }
+h2 { font-family: "Source Serif 4", serif; font-size: 60px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+h3 { font-family: "Inter", sans-serif; font-size: 32px; font-weight: 700; line-height: 1.2; }
+p { font-size: 28px; line-height: 1.4; }
+li { font-size: 26px; line-height: 1.4; margin-bottom: 8px; }
+b { font-weight: 700; }
+
+.kicker { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: -16px; }
+.kicker.light { color: var(--teal-light); }
+.lead { font-size: 30px; }
+.small { font-size: 24px; color: var(--muted); }
+.note { font-size: 24px; line-height: 1.4; background: var(--paper); border-left: 6px solid var(--terra); padding: 14px 24px; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1300px; font-size: 24px; color: var(--muted); }
+.pnum { position: absolute; left: 1592px; bottom: 64px; width: 200px; text-align: right; font-size: 24px; color: var(--muted); }
+.pnum::after { content: counter(page); }
+.foot.light { color: #9AA7B4; }
+.pnum.light { color: #9AA7B4; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cover-band { position: absolute; left: 0; top: 0; width: 28px; height: 1080px; background: var(--terra); }
+.logo-ph { position: absolute; left: 128px; top: 72px; width: 600px; font-size: 24px; color: #9AA7B4; }
+.cover-text { display: flex; flex-direction: column; gap: 32px; }
+.cover-sub { font-size: 30px; color: var(--mist); }
+.byline { font-size: 28px; color: var(--ivory); margin-top: 32px; border-top: 2px solid #3B4D60; padding-top: 28px; }
+
+/* statement */
+.statement { font-size: 68px; color: var(--ivory); line-height: 1.15; }
+.hl { color: var(--terra-light); }
+.trio { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-top: 24px; }
+.tri { border-top: 4px solid var(--terra-light); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.tri h3 { font-size: 40px; color: var(--ivory); }
+.tri p { font-size: 26px; color: var(--mist); }
+
+/* roadmap */
+.road { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 16px; }
+.road-item { background: var(--paper); border-radius: 14px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; border-top: 6px solid var(--teal); }
+.road-item .num { font-family: "Source Serif 4", serif; font-size: 48px; font-weight: 600; color: var(--terra); line-height: 1; }
+.road-item h3 { font-size: 30px; }
+.road-item p { font-size: 24px; color: var(--muted); }
+
+/* pipeline */
+.flow { display: flex; align-items: stretch; gap: 16px; margin-top: 24px; }
+.step { flex: 1; background: var(--paper); border: 2px solid var(--rule); border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; }
+.step.rec { background: var(--teal-soft); border-color: var(--teal); }
+.step.sel { background: var(--terra-soft); border-color: var(--terra); }
+.step-t { font-size: 30px; font-weight: 700; line-height: 1.2; }
+.step-d { font-size: 24px; color: var(--muted); }
+.arr { width: 40px; height: 24px; background: var(--ink); align-self: center; flex: none; }
+
+/* cards */
+.cards { display: grid; gap: 32px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.cards.three { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--paper); border-radius: 16px; padding: 36px 40px; border-top: 8px solid var(--teal); display: flex; flex-direction: column; gap: 16px; }
+.card.c-rec { border-top-color: var(--teal); }
+.card.c-sel { border-top-color: var(--ink); }
+.card.c-fix { border-top-color: var(--terra); }
+.card h3 { font-size: 32px; }
+.card p { font-size: 26px; }
+.card .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
+.card .eg { font-size: 24px; background: var(--ivory); padding: 16px 20px; border-radius: 10px; }
+
+/* tables */
+.tbl { width: 1664px; font-size: 26px; color: var(--ink); }
+.tbl-sm { font-size: 24px; }
+.hdr { background: var(--ink); color: var(--ivory); }
+.hdr th { color: var(--ivory); font-weight: 700; }
+
+/* corrections */
+.fixes { display: flex; flex-direction: column; gap: 20px; }
+.fix { background: var(--terra-soft); border-left: 8px solid var(--terra); border-radius: 10px; padding: 24px 32px; display: flex; flex-direction: column; gap: 8px; }
+.fix .fix-t { font-size: 28px; font-weight: 700; }
+.fix .fix-d { font-size: 26px; }
+
+/* funnel */
+.funnel { display: flex; flex-direction: column; gap: 10px; }
+.frow { display: flex; align-items: center; gap: 40px; }
+.fwrap { width: 860px; display: flex; justify-content: center; flex: none; }
+.fbar { background: var(--teal); border-radius: 10px; padding: 14px 20px; }
+.fbar .fbar-t { font-size: 26px; font-weight: 600; color: var(--paper); text-align: center; }
+.fdesc { font-size: 24px; color: var(--muted); }
+
+/* validity chart */
+.chart-wrap { display: grid; grid-template-columns: 3fr 2fr; gap: 64px; margin-top: 16px; }
+.bars { display: flex; flex-direction: column; gap: 36px; justify-content: center; }
+.brow { display: flex; align-items: center; gap: 24px; }
+.blab { width: 360px; font-size: 26px; flex: none; }
+.btrack { flex: 1; height: 48px; background: #E8E2D5; border-radius: 8px; overflow: hidden; display: flex; }
+.bfill { height: 48px; background: var(--teal); }
+.bfill.top { background: var(--terra); }
+.bval { width: 90px; font-size: 32px; font-weight: 700; flex: none; }
+.takeaway { background: var(--paper); border-radius: 16px; padding: 36px 40px; display: flex; flex-direction: column; gap: 18px; border-top: 8px solid var(--terra); }
+.takeaway p { font-size: 26px; }
+.takeaway .small { font-size: 24px; color: var(--muted); }
+
+/* phases */
+.phases { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 8px; }
+.phase { background: var(--paper); border-radius: 16px; padding: 36px; border-top: 8px solid var(--teal); display: flex; flex-direction: column; gap: 16px; }
+.phase .phase-n { font-size: 28px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 2px; }
+
+/* ethics */
+.ethics { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 8px; }
+.eth { background: var(--paper); border-radius: 14px; padding: 32px 26px; display: flex; flex-direction: column; gap: 14px; }
+.eicon { width: 52px; height: 52px; color: var(--teal); }
+.eth h3 { font-size: 26px; }
+.eth p { font-size: 24px; color: var(--muted); }
+
+/* resume anatomy */
+.anat { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; }
+.anat-doc { background: var(--paper); border: 2px solid var(--rule); border-radius: 12px; padding: 32px 40px; display: flex; flex-direction: column; gap: 14px; }
+.ad-h { border-bottom: 3px solid var(--ink); padding-bottom: 12px; }
+.ad-name { font-size: 26px; font-weight: 700; }
+.ad-s { border-left: 6px solid var(--teal); padding-left: 20px; }
+.ad-t { font-size: 26px; font-weight: 700; }
+.ad-d { font-size: 24px; color: var(--muted); }
+.anat-side { display: flex; flex-direction: column; gap: 24px; }
+.anat-side .card { padding: 28px 32px; gap: 10px; }
+
+/* six skills */
+.grid6 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.g6 { background: var(--paper); border-radius: 14px; padding: 30px 32px; display: flex; flex-direction: column; gap: 10px; }
+.g6 .g6n { font-family: "Source Serif 4", serif; font-size: 44px; font-weight: 600; color: var(--terra); line-height: 1; }
+.g6 h3 { font-size: 30px; }
+.g6 p { font-size: 26px; color: var(--muted); }
+
+/* before / after */
+.ba { display: flex; flex-direction: column; gap: 24px; margin-top: 8px; }
+.ba-row { display: flex; align-items: center; gap: 24px; }
+.ba-row .ba-weak { width: 560px; flex: none; font-size: 26px; color: var(--muted); background: #ECE6DA; padding: 22px 26px; border-radius: 10px; }
+.ba-row .ba-strong { flex: 1; font-size: 26px; background: var(--teal-soft); border-left: 6px solid var(--teal); padding: 22px 26px; border-radius: 10px; }
+
+/* gd types */
+.split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+.split .tbl { width: 700px; }
+.col { display: flex; flex-direction: column; gap: 20px; }
+.type { background: var(--paper); border-left: 6px solid var(--teal); border-radius: 12px; padding: 22px 28px; display: flex; flex-direction: column; gap: 6px; }
+.type h3 { font-size: 30px; }
+.type p { font-size: 24px; color: var(--muted); }
+
+/* recap and refs */
+.recap li { font-size: 30px; line-height: 1.4; margin-bottom: 18px; }
+.refs { display: flex; flex-direction: column; gap: 10px; }
+.refs p { font-size: 24px; line-height: 1.35; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.card, .step, .road-item, .phase, .eth, .g6, .fix, .ba-row, .type, .tri, .frow, .brow { animation: rise 500ms ease-out both; }
+
+/* ---- Unit 1 additions ---- */
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.g4 { background: var(--paper); border-radius: 14px; padding: 28px 28px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid var(--teal); }
+.g4 h3 { font-size: 28px; }
+.g4 p { font-size: 24px; color: var(--muted); }
+.g4 .g4-eg { font-size: 24px; color: var(--ink); }
+.stages { display: flex; align-items: stretch; gap: 14px; }
+.stage { flex: 1; background: var(--paper); border-radius: 14px; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid var(--teal); }
+.stage .st-n { font-family: "Source Serif 4", serif; font-size: 40px; font-weight: 600; color: var(--terra); line-height: 1; }
+.stage h3 { font-size: 28px; }
+.stage .st-d { font-size: 24px; color: var(--muted); }
+.stage .st-eg { font-size: 24px; background: var(--teal-soft); padding: 12px 14px; border-radius: 8px; }
+.zones { display: flex; flex-direction: column; gap: 14px; }
+.zone { display: flex; align-items: center; gap: 32px; }
+.zbar { border-radius: 10px; padding: 18px 24px; flex: none; }
+.zbar .z-t { font-size: 28px; font-weight: 700; color: var(--paper); }
+.zbar .z-d { font-size: 24px; color: var(--paper); }
+.z1 { width: 300px; background: var(--terra); }
+.z2 { width: 480px; background: #8E5A3C; }
+.z3 { width: 660px; background: var(--teal); }
+.z4 { width: 840px; background: var(--ink); }
+.zone .z-use { font-size: 26px; }
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sq { border-radius: 14px; padding: 28px 32px; display: flex; flex-direction: column; gap: 8px; }
+.sq h3 { font-size: 30px; }
+.sq p { font-size: 24px; }
+.sq-s { background: var(--teal-soft); }
+.sq-w { background: var(--terra-soft); }
+.sq-o { background: #E3E8EE; }
+.sq-t { background: #EDE6D6; }
+.axis { font-size: 24px; color: var(--muted); }
+.script { background: var(--paper); border-radius: 14px; padding: 28px 36px; display: flex; flex-direction: column; gap: 8px; }
+.script .ln { font-size: 25px; line-height: 1.4; }
+.script .why { font-size: 24px; color: var(--teal); }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.quote-box { background: var(--paper); border-radius: 14px; padding: 28px 32px; border-left: 8px solid var(--ink); }
+.quote-box p { font-size: 28px; }
+.myth { display: flex; align-items: center; gap: 40px; }
+.myth .big { font-family: "Source Serif 4", serif; font-size: 104px; font-weight: 600; color: var(--terra); line-height: 1; width: 600px; flex: none; white-space: nowrap; }
+.g4, .stage, .zone, .sq, .script { animation: rise 500ms ease-out both; }
+
+/* ---- Unit 4 additions ---- */
+.law { display: grid; grid-template-columns: 680px 1fr; gap: 56px; align-items: start; }
+.art { background: var(--paper); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.art .art-cap { font-size: 24px; color: var(--muted); text-align: center; }
+.legend { display: flex; justify-content: space-around; width: 616px; }
+.legend .lg { font-size: 24px; font-weight: 600; text-align: center; }
+.lawtext { display: flex; flex-direction: column; gap: 22px; }
+.lawtext .say { font-family: "Source Serif 4", serif; font-size: 36px; font-weight: 600; line-height: 1.25; border-left: 8px solid var(--terra); padding-left: 24px; }
+.lawtext .who { font-size: 24px; color: var(--muted); }
+.lawtext .body { font-size: 26px; }
+.mini { background: var(--teal-soft); border-radius: 12px; padding: 18px 24px; display: flex; flex-direction: column; gap: 6px; }
+.mini .mini-t { font-size: 24px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; }
+.mini .mini-d { font-size: 25px; }
+.mini.warm { background: var(--terra-soft); }
+.mini.warm .mini-t { color: var(--terra); }
+.tl { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; }
+.tli { background: var(--paper); border-radius: 14px; padding: 24px 24px; border-top: 6px solid var(--teal); display: flex; flex-direction: column; gap: 8px; }
+.tli .yr { font-family: "Source Serif 4", serif; font-size: 36px; font-weight: 600; color: var(--terra); line-height: 1; }
+.tli h3 { font-size: 26px; }
+.tli p { font-size: 24px; color: var(--muted); }
+.gens { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; }
+.gen { background: var(--paper); border-radius: 16px; padding: 28px 26px; display: flex; flex-direction: column; gap: 12px; border-top: 8px solid var(--teal); }
+.gen.g4th { background: var(--ink); border-top-color: var(--terra-light); }
+.gen .gicon { width: 56px; height: 56px; color: var(--teal); }
+.gen.g4th .gicon { color: var(--terra-light); }
+.gen .gn { font-size: 24px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; }
+.gen h3 { font-size: 30px; }
+.gen .gd { font-size: 24px; }
+.gen .gx { font-size: 24px; color: var(--terra); }
+.gen.g4th .gn { color: var(--terra-light); }
+.gen.g4th h3 { color: var(--ivory); }
+.gen.g4th .gd { color: var(--mist); }
+.gen.g4th .gx { color: var(--teal-light); }
+.mxg { display: grid; grid-template-columns: 210px 1fr 1fr; gap: 14px; }
+.mxg .ax { font-size: 26px; font-weight: 700; color: var(--muted); align-self: center; text-align: center; }
+.q { border-radius: 14px; padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; }
+.q .qt { font-size: 28px; font-weight: 700; }
+.q .qa { font-size: 24px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.q .qe { font-size: 24px; }
+.q1 { background: var(--terra-soft); } .q1 .qa { color: var(--terra); }
+.q2 { background: var(--teal-soft); } .q2 .qa { color: var(--teal); }
+.q3 { background: #EDE6D6; } .q3 .qa { color: #7A5A1E; }
+.q4 { background: #E6E3DD; } .q4 .qa { color: var(--muted); }
+.shift { display: flex; gap: 6px; }
+.blk { border-radius: 10px; padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; }
+.blk .bt { font-size: 24px; font-weight: 700; color: var(--paper); }
+.blk .bd { font-size: 24px; color: var(--paper); }
+.b1 { background: var(--teal); } .b2 { background: var(--terra); } .b3 { background: var(--ink); } .b4 { background: #8E5A3C; }
+.hours { display: flex; justify-content: space-between; }
+.hours .h { font-size: 24px; color: var(--muted); }
+.cover-art { position: absolute; left: 1330px; top: 290px; width: 480px; height: 480px; }
+section.cover .cover-text { width: 1100px; }
+section.cover h1 { width: 1100px; }
+.law .art, .tli, .gen, .q, .blk { animation: rise 500ms ease-out both; }
+html,body{margin:0;height:100%;background:#111;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;overflow:hidden}
+#deck>section:not(.on){display:none!important}
+#deck>section.on{display:flex}
+#deck aside{display:none!important}
+:where(#deck) :where(h1,h2,h3,h4,h5,h6,p,figure,blockquote){margin:0}
+*{box-sizing:border-box}
+.bar{position:fixed;bottom:10px;right:10px;display:flex;gap:8px;z-index:9}
+.bar button{font:600 15px system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
+.bar span{font:600 14px system-ui,sans-serif;color:#fff;align-self:center;padding:8px 12px;border-radius:999px;background:rgba(17,17,17,.7)}
+.xi{display:inline-block;width:32px;height:32px;flex:none;line-height:0}.xi svg{width:100%;height:100%;display:block}
+x-shape{display:inline-block;width:48px;height:24px;background:currentColor;flex:none;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+iframe.xe{border:0;background:transparent;display:block}
+[data-build-in]{transition:opacity .35s,transform .35s}[data-build-in]:not(.visible){opacity:0;transform:scale(.85)}
+img.logo-ph{width:auto!important;height:120px;object-fit:contain}</style><div id="stage"><div id="deck"><section id="cover" class="dark cover">
+
+<div class="cover-band"></div>
+<img class="logo-ph" src="../logo.jpg" alt="IHM Shri Shakti logo">
+<svg class="cover-art" width="480" height="480" viewBox="0 0 480 480" aria-label="Clock face illustration"><circle cx="240" cy="240" r="226" fill="none" stroke="#F2A88F" stroke-width="6"/><circle cx="240" cy="240" r="200" fill="#24364A"/><line x1="240.0" y1="62.0" x2="240.0" y2="44.0" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="259.7" y1="53.0" x2="260.5" y2="45.1" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="279.1" y1="56.1" x2="280.8" y2="48.3" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="298.1" y1="61.2" x2="300.6" y2="53.6" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="316.5" y1="68.3" x2="319.7" y2="60.9" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="329.0" y1="85.8" x2="338.0" y2="70.3" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="350.5" y1="87.9" x2="355.2" y2="81.4" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="365.8" y1="100.3" x2="371.1" y2="94.3" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="379.7" y1="114.2" x2="385.7" y2="108.9" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="392.1" y1="129.5" x2="398.6" y2="124.8" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="394.2" y1="151.0" x2="409.7" y2="142.0" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="411.7" y1="163.5" x2="419.1" y2="160.3" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="418.8" y1="181.9" x2="426.4" y2="179.4" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="423.9" y1="200.9" x2="431.7" y2="199.2" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="427.0" y1="220.3" x2="434.9" y2="219.5" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="418.0" y1="240.0" x2="436.0" y2="240.0" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="427.0" y1="259.7" x2="434.9" y2="260.5" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="423.9" y1="279.1" x2="431.7" y2="280.8" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="418.8" y1="298.1" x2="426.4" y2="300.6" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="411.7" y1="316.5" x2="419.1" y2="319.7" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="394.2" y1="329.0" x2="409.7" y2="338.0" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="392.1" y1="350.5" x2="398.6" y2="355.2" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="379.7" y1="365.8" x2="385.7" y2="371.1" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="365.8" y1="379.7" x2="371.1" y2="385.7" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="350.5" y1="392.1" x2="355.2" y2="398.6" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="329.0" y1="394.2" x2="338.0" y2="409.7" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="316.5" y1="411.7" x2="319.7" y2="419.1" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="298.1" y1="418.8" x2="300.6" y2="426.4" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="279.1" y1="423.9" x2="280.8" y2="431.7" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="259.7" y1="427.0" x2="260.5" y2="434.9" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="240.0" y1="418.0" x2="240.0" y2="436.0" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="220.3" y1="427.0" x2="219.5" y2="434.9" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="200.9" y1="423.9" x2="199.2" y2="431.7" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="181.9" y1="418.8" x2="179.4" y2="426.4" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="163.5" y1="411.7" x2="160.3" y2="419.1" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="151.0" y1="394.2" x2="142.0" y2="409.7" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="129.5" y1="392.1" x2="124.8" y2="398.6" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="114.2" y1="379.7" x2="108.9" y2="385.7" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="100.3" y1="365.8" x2="94.3" y2="371.1" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="87.9" y1="350.5" x2="81.4" y2="355.2" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="85.8" y1="329.0" x2="70.3" y2="338.0" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="68.3" y1="316.5" x2="60.9" y2="319.7" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="61.2" y1="298.1" x2="53.6" y2="300.6" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="56.1" y1="279.1" x2="48.3" y2="280.8" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="53.0" y1="259.7" x2="45.1" y2="260.5" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="62.0" y1="240.0" x2="44.0" y2="240.0" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="53.0" y1="220.3" x2="45.1" y2="219.5" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="56.1" y1="200.9" x2="48.3" y2="199.2" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="61.2" y1="181.9" x2="53.6" y2="179.4" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="68.3" y1="163.5" x2="60.9" y2="160.3" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="85.8" y1="151.0" x2="70.3" y2="142.0" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="87.9" y1="129.5" x2="81.4" y2="124.8" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="100.3" y1="114.2" x2="94.3" y2="108.9" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="114.2" y1="100.3" x2="108.9" y2="94.3" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="129.5" y1="87.9" x2="124.8" y2="81.4" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="151.0" y1="85.8" x2="142.0" y2="70.3" stroke="#F6F3EC" stroke-width="6" stroke-linecap="round"/><line x1="163.5" y1="68.3" x2="160.3" y2="60.9" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="181.9" y1="61.2" x2="179.4" y2="53.6" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="200.9" y1="56.1" x2="199.2" y2="48.3" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><line x1="220.3" y1="53.0" x2="219.5" y2="45.1" stroke="#F6F3EC" stroke-width="2" stroke-linecap="round"/><path d="M240 70 A170 170 0 1 1 78.3 187.5" fill="none" stroke="#24706B" stroke-width="14" stroke-linecap="round" opacity="0.9"/><line x1="240" y1="240" x2="240" y2="120" stroke="#F6F3EC" stroke-width="10" stroke-linecap="round"/><line x1="240" y1="240" x2="330" y2="290" stroke="#F2A88F" stroke-width="8" stroke-linecap="round"/><circle cx="240" cy="240" r="14" fill="#F2A88F"/></svg>
+<div class="cover-text">
+<p class="kicker light">Employability Skills &#160;·&#160; Unit 4</p>
+<h1>Time Management: Laws, Principles and Practice</h1>
+<p class="cover-sub">The laws of time &#160;·&#160; How time management evolved &#160;·&#160; The time matrix &#160;·&#160; Techniques &#160;·&#160; Time in hotel operations</p>
+<p class="byline">Prepared by Dr. Kiran Mayi Audina<br>Shri Shakti Institute of Hotel Management, Hyderabad</p>
+</div>
+<aside>Warm-up: ask students to write down what they did yesterday between 4 pm and 10 pm, hour by hour. Most cannot account for at least an hour. That is today's starting point.</aside>
+</section>
+<section id="roadmap">
+<p class="kicker">Unit roadmap</p><h2>What we will cover</h2><div class="grid4"><div class="g4"><h3>1 · What is time management?</h3><p>Definition, evidence and why it matters in hotels</p></div><div class="g4"><h3>2 · The laws of time</h3><p>Nine observations about how time and work behave</p></div><div class="g4"><h3>3 · Principles</h3><p>Drucker's method and core principles</p></div><div class="g4"><h3>4 · Evolution</h3><p>From clocks and lists to priorities and attention</p></div><div class="g4"><h3>5 · The time matrix</h3><p>Urgent versus important</p></div><div class="g4"><h3>6 · Techniques</h3><p>ABC, Pomodoro, time blocking and more</p></div><div class="g4"><h3>7 · Time wasters &amp; procrastination</h3><p>Why we lose time and how to win it back</p></div><div class="g4"><h3>8 · Time in hotel operations</h3><p>Shifts, peaks and your own action plan</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+
+</section>
+<section id="definition" class="dark">
+<p class="kicker light">1 · What is time management?</p>
+<h2 class="statement">Time is the one resource you cannot buy, store or replace. You can only <span class="hl">choose how to use it.</span></h2>
+<div class="trio">
+<div class="tri"><h3>Structure</h3><p>Plan and schedule: goals, priorities, to-do lists, calendars.</p></div>
+<div class="tri"><h3>Protect</h3><p>Guard your time from interruptions and low-value demands.</p></div>
+<div class="tri"><h3>Adapt</h3><p>Re-plan when the unexpected happens, as it always does in hotels.</p></div>
+<div class="tri"><h3>Does it work?</h3><p>A study of 158 studies and 53,000+ people: yes, for performance and especially for well-being.</p></div>
+</div><p class="foot light">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum light"></p>
+<aside>Peter Drucker called time the scarcest resource: its supply is fixed and it cannot be stored. Aeon, Faber and Panaccio (2021, PLOS ONE) define time management as structuring, protecting and adapting time. Their meta-analysis found a moderate link with job performance and academic achievement, a stronger link with well-being and life satisfaction, and lower distress.</aside>
+</section>
+<section id="hotels">
+<p class="kicker">1 · Why it matters</p><h2>Why time management matters so much in a hotel</h2><div class="grid4"><div class="g4"><h3>Open 24 × 7</h3><p>Shifts overlap; handovers must be quick and complete</p><p class="g4-eg"><b>Hotel:</b> Night audit closes the day before 6 a.m.</p></div><div class="g4"><h3>Predictable peaks</h3><p>Check-out at noon, check-in from 2 p.m., breakfast rush</p><p class="g4-eg"><b>Hotel:</b> Front office staffs the counter for the peak</p></div><div class="g4"><h3>Perishable inventory</h3><p>A room unsold tonight can never be sold again</p><p class="g4-eg"><b>Hotel:</b> Timely rate and inventory decisions</p></div><div class="g4"><h3>Waiting time = service</h3><p>Guests judge quality by how long they wait</p><p class="g4-eg"><b>Hotel:</b> A 2-minute check-in feels like care</p></div><div class="g4"><h3>Mise en place</h3><p>Being ready before the guest arrives</p><p class="g4-eg"><b>Hotel:</b> Restaurant set up before doors open</p></div><div class="g4"><h3>Teamwork</h3><p>One department's delay becomes another's crisis</p><p class="g4-eg"><b>Hotel:</b> Late room release delays check-in</p></div><div class="g4"><h3>Your career</h3><p>Punctuality is noticed from day one of training</p><p class="g4-eg"><b>Hotel:</b> Recruiters ask about time pressure</p></div><div class="g4"><h3>Your well-being</h3><p>Good planning lowers stress in long shifts</p><p class="g4-eg"><b>Hotel:</b> Fewer last-minute panics</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+
+</section>
+<section id="laws-overview">
+<p class="kicker">2 · The laws of time</p><h2>Nine laws of time at a glance</h2><table class="tbl tbl-sm"><tr class="hdr"><th style="width:20%">Law</th><th style="width:42%">In one line</th><th style="width:38%">Lesson</th></tr><tr><td>Parkinson's law</td><td>Work expands to fill the time available</td><td>Set tight, realistic deadlines</td></tr><tr><td>Pareto principle</td><td>About 80% of results come from 20% of efforts</td><td>Find and focus on the vital few</td></tr><tr><td>Hofstadter's law</td><td>It always takes longer than you expect</td><td>Add buffer; plan from past experience</td></tr><tr><td>Illich's law</td><td>Beyond a point, more time lowers productivity</td><td>Take breaks before you burn out</td></tr><tr><td>Carlson's law</td><td>Interrupted work takes longer than continuous work</td><td>Block time; batch interruptions</td></tr><tr><td>Laborit's law</td><td>We do easy, pleasant tasks first</td><td>Do the hard, important task first</td></tr><tr><td>Fraisse's law</td><td>Time feels faster or slower depending on interest</td><td>Match tasks to your energy</td></tr><tr><td>Murphy's law</td><td>Anything that can go wrong will go wrong</td><td>Plan for contingencies</td></tr><tr><td>Douglas's law</td><td>Clutter expands to fill the space available</td><td>Keep your workspace and files tidy</td></tr></table><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>These 'laws' are observations and rules of thumb, not laws of physics. Several come from the French management tradition (Laborit, Fraisse, Illich). Each gets its own slide next.</aside>
+</section>
+<section id="parkinson">
+<p class="kicker">2 · The laws of time</p><h2>Parkinson's law: work expands to fill the time available</h2><div class="law"><div class="art"><svg width="616" height="300" viewBox="0 0 616 300" aria-label="The same task fills a small time box and expands to fill a large one"><rect x="40" y="150" width="200" height="130" rx="10" fill="none" stroke="#1C2B3A" stroke-width="4"/><rect x="56" y="166" width="168" height="98" rx="8" fill="#24706B"/><rect x="300" y="20" width="290" height="260" rx="10" fill="none" stroke="#1C2B3A" stroke-width="4"/><path d="M316 264 L316 120 Q340 60 380 90 Q420 40 460 80 Q510 30 540 70 Q575 60 574 110 L574 264 Z" fill="#B5472F" opacity="0.85"/><rect x="420" y="190" width="40" height="40" rx="6" fill="#24706B"/></svg><div class="legend"><p class="lg">Given 1 hour</p><p class="lg">Given 4 hours</p></div><p class="art-cap">The same task (green) stays small or balloons with padding (orange).</p></div>
+<div class="lawtext"><p class="say">"Work expands so as to fill the time available for its completion."</p><p class="body">Naval historian C. Northcote Parkinson wrote this in a satirical 1955 essay in <i>The Economist</i>. With too much time we pad the task, delay starting and polish forever.</p>
+<div class="mini"><p class="mini-t">In the hotel</p><p class="mini-d">Give the housekeeping team the whole afternoon to prepare 10 VIP rooms and it will take the whole afternoon.</p></div>
+<div class="mini warm"><p class="mini-t">What to do</p><p class="mini-d">Set a deadline shorter than feels comfortable but still realistic. Break big tasks into short, timed chunks.</p></div></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Parkinson's example: an elderly lady can spend an entire day writing and posting one postcard. Ask students: when did an assignment with two weeks' notice still get finished the night before?</aside>
+</section>
+<section id="pareto">
+<p class="kicker">2 · The laws of time</p><h2>The Pareto principle: the vital few and the trivial many</h2><div class="law"><div class="art"><svg width="616" height="250" viewBox="0 0 616 250" aria-label="20 percent of effort produces 80 percent of results"><rect x="20" y="30" width="115" height="70" rx="6" fill="#24706B"/><rect x="139" y="30" width="457" height="70" rx="6" fill="#D9D2C3"/><rect x="20" y="160" width="461" height="70" rx="6" fill="#24706B"/><rect x="485" y="160" width="111" height="70" rx="6" fill="#D9D2C3"/><path d="M135 100 L481 160" stroke="#B5472F" stroke-width="4" stroke-dasharray="10 8" fill="none"/><path d="M20 100 L20 160" stroke="#B5472F" stroke-width="4" stroke-dasharray="10 8" fill="none"/></svg><div class="legend"><p class="lg">20% of effort</p><p class="lg">80% of results</p></div><p class="art-cap">Top bar: effort. Bottom bar: results. A small share of effort drives most results.</p></div>
+<div class="lawtext"><p class="say">Roughly 80% of consequences come from 20% of causes.</p><p class="body">Economist Vilfredo Pareto noticed in 1906 that about 80% of Italy's land was owned by 20% of the people. Quality expert Joseph Juran later turned it into a management principle. The split is rarely exactly 80:20.</p>
+<div class="mini"><p class="mini-t">In the hotel</p><p class="mini-d">A small share of corporate clients often brings most room nights; a few repeat complaints cause most guest dissatisfaction.</p></div>
+<div class="mini warm"><p class="mini-t">What to do</p><p class="mini-d">Each morning ask: which 2 or 3 tasks today will give the biggest result? Do those first.</p></div></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Juran later preferred 'the vital few and the useful many', because the remaining work still matters.</aside>
+</section>
+<section id="hofstadter">
+<p class="kicker">2 · The laws of time</p><h2>Hofstadter's law and the planning fallacy</h2><div class="law"><div class="art"><svg width="616" height="300" viewBox="0 0 616 300" aria-label="Students predicted 33.9 days to finish a thesis but took 55.5 days"><line x1="40" y1="280" x2="590" y2="280" stroke="#1C2B3A" stroke-width="3"/><rect x="120" y="124" width="140" height="156" rx="8" fill="#24706B"/><rect x="360" y="25" width="140" height="255" rx="8" fill="#B5472F"/><line x1="100" y1="124" x2="520" y2="124" stroke="#56616E" stroke-width="2" stroke-dasharray="8 6"/></svg><div class="legend"><p class="lg">Predicted: 33.9 days</p><p class="lg">Actual: 55.5 days</p></div><p class="art-cap">Students estimating how long their thesis would take (Buehler et al., 1994).</p></div>
+<div class="lawtext"><p class="say">"It always takes longer than you expect, even when you take into account Hofstadter's law."</p><p class="body">Douglas Hofstadter coined it in 1979. Psychologists Kahneman and Tversky call the same bias the <b>planning fallacy</b>: we picture the plan going well and ignore how long similar tasks took before.</p>
+<div class="mini"><p class="mini-t">In the hotel</p><p class="mini-d">Banquet set-up for a 500-guest wedding almost always takes longer than the captain's first estimate.</p></div>
+<div class="mini warm"><p class="mini-t">What to do</p><p class="mini-d">Estimate from past experience, not hope. Add a buffer of extra time to every plan.</p></div></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>In Buehler, Griffin and Ross (1994), students predicted 33.9 days on average and took 55.5. Even their 'worst case' estimates were too optimistic.</aside>
+</section>
+<section id="illich">
+<p class="kicker">2 · The laws of time</p><h2>Illich's law: more hours do not always mean more output</h2><div class="law"><div class="art"><svg width="616" height="300" viewBox="0 0 616 300" aria-label="Productivity rises with time on a task, peaks, then falls"><line x1="50" y1="270" x2="590" y2="270" stroke="#1C2B3A" stroke-width="3"/><line x1="50" y1="270" x2="50" y2="20" stroke="#1C2B3A" stroke-width="3"/><path d="M50 260 C150 60 250 40 300 50 L300 270 L50 270 Z" fill="#DCEDEA"/><path d="M300 50 C380 60 470 140 580 250 L580 270 L300 270 Z" fill="#F6E2DA"/><path d="M50 260 C150 60 250 40 300 50 C380 60 470 140 580 250" fill="none" stroke="#1C2B3A" stroke-width="5"/><line x1="300" y1="50" x2="300" y2="270" stroke="#B5472F" stroke-width="3" stroke-dasharray="8 6"/><circle cx="300" cy="50" r="10" fill="#B5472F"/></svg><div class="legend"><p class="lg">Productive zone</p><p class="lg">Diminishing returns</p></div><p class="art-cap">Output rises, peaks, then falls as fatigue sets in.</p></div>
+<div class="lawtext"><p class="say">Beyond a certain point, extra time spent on a task lowers productivity, and can even make it negative.</p><p class="body">Attributed to the thinker Ivan Illich. Concentration follows a curve: it peaks and then declines. Errors rise when we keep pushing without rest.</p>
+<div class="mini"><p class="mini-t">In the hotel</p><p class="mini-d">A GSA at the end of a double shift is more likely to mis-post a charge or give a wrong room key.</p></div>
+<div class="mini warm"><p class="mini-t">What to do</p><p class="mini-d">Take short, planned breaks. Switch to routine work when concentration falls.</p></div></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Balance this with Carlson's law: breaks should be planned, not constant interruptions.</aside>
+</section>
+<section id="carlson">
+<p class="kicker">2 · The laws of time</p><h2>Carlson's law: interrupted work takes longer</h2><div class="law"><div class="art"><svg width="616" height="260" viewBox="0 0 616 260" aria-label="Uninterrupted work finishes sooner than work broken by interruptions"><rect x="20" y="40" width="300" height="60" rx="8" fill="#24706B"/><rect x="20" y="160" width="90" height="60" rx="8" fill="#24706B"/><rect x="150" y="160" width="70" height="60" rx="8" fill="#24706B"/><rect x="270" y="160" width="80" height="60" rx="8" fill="#24706B"/><rect x="400" y="160" width="60" height="60" rx="8" fill="#24706B"/><rect x="510" y="160" width="86" height="60" rx="8" fill="#24706B"/><path d="M116 150 L134 190 L116 190 L132 232" stroke="#B5472F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M226 150 L244 190 L226 190 L242 232" stroke="#B5472F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M356 150 L374 190 L356 190 L372 232" stroke="#B5472F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M466 150 L484 190 L466 190 L482 232" stroke="#B5472F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="320" y1="20" x2="320" y2="120" stroke="#56616E" stroke-width="2" stroke-dasharray="6 6"/><line x1="596" y1="140" x2="596" y2="240" stroke="#56616E" stroke-width="2" stroke-dasharray="6 6"/></svg><div class="legend"><p class="lg">Continuous</p><p class="lg">Interrupted</p></div><p class="art-cap">The same work, done in one block versus broken up by interruptions.</p></div>
+<div class="lawtext"><p class="say">A task done without interruption takes less time and energy than one done in several sittings.</p><p class="body">Swedish economist Sune Carlson studied executives in the early 1950s and found their days broken into very short, constantly interrupted spells. Each restart costs time to refocus.</p>
+<div class="mini"><p class="mini-t">In the hotel</p><p class="mini-d">Preparing the night audit report while answering every phone call means re-checking figures again and again.</p></div>
+<div class="mini warm"><p class="mini-t">What to do</p><p class="mini-d">Block time for focused work. Batch small tasks such as emails and calls. Silence notifications.</p></div></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Carlson's 1951 study, Executive Behaviour, observed Swedish managing directors who seldom worked uninterrupted for even half an hour.</aside>
+</section>
+<section id="laborit">
+<p class="kicker">2 · The laws of time</p><h2>Laborit's law: we put off the hard, important tasks</h2><div class="law"><div class="art"><svg width="616" height="280" viewBox="0 0 616 280" aria-label="An easy flat path versus a steep hill with the important task at the top"><path d="M20 250 L596 250" stroke="#D9D2C3" stroke-width="10" stroke-linecap="round"/><path d="M260 250 L430 50 L596 250 Z" fill="#F6E2DA" stroke="#B5472F" stroke-width="4"/><line x1="430" y1="50" x2="430" y2="0" stroke="#1C2B3A" stroke-width="4"/><path d="M430 2 L470 14 L430 26 Z" fill="#B5472F"/><circle cx="60" cy="232" r="14" fill="#24706B"/><circle cx="120" cy="232" r="14" fill="#24706B"/><circle cx="180" cy="232" r="14" fill="#24706B"/></svg><div class="legend"><p class="lg">Easy tasks</p><p class="lg">The important task</p></div><p class="art-cap">We drift along the flat path of easy tasks and avoid the hill.</p></div>
+<div class="lawtext"><p class="say">When faced with several tasks, we choose the easiest and most pleasant first, and postpone the difficult ones.</p><p class="body">Named after French scientist Henri Laborit, who studied how the brain seeks pleasure and avoids discomfort. This is one root of procrastination.</p>
+<div class="mini"><p class="mini-t">In the hotel</p><p class="mini-d">A trainee tidies the desk and refolds brochures instead of preparing for tomorrow's VIP arrival list.</p></div>
+<div class="mini warm"><p class="mini-t">What to do</p><p class="mini-d">"Eat the frog": do the hardest, most important task first, when your energy is highest.</p></div></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>'Eat that frog' comes from Brian Tracy's 2001 book of that name. Link this slide to procrastination later in the unit.</aside>
+</section>
+<section id="fraisse">
+<p class="kicker">2 · The laws of time</p><h2>Fraisse's law: time is felt, not just measured</h2><div class="law"><div class="art"><svg width="616" height="280" viewBox="0 0 616 280" aria-label="Typical daily energy curve with a morning peak, a post-lunch dip and an evening rise"><line x1="30" y1="250" x2="596" y2="250" stroke="#1C2B3A" stroke-width="3"/><path d="M30 220 C90 120 140 50 200 60 C260 70 280 170 330 175 C380 180 420 110 470 105 C520 100 560 180 596 220 L596 250 L30 250 Z" fill="#DCEDEA"/><path d="M30 220 C90 120 140 50 200 60 C260 70 280 170 330 175 C380 180 420 110 470 105 C520 100 560 180 596 220" fill="none" stroke="#24706B" stroke-width="5"/><line x1="30" y1="250" x2="30" y2="260" stroke="#1C2B3A" stroke-width="3"/><line x1="172" y1="250" x2="172" y2="260" stroke="#1C2B3A" stroke-width="3"/><line x1="314" y1="250" x2="314" y2="260" stroke="#1C2B3A" stroke-width="3"/><line x1="456" y1="250" x2="456" y2="260" stroke="#1C2B3A" stroke-width="3"/><line x1="596" y1="250" x2="596" y2="260" stroke="#1C2B3A" stroke-width="3"/><circle cx="200" cy="60" r="10" fill="#B5472F"/><circle cx="330" cy="175" r="10" fill="#1C2B3A"/></svg><div class="legend"><p class="lg">6 a.m.</p><p class="lg">Noon</p><p class="lg">6 p.m.</p><p class="lg">10 p.m.</p></div><p class="art-cap">A typical energy curve: morning peak, post-lunch dip, evening rise.</p></div>
+<div class="lawtext"><p class="say">Our sense of time depends on how interesting or difficult the activity is: an hour can fly or crawl.</p><p class="body">Named after psychologist Paul Fraisse, a pioneer of the psychology of time. Energy also rises and falls through the day with our body clock (circadian rhythm).</p>
+<div class="mini"><p class="mini-t">In the hotel</p><p class="mini-d">A busy, varied lunch service flies by; an idle night shift drags, and that is when mistakes creep in.</p></div>
+<div class="mini warm"><p class="mini-t">What to do</p><p class="mini-d">Schedule demanding work at your peak hours and routine tasks in your dip.</p></div></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Some lists include a 'Swoboda–Fliess–Teltscher law' of fixed biorhythms. Scientific evidence does not support fixed biorhythm cycles; circadian rhythm and chronotype are the evidence-based ideas.</aside>
+</section>
+<section id="murphy-douglas">
+<p class="kicker">2 · The laws of time</p><h2>Murphy's law and Douglas's law: plan for trouble, fight the clutter</h2>
+<div class="cards two">
+<div class="card c-fix"><p class="tag">Murphy's law</p><h3>"Anything that can go wrong will go wrong."</h3><p>Not pessimism, but a reminder to plan for risk.</p><p class="eg"><b>Hotel:</b> the card machine fails during the check-out rush. Is there a manual back-up and a spare terminal?</p><p><b>Do this:</b> keep a contingency plan and a time buffer for critical tasks.</p></div>
+<div class="card c-sel"><p class="tag">Douglas's law</p><h3>"Clutter expands to fill the space available."</h3><p>The more space we have, the more we spread things out, and the more time we lose searching.</p><p class="eg"><b>Hotel:</b> a messy front desk hides the key card you need while the guest waits.</p><p><b>Do this:</b> a clean desk, labelled files and digital folders. Tidy at the end of every shift.</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+
+</section>
+<section id="drucker">
+<p class="kicker">3 · Principles</p><h2>Peter Drucker: know thy time</h2>
+<p class="lead">In <i>The Effective Executive</i> (1967), Drucker argued that good time management starts not with a new plan but with knowing where your time actually goes.</p>
+<div class="stages">
+<div class="stage"><p class="st-n">1</p><h3>Record</h3><p class="st-d">Keep a time log for a few days. Memory is unreliable.</p><p class="st-eg">Note every activity in 15-minute slots.</p></div>
+<div class="stage"><p class="st-n">2</p><h3>Manage</h3><p class="st-d">Cut what doesn't need doing; delegate what others can do; stop wasting others' time.</p><p class="st-eg">Ask: what would happen if I didn't do this at all?</p></div>
+<div class="stage"><p class="st-n">3</p><h3>Consolidate</h3><p class="st-d">Gather the free time you have into large, uninterrupted blocks.</p><p class="st-eg">One 90-minute block beats six 15-minute scraps.</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Drucker: effective executives record time, manage it, and consolidate discretionary time into the largest possible continuing units. This is the basis of the time-log activity at the end of the unit.</aside>
+</section>
+<section id="principles">
+<p class="kicker">3 · Principles</p><h2>Eight principles of good time management</h2><div class="grid4"><div class="g4"><h3>Set clear goals</h3><p>Make them SMART: specific, measurable, achievable, relevant, time-bound</p></div><div class="g4"><h3>Prioritise</h3><p>Important before urgent; the vital few first</p></div><div class="g4"><h3>Plan ahead</h3><p>Plan the day the evening before; plan the week on Sunday</p></div><div class="g4"><h3>Single-task</h3><p>Multitasking feels busy but slows you down and adds errors</p></div><div class="g4"><h3>Delegate</h3><p>Give tasks to the right person, with clear instructions</p></div><div class="g4"><h3>Batch similar tasks</h3><p>Calls together, emails together, errands together</p></div><div class="g4"><h3>Build in buffers</h3><p>Leave spare time for the unexpected</p></div><div class="g4"><h3>Review and adjust</h3><p>End each day: what worked, what slipped, what's next?</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Each principle links back to a law: buffers to Hofstadter and Murphy, single-tasking to Carlson, prioritising to Pareto.</aside>
+</section>
+<section id="evolution-intro" class="dark">
+<p class="kicker light">4 · Evolution of time management</p>
+<h2 class="statement">Time management has moved from managing <span class="hl">the clock</span>, to managing <span class="hl">tasks</span>, to managing <span class="hl">priorities and attention</span>.</h2>
+<div class="trio">
+<div class="tri"><h3>Before 1900</h3><p>Sundials, water clocks, church bells and the factory whistle.</p></div>
+<div class="tri"><h3>1900–1950</h3><p>Scientific management: timing every task to find the best way.</p></div>
+<div class="tri"><h3>1950–2000</h3><p>Personal effectiveness: goals, priorities, planners.</p></div>
+<div class="tri"><h3>2000 onwards</h3><p>Digital tools, constant connection, and the fight for focus.</p></div>
+</div><p class="foot light">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum light"></p>
+<aside>The textbook's account of evolution is vague. The next three slides give a dated timeline, Covey's four generations, and the current digital era.</aside>
+</section>
+<section id="timeline">
+<p class="kicker">4 · Evolution of time management</p><h2>A timeline of key ideas</h2><div class="tl"><div class="tli"><p class="yr">1911</p><h3>Frederick Taylor</h3><p><i>Principles of Scientific Management</i>: stopwatch time studies to find the 'one best way'</p></div><div class="tli"><p class="yr">1954</p><h3>Eisenhower</h3><p>Distinguishes 'the urgent and the important', the seed of the time matrix</p></div><div class="tli"><p class="yr">1967</p><h3>Peter Drucker</h3><p><i>The Effective Executive</i>: record, manage and consolidate your time</p></div><div class="tli"><p class="yr">1973</p><h3>Alan Lakein</h3><p><i>How to Get Control of Your Time and Your Life</i>: the ABC priority method</p></div></div><div class="tl"><div class="tli"><p class="yr">Late 1980s</p><h3>Francesco Cirillo</h3><p>The Pomodoro Technique: 25-minute focused bursts</p></div><div class="tli"><p class="yr">1989 / 1994</p><h3>Stephen Covey</h3><p><i>7 Habits</i> and <i>First Things First</i>: the time matrix and four generations</p></div><div class="tli"><p class="yr">2001</p><h3>David Allen</h3><p><i>Getting Things Done</i>: capture everything, then organise and act</p></div><div class="tli"><p class="yr">2010s–now</p><h3>Digital era</h3><p>Smartphones, apps and AI calendars; focus becomes the scarce resource</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Taylor and the Gilbreths studied time to make factory work efficient. From the 1950s the focus shifted to the individual manager's effectiveness: Drucker, MacKenzie (The Time Trap, 1972), Lakein, Covey and Allen.</aside>
+</section>
+<section id="generations">
+<p class="kicker">4 · Evolution of time management</p><h2>Stephen Covey's four generations of time management</h2><div class="gens"><div class="gen"><span class="xi" class="gicon"><svg
+  class="lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <path d="M20 6 9 17l-5-5" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplOTc2YmYxOS0xZWIwLTRhMmItYTA0ZC1jMmUyOTZmOGZmZTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCUFpAAq4pxLcbawWYJcEDIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyMDBhYWMzYi00YzNhLTQzMzUtYmNlZC1jOWFhNDk1NmE1ZDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoGdmT5k2gSGRMGykxZTP1BgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggEUYoOabBwTAIrJyj9ToTXaNPY6BfFxaVzFmwgF7KJMekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMb9FTf0ZCcg88hssJFMJb0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIN4fQTYcjFNHw5mhULluL43YKnnxQdL2N1vBcnXeXUfDZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQF0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU5NzZiZjE5LTFlYjAtNGEyYi1hMDRkLWMyZTI5NmY4ZmZlMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjA1NjY5ZTVkLWRmZGItNGE3YS1hNmEyLTg1ZjBmMGZiZjBjZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCARRig5psHBMAisnKP1OhNdo09joF8XFpXMWbCAXsokx6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgguipLUysJd43wike8qsphqSh7yI681UQFSPsvUT0cl+6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggIXa6WZIuEjCozu/K1HdoSHXpc6sEGWF+ifZlfCiV8jh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMIyKGJ8qbviVoPBNj42VDVzzu+4KdbSpn8craKE9Xc4+1qhuEg6UNlZQ7H9WzTO/I5cX8wB4n6qW9CNNnNzdVo=</c2pa:manifest></metadata></svg></span><p class="gn">Generation 1</p><h3>Notes and checklists</h3><p class="gd">Lists of things to do. Simple and flexible.</p><p class="gx"><b>Limit:</b> No sense of priority: whatever is on top gets done.</p></div><div class="gen"><span class="xi" class="gicon"><svg
+  class="lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4ZWNlNTMwOS02MTM2LTQ1MGItYWUwYS1mMDU5NjU4ZmY5YmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIODCwnBfRJXqe/z/Mfqs54AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjODdlYTE1ZC1lNzk3LTRhN2UtYWIxYy1kOWQ1MTE3ZTM4ZTVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoMrP+6SysJC4RBGvypYg27wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggty5xjtG5rLai4qJxlP21CRtYJu8t6D3NlF9Fz8gRO82kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPSjQKIBb3gdCWayNtD9LC0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIC7Pz2VVnuZ7VukpfYCjK7JmhLQjWNWZ9gSWcKr76UdZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQGiZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjhlY2U1MzA5LTYxMzYtNDUwYi1hZTBhLWYwNTk2NThmZjliZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk2NmYxOGNjLWRmODQtNDBjMi1iOTg3LTM1YTU5NDk0Yzc2Y3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC3LnGO0bmstqLionGU/bUJG1gm7y3oPc2UX0XPyBE7zaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg6bjPOrG3MnT8HA5dgJRTTRKHxQlzPm4TirKsGaeI1f+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7JNgooNBjFDFuNiElttPK4DGGodL/fbaboI5xToWaAV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBq6T3P5MwW7Y+1AUIjO9tpJrz9B94X35vfoIU752nYDCM+9HuW7pCD6NxzslFBKhb9Ak0IJLqYhMyICcEDwg58=</c2pa:manifest></metadata></svg></span><p class="gn">Generation 2</p><h3>Calendars and planners</h3><p class="gd">Schedules and appointments; planning ahead.</p><p class="gx"><b>Limit:</b> Still treats all tasks as equal; can become rigid.</p></div><div class="gen"><span class="xi" class="gicon"><svg
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphMWZlMjM2NC1iYzYyLTRhNzEtYjM0Yy05NWMxZGQyYmQ0YTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKHu3WduvbdVMeM56uCF8QgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMzM1NWIxMC1jMDRlLTQxZmYtOWU5Ny0xYjdmOWQ4MzgyZDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNon7H9nGk5oe4xNsT89yee9QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggfMwT1+u97kTnql3Dd2VNC8tQ6r82MUgdz7CIKPHHo0SkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaM2p23RhA8G78oScJVwZ+xYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICsODkWwW+JHx6777Sk0yGFTOp73V2S2JtaCJaa9le8QZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQLQZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmExZmUyMzY0LWJjNjItNGE3MS1iMzRjLTk1YzFkZDJiZDRhMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI5NzBhYjZjLTU1ZjAtNDMxMS1hNDVmLTgyYmRhNWY3YjZhMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB8zBPX673uROeqXcN3ZU0Ly1DqvzYxSB3PsIgo8cejRKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+F8HOEZ+M1eGcJs/hZiH4oDcDGAz6Icyo3jUkkwVCJiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgggmle8y/tQuYOA8gIdEd/gUQa6slxVKvYzuqYKnFMm6h0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFMaD91CkZUiugF9bGjEzRFqZcf1BbDRc+W7I9exzsjRNxn9kSTkoq1Qt05zlQGkT9Rn9mCMVobvsg2g0ZrYRn0=</c2pa:manifest></metadata></svg></span><p class="gn">Generation 3</p><h3>Prioritising and goal-setting</h3><p class="gd">Daily planning by priority and values.</p><p class="gx"><b>Limit:</b> Efficiency can crowd out people and relationships.</p></div><div class="gen g4th"><span class="xi" class="gicon"><svg
+  class="lucide lucide-key"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
+  <path d="m21 2-9.6 9.6" />
+  <circle cx="7.5" cy="15.5" r="5.5" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNTg5YWI3NS0yMGJlLTRmMzctODc3OC02NzNjMjQzNmY3NmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaO00sq64NLfpIFYOo5bEBYgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ODliNjAwMS1kYTY4LTRlNzktYTQwNS1lZmY0ZjJjYzQzMDVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoCB7ypyZ4ML9BkN5AKIKgqAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQI/OArQMKUY05Y3CsGldwBtQOc1n2lNmcvPP3TJ4DvOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNfDh4Ff91EuGpr5nO5gXZcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPAYO3u6DBuyrSNdybhkVlrcEf1s/Z42DaK7h7ljHpvUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQHmZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ1ODlhYjc1LTIwYmUtNGYzNy04Nzc4LTY3M2MyNDM2Zjc2Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmEzNzVjYThhLWE3ZWUtNGVlNC04ODcxLWY1MzRmZTE3ODZkNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBAj84CtAwpRjTljcKwaV3AG1A5zWfaU2Zy88/dMngO86JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggvoKqeuejjGK4YgNdR2jRl9Bd5oEPOwu8f3fEmgFhIX6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggau69dPWPV1FLJ/slFR/IFxe77T8fS4P1V4Eqe1v74yl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFFLAaQEXUjbA/UI2HC/UVFUdK4Zz16khjCZf3umrBPZPm8tElQm48Uosq4KoRW7+SQtzbLUos2+CGa3+fXJ0Cg=</c2pa:manifest></metadata></svg></span><p class="gn">Generation 4</p><h3>Managing yourself, by importance</h3><p class="gd">Focus on what is important, not just urgent; roles, goals and relationships.</p><p class="gx"><b>Limit:</b> Needs self-awareness and discipline.</p></div></div><p class="lead">Each generation builds on the one before. The fourth shifts the question from "How do I do more?" to "Am I doing what matters most?"</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>From Covey's First Things First (1994). Ask students which generation they are in now. Most students are in generation 1 or 2: lists and a phone calendar.</aside>
+</section>
+<section id="digital">
+<p class="kicker">4 · Evolution of time management</p><h2>Today's challenge: from managing time to managing attention</h2>
+<div class="cards three">
+<div class="card"><h3>Always on</h3><p>Phones, WhatsApp groups and social media interrupt us constantly. Carlson's law, multiplied.</p></div>
+<div class="card"><h3>Digital tools</h3><p>Shared calendars, task apps and hotel systems (PMS, housekeeping apps) can plan and remind for us.</p></div>
+<div class="card"><h3>Focus as a skill</h3><p>Being able to concentrate deeply on one task is now rarer, and more valuable.</p></div>
+</div>
+<div class="mini"><p class="mini-t">In the hotel</p><p class="mini-d">Mobile housekeeping apps update room status in real time, cutting the phone calls between floors and the front desk. The tool saves time only if staff update it promptly.</p></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Writers such as Cal Newport (Deep Work, 2016) argue that the core skill today is protecting focus. Discuss: how many times did you check your phone during the last lecture?</aside>
+</section>
+<section id="matrix">
+<p class="kicker">5 · The time management matrix</p><h2>Urgent versus important: the four quadrants</h2>
+<div class="mxg">
+<p class="ax"></p><p class="ax">Urgent</p><p class="ax">Not urgent</p>
+<p class="ax">Important</p>
+<div class="q q1"><p class="qa">Q1 · Do now</p><p class="qt">Crises and deadlines</p><p class="qe">A guest's medical emergency; VIP arriving in 10 minutes with the suite not ready</p></div>
+<div class="q q2"><p class="qa">Q2 · Schedule</p><p class="qt">Planning, prevention, growth</p><p class="qe">Training staff, preventive maintenance, building guest relationships, studying</p></div>
+<p class="ax">Not important</p>
+<div class="q q3"><p class="qa">Q3 · Delegate or minimise</p><p class="qt">Interruptions</p><p class="qe">Most phone calls, some meetings, others' minor requests</p></div>
+<div class="q q4"><p class="qa">Q4 · Eliminate</p><p class="qt">Time wasters</p><p class="qe">Aimless scrolling, gossip, long breaks</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>The idea traces to Eisenhower's 1954 remark about 'the urgent and the important'; Covey made it the time management matrix. Urgent = demands attention now. Important = contributes to your goals.</aside>
+</section>
+<section id="quadrant2">
+<p class="kicker">5 · The time management matrix</p><h2>Why Quadrant 2 is where effective people live</h2>
+<div class="vs">
+<div class="quote-box"><p>Every hour spent in <b>Q2</b> (training, planning, maintenance) prevents hours of <b>Q1</b> crisis later. Neglect Q2 and life becomes one emergency after another.</p></div>
+<div class="script">
+<p class="ln"><b>Without Q2:</b> the lift isn't serviced → it breaks on a full-house night → guests stuck, complaints, overtime.</p>
+<p class="ln"><b>With Q2:</b> monthly preventive maintenance → the problem is caught early → a calm night.</p>
+</div>
+</div>
+<div class="cards three">
+<div class="card"><h3>Say no to Q4</h3><p>Cut time wasters first. That frees the hours.</p></div>
+<div class="card"><h3>Shrink Q3</h3><p>Batch calls and messages; delegate where you can.</p></div>
+<div class="card"><h3>Book Q2</h3><p>Put important, non-urgent work in your calendar like an appointment.</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+
+</section>
+<section id="techniques">
+<p class="kicker">6 · Techniques</p><h2>A toolkit of time management techniques</h2><div class="grid4"><div class="g4"><h3>To-do list</h3><p>Write every task down to free your mind</p></div><div class="g4"><h3>ABC method</h3><p>A = must do today, B = should do, C = could do (Lakein, 1973)</p></div><div class="g4"><h3>Eat the frog</h3><p>Do the hardest, most important task first</p></div><div class="g4"><h3>Pomodoro</h3><p>25 minutes of focus, 5 minutes of rest</p></div><div class="g4"><h3>Time blocking</h3><p>Assign each task a fixed slot in your calendar</p></div><div class="g4"><h3>Two-minute rule</h3><p>If it takes under two minutes, do it now (Allen, 2001)</p></div><div class="g4"><h3>Batching</h3><p>Group similar small tasks and do them together</p></div><div class="g4"><h3>Time log</h3><p>Track a few days to see where time really goes (Drucker)</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Students should pick two techniques to try for a week and report back.</aside>
+</section>
+<section id="pomodoro">
+<p class="kicker">6 · Techniques</p><h2>The Pomodoro Technique</h2>
+<div class="law"><div class="art"><svg width="360" height="360" viewBox="0 0 360 360" aria-label="Tomato-shaped kitchen timer"><ellipse cx="180" cy="200" rx="150" ry="135" fill="#C9472F"/><ellipse cx="135" cy="160" rx="40" ry="26" fill="#E47A60" opacity="0.7"/><path d="M180 70 L150 40 L172 66 L140 70 L176 78 L160 104 L186 80 L210 102 L196 74 L232 72 L194 64 L214 38 Z" fill="#24706B"/><rect x="174" y="30" width="12" height="40" rx="5" fill="#1F5A55"/><line x1="180.0" y1="105.0" x2="180.0" y2="91.0" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="236.0" y1="118.4" x2="244.0" y2="106.3" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="277.0" y1="155.0" x2="290.9" y2="148.0" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="292.0" y1="205.0" x2="308.0" y2="205.0" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="277.0" y1="255.0" x2="290.9" y2="262.0" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="236.0" y1="291.6" x2="244.0" y2="303.7" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="180.0" y1="305.0" x2="180.0" y2="319.0" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="124.0" y1="291.6" x2="116.0" y2="303.7" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="83.0" y1="255.0" x2="69.1" y2="262.0" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="68.0" y1="205.0" x2="52.0" y2="205.0" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="83.0" y1="155.0" x2="69.1" y2="148.0" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><line x1="124.0" y1="118.4" x2="116.0" y2="106.3" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/><path d="M180 205 L180 115 A90 80 0 0 1 258 245 Z" fill="#FFFDF8" opacity="0.35"/><circle cx="180" cy="205" r="10" fill="#FFFDF8"/></svg><p class="art-cap">"Pomodoro" is Italian for tomato, after the kitchen timer Francesco Cirillo used as a university student in the late 1980s.</p></div>
+<div class="lawtext">
+<div class="stages">
+<div class="stage"><p class="st-n">1</p><h3>Pick a task</h3></div>
+<div class="stage"><p class="st-n">2</p><h3>Focus 25 min</h3></div>
+<div class="stage"><p class="st-n">3</p><h3>Break 5 min</h3></div>
+<div class="stage"><p class="st-n">4</p><h3>After 4, rest 15–30</h3></div>
+</div>
+<p class="body">It works because it fights three laws at once: a short deadline beats <b>Parkinson</b>, protected focus beats <b>Carlson</b>, and regular breaks respect <b>Illich</b>.</p>
+<div class="mini"><p class="mini-t">For students</p><p class="mini-d">Study the front office syllabus in 4 pomodoros a day: phone away, one topic per pomodoro.</p></div>
+<div class="mini warm"><p class="mini-t">Note</p><p class="mini-d">25 minutes is a starting point, not a rule. Some tasks suit 45 or 50 minutes.</p></div>
+</div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+
+</section>
+<section id="abc">
+<p class="kicker">6 · Techniques</p><h2>ABC prioritisation: a front office supervisor's morning</h2><table class="tbl"><tr class="hdr"><th style="width:12%">Priority</th><th style="width:50%">Task</th><th style="width:38%">Why</th></tr><tr><td>A1</td><td>Check today's VIP arrivals and pre-assign rooms</td><td>Important and time-bound: guests arrive from noon</td></tr><tr><td>A2</td><td>Brief the shift on the 140-room wedding group</td><td>The whole team depends on it</td></tr><tr><td>A3</td><td>Resolve yesterday's billing complaint before the guest checks out</td><td>Guest leaves at 11 a.m.</td></tr><tr><td>B1</td><td>Approve next week's duty roster</td><td>Important, due by Friday</td></tr><tr><td>B2</td><td>Reply to a travel agent's rate query</td><td>Can wait until after the morning rush</td></tr><tr><td>C1</td><td>Reorganise the brochure rack</td><td>Nice to do; delegate or do in a quiet hour</td></tr><tr><td>C2</td><td>Read the hotel newsletter</td><td>Low value today</td></tr></table><p class="note">Rule: never start a B while an A is unfinished. Number tasks within each letter (A1, A2…) to decide the order.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Activity: give students a jumbled list of 10 tasks from a housekeeping supervisor's day and ask them to label A, B, C.</aside>
+</section>
+<section id="wasters">
+<p class="kicker">7 · Time wasters</p><h2>Common time wasters, and how to beat them</h2><table class="tbl tbl-sm"><tr class="hdr"><th style="width:28%">Time waster</th><th style="width:18%">Type</th><th style="width:54%">How to beat it</th></tr><tr><td>Phone and social media</td><td>Self-created</td><td>Phone on silent and out of sight during focused work</td></tr><tr><td>Procrastination</td><td>Self-created</td><td>Eat the frog; start with a two-minute first step</td></tr><tr><td>Poor planning</td><td>Self-created</td><td>Plan tomorrow tonight; use the ABC method</td></tr><tr><td>Perfectionism</td><td>Self-created</td><td>Aim for 'excellent', not 'perfect'; set a time limit</td></tr><tr><td>Inability to say no</td><td>Self-created</td><td>Check your priorities before agreeing</td></tr><tr><td>Unnecessary meetings</td><td>External</td><td>Ask for an agenda and an end time</td></tr><tr><td>Constant interruptions</td><td>External</td><td>Set 'focus hours'; batch questions</td></tr><tr><td>Unclear instructions</td><td>External</td><td>Paraphrase back to confirm before starting</td></tr></table><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Most time wasters are self-created. Ask students to circle their top three.</aside>
+</section>
+<section id="procrastination">
+<p class="kicker">7 · Procrastination</p><h2>Procrastination: why we delay, and how to start</h2>
+<div class="cards two">
+<div class="card c-fix"><p class="tag">Why we put things off</p><ul><li><b>Laborit's law:</b> we avoid unpleasant tasks</li><li><b>Fear of failure</b> or of judgement</li><li><b>Perfectionism:</b> waiting for the "right" moment</li><li><b>The task is too big or vague</b> to know where to begin</li><li><b>Distant deadlines:</b> Parkinson's law at work</li></ul></div>
+<div class="card c-sel"><p class="tag">How to get started</p><ul><li>Break the task into tiny first steps</li><li>Use the two-minute start: just open the file</li><li>Set a mini-deadline and tell someone</li><li>Remove distractions before you begin</li><li>Reward yourself after finishing</li></ul></div>
+</div>
+<p class="lead">Procrastination is a problem of managing <b>feelings</b>, not just time. Starting is usually the hardest part.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+
+</section>
+<section id="shift">
+<p class="kicker">8 · Time in hotel operations</p><h2>Planning a front office morning shift around the peaks</h2><div class="shift"><div class="blk b3" style="flex:9"><p class="bt">7:00</p><p class="bd">Handover &amp; briefing</p></div><div class="blk b2" style="flex:25"><p class="bt">7:30</p><p class="bd">Check-out peak</p></div><div class="blk b1" style="flex:18"><p class="bt">11:00</p><p class="bd">Q2 time: billing, rooming list, follow-ups</p></div><div class="blk b4" style="flex:8"><p class="bt">1:00</p><p class="bd">Lunch break</p></div><div class="blk b2" style="flex:25"><p class="bt">2:00</p><p class="bd">Check-in peak</p></div><div class="blk b3" style="flex:9"><p class="bt">2:45</p><p class="bd">Handover</p></div></div>
+<div class="cards three">
+<div class="card"><h3>Before the peak</h3><p>Pre-print folios, pre-assign rooms, check keys. Mise en place for the desk.</p></div>
+<div class="card"><h3>During the peak</h3><p>Single-task the guest in front of you. Defer non-urgent calls.</p></div>
+<div class="card"><h3>In the quiet window</h3><p>Do Quadrant 2 work: follow-ups, data checks, preparing for the afternoon.</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Times are illustrative for a typical city hotel with noon check-out and 2 p.m. check-in. Ask students to build the same plan for a housekeeping or F&B shift.</aside>
+</section>
+<section id="activity">
+<p class="kicker">Practice</p><h2>Your one-week time management challenge</h2>
+<div class="phases">
+<div class="phase"><p class="phase-n">Days 1–3 · Record</p><ul><li>Keep a time log in 30-minute slots</li><li>Mark each slot Q1, Q2, Q3 or Q4</li><li>Note your energy: high, medium, low</li></ul></div>
+<div class="phase"><p class="phase-n">Day 4 · Analyse</p><ul><li>Total your hours per quadrant</li><li>Find your top three time wasters</li><li>Spot your peak energy hours</li></ul></div>
+<div class="phase"><p class="phase-n">Days 5–7 · Act</p><ul><li>Plan each day with the ABC method</li><li>Book two Q2 blocks and two pomodoro sessions</li><li>Write a 150-word reflection</li></ul></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>This applies Drucker's record–manage–consolidate method. Collect reflections for discussion next class.</aside>
+</section>
+<section id="recap">
+<p class="kicker">Recap</p><h2>Key takeaways from Unit 4</h2>
+<ol class="recap">
+<li>Time management means <b>structuring, protecting and adapting</b> your time, and it improves performance and well-being.</li>
+<li>The <b>laws of time</b> explain why we pad tasks, misjudge durations, get interrupted and avoid hard work.</li>
+<li>Drucker's method: <b>record, manage, consolidate</b>.</li>
+<li>Time management evolved from <b>clocks</b> to <b>tasks</b> to <b>priorities and attention</b> (Covey's four generations).</li>
+<li>Live in <b>Quadrant 2</b>: important but not urgent.</li>
+<li>Use simple tools daily: <b>ABC, eat the frog, Pomodoro, time blocking</b>.</li>
+</ol><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+<aside>Exit ticket: name one law you saw in your own week and one technique you will try.</aside>
+</section>
+<section id="references">
+<p class="kicker">Sources</p><h2>References</h2>
+<div class="refs">
+<p>Aeon, B., Faber, A., &amp; Panaccio, A. (2021). Does time management work? A meta-analysis. <i>PLOS ONE, 16</i>(1), e0245066.</p>
+<p>Allen, D. (2001). <i>Getting things done</i>. Viking.</p>
+<p>Buehler, R., Griffin, D., &amp; Ross, M. (1994). Exploring the "planning fallacy". <i>Journal of Personality and Social Psychology, 67</i>(3), 366–381.</p>
+<p>Carlson, S. (1951). <i>Executive behaviour</i>. Strömbergs.</p>
+<p>Cirillo, F. (2006). <i>The Pomodoro Technique</i>.</p>
+<p>Covey, S. R., Merrill, A. R., &amp; Merrill, R. R. (1994). <i>First things first</i>. Simon &amp; Schuster.</p>
+<p>Drucker, P. F. (1967). <i>The effective executive</i>. Harper &amp; Row.</p>
+<p>Hofstadter, D. R. (1979). <i>Gödel, Escher, Bach</i>. Basic Books.</p>
+<p>Juran, J. M. (1951). <i>Quality control handbook</i>. McGraw-Hill.</p>
+<p>Lakein, A. (1973). <i>How to get control of your time and your life</i>. Wyden.</p>
+<p>Parkinson, C. N. (1955, 19 November). Parkinson's law. <i>The Economist</i>.</p>
+<p>Taylor, F. W. (1911). <i>The principles of scientific management</i>. Harper &amp; Brothers.</p>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Unit 4 Time Management</p><p class="pnum"></p>
+
+</section>
+</div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+k+')';}
+function key(x,j){var b=x.getAttribute('data-build-in');if(b===null)return 1000+j;var m=b.match(/\d+/);return m?+m[0]:0;}
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment,[data-build-in]')).map(function(x,j){x._k=key(x,j);return x;});}
+function show(j){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,j));S[i].classList.add('on');n.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){var k=Math.min.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.add('visible')});return;}if(i<S.length-1)show(i+1);}
+function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){var k=Math.max.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.remove('visible')});return;}show(i-1);}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
+document.getElementById('fs').onclick=function(){var e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen());};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev)();x0=null;});
+d.addEventListener('click',function(e){if(!e.target.closest('a'))next();});
+addEventListener('resize',fit);fit();var h=parseInt(location.hash.slice(1));show(h>0?h-1:0);})();</script></body></html>

@@ -1,0 +1,719 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../logo.jpg"></head><body><title>Unit 1: Understanding Culture and Diversity</title><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&amp;display=swap"><style>:root {
+  --ink: #12332F;
+  --ivory: #F6F1E7;
+  --sand: #EBE2D1;
+  --body: #3D4B49;
+  --rust: #A8521A;
+  --saffron: #E9A15B;
+  --mist: #D3E2DE;
+}
+
+section {
+  padding: 128px;
+  background: var(--ivory);
+  color: var(--body);
+  font-family: 'Nunito Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+section.dark { background: var(--ink); color: var(--mist); }
+section.sand { background: var(--sand); }
+
+h1, h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.05;
+}
+h1 { font-size: 120px; }
+h2 { font-size: 72px; }
+section.dark h1, section.dark h2 { color: var(--ivory); }
+
+h3 {
+  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.2;
+}
+section.dark h3 { color: var(--ivory); }
+
+p { margin: 0; font-size: 32px; line-height: 1.4; }
+p.small { font-size: 26px; line-height: 1.4; }
+p.eyebrow {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+section.dark p.eyebrow { color: var(--saffron); }
+
+p.lead { font-size: 44px; line-height: 1.3; color: var(--ink); }
+section.dark p.lead { color: var(--ivory); }
+
+.head { display: flex; flex-direction: column; gap: 16px; }
+
+.row { display: flex; gap: 32px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.grid5 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; }
+
+.card {
+  background: var(--sand);
+  border-radius: 18px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section.sand .card { background: var(--ivory); }
+section.dark .card { background: #1D4A44; }
+.card p { font-size: 26px; line-height: 1.4; }
+.card.accent { background: var(--ink); }
+.card.accent h3 { color: var(--ivory); }
+.card.accent .cardtext { color: var(--mist); }
+.card .tag {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+section.dark .card .tag, .card.accent .tag { color: var(--saffron); }
+
+.bignum {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--rust);
+  line-height: 1;
+}
+section.dark .bignum { color: var(--saffron); }
+
+.quote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 60px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ink);
+  border-left: 8px solid var(--rust);
+  padding-left: 48px;
+}
+section.dark .quote { color: var(--ivory); border-left-color: var(--saffron); }
+
+table { border-collapse: collapse; width: 100%; }
+th {
+  text-align: left;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ivory);
+  background: var(--ink);
+  padding: 16px 24px;
+}
+td {
+  font-size: 26px;
+  line-height: 1.35;
+  padding: 14px 24px;
+  border-bottom: 2px solid #D8CDB8;
+  vertical-align: top;
+}
+td.key { font-weight: 800; color: var(--ink); }
+
+.flow { display: flex; align-items: center; gap: 24px; }
+.step {
+  flex: 1;
+  background: var(--ink);
+  border-radius: 18px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step h3 { color: var(--ivory); }
+.step .steptext { font-size: 26px; color: var(--mist); line-height: 1.4; }
+.step .tag { font-size: 24px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--saffron); }
+
+.divnum {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 260px;
+  font-weight: 700;
+  color: var(--saffron);
+  line-height: 0.9;
+}
+
+ul.clean { margin: 0; padding-left: 36px; display: flex; flex-direction: column; gap: 14px; }
+ul.clean li { font-size: 30px; line-height: 1.35; }
+.card ul.clean li { font-size: 26px; }
+
+.spacer { flex: 1; }
+.rule { width: 120px; height: 6px; background: var(--rust); }
+section.dark .rule { background: var(--saffron); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes fadein { from { opacity: 0; } }
+.anim > * { animation: rise 0.6s ease-out both; }
+.anim > *:nth-child(2) { animation-delay: 0.1s; }
+.anim > *:nth-child(3) { animation-delay: 0.2s; }
+.anim > *:nth-child(4) { animation-delay: 0.3s; }
+.anim > *:nth-child(5) { animation-delay: 0.4s; }
+.anim > *:nth-child(6) { animation-delay: 0.5s; }
+.anim > *:nth-child(7) { animation-delay: 0.55s; }
+.anim > *:nth-child(8) { animation-delay: 0.6s; }
+.anim > *:nth-child(n+9) { animation-delay: 0.65s; }
+.fade { animation: fadein 0.8s ease-out both; }
+
+.fragment { opacity: 0.15; }
+.fragment.visible { opacity: 1; }
+html,body{margin:0;height:100%;background:#111;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;overflow:hidden}
+#deck>section:not(.on){display:none!important}
+#deck>section.on{display:flex}
+#deck aside{display:none!important}
+:where(#deck) :where(h1,h2,h3,h4,h5,h6,p,figure,blockquote){margin:0}
+*{box-sizing:border-box}
+.bar{position:fixed;bottom:10px;right:10px;display:flex;gap:8px;z-index:9}
+.bar button{font:600 15px system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
+.bar span{font:600 14px system-ui,sans-serif;color:#fff;align-self:center;padding:8px 12px;border-radius:999px;background:rgba(17,17,17,.7)}
+.xi{display:inline-block;width:32px;height:32px;flex:none;line-height:0}.xi svg{width:100%;height:100%;display:block}
+x-shape{display:inline-block;width:48px;height:24px;background:currentColor;flex:none;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+iframe.xe{border:0;background:transparent;display:block}
+[data-build-in]{transition:opacity .35s,transform .35s}[data-build-in]:not(.visible){opacity:0;transform:scale(.85)}
+img.logo-ph{width:auto!important;height:120px;object-fit:contain}</style><div id="stage"><div id="deck"><section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">Culture and Diversity in Hospitality · Unit 1</p>
+<div class="spacer"></div>
+<h1 class="fade">Understanding Culture and Diversity</h1>
+<div class="rule"></div>
+<p class="lead">Culture, cultural diversity, stereotypes and sensitivity in guest service</p>
+<div class="spacer"></div>
+<p class="small">Prepared by Dr. Kiran Mayi Audina · Shri Shakti Institute of Hotel Management</p>
+<aside>Welcome the class. This unit builds the foundation for the whole course: what culture is, why diversity matters in hotels, and how stereotypes and bias quietly damage service. Ask: “Name one thing about your own culture a foreign guest might find surprising.”</aside>
+</section>
+<section id="roadmap">
+<div class="head">
+<p class="eyebrow">Unit roadmap</p>
+<h2>Three sub-units, one idea: respect makes service work</h2>
+</div>
+<div class="grid3 anim">
+<div class="card"><p class="bignum">1.1</p><h3>Definitions and concepts</h3><p>Culture, its elements and dimensions, tangible and intangible culture, civilization, diversity and cultural diversity.</p></div>
+<div class="card"><p class="bignum">1.2</p><h3>Significance in hospitality</h3><p>Why cultural diversity shapes guest expectations, service delivery and guest satisfaction.</p></div>
+<div class="card"><p class="bignum">1.3</p><h3>Stereotypes, biases and sensitivity</h3><p>How assumptions harm service, and how culturally sensitive practice fixes it.</p></div>
+</div>
+<p class="small">Running thread: despite Bharat’s vast diversity, its core values (respect, inclusivity, empathy, service consciousness) stay unified and form a strong base for hospitality professionalism.</p>
+<aside>Walk through the three sub-units. Emphasise the unit’s message: Indian values such as Atithi Devo Bhava and Vasudhaiva Kutumbakam give a shared ethical foundation for serving guests from any culture.</aside>
+</section>
+<section id="objectives" class="sand">
+<div class="head">
+<p class="eyebrow">Learning objectives</p>
+<h2>By the end of this unit you will be able to…</h2>
+</div>
+<div class="grid3 anim">
+<div class="card"><span class="tag">Understand</span><p>Explain the concept of culture and its components, and differentiate tangible from intangible elements with examples.</p></div>
+<div class="card"><span class="tag">Distinguish</span><p>Tell culture apart from civilization in a hospitality context, and diversity apart from cultural diversity.</p></div>
+<div class="card"><span class="tag">Analyse</span><p>Show how cultural differences shape guest expectations, service delivery and guest satisfaction.</p></div>
+<div class="card"><span class="tag">Identify</span><p>Spot stereotypes and biases in hospitality settings and explain how they harm guest experience and teamwork.</p></div>
+<div class="card"><span class="tag">Relate</span><p>Connect culture to human behaviour and everyday service practices at the front desk, restaurant and rooms.</p></div>
+<div class="card"><span class="tag">Apply</span><p>Use culturally sensitive practices to deliver ethical, inclusive and respectful service.</p></div>
+</div>
+<aside>Read the objectives aloud and ask students which one they find hardest. Return to this slide at the end of the unit for a quick self-check.</aside>
+</section>
+<section id="s11" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<p class="divnum fade">1.1</p>
+<h2>Definitions and Concepts</h2>
+<p class="lead">Culture · Elements and dimensions · Civilization · Diversity</p>
+<div class="spacer"></div>
+<aside>Sub-unit 1.1 sets up the vocabulary we will use for the rest of the course.</aside>
+</section>
+<section id="culture-def">
+<div class="head">
+<p class="eyebrow">1.1.1 Concept and definition of culture</p>
+<h2>What is culture?</h2>
+</div>
+<p class="quote fade">“Culture is the way of life of a particular group of people at a specific time: their customs, beliefs, activities, attitudes, behaviours and opinions.”</p>
+<div class="grid3 anim">
+<div class="card"><h3>We are born into it</h3><p>Culture gives us basic principles that guide peaceful coexistence with others.</p></div>
+<div class="card"><h3>We learn and inherit it</h3><p>Patterns of living passed down from our ancestors, not carried in our genes.</p></div>
+<div class="card"><h3>It shapes identity</h3><p>Together, these patterns form a group’s collective identity within society.</p></div>
+</div>
+<aside>Stress that culture is learned, not biological. This is a common true/false question: “Culture is inherited biologically” is FALSE. Ask a student to define culture in their own words before showing the quote.</aside>
+</section>
+<section id="rope" class="dark">
+<div class="head">
+<p class="eyebrow">The rope analogy</p>
+<h2>Culture is a rope of many strands</h2>
+</div>
+<div class="grid2">
+<div style="display:flex;flex-direction:column;gap:28px;">
+<p>At first glance a rope looks like one strong thing, just as culture looks like one way of life.</p>
+<p>Untwist it and you find many strings. Each strand is a value, belief or practice handed down over generations.</p>
+<p>The rope’s strength lies in how its strands work together. A culture’s richness lies in how its values, practices and expressions connect.</p>
+</div>
+<div class="grid2 anim">
+<div class="card"><h3>Language</h3><p>The words we speak</p></div>
+<div class="card"><h3>Dress</h3><p>The clothes we wear</p></div>
+<div class="card"><h3>Festivals</h3><p>How we mark life events</p></div>
+<div class="card"><h3>Food</h3><p>How we cook and eat</p></div>
+<div class="card"><h3>Arts</h3><p>Dance, music, poetry</p></div>
+<div class="card"><h3>Beliefs</h3><p>Shared values and wisdom</p></div>
+</div>
+</div>
+<aside>Classroom activity: bring a piece of rope or thread and untwist it. Ask students to name one “strand” of their own culture for each card. This links straight to Check Back Question 1.</aside>
+</section>
+<section id="elements">
+<div class="head">
+<p class="eyebrow">1.1.2 Elements of culture</p>
+<h2>What culture is made of</h2>
+</div>
+<div class="grid5 anim">
+<div class="card"><h3>Values</h3><p>Shared ideas of right and wrong, such as respect for elders</p></div>
+<div class="card"><h3>Beliefs</h3><p>Convictions shaped by religion, tradition or experience</p></div>
+<div class="card"><h3>Norms</h3><p>Accepted rules of behaviour and social etiquette</p></div>
+<div class="card"><h3>Language</h3><p>Verbal and non-verbal systems that pass culture on</p></div>
+<div class="card"><h3>Symbols</h3><p>Objects, gestures or signs with meaning, like a flag</p></div>
+<div class="card"><h3>Customs</h3><p>Festivals, rituals and ceremonies followed over time</p></div>
+<div class="card"><h3>Art</h3><p>Music, dance, architecture, food presentation</p></div>
+<div class="card"><h3>Knowledge</h3><p>Crafts, occupations and indigenous practices</p></div>
+<div class="card"><h3>Institutions</h3><p>Family, religion, education, economy, governance</p></div>
+<div class="card"><h3>Material culture</h3><p>Clothing, tools, technology, architecture, cuisine</p></div>
+</div>
+<aside>Elements answer “what is culture made of?” Dimensions (next slide) answer “how do cultures differ?” Ask: which three elements does a front office associate meet most often? Usually language, norms (etiquette) and symbols (gestures).</aside>
+</section>
+<section id="dimensions" class="sand">
+<div class="head">
+<p class="eyebrow">1.1.3 Dimensions of culture</p>
+<h2>How cultures differ</h2>
+</div>
+<table>
+<tr><th style="width:30%">Dimension</th><th style="width:38%">What it measures</th><th>What a hotelier notices</th></tr>
+<tr><td class="key">Individualism vs collectivism</td><td>Individual goals or group harmony</td><td>Solo traveller vs family or group decisions</td></tr>
+<tr><td class="key">Power distance</td><td>How far hierarchy is accepted</td><td>Expectations of formality and titles</td></tr>
+<tr><td class="key">Uncertainty avoidance</td><td>Comfort with ambiguity, risk, change</td><td>Need for clear, written information</td></tr>
+<tr><td class="key">Masculinity vs femininity</td><td>Achievement vs care and quality of life</td><td>Speed and results vs warmth and rapport</td></tr>
+<tr><td class="key">Time orientation</td><td>Focus on past, present or future</td><td>Punctuality vs relationship-first timing</td></tr>
+<tr><td class="key">Context orientation</td><td>Implicit vs explicit communication</td><td>Reading silence vs expecting direct words</td></tr>
+<tr><td class="key">Indulgence vs restraint</td><td>Freedom to enjoy and gratify desires</td><td>Appetite for leisure, spa, nightlife</td></tr>
+<tr><td class="key">Universalism vs particularism</td><td>Same rules for all, or by relationship</td><td>Policy-driven vs “make an exception for me”</td></tr>
+</table>
+<aside>The third column is a teaching extension to help students apply each dimension; the first two columns come from the study material. Ask: which dimension explains why a Japanese guest may not complain even when unhappy? (Context orientation and collectivism.)</aside>
+</section>
+<section id="tangible">
+<div class="head">
+<p class="eyebrow">1.1.4 Tangible and intangible culture</p>
+<h2>What you can touch, and what you can’t</h2>
+</div>
+<div class="grid2 anim">
+<div class="card accent">
+<span class="tag">Tangible · material culture</span>
+<h3>Things we can see, touch and use</h3>
+<ul class="clean cardtext">
+<li>Buildings and monuments: temples, mosques, churches, forts</li>
+<li>Tools and objects: utensils, farm tools, modern gadgets</li>
+<li>Clothes and ornaments: sari, dhoti, kimono, jewellery</li>
+<li>Art and written works: paintings, sculptures, manuscripts</li>
+<li>Food items: the prepared dish on the plate</li>
+</ul>
+</div>
+<div class="card">
+<span class="tag">Intangible · non-material culture</span>
+<h3>Ideas and practices that guide how we live</h3>
+<ul class="clean">
+<li>Beliefs and values: right and wrong, respect, family</li>
+<li>Language: dialects, sayings and stories</li>
+<li>Customs and behaviour: greetings, table manners, dress codes</li>
+<li>Music and dance: folk songs, classical music, dance</li>
+<li>Festivals and rituals: celebrations, marriages, ceremonies</li>
+</ul>
+</div>
+</div>
+<aside>Quick game: call out items (a thali, the namaste, a hotel lobby chandelier, Diwali, a kimono, “Atithi Devo Bhava”) and let students shout tangible or intangible.</aside>
+</section>
+<section id="meaning" class="dark">
+<div class="head">
+<p class="eyebrow">Tangible and intangible together</p>
+<h2>Intangible culture gives meaning to tangible culture</h2>
+</div>
+<div class="grid3 anim">
+<div class="card"><span class="tag">Belief → building</span><h3>Religious beliefs</h3><p>lead to the construction of temples and mosques.</p></div>
+<div class="card"><span class="tag">Value → habit</span><h3>Traditional values</h3><p>shape food habits and clothing styles.</p></div>
+<div class="card"><span class="tag">Festival → décor</span><h3>Festivals</h3><p>bring decorations, special food and performances.</p></div>
+</div>
+<p class="lead">Both forms exist together and support each other. In a hotel, the Diwali menu is tangible; the reason it matters to the guest is intangible.</p>
+<aside>The hotel example in the last line is a teaching bridge to hospitality. Ask students for one more pairing from their own home or a hotel they have visited.</aside>
+</section>
+<section id="behaviour">
+<div class="head">
+<p class="eyebrow">1.1.5 Culture, behaviour and service</p>
+<h2>Culture is a guidebook for behaviour</h2>
+</div>
+<div class="grid2">
+<div style="display:flex;flex-direction:column;gap:24px;">
+<p>Culture teaches us how to greet others, show respect, express emotions and behave in public and private spaces.</p>
+<div class="grid3 anim">
+<div class="card"><span class="tag">India</span><p>Touching elders’ feet shows respect.</p></div>
+<div class="card"><span class="tag">Japan</span><p>Bowing reflects humility and politeness.</p></div>
+<div class="card"><span class="tag">Eye contact</span><p>Confidence in some cultures, disrespect in others.</p></div>
+</div>
+</div>
+<div class="card accent">
+<span class="tag">Where culture shapes service</span>
+<ul class="clean cardtext">
+<li><b>Communication style:</b> formal or friendly; tone, body language and gestures</li>
+<li><b>Guest treatment:</b> “Atithi Devo Bhava” in India, refreshments as respect in the Middle East, privacy and efficiency in the West</li>
+<li><b>Food and dining:</b> veg or non-veg, religious restrictions, etiquette, meal timings</li>
+<li><b>Time orientation:</b> time-strict vs relationship-oriented</li>
+</ul>
+</div>
+</div>
+<aside>Human behaviour is learned through cultural values and social norms. Service practices are culture in action. Ask students to role-play greeting a guest from India, Japan and the USA.</aside>
+</section>
+<section id="bridge" class="sand">
+<div class="head">
+<p class="eyebrow">1.1.5.3 Culture as a bridge</p>
+<h2>What people believe → how they behave → how they serve</h2>
+</div>
+<table>
+<tr><th>Cultural aspect</th><th>Human behaviour</th><th>Service practice in hospitality</th></tr>
+<tr><td class="key">Respect for elders</td><td>Polite and humble behaviour</td><td>Courteous and respectful service</td></tr>
+<tr><td class="key">Values</td><td>Ethical and caring attitude</td><td>Honest and guest-oriented service</td></tr>
+<tr><td class="key">Religious beliefs</td><td>Sensitivity towards customs</td><td>Special food arrangements, prayer facilities</td></tr>
+<tr><td class="key">Food habits</td><td>Preference-based choices</td><td>Menu customisation and dietary care</td></tr>
+<tr><td class="key">Social norms</td><td>Appropriate conduct</td><td>Proper greeting and interaction style</td></tr>
+<tr><td class="key">Greeting style</td><td>Use of gestures and words</td><td>Warm, culturally appropriate welcome</td></tr>
+<tr><td class="key">Helping attitude</td><td>Willingness to assist</td><td>Prompt, personalised guest support</td></tr>
+</table>
+<p class="small">Source: Table 1.1, How cultural aspects shape behaviour and service. Culture turns beliefs into behaviour, and behaviour into service quality.</p>
+<aside>Technical skills alone are not enough. Understanding culture helps service professionals avoid misunderstandings, build trust, personalise experiences and raise satisfaction.</aside>
+</section>
+<section id="civ-culture">
+<div class="head">
+<p class="eyebrow">1.1.6 Civilization and culture</p>
+<h2>Civilization decides what is built. Culture decides how service is delivered.</h2>
+</div>
+<div class="grid2 anim">
+<div class="card accent">
+<span class="tag">Civilization → infrastructure</span>
+<p class="cardtext">The level of social, economic, technological and architectural development of a society.</p>
+<ul class="clean cardtext">
+<li>Ancient: inns, dharamshalas, caravanserais, guest houses</li>
+<li>Modern: luxury and smart hotels, resorts, cruise ships, eco-lodges</li>
+<li>Technology: online booking, keyless rooms, automated check-in</li>
+</ul>
+</div>
+<div class="card">
+<span class="tag">Culture → service behaviour</span>
+<p>Shared values, beliefs, customs and social behaviour that shape human interaction.</p>
+<ul class="clean">
+<li>India: folded hands and “Atithi Devo Bhava”</li>
+<li>Japan: staff bow to guests as a sign of respect</li>
+<li>Middle East: high value on privacy and modesty</li>
+<li>West: professional, direct, time-oriented service</li>
+</ul>
+</div>
+</div>
+<p class="small">A five-star hotel with lifts, central AC, fire safety and smart room controls reflects civilization, not culture. Great hospitality balances both.</p>
+<aside>MCQ link: “Civilization mainly influences which aspect of hospitality?” Answer: hospitality infrastructure. Ask students to classify features of the institute’s training hotel as civilization or culture.</aside>
+</section>
+<section id="diversity" class="sand">
+<div class="head">
+<p class="eyebrow">1.1.7 Introduction and concept: diversity</p>
+<h2>Diversity, seen through six lenses</h2>
+</div>
+<p style="font-style:italic;color:#12332F;">“Diversity is the presence and recognition of differences among individuals or groups in terms of culture, beliefs, identities, experiences and ways of life.”</p>
+<div class="grid3 anim">
+<div class="card"><h3>General</h3><p>Recognising and accepting differences in race, language, religion, gender, age, abilities and perspectives.</p></div>
+<div class="card"><h3>Sociological</h3><p>Many social identities, traditions and lifestyles coexisting in a shared space.</p></div>
+<div class="card"><h3>Cultural</h3><p>The variety of cultural expressions, languages, customs, art forms and value systems.</p></div>
+<div class="card"><h3>Educational</h3><p>Including learners of different backgrounds and abilities, with equal opportunities.</p></div>
+<div class="card"><h3>Workplace</h3><p>Employees of different backgrounds and skills, driving creativity and better decisions.</p></div>
+<div class="card"><h3>Philosophical</h3><p>Differences are natural and valuable; harmony comes from mutual respect.</p></div>
+</div>
+<aside>Ask students which lens matters most in a hotel. The answer: both workplace (staff) and cultural (guests), which leads to sub-unit 1.2.</aside>
+</section>
+<section id="umbrella" class="dark">
+<div class="head">
+<p class="eyebrow">1.1.8 Cultural diversity</p>
+<h2>All cultural diversity is diversity, but not all diversity is cultural diversity</h2>
+</div>
+<div class="grid2 anim">
+<div class="card">
+<span class="tag">Diversity · the broad umbrella</span>
+<p>All human differences: age, gender, physical abilities, socio-economic status, political beliefs, education and more.</p>
+<p><b>Example:</b> a team with people of different ages, abilities and political views.</p>
+</div>
+<div class="card">
+<span class="tag">Cultural diversity · a subset</span>
+<p>Differences that come from culture: language, traditions, customs, values, rituals, art, food habits and dress.</p>
+<p><b>Example:</b> a team who speak different languages, follow different traditions and celebrate different festivals.</p>
+</div>
+</div>
+<p class="lead">In hospitality, cultural diversity means understanding and respecting the culture, religion, language, customs and food habits of guests.</p>
+<aside>Did you know? A hotel may use modern technology and luxury infrastructure (civilization) yet still follow traditional welcome rituals and local cuisine (culture). Cultural misunderstandings usually come from differences in values, body language and food habits, not poor intentions.</aside>
+</section>
+<section id="check11">
+<div class="head">
+<p class="eyebrow">Check back · 1.1</p>
+<h2>Pause and recall</h2>
+</div>
+<div class="grid5 anim">
+<div class="card"><p class="bignum">1</p><p>How is culture compared to a rope? What do its strands represent?</p></div>
+<div class="card"><p class="bignum">2</p><p>Differentiate tangible and intangible culture with examples.</p></div>
+<div class="card"><p class="bignum">3</p><p>How does culture influence behaviour and service practices?</p></div>
+<div class="card"><p class="bignum">4</p><p>Why does civilization shape infrastructure while culture shapes service behaviour?</p></div>
+<div class="card"><p class="bignum">5</p><p>Distinguish diversity from cultural diversity with a hotel example.</p></div>
+</div>
+<p class="small">Think–pair–share: two minutes alone, two with a partner, then volunteers answer.</p>
+<aside>Use think–pair–share or cold-call. These five questions are the Check Back Questions at the end of section 1.1 in the study material.</aside>
+</section>
+<section id="s12" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<p class="divnum fade">1.2</p>
+<h2>Significance of Cultural Diversity in Hospitality</h2>
+<p class="lead">Guests · Employees · Guest satisfaction · Classroom cases</p>
+<div class="spacer"></div>
+<aside>In hospitality, cultural diversity is not just a social idea. It is a daily operational reality.</aside>
+</section>
+<section id="two-levels">
+<div class="head">
+<p class="eyebrow">1.2.1 Cultural diversity in hospitality</p>
+<h2>Diversity shows up at two levels</h2>
+</div>
+<div class="grid2 anim">
+<div class="card accent">
+<span class="tag">Level 1</span>
+<h3>Among guests</h3>
+<p class="cardtext">Guests arrive with their own expectations about food, communication style, personal space, religious practice, etiquette and service.</p>
+</div>
+<div class="card accent">
+<span class="tag">Level 2</span>
+<h3>Among employees</h3>
+<p class="cardtext">Teams draw on people from many regions, communities and cultural identities who must work in harmony.</p>
+</div>
+</div>
+<div class="card">
+<h3>Why it is an operational reality, not just a social concept</h3>
+<p>Hotels, resorts, airlines, cruise ships, restaurants and travel services operate in a global environment. Cultural diversity directly shapes service delivery, guest experience and business success. Indian hospitality embraces it naturally because Indian culture values inclusiveness and mutual respect.</p>
+</div>
+<aside>Ask: in our institute’s training restaurant, where do you see Level 1 and Level 2 diversity? Link to Check Back Questions 1 and 2 of section 1.2.</aside>
+</section>
+<section id="satisfaction" class="sand">
+<div class="head">
+<p class="eyebrow">1.2.2–1.2.3 Culture and guest satisfaction</p>
+<h2>Guests who feel understood feel welcome</h2>
+</div>
+<p>Culture shapes how guests judge service quality, how they show satisfaction or displeasure, and how they interact with staff. Some value formality and privacy; others prefer warmth and personal interaction.</p>
+<div class="grid4 anim">
+<div class="card"><span class="tag">Food</span><h3>Respect dietary laws</h3><p>Vegetarian, vegan, halal, kosher, satvik and Jain options</p></div>
+<div class="card"><span class="tag">Faith</span><h3>Accommodate practice</h3><p>Prayer facilities and festival-aware menus</p></div>
+<div class="card"><span class="tag">Greeting</span><h3>Welcome their way</h3><p>Greet guests in their preferred manner</p></div>
+<div class="card"><span class="tag">Etiquette</span><h3>Read the cues</h3><p>Gender norms, body language, personal space</p></div>
+</div>
+<p class="small">Did you know? Many international chains keep cultural preference profiles of repeat guests, and language barriers are one of the most common causes of guest dissatisfaction.</p>
+<aside>Simple gestures create memorable experiences. Ask students to share a time they felt especially welcomed, or unwelcome, while travelling, and what cultural cue was involved.</aside>
+</section>
+<section id="cases12">
+<div class="head">
+<p class="eyebrow">1.2.4 Case situations for classroom discussion</p>
+<h2>What went wrong, and what should we learn?</h2>
+</div>
+<div class="grid5 anim">
+<div class="card"><span class="tag">Food</span><p>A Middle Eastern guest is served food containing pork because staff lack cultural awareness.</p><p><b>Learn:</b> know religious food restrictions.</p></div>
+<div class="card"><span class="tag">Greeting</span><p>A European guest is uneasy when staff stand too close and keep using first names.</p><p><b>Learn:</b> respect personal space and formality.</p></div>
+<div class="card"><span class="tag">Festival</span><p>An Indian guest abroad expects vegetarian food during Navratri; the hotel misses it.</p><p><b>Learn:</b> keep a cultural calendar.</p></div>
+<div class="card"><span class="tag">Language</span><p>A Japanese guest struggles with hotel instructions; there is no multilingual support.</p><p><b>Learn:</b> language care builds trust.</p></div>
+<div class="card"><span class="tag">Workforce</span><p>A culturally diverse hotel team faces internal conflict caused by stereotypes.</p><p><b>Discuss:</b> how should a manager respond?</p></div>
+</div>
+<aside>Split the class into five groups, one case each. Five minutes to identify the cultural cue that was missed and one standard operating step that would prevent it. Case 5 has no learning given in the material; let students propose it.</aside>
+</section>
+<section id="future" class="dark">
+<div class="head">
+<p class="eyebrow">Significance for future hospitality professionals</p>
+<h2>Why this matters for your career</h2>
+</div>
+<div class="grid5 anim">
+<div class="card"><p class="bignum">01</p><h3>Personalise</h3><p>Deliver guest experiences that fit the person</p></div>
+<div class="card"><p class="bignum">02</p><h3>Prevent</h3><p>Avoid cultural conflicts and complaints</p></div>
+<div class="card"><p class="bignum">03</p><h3>Go global</h3><p>Open up international career opportunities</p></div>
+<div class="card"><p class="bignum">04</p><h3>Stay rooted</h3><p>Respect your own roots while appreciating others</p></div>
+<div class="card"><p class="bignum">05</p><h3>Lead</h3><p>Grow into culturally intelligent leaders</p></div>
+</div>
+<p class="lead">Cultural diversity training improves guest satisfaction and also reduces workplace conflict and improves teamwork.</p>
+<aside>Close sub-unit 1.2 with Check Back Question 5: why is cultural diversity important for professionals working in a global environment?</aside>
+</section>
+<section id="s13" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<p class="divnum fade">1.3</p>
+<h2>Stereotypes, Biases and Cultural Sensitivity</h2>
+<p class="lead">Types of stereotypes · Biases in hospitality · Sensitivity in practice · Case studies</p>
+<div class="spacer"></div>
+<aside>Now we look at what gets in the way of good cross-cultural service, and how to fix it.</aside>
+</section>
+<section id="stereotypes">
+<div class="head">
+<p class="eyebrow">1.3 Stereotypes</p>
+<h2>A stereotype is a shortcut that skips the guest</h2>
+</div>
+<p class="quote fade">Stereotypes are oversimplified, generalised beliefs about guests or employees based on nationality, religion, region, language or cultural background.</p>
+<div class="grid3 anim">
+<div class="card"><h3>They start with a small truth</h3><p>“Italians love food” is true, but so does everyone. A small observation gets stretched into a label.</p></div>
+<div class="card"><h3>Media feeds them</h3><p>Films, reels and memes shape many stereotypes more than real contact does.</p></div>
+<div class="card"><h3>Travel breaks them</h3><p>A “quiet” guest can turn cheerful on holiday. Real people are more varied than labels.</p></div>
+</div>
+<aside>Example from the text: assuming all guests from one country like spicy food. Such assumptions lead to misunderstandings and weaker service. Ask students for a stereotype they have heard about their own state.</aside>
+</section>
+<section id="types" class="sand">
+<div class="head">
+<p class="eyebrow">1.3.1 Types of cultural stereotypes</p>
+<h2>Eight stereotypes to catch yourself making</h2>
+</div>
+<table>
+<tr><th style="width:26%">Type</th><th style="width:42%">Example heard in hotels</th><th>Impact</th></tr>
+<tr><td class="key">Nationality-based</td><td>“All Germans are rigid and obsessed with rules.”</td><td>Biased, unequal treatment</td></tr>
+<tr><td class="key">Food and dining</td><td>“Vegetarians are difficult guests.”</td><td>Wrong menu suggestions</td></tr>
+<tr><td class="key">Religious and ritual</td><td>“People who are fasting are troublesome.”</td><td>Disrespect, poor guest relations</td></tr>
+<tr><td class="key">Language</td><td>“Guests who don’t speak English are uneducated.”</td><td>Communication gaps, lost confidence</td></tr>
+<tr><td class="key">Behaviour and etiquette</td><td>“Young travellers lack manners.”</td><td>Misread guest needs</td></tr>
+<tr><td class="key">Socio-economic</td><td>“Budget travellers don’t deserve premium service.”</td><td>Breaks service equality and ethics</td></tr>
+<tr><td class="key">Gender and role</td><td>“Women travellers need extra supervision.”</td><td>Discomfort, perceived discrimination</td></tr>
+<tr><td class="key">Workforce</td><td>“Staff from rural backgrounds are less professional.”</td><td>Hurts teamwork, morale, service</td></tr>
+</table>
+<aside>All examples are listed in the study material as stereotypes to avoid, not as truths. Activity: students rewrite each stereotype as a neutral question a staff member could ask instead, e.g. “Do you have any dietary preferences?”</aside>
+</section>
+<section id="bias">
+<div class="head">
+<p class="eyebrow">1.3.2 Biases in hospitality</p>
+<h2>Bias: an unfair preference, often unconscious</h2>
+</div>
+<p>Cultural bias is judging guests, colleagues or service practices by your own cultural standards. It quietly changes tone, body language and attention, and guests notice at once.</p>
+<div class="grid5 anim">
+<div class="card"><h3>Service expectation</h3><p>Assuming every guest wants the same food, pace or personal space</p></div>
+<div class="card"><h3>Communication</h3><p>Misjudging accents, fluency, eye contact or gestures</p></div>
+<div class="card"><h3>Food and dining</h3><p>Undervaluing religious diets or traditional eating styles</p></div>
+<div class="card"><h3>Behavioural</h3><p>Reading loudness, bargaining or reserve as rudeness</p></div>
+<div class="card"><h3>Workplace</h3><p>Culture, not competence, shaping hiring, tasks or promotion</p></div>
+</div>
+<p class="small">Bias is learned, not born, and it runs on autopilot. Regular contact with other cultures reduces it.</p>
+<aside>Example from the text: a staff member may unknowingly favour guests from a familiar background, which other guests read as discrimination. Ask: how would you notice your own bias at the front desk?</aside>
+</section>
+<section id="sensitivity" class="dark">
+<div class="head">
+<p class="eyebrow">1.3.2.2 Cultural sensitivity in hospitality</p>
+<h2>Understand, respect, adapt, without judging</h2>
+</div>
+<div class="grid4 anim">
+<div class="card"><span class="tag">Guest interaction</span><p>Formal greetings for many Japanese or Korean guests; friendly conversation for many Australian or American guests.</p></div>
+<div class="card"><span class="tag">Food and beverage</span><p>Halal for Muslim guests, vegetarian or satvik for some Indian guests, kosher for Jewish guests.</p></div>
+<div class="card"><span class="tag">Body language</span><p>Avoiding eye contact shows respect in many Asian cultures; in the West it signals confidence.</p></div>
+<div class="card"><span class="tag">Festivals</span><p>Diwali, Eid, Christmas or Chinese New Year décor and menus make guests feel valued.</p></div>
+</div>
+<div class="grid2">
+<div class="card accent"><h3>Atithi Devo Bhava</h3><p class="cardtext">“The guest is God.”</p></div>
+<div class="card accent"><h3>Vasudhaiva Kutumbakam</h3><p class="cardtext">“The world is one family.”</p></div>
+</div>
+<p class="small">In practice: observe without judgment, ask politely when unsure, and customise rooms, menus and communication style.</p>
+<aside>Cultural sensitivity needs empathy, patience and adaptability. It is the core skill for global hospitality careers. Note the word “many”: even sensitivity tips are tendencies, not rules. Always ask the individual guest.</aside>
+</section>
+<section id="case-frankfurt" class="sand">
+<div class="head">
+<p class="eyebrow">1.3.3 Case study 1 · Frankfurt, Germany</p>
+<h2>A Japanese delegation at a luxury business hotel</h2>
+</div>
+<div class="flow anim">
+<div class="step"><span class="tag">Observed</span><h3>Quiet discomfort</h3><p class="steptext">Guests spoke softly, avoided eye contact, hesitated to make requests, left breakfast unfinished and returned blank feedback cards.</p></div>
+<div class="step"><span class="tag">Action</span><h3>Small adjustments</h3><p class="steptext">Formal tone at the desk; a Japanese-speaking guest relations executive; rice, miso soup and green tea at breakfast; housekeeping entered only on confirmation.</p></div>
+<div class="step"><span class="tag">Outcome</span><h3>Trust and business</h3><p class="steptext">Written notes of thanks, a two-day extension, a long-term accommodation agreement and excellent ratings online.</p></div>
+</div>
+<div class="grid3">
+<div class="card"><p>Sensitivity means understanding behaviour, not judging it.</p></div>
+<div class="card"><p>Silence or no feedback does not always mean satisfaction.</p></div>
+<div class="card"><p>Cultural training directly drives business growth.</p></div>
+</div>
+<aside>Ask before revealing the actions: “You are the front office manager on day one. What would you change?” Then reveal. Key point: cultural sensitivity is not an extra service, it is a core professional skill.</aside>
+</section>
+<section id="case-kolkata">
+<div class="head">
+<p class="eyebrow">1.3.3 Case study 2 · Kolkata, India</p>
+<h2>Two Indian groups at “Sunrise Residency”</h2>
+</div>
+<p>A family from Bihar, here for a personal event, and a business delegation from Mumbai. Staff first served both based on assumptions about regional habits, instead of asking.</p>
+<div class="grid4 anim">
+<div class="card"><span class="tag">Train</span><h3>Sensitivity workshops</h3><p>On regional differences and avoiding assumptions</p></div>
+<div class="card"><span class="tag">Ask</span><h3>Preference check</h3><p>Food, room and service needs asked politely</p></div>
+<div class="card"><span class="tag">Equal</span><h3>Fair access</h3><p>Upgrades and amenities by preference, not region</p></div>
+<div class="card"><span class="tag">Adapt</span><h3>Better communication</h3><p>Greetings matched to each guest’s comfort</p></div>
+</div>
+<p class="lead">Outcome: every guest felt respected. Lesson: focus on the individual, not the region.</p>
+<aside>India’s internal diversity is as real as international diversity. Bias against guests from particular states is still bias. Ask students how they would feel if they were served based on their state rather than their preferences.</aside>
+</section>
+<section id="summary" class="sand">
+<div class="head">
+<p class="eyebrow">Let’s sum up</p>
+<h2>Five ideas to take away</h2>
+</div>
+<div class="grid5 anim">
+<div class="card"><p class="bignum">1</p><h3>Culture</h3><p>Shapes values, beliefs, customs, behaviour and service practice</p></div>
+<div class="card"><p class="bignum">2</p><h3>Two forms</h3><p>Tangible (food, dress, buildings) and intangible (beliefs, norms)</p></div>
+<div class="card"><p class="bignum">3</p><h3>Civilization</h3><p>Shapes infrastructure; culture shapes service behaviour</p></div>
+<div class="card"><p class="bignum">4</p><h3>Diversity</h3><p>Exists among guests and staff; cultural diversity is one part of it</p></div>
+<div class="card"><p class="bignum">5</p><h3>Sensitivity</h3><p>Replaces stereotypes and bias with respect and personal service</p></div>
+</div>
+<p class="lead">Excellent, ethical hospitality starts with seeing each guest as a person, not a category.</p>
+<aside>Return to the objectives slide and ask students to rate their confidence on each objective from 1 to 5.</aside>
+</section>
+<section id="quiz">
+<div class="head">
+<p class="eyebrow">Classroom check · case-based question</p>
+<h2>The vegetarian request</h2>
+</div>
+<div class="grid2">
+<div class="card accent">
+<span class="tag">Scenario</span>
+<p class="cardtext" style="font-size:32px;">A European guest at a luxury hotel asks for vegetarian options. The front desk assumes all European guests eat non-vegetarian food and does not mention the Sattvik and wellness menu.</p>
+</div>
+<div class="card">
+<span class="tag">Discuss</span>
+<ul class="clean">
+<li>Identify the stereotype in this scenario.</li>
+<li>What problem does it cause?</li>
+<li>What should the staff have done?</li>
+<li>How would cultural sensitivity improve the experience?</li>
+<li>What is the learning for hospitality professionals?</li>
+</ul>
+</div>
+</div>
+<p class="small">Quick true or false: culture is inherited biologically (false) · cultural diversity exists only among guests (false) · stereotypes can harm service quality (true).</p>
+<aside>Case 1 from the Review Questions. Model answer: the stereotype is food and dining / nationality based. The guest’s actual request was ignored. Correct approach: listen, then present all suitable options including the Sattvik menu. Learning: ask, don’t assume.</aside>
+</section>
+<section id="closing" class="dark">
+<div class="spacer"></div>
+<p class="eyebrow">Next: Unit 2</p>
+<h1 class="fade">Indian Cultural and Regional Diversity</h1>
+<div class="rule"></div>
+<p class="lead">Regions, languages and religions of India · traditions and customs · dance, music and handicrafts · regional cuisine and festivals in hospitality</p>
+<div class="spacer"></div>
+<p class="small">Prepared by Dr. Kiran Mayi Audina · Shri Shakti Institute of Hotel Management</p>
+<aside>Homework: answer the five long-answer questions at the end of Unit 1 in the study material. Next class moves to Unit 2.</aside>
+</section>
+</div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+k+')';}
+function key(x,j){var b=x.getAttribute('data-build-in');if(b===null)return 1000+j;var m=b.match(/\d+/);return m?+m[0]:0;}
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment,[data-build-in]')).map(function(x,j){x._k=key(x,j);return x;});}
+function show(j){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,j));S[i].classList.add('on');n.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){var k=Math.min.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.add('visible')});return;}if(i<S.length-1)show(i+1);}
+function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){var k=Math.max.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.remove('visible')});return;}show(i-1);}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
+document.getElementById('fs').onclick=function(){var e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen());};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev)();x0=null;});
+d.addEventListener('click',function(e){if(!e.target.closest('a'))next();});
+addEventListener('resize',fit);fit();var h=parseInt(location.hash.slice(1));show(h>0?h-1:0);})();</script></body></html>

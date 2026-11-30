@@ -1,0 +1,528 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../logo.jpg"></head><body><title>Recruitment, Selection, Psychological Tests, Resumes &amp; Group Discussions</title><script>(function(){try{var s=JSON.parse(localStorage.getItem("pa-session")||"null");if(s&&s.k)return;}catch(e){}location.replace("../index.html");})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;display=swap"><style>:root {
+  --ink: #1C2B3A;
+  --ivory: #F6F3EC;
+  --paper: #FFFDF8;
+  --terra: #B5472F;
+  --terra-soft: #F6E2DA;
+  --terra-light: #F2A88F;
+  --teal: #24706B;
+  --teal-soft: #DCEDEA;
+  --teal-light: #8FC7C1;
+  --muted: #56616E;
+  --rule: #D9D2C3;
+  --mist: #C9D1DA;
+}
+body { font-family: "Inter", sans-serif; color: var(--ink); }
+section {
+  counter-increment: page;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+section.dark { background: var(--ink); color: var(--ivory); }
+h1 { font-family: "Source Serif 4", serif; font-size: 80px; font-weight: 600; line-height: 1.1; color: var(--ivory); width: 1500px; }
+h2 { font-family: "Source Serif 4", serif; font-size: 60px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+h3 { font-family: "Inter", sans-serif; font-size: 32px; font-weight: 700; line-height: 1.2; }
+p { font-size: 28px; line-height: 1.4; }
+li { font-size: 26px; line-height: 1.4; margin-bottom: 8px; }
+b { font-weight: 700; }
+
+.kicker { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: -16px; }
+.kicker.light { color: var(--teal-light); }
+.lead { font-size: 30px; }
+.small { font-size: 24px; color: var(--muted); }
+.note { font-size: 24px; line-height: 1.4; background: var(--paper); border-left: 6px solid var(--terra); padding: 14px 24px; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1300px; font-size: 24px; color: var(--muted); }
+.pnum { position: absolute; left: 1592px; bottom: 64px; width: 200px; text-align: right; font-size: 24px; color: var(--muted); }
+.pnum::after { content: counter(page); }
+.foot.light { color: #9AA7B4; }
+.pnum.light { color: #9AA7B4; }
+
+/* cover */
+section.cover { justify-content: center; }
+.cover-band { position: absolute; left: 0; top: 0; width: 28px; height: 1080px; background: var(--terra); }
+.logo-ph { position: absolute; left: 128px; top: 72px; width: 600px; font-size: 24px; color: #9AA7B4; }
+.cover-text { display: flex; flex-direction: column; gap: 32px; }
+.cover-sub { font-size: 30px; color: var(--mist); }
+.byline { font-size: 28px; color: var(--ivory); margin-top: 32px; border-top: 2px solid #3B4D60; padding-top: 28px; }
+
+/* statement */
+.statement { font-size: 68px; color: var(--ivory); line-height: 1.15; }
+.hl { color: var(--terra-light); }
+.trio { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-top: 24px; }
+.tri { border-top: 4px solid var(--terra-light); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.tri h3 { font-size: 40px; color: var(--ivory); }
+.tri p { font-size: 26px; color: var(--mist); }
+
+/* roadmap */
+.road { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 16px; }
+.road-item { background: var(--paper); border-radius: 14px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; border-top: 6px solid var(--teal); }
+.road-item .num { font-family: "Source Serif 4", serif; font-size: 48px; font-weight: 600; color: var(--terra); line-height: 1; }
+.road-item h3 { font-size: 30px; }
+.road-item p { font-size: 24px; color: var(--muted); }
+
+/* pipeline */
+.flow { display: flex; align-items: stretch; gap: 16px; margin-top: 24px; }
+.step { flex: 1; background: var(--paper); border: 2px solid var(--rule); border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; }
+.step.rec { background: var(--teal-soft); border-color: var(--teal); }
+.step.sel { background: var(--terra-soft); border-color: var(--terra); }
+.step-t { font-size: 30px; font-weight: 700; line-height: 1.2; }
+.step-d { font-size: 24px; color: var(--muted); }
+.arr { width: 40px; height: 24px; background: var(--ink); align-self: center; flex: none; }
+
+/* cards */
+.cards { display: grid; gap: 32px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.cards.three { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--paper); border-radius: 16px; padding: 36px 40px; border-top: 8px solid var(--teal); display: flex; flex-direction: column; gap: 16px; }
+.card.c-rec { border-top-color: var(--teal); }
+.card.c-sel { border-top-color: var(--ink); }
+.card.c-fix { border-top-color: var(--terra); }
+.card h3 { font-size: 32px; }
+.card p { font-size: 26px; }
+.card .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
+.card .eg { font-size: 24px; background: var(--ivory); padding: 16px 20px; border-radius: 10px; }
+
+/* tables */
+.tbl { width: 1664px; font-size: 26px; color: var(--ink); }
+.tbl-sm { font-size: 24px; }
+.hdr { background: var(--ink); color: var(--ivory); }
+.hdr th { color: var(--ivory); font-weight: 700; }
+
+/* corrections */
+.fixes { display: flex; flex-direction: column; gap: 20px; }
+.fix { background: var(--terra-soft); border-left: 8px solid var(--terra); border-radius: 10px; padding: 24px 32px; display: flex; flex-direction: column; gap: 8px; }
+.fix .fix-t { font-size: 28px; font-weight: 700; }
+.fix .fix-d { font-size: 26px; }
+
+/* funnel */
+.funnel { display: flex; flex-direction: column; gap: 10px; }
+.frow { display: flex; align-items: center; gap: 40px; }
+.fwrap { width: 860px; display: flex; justify-content: center; flex: none; }
+.fbar { background: var(--teal); border-radius: 10px; padding: 14px 20px; }
+.fbar .fbar-t { font-size: 26px; font-weight: 600; color: var(--paper); text-align: center; }
+.fdesc { font-size: 24px; color: var(--muted); }
+
+/* validity chart */
+.chart-wrap { display: grid; grid-template-columns: 3fr 2fr; gap: 64px; margin-top: 16px; }
+.bars { display: flex; flex-direction: column; gap: 36px; justify-content: center; }
+.brow { display: flex; align-items: center; gap: 24px; }
+.blab { width: 360px; font-size: 26px; flex: none; }
+.btrack { flex: 1; height: 48px; background: #E8E2D5; border-radius: 8px; overflow: hidden; display: flex; }
+.bfill { height: 48px; background: var(--teal); }
+.bfill.top { background: var(--terra); }
+.bval { width: 90px; font-size: 32px; font-weight: 700; flex: none; }
+.takeaway { background: var(--paper); border-radius: 16px; padding: 36px 40px; display: flex; flex-direction: column; gap: 18px; border-top: 8px solid var(--terra); }
+.takeaway p { font-size: 26px; }
+.takeaway .small { font-size: 24px; color: var(--muted); }
+
+/* phases */
+.phases { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 8px; }
+.phase { background: var(--paper); border-radius: 16px; padding: 36px; border-top: 8px solid var(--teal); display: flex; flex-direction: column; gap: 16px; }
+.phase .phase-n { font-size: 28px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 2px; }
+
+/* ethics */
+.ethics { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 8px; }
+.eth { background: var(--paper); border-radius: 14px; padding: 32px 26px; display: flex; flex-direction: column; gap: 14px; }
+.eicon { width: 52px; height: 52px; color: var(--teal); }
+.eth h3 { font-size: 26px; }
+.eth p { font-size: 24px; color: var(--muted); }
+
+/* resume anatomy */
+.anat { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; }
+.anat-doc { background: var(--paper); border: 2px solid var(--rule); border-radius: 12px; padding: 32px 40px; display: flex; flex-direction: column; gap: 14px; }
+.ad-h { border-bottom: 3px solid var(--ink); padding-bottom: 12px; }
+.ad-name { font-size: 26px; font-weight: 700; }
+.ad-s { border-left: 6px solid var(--teal); padding-left: 20px; }
+.ad-t { font-size: 26px; font-weight: 700; }
+.ad-d { font-size: 24px; color: var(--muted); }
+.anat-side { display: flex; flex-direction: column; gap: 24px; }
+.anat-side .card { padding: 28px 32px; gap: 10px; }
+
+/* six skills */
+.grid6 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.g6 { background: var(--paper); border-radius: 14px; padding: 30px 32px; display: flex; flex-direction: column; gap: 10px; }
+.g6 .g6n { font-family: "Source Serif 4", serif; font-size: 44px; font-weight: 600; color: var(--terra); line-height: 1; }
+.g6 h3 { font-size: 30px; }
+.g6 p { font-size: 26px; color: var(--muted); }
+
+/* before / after */
+.ba { display: flex; flex-direction: column; gap: 24px; margin-top: 8px; }
+.ba-row { display: flex; align-items: center; gap: 24px; }
+.ba-row .ba-weak { width: 560px; flex: none; font-size: 26px; color: var(--muted); background: #ECE6DA; padding: 22px 26px; border-radius: 10px; }
+.ba-row .ba-strong { flex: 1; font-size: 26px; background: var(--teal-soft); border-left: 6px solid var(--teal); padding: 22px 26px; border-radius: 10px; }
+
+/* gd types */
+.split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+.split .tbl { width: 700px; }
+.col { display: flex; flex-direction: column; gap: 20px; }
+.type { background: var(--paper); border-left: 6px solid var(--teal); border-radius: 12px; padding: 22px 28px; display: flex; flex-direction: column; gap: 6px; }
+.type h3 { font-size: 30px; }
+.type p { font-size: 24px; color: var(--muted); }
+
+/* recap and refs */
+.recap li { font-size: 30px; line-height: 1.4; margin-bottom: 18px; }
+.refs { display: flex; flex-direction: column; gap: 10px; }
+.refs p { font-size: 24px; line-height: 1.35; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.card, .step, .road-item, .phase, .eth, .g6, .fix, .ba-row, .type, .tri, .frow, .brow { animation: rise 500ms ease-out both; }
+html,body{margin:0;height:100%;background:#111;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;overflow:hidden}
+#deck>section:not(.on){display:none!important}
+#deck>section.on{display:flex}
+#deck aside{display:none!important}
+:where(#deck) :where(h1,h2,h3,h4,h5,h6,p,figure,blockquote){margin:0}
+*{box-sizing:border-box}
+.bar{position:fixed;bottom:10px;right:10px;display:flex;gap:8px;z-index:9}
+.bar button{font:600 15px system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
+.bar span{font:600 14px system-ui,sans-serif;color:#fff;align-self:center;padding:8px 12px;border-radius:999px;background:rgba(17,17,17,.7)}
+.xi{display:inline-block;width:32px;height:32px;flex:none;line-height:0}.xi svg{width:100%;height:100%;display:block}
+x-shape{display:inline-block;width:48px;height:24px;background:currentColor;flex:none;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+iframe.xe{border:0;background:transparent;display:block}
+[data-build-in]{transition:opacity .35s,transform .35s}[data-build-in]:not(.visible){opacity:0;transform:scale(.85)}
+img.logo-ph{width:auto!important;height:120px;object-fit:contain}</style><div id="stage"><div id="deck"><section id="cover" class="dark cover">
+
+<div class="cover-band"></div>
+<img class="logo-ph" src="../logo.jpg" alt="IHM Shri Shakti logo">
+<div class="cover-text">
+<p class="kicker light">Employability Skills &#160;·&#160; Selection Process</p>
+<h1>Recruitment, Selection and the Tools That Decide Who Gets Hired</h1>
+<p class="cover-sub">Recruitment vs selection &#160;·&#160; Psychological tests &#160;·&#160; Resume, CV &amp; biodata &#160;·&#160; Group discussions</p>
+<p class="byline">Prepared by Dr. Kiran Mayi Audina<br>Shri Shakti Institute of Hotel Management, Hyderabad</p>
+</div>
+<aside>Welcome students. This session corrects and deepens the textbook chapter. Ask: Who has applied for an internship? What happened between applying and getting the offer? That journey is today's topic.</aside>
+</section>
+<section id="roadmap">
+<p class="kicker">Today's roadmap</p><h2>Five questions we will answer</h2>
+<div class="road">
+<div class="road-item"><p class="num">01</p><h3>Recruitment vs selection</h3><p>How are they different, and where does each start and stop?</p></div>
+<div class="road-item"><p class="num">02</p><h3>Psychological tests</h3><p>What are they, and what can they measure fairly?</p></div>
+<div class="road-item"><p class="num">03</p><h3>The psychologist's role</h3><p>Who may give these tests, and what are their duties?</p></div>
+<div class="road-item"><p class="num">04</p><h3>Resume, CV, biodata</h3><p>Which document, when, and how to draft a strong resume?</p></div>
+<div class="road-item"><p class="num">05</p><h3>Group discussions</h3><p>What is a GD, and why do hotels use it to select?</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Walk through the five questions. Tell students that slides marked 'Textbook correction' fix points in the NCHMCT chapter that are inaccurate.</aside>
+</section>
+<section id="pipeline">
+<p class="kicker">Part 1 · Recruitment vs selection</p><h2>Two stages of one hiring pipeline</h2>
+<div class="flow">
+<div class="step pre"><p class="step-t">HR planning</p><p class="step-d">How many people, which jobs?</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step pre"><p class="step-t">Job analysis</p><p class="step-d">Job description &amp; job specification</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step rec"><p class="step-t">Recruitment</p><p class="step-d">Attract a pool of suitable applicants</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step sel"><p class="step-t">Selection</p><p class="step-d">Choose the best fit from that pool</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="step pre"><p class="step-t">Placement &amp; induction</p><p class="step-d">Offer, joining, orientation</p></div>
+</div>
+<p class="lead">Recruitment <b>ends</b> when applications arrive. Selection <b>begins</b> with those applications and ends with a job offer.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Stress that neither stage starts from nothing: both depend on job analysis. The job specification tells the recruiter whom to attract and tells the selector what to test.</aside>
+</section>
+<section id="definitions">
+<p class="kicker">Part 1 · Recruitment vs selection</p><h2>Casting the net, then sorting the catch</h2>
+<div class="cards two">
+<div class="card c-rec"><p class="tag">Recruitment</p><h3>Searching and attracting</h3><p>"The process of searching for prospective employees and stimulating and encouraging them to apply for jobs in an organisation." (Edwin B. Flippo)</p><p class="eg"><b>Hotel example:</b> a 5-star property posts 20 F&amp;B associate jobs on Naukri, visits two IHM campuses and runs an employee-referral scheme. 400 people apply.</p></div>
+<div class="card c-sel"><p class="tag">Selection</p><h3>Screening and choosing</h3><p>The process of assessing applicants against the job specification and choosing those most likely to succeed in the job.</p><p class="eg"><b>Hotel example:</b> the 400 applications are screened, tested, interviewed and reference-checked. 20 people receive offers.</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Analogy: a fisherman first casts a wide net (recruitment), then sorts the catch and keeps only the right fish (selection). Selection ratio here = 20 / 400 = 0.05.</aside>
+</section>
+<section id="distinctions">
+<p class="kicker">Part 1 · Recruitment vs selection</p><h2>The stark differences at a glance</h2><table class="tbl"><tr class="hdr"><th style="width:22%">Basis</th><th style="width:39%">Recruitment</th><th style="width:39%">Selection</th></tr><tr><td>Purpose</td><td>Build a large pool of suitable applicants</td><td>Pick the best-fit candidates from the pool</td></tr><tr><td>Key question</td><td>"Who might want this job?"</td><td>"Who will do this job best?"</td></tr><tr><td>Nature</td><td>Inviting: encourages people to apply</td><td>Screening: rejects most applicants</td></tr><tr><td>Sequence</td><td>Comes first</td><td>Follows recruitment</td></tr><tr><td>Typical tools</td><td>Job ads, portals, campus drives, referrals</td><td>Tests, GD, interviews, reference checks</td></tr><tr><td>Output</td><td>Applications received</td><td>Job offers made</td></tr><tr><td>Contract</td><td>None created</td><td>Ends in an employment contract</td></tr><tr><td>Success measure</td><td>Quality and size of the applicant pool</td><td>On-the-job performance of those hired</td></tr></table><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Have students cover one column and recall the other. The textbook calls recruitment 'positive' and selection 'negative': explain that 'negative' only means selection screens people out. It is not a bad process.</aside>
+</section>
+<section id="correction1">
+<p class="kicker">Textbook correction</p><h2>Three points to set straight</h2>
+<div class="fixes">
+<div class="fix"><p class="fix-t">"The first step of recruitment is advertising."</p><p class="fix-d">Not quite. Recruitment starts with a <b>job requisition</b> based on HR planning and job analysis. You cannot advertise a job you have not defined.</p></div>
+<div class="fix"><p class="fix-t">"Selection is a negative process."</p><p class="fix-d">"Negative" only means it <b>screens out</b> more people than it takes in. A good selection process is fair, transparent and treats every applicant with respect.</p></div>
+<div class="fix"><p class="fix-t">"Behavioural question: <i>Suppose</i> guests arrive without bookings… what would you do?"</p><p class="fix-d">That is a <b>situational</b> question (hypothetical future). A behavioural question asks about the <b>past</b>: "Tell me about a time you handled an overbooked shift."</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Point to page references in the textbook so students can annotate their copies.</aside>
+</section>
+<section id="funnel">
+<p class="kicker">Part 1 · Selection</p><h2>Selection is a series of hurdles</h2><div class="funnel"><div class="frow"><div class="fwrap"><div class="fbar" style="width:100%"><p class="fbar-t">Application screening</p></div></div><p class="fdesc">Check minimum criteria in the job specification</p></div><div class="frow"><div class="fwrap"><div class="fbar" style="width:90%"><p class="fbar-t">Employment tests</p></div></div><p class="fdesc">Trade test, aptitude or personality test</p></div><div class="frow"><div class="fwrap"><div class="fbar" style="width:80%"><p class="fbar-t">Group discussion</p></div></div><p class="fdesc">Teamwork, communication, initiative</p></div><div class="frow"><div class="fwrap"><div class="fbar" style="width:70%"><p class="fbar-t">Interviews</p></div></div><p class="fdesc">Preliminary, then final (structured is best)</p></div><div class="frow"><div class="fwrap"><div class="fbar" style="width:62%"><p class="fbar-t">Reference &amp; background check</p></div></div><p class="fdesc">Verify past performance and conduct</p></div><div class="frow"><div class="fwrap"><div class="fbar" style="width:54%"><p class="fbar-t">Medical examination</p></div></div><p class="fdesc">Fitness for the job, by a doctor</p></div><div class="frow"><div class="fwrap"><div class="fbar" style="width:48%"><p class="fbar-t">Job offer &amp; placement</p></div></div><p class="fdesc">Contract signed; induction begins</p></div></div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>The order varies by hotel and level. For entry-level F&B roles, a trade test or practical often comes before the interview. Each stage removes applicants: the funnel narrows.</aside>
+</section>
+<section id="validity">
+<p class="kicker">Part 1 · Selection</p><h2>Which selection tools predict job performance best?</h2>
+<div class="chart-wrap">
+<div class="bars"><div class="brow"><p class="blab">Structured interview</p><div class="btrack"><div class="bfill top" style="width:84%"></div></div><p class="bval">0.42</p></div><div class="brow"><p class="blab">Work sample test</p><div class="btrack"><div class="bfill" style="width:66%"></div></div><p class="bval">0.33</p></div><div class="brow"><p class="blab">Cognitive ability test</p><div class="btrack"><div class="bfill" style="width:62%"></div></div><p class="bval">0.31</p></div><div class="brow"><p class="blab">Unstructured interview</p><div class="btrack"><div class="bfill" style="width:38%"></div></div><p class="bval">0.19</p></div></div>
+<div class="takeaway"><h3>What this tells us</h3><p>A <b>structured interview</b> (same job-related questions and a scoring guide for every candidate) predicts performance more than twice as well as an informal chat.</p><p class="small">Average validity, 0 = no prediction, 1 = perfect. Source: Sackett et al. (2022), <i>Journal of Applied Psychology</i>.</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Sackett et al. 2022 revised the classic Schmidt & Hunter (1998) estimates. The headline: structured interviews now rank first; unstructured interviews are weak. This is why good hotels use competency-based interview guides.</aside>
+</section>
+<section id="psych-intro" class="dark">
+<p class="kicker light">Part 2 · Psychological tests</p>
+<h2 class="statement">A psychological test is a <span class="hl">standardised, objective</span> measure of a sample of behaviour.</h2>
+<div class="trio">
+<div class="tri"><h3>Standardised</h3><p>Same questions, time, instructions and scoring for everyone.</p></div>
+<div class="tri"><h3>Reliable</h3><p>Gives consistent scores if repeated.</p></div>
+<div class="tri"><h3>Valid</h3><p>Measures what it claims and predicts job success.</p></div>
+<div class="tri"><h3>Normed</h3><p>Scores are compared with a relevant group, e.g. Indian hospitality applicants.</p></div>
+</div><p class="foot light">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum light"></p>
+<aside>Also called psychometric tests. A quiz in a magazine is not a psychological test: it has no standardisation, reliability evidence or norms.</aside>
+</section>
+<section id="test-types">
+<p class="kicker">Part 2 · Psychological tests</p><h2>Types of tests used in employee selection</h2><table class="tbl tbl-sm"><tr class="hdr"><th style="width:26%">Type</th><th style="width:38%">What it measures</th><th style="width:36%">Hotel example</th></tr><tr><td>Aptitude</td><td>Potential to learn a skill in future</td><td>Numerical reasoning for a night auditor</td></tr><tr><td>Achievement / trade test</td><td>Skill or knowledge already acquired</td><td>Laying a cover; making a mocktail</td></tr><tr><td>Intelligence (general mental ability)</td><td>Reasoning, learning speed, problem solving</td><td>Management trainee assessment</td></tr><tr><td>Personality</td><td>Stable traits, e.g. conscientiousness, agreeableness</td><td>Guest-facing roles at the front desk</td></tr><tr><td>Situational judgement</td><td>Judgement in realistic job scenarios</td><td>"A guest complains about a cold dish. Pick the best response."</td></tr></table><p class="note"><b>Correction:</b> aptitude = what you <i>could</i> learn; achievement = what you have <i>already</i> learned. Neither measures "how much you contributed to the organisation".</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>The textbook's definitions of aptitude and achievement are confused. Use the trade test in the IHM practical exam as the clearest example of an achievement test.</aside>
+</section>
+<section id="not-clinical">
+<p class="kicker">Textbook correction</p><h2>Selection tests are not clinical diagnosis</h2>
+<div class="cards two">
+<div class="card c-sel"><p class="tag">Occupational testing (used in selection)</p><h3>Job-related abilities and traits</h3><ul><li>Aptitude, ability, trade skills</li><li>Work-related personality</li><li>Situational judgement</li><li>Purpose: predict job performance</li></ul></div>
+<div class="card c-fix"><p class="tag">Clinical assessment (not a selection tool)</p><h3>Diagnosis and treatment</h3><ul><li>Depression, anxiety, PTSD, insomnia</li><li>Done for a person's own care, with consent</li><li>Medical issues like diabetes belong to the doctor, not a test</li><li>Purpose: help the person, not screen them out</li></ul></div>
+</div>
+<p class="note">The chapter lists PTSD, depression and even diabetes under employment testing. Screening candidates for health conditions raises serious fairness and privacy concerns. Fitness for duty is a separate medical examination by a doctor.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>This is the most important correction. Clinical psychologists in India are registered with the Rehabilitation Council of India, and their work is diagnosis and therapy, not hiring decisions.</aside>
+</section>
+<section id="who-administers">
+<p class="kicker">Part 2 · The consulting psychologist</p><h2>Who is qualified to use psychological tests?</h2>
+<div class="cards three">
+<div class="card"><h3>Trained test users</h3><p>Test publishers restrict many tests to qualified users. In the UK, for example, the British Psychological Society awards <b>Test User: Occupational, Ability</b> and <b>Occupational, Personality</b> qualifications.</p></div>
+<div class="card"><h3>Occupational / I-O psychologists</h3><p>Design selection systems, choose valid tests, interpret results and advise HR. They follow codes such as the APA Ethics Code and the Standards for Educational and Psychological Testing.</p></div>
+<div class="card"><h3>Clinical psychologists</h3><p>In India, registered with the <b>Rehabilitation Council of India (RCI)</b>. They assess and treat mental health conditions, a different job from hiring.</p></div>
+</div>
+<p class="lead">HR staff can <b>administer</b> some tests after training, but <b>interpretation</b> of personality and ability profiles needs a qualified professional.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Ask: why can't any HR executive just download a personality test and use it? Answers: validity, norms, misinterpretation, unfair rejection, legal and ethical risk.</aside>
+</section>
+<section id="psych-roles">
+<p class="kicker">Part 2 · The consulting psychologist</p><h2>Roles and responsibilities: before, during and after testing</h2>
+<div class="phases">
+<div class="phase"><p class="phase-n">Before</p><ul><li>Study the job analysis: what must be measured?</li><li>Choose tests with proven reliability, validity and Indian norms</li><li>Explain the purpose and get informed consent</li><li>Arrange accommodations, e.g. for disability</li></ul></div>
+<div class="phase"><p class="phase-n">During</p><ul><li>Give identical instructions, time and conditions</li><li>Keep test material secure</li><li>Make candidates comfortable; check language understanding</li><li>Record any irregularities</li></ul></div>
+<div class="phase"><p class="phase-n">After</p><ul><li>Score accurately; interpret against norms and the job</li><li>Write a clear report for HR, not a label</li><li>Share results only with those agreed</li><li>Offer feedback to the candidate; store records safely</li></ul></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>This slide answers the syllabus outcome directly. Students should be able to list at least two duties for each phase.</aside>
+</section>
+<section id="ethics">
+<p class="kicker">Part 2 · The consulting psychologist</p><h2>Five ethical duties every test user owes the candidate</h2>
+<div class="ethics">
+<div class="eth"><span class="xi" class="eicon"><svg
+  class="lucide lucide-circle-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5ZTZiMjgyNC02ZWFkLTQ1YzEtYTg4MS05ZGMzMzJiYTZjOTMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaM0mVWAaT/QtT+QYYI1DQFgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjYWViMTI2Ni00ODlkLTRkNDgtOGYwMC1iYmIxZGU1NDAxZjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo8M5Nf5cj3lnqBKtc/XudUAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg/iEs33dZDTE2DzD0yyun6iQU23HNxyYyISnI23Xo1DukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMI44AWh6xwMTZtve6/lv/UAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPUsTBjS7NWaGHR3H3bUfnhOxPvezZ1Vz0lCbTi3eSrtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQGdZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjllNmIyODI0LTZlYWQtNDVjMS1hODgxLTlkYzMzMmJhNmM5My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRhZDA4YTcwLWZiOWUtNDMyZi1hYmZjLWJlM2IzY2YxZGNmZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD+ISzfd1kNMTYPMPTLK6fqJBTbcc3HJjIhKcjbdejUO6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggjXLhEYc4NVI4iTNg5Ztv97rQZBTkGlqgZYViT0ZYyY+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggn+C1c+4M0iMg/PbNoechfqTaBYHLe+45IFxBu3ppqLd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBcAVq5iKxoyX7fRZ4j/Y2sloPgODkvi6zp8jo+pK9KT1S2BcZP8qsfo4UxMF5QcbebWGEaafQarSQCqt7ENI6k=</c2pa:manifest></metadata></svg></span><h3>Informed consent</h3><p>The candidate knows what is measured, why, and how results will be used.</p></div>
+<div class="eth"><span class="xi" class="eicon"><svg
+  class="lucide lucide-lock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5ZDk2YjM5MS0xYzRjLTQ1NGEtOGJkNy1iN2VkNjJhZTJkZDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCXG1lmPfpaM2ye0iBU6eRsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5YzM3MjlkNC1hZGQyLTQxZTUtOTJjZS01NTU3MTk2Njc0MWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJ/z15pZr40bXeCW9HVzmngAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggspfr0H71QmEUR0jt2q5FqQsjBr/d80GX1p7b+T5jlGikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHNFz5NuYtAEJfxbmGf9LVEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAgVwJoCE6Px86Il4arAJpX2MeA1KhTvyeQQM4L1b5WtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQG5Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjlkOTZiMzkxLTFjNGMtNDU0YS04YmQ3LWI3ZWQ2MmFlMmRkOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNmYmZhZDY4LTE5YjEtNDBhOS04M2NkLTNhOThhOWZiNWQ5N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCyl+vQfvVCYRRHSO3arkWpCyMGv93zQZfWntv5PmOUaKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggdvf3rwdVQOnQ46ICV5tjQrDMREdXqyE1DI+J3wnt2/aiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggxIdpc4VtXeqayrPttB+HpV3pN2ITsAFMgM36fS3GVOh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHb7Kd6p7aKjxNNJhorzg6xTVQpVBzeT/PTUaLREzGTh4i+R9B3O9Nc5dKFAHuX2cETTWjI2d1EDcTtoO1wpN/4=</c2pa:manifest></metadata></svg></span><h3>Confidentiality</h3><p>Results go only to the HR and line managers directly involved.</p></div>
+<div class="eth"><span class="xi" class="eicon"><svg
+  class="lucide lucide-badge-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+  <path d="m9 12 2 2 4-4" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZjNmMjY1OC00OGExLTQ4ZmYtOTRhZi02ZmI3NDQ5ZTQ2MzkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPFpgVXAzzp7wNxpET5e1D0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3YjE1YjRlYS1iMzRjLTQ3MDItODg3MS1lMzY4MzEyNjk1NzhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNofy8lnzwQziEv1RmcXJ14QAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggC6/BNeZFGdmAkSALuiSZNW3oE/2/LV462sSrgNJFHOCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDepVRvBL77oIbUZzCGufFcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYII0Z23t4X4djcyVfe0h6dhkuTwHGFL5HZZxLx12jgr/9ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQInZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNmM2YyNjU4LTQ4YTEtNDhmZi05NGFmLTZmYjc0NDllNDYzOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjU0NDg1NjEwLTZkZDAtNDI3OC05ZTk1LTcxZThiMzIzYWI2NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCALr8E15kUZ2YCRIAu6JJk1begT/b8tXjraxKuA0kUc4KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg5hXr/kTauin9irLLSxv1NdtwaojzjXPsSuiBsCCrGdWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgghaXUtxETa3LtmIZmcGoSwHImo2MjUwY6B0qvmj6kzsx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBagznCGden115FUDFTquDB4oItoNgB4yAKBhhYV+S9Qt+GkgGElXFIB7AMItOugYt3W81vporUuj+BXKT1F9m8=</c2pa:manifest></metadata></svg></span><h3>Competence</h3><p>Use only tests you are trained and qualified to use.</p></div>
+<div class="eth"><span class="xi" class="eicon"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiZGRkMDY3ZS03NGMxLTQzMDEtYTg3My02MGEzOTA1NmNkMGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAHlMrYH29zisDd7JYZS2GEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2N2IyNTJiZi00ZDYwLTRkOWUtYTdkMi03MzFmM2JjYmMwZjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJo2w0VCU5ydhsg6T1LfdDwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0RwB8qX5R+6aooRBVvnucQXWWVQbpFHfzxINaelQYnykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaExq96UcYLGW/lAfa9R5mHkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPKyFrTRRwBLw3DNXkBvov03Nq5PyrOHOV1J53GXRzHlZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQICZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJkZGQwNjdlLTc0YzEtNDMwMS1hODczLTYwYTM5MDU2Y2QwYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjVkN2JlYTI1LWRhOWItNDRhZC05ZDQ2LTg3ZWYyYTQ5NmRmN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDRHAHypflH7pqihEFW+e5xBdZZVBukUd/PEg1p6VBifKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwf9s1cSLrAA8jHlf+F13Gcp8BpPHlj+3NNAkKId8SrmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg0RO1x4nj/jPudU4402Cy6eQF4IyBb9O60H0IetbbamR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPY/OZkbzQsPoBkrlviOlVZWkTIM9dgWLD18GblMiqPFcBcB4VJpReyb64piSnYn8yCD8ADbTH27ZSOpLuie/eg=</c2pa:manifest></metadata></svg></span><h3>Fairness</h3><p>Tests must not disadvantage people because of language, culture, gender or disability.</p></div>
+<div class="eth"><span class="xi" class="eicon"><svg
+  class="lucide lucide-message-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ xmlns:c2pa="http://c2pa.org/manifest">
+  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiNzhlNjE3NC1jYmMyLTQ1YjktYmQyOC01MmFlMTU4ODc5MmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMhrcIII+tpBzX6BAd+nPksAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNTJkNmYzOS01YjI5LTQzMDctYTNiNy0zMjJiZTQ2YmQ0NzBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo2iXrbbZN43KF+hI+2f127AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggkbdfbGHSX7ChrmER25KmEb2fzXUvDiJlbJ5m/NsTpWOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCsAXFdyiKh7r4ZKGMNp1T8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICpEc/xkWGt4DUQAeVDV1PoxrjOY6eEg+651C6XhMBKdZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQGMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI3OGU2MTc0LWNiYzItNDViOS1iZDI4LTUyYWUxNTg4NzkyZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRmNGNjMTFiLTQzMTctNGVlMC1hYmRmLTA5NTQxMmY5NzUwYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCRt19sYdJfsKGuYRHbkqYRvZ/NdS8OImVsnmb82xOlY6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggtVlWO5XayzRZIGhdo3oP/lzEvps+GKOclZvNJnyCFP6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggpjDgqC48IUP/79lcAa2nPgVSPj23eqQmvY4ToSc6Hvd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLwA3fNir53b2Xydwp5xPNjCj9ghc5AsCD2I8ykUR0HX0Fdl6iqyyRNChlK0oObVXowCj29eH0HCinOJIXf6ggk=</c2pa:manifest></metadata></svg></span><h3>Right to feedback</h3><p>Candidates may learn their results in plain language.</p></div>
+</div>
+<p class="lead">And one rule for the employer: <b>never decide on a test score alone</b>. Combine it with interviews, references and work samples.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Researchers on testing ethics list guarding privacy, confidentiality, informed consent and the right to know results as core obligations to applicants.</aside>
+</section>
+<section id="docs-compare">
+<p class="kicker">Part 3 · Resume, CV and biodata</p><h2>Three documents, three purposes</h2><table class="tbl tbl-sm"><tr class="hdr"><th style="width:16%">Basis</th><th style="width:26%">Resume</th><th style="width:30%">CV (curriculum vitae)</th><th style="width:28%">Biodata</th></tr><tr><td>Meaning</td><td>French: "summary"</td><td>Latin: "course of life"</td><td>Short for biographical data</td></tr><tr><td>Length</td><td>1 page (fresher), max 2</td><td>2 pages or more</td><td>1 to 2 pages, often a form</td></tr><tr><td>Focus</td><td>Skills and achievements for one job</td><td>Complete academic and professional record</td><td>Personal and factual details</td></tr><tr><td>Personal details</td><td>Contact only</td><td>Contact only</td><td>Age, gender, address, often photo</td></tr><tr><td>Typical use</td><td>Private-sector and hotel jobs</td><td>Academia, research, some overseas roles</td><td>Government and PSU forms</td></tr></table><p class="note"><b>Correction:</b> a resume is not "also known as a CV" in the strict sense. In India the words are often used loosely, so if a hotel asks for your "CV", send a 1 to 2 page resume.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Biodata in South Asia is also used for marriage proposals: remind students never to send a matrimonial-style biodata to an employer.</aside>
+</section>
+<section id="resume-anatomy">
+<p class="kicker">Part 3 · Drafting a resume</p><h2>Anatomy of a hotel-management fresher's resume</h2>
+<div class="anat">
+<div class="anat-doc">
+<div class="ad-h"><p class="ad-name">Name &#160;|&#160; phone &#160;|&#160; email &#160;|&#160; LinkedIn</p></div>
+<div class="ad-s"><p class="ad-t">1. Professional summary</p><p class="ad-d">2 to 3 lines: who you are and what you offer</p></div>
+<div class="ad-s"><p class="ad-t">2. Education</p><p class="ad-d">B.Sc. HHA, institute, year, CGPA</p></div>
+<div class="ad-s"><p class="ad-t">3. Industrial training &amp; experience</p><p class="ad-d">Hotel, department, dates, 2 to 4 achievement bullets</p></div>
+<div class="ad-s"><p class="ad-t">4. Skills</p><p class="ad-d">Technical (Opera PMS, POS) and soft skills</p></div>
+<div class="ad-s"><p class="ad-t">5. Achievements &amp; activities</p><p class="ad-d">Competitions, events, certifications</p></div>
+</div>
+<div class="anat-side">
+<div class="card c-rec"><h3>Leave out</h3><ul><li>Religion, caste, marital status</li><li>Father's occupation</li><li>"Declaration" paragraph</li><li>A photo, unless asked</li></ul></div>
+<div class="card c-sel"><h3>Always</h3><ul><li>Professional email address</li><li>Reverse date order: latest first</li><li>A tailored cover letter</li></ul></div>
+</div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>References: write 'Available on request' or give one referee if the employer asks.</aside>
+</section>
+<section id="resume-skills">
+<p class="kicker">Part 3 · Drafting a resume</p><h2>Six skills for drafting a resume that gets shortlisted</h2>
+<div class="grid6">
+<div class="g6"><p class="g6n">1</p><h3>Tailor to the job</h3><p>Mirror keywords from the job description.</p></div>
+<div class="g6"><p class="g6n">2</p><h3>Start with action verbs</h3><p>Managed, trained, resolved, upsold. Not "responsible for".</p></div>
+<div class="g6"><p class="g6n">3</p><h3>Quantify results</h3><p>Numbers prove impact: covers, scores, percentages.</p></div>
+<div class="g6"><p class="g6n">4</p><h3>Beat the ATS</h3><p>Applicant tracking software scans for keywords. Use a simple layout, no text boxes.</p></div>
+<div class="g6"><p class="g6n">5</p><h3>Keep tense consistent</h3><p>Past tense for past roles, present tense for current ones.</p></div>
+<div class="g6"><p class="g6n">6</p><h3>Proofread twice</h3><p>One spelling error can cost an interview in a detail-driven industry.</p></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>University career centres agree on these basics: action verbs, quantified achievements, job-description keywords for ATS, and careful proofreading.</aside>
+</section>
+<section id="resume-bullets">
+<p class="kicker">Part 3 · Drafting a resume</p><h2>From weak bullet to strong bullet</h2>
+<div class="ba">
+<div class="ba-row"><p class="ba-weak">Responsible for serving guests in the restaurant.</p><x-shape kind="arrow-right" class="arr"></x-shape><p class="ba-strong">Served 60+ covers per shift at a 120-seat all-day diner, maintaining a 4.6/5 guest feedback score.</p></div>
+<div class="ba-row"><p class="ba-weak">Helped at the front desk during training.</p><x-shape kind="arrow-right" class="arr"></x-shape><p class="ba-strong">Checked in 40 guests a day on Opera PMS and upsold 12 room upgrades in four weeks.</p></div>
+<div class="ba-row"><p class="ba-weak">Was part of event team.</p><x-shape kind="arrow-right" class="arr"></x-shape><p class="ba-strong">Co-ordinated set-up for a 300-guest wedding banquet with a team of 8, finishing 30 minutes ahead of schedule.</p></div>
+</div>
+<p class="lead">Formula: <b>action verb</b> + <b>what you did</b> + <b>result or number</b>.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Activity: give students 5 minutes to rewrite one bullet from their own training. Figures here are illustrative; students must use their own true numbers.</aside>
+</section>
+<section id="gd-intro" class="dark">
+<p class="kicker light">Part 4 · Group discussions</p>
+<h2 class="statement">A group discussion is a <span class="hl">structured conversation</span> where assessors watch how you think, speak and work with others.</h2>
+<div class="trio">
+<div class="tri"><h3>6 to 12</h3><p>candidates per group</p></div>
+<div class="tri"><h3>15 to 20</h3><p>minutes of discussion</p></div>
+<div class="tri"><h3>2 to 5</h3><p>minutes to think first</p></div>
+<div class="tri"><h3>2 or more</h3><p>trained observers scoring</p></div>
+</div><p class="foot light">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum light"></p>
+<aside>A GD is not a debate. In a debate you win against an opponent; in a GD the group succeeds together and you are judged on how you help it reach a sound conclusion.</aside>
+</section>
+<section id="gd-types">
+<p class="kicker">Part 4 · Group discussions</p><h2>GD is not a debate, and it comes in three types</h2>
+<div class="split">
+<div class="col"><table class="tbl tbl-sm"><tr class="hdr"><th style="width:50%">Debate</th><th style="width:50%">Group discussion</th></tr><tr><td>Me against them</td><td>Us, together</td></tr><tr><td>Win the argument</td><td>Reach a sound conclusion</td></tr><tr><td>Fixed sides</td><td>Views can change</td></tr><tr><td>Moderator controls turns</td><td>Group manages itself</td></tr></table></div>
+<div class="col types">
+<div class="type"><h3>Topic-based</h3><p>Factual ("Impact of OTAs on hotels"), controversial ("Should tipping be banned?") or abstract ("Red").</p></div>
+<div class="type"><h3>Case-based</h3><p>A short business situation to solve, e.g. a hotel losing staff to quick-commerce jobs.</p></div>
+<div class="type"><h3>Article-based</h3><p>The group reads a news article, then discusses it.</p></div>
+</div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Case-based GDs are used by several IIMs in their selection process. They reward analysis over general talk.</aside>
+</section>
+<section id="gd-role">
+<p class="kicker">Part 4 · Group discussions</p><h2>Why GDs earn a place in the selection process</h2>
+<div class="cards three">
+<div class="card"><h3>Shows real behaviour</h3><p>An interview shows how you talk <i>about</i> teamwork. A GD shows how you actually behave in a team, live.</p></div>
+<div class="card"><h3>Screens many at once</h3><p>At campus drives, one GD round can assess 10 candidates in 20 minutes before costly interviews.</p></div>
+<div class="card"><h3>Backed by research</h3><p>The leaderless group discussion has been an assessment-centre exercise since the 1950s. Ratings added predictive value beyond ability and personality tests for promotions.</p></div>
+</div>
+<p class="lead">Hotel jobs are team jobs. A GD is a small preview of a briefing, a shift handover or a banquet huddle.</p><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Bass (1954) introduced assessment centres to industry with the leaderless group discussion. A 2015 study in the International Journal of Selection and Assessment found LGD ratings predicted promotion over and above general mental ability and personality.</aside>
+</section>
+<section id="gd-rubric">
+<p class="kicker">Part 4 · Group discussions</p><h2>What assessors score, and what loses marks</h2><table class="tbl"><tr class="hdr"><th style="width:20%">Parameter</th><th style="width:42%">Earns marks</th><th style="width:38%">Loses marks</th></tr><tr><td>Content</td><td>Relevant facts, examples, fresh angles</td><td>Vague claims, going off-topic</td></tr><tr><td>Communication</td><td>Clear, concise, audible; good eye contact</td><td>Shouting, jargon, mumbling</td></tr><tr><td>Listening</td><td>Builds on others' points by name</td><td>Repeating what was said; interrupting</td></tr><tr><td>Leadership</td><td>Opens, redirects, summarises, includes quiet members</td><td>Dominating or staying silent</td></tr><tr><td>Group behaviour</td><td>Respectful disagreement; helps reach a conclusion</td><td>Personal attacks, side talk</td></tr><tr><td>Body language</td><td>Calm, open posture; nodding</td><td>Crossed arms, fidgeting, phone checks</td></tr></table><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Turn this rubric into an observer sheet for the class GD activity. Two students observe, scoring 1 to 5 on each parameter.</aside>
+</section>
+<section id="gd-roles">
+<p class="kicker">Part 4 · Group discussions</p><h2>Helpful roles to play, and roles to avoid</h2>
+<div class="cards two">
+<div class="card c-sel"><p class="tag">Roles that help the group</p><ul class="roles"><li><b>Initiator:</b> opens by defining the topic and suggesting a structure</li><li><b>Information giver:</b> adds facts and examples</li><li><b>Gatekeeper:</b> "Priya, we haven't heard your view yet."</li><li><b>Harmoniser:</b> calms heated exchanges</li><li><b>Summariser:</b> pulls the points together at the end</li></ul></div>
+<div class="card c-fix"><p class="tag">Roles that hurt the group</p><ul class="roles"><li><b>Dominator:</b> talks over everyone</li><li><b>Blocker:</b> rejects every idea without offering one</li><li><b>Aggressor:</b> attacks people, not points</li><li><b>Silent spectator:</b> gives assessors nothing to score</li><li><b>Recognition-seeker:</b> speaks only to be noticed</li></ul></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>These come from Benne and Sheats' functional roles, which students met in the groups and teams unit. Link back to that unit.</aside>
+</section>
+<section id="activity">
+<p class="kicker">Practice</p><h2>Run a GD in class: 25 minutes</h2>
+<div class="phases">
+<div class="phase"><p class="phase-n">Set up · 5 min</p><ul><li>Groups of 8 discussants</li><li>3 observers with the rubric sheet</li><li>Topic: "Should hotels replace front-desk staff with self check-in kiosks?"</li></ul></div>
+<div class="phase"><p class="phase-n">Discuss · 15 min</p><ul><li>3 min thinking time, no talking</li><li>12 min open discussion</li><li>Last minute: one volunteer summarises</li></ul></div>
+<div class="phase"><p class="phase-n">Debrief · 5 min</p><ul><li>Observers share one strength and one tip per person</li><li>Discussants name the role they played</li><li>Faculty links behaviour to the rubric</li></ul></div>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Swap discussants and observers for a second round with a case-based topic.</aside>
+</section>
+<section id="recap">
+<p class="kicker">Recap</p><h2>Five things to remember</h2>
+<ol class="recap">
+<li><b>Recruitment attracts</b> a pool of applicants; <b>selection chooses</b> from that pool and ends in a contract.</li>
+<li><b>Structured interviews</b> and well-chosen tests predict performance far better than informal chats.</li>
+<li>Psychological tests in hiring measure <b>job-related abilities and traits</b>, not illnesses, and must be used by <b>qualified professionals</b> with consent and confidentiality.</li>
+<li>Send a <b>tailored 1-page resume</b> to hotels; a CV is a full academic record; biodata is a fixed personal-details form.</li>
+<li>A GD rewards <b>quality of contribution and teamwork</b>, not volume or winning.</li>
+</ol><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+<aside>Exit ticket: each student writes one difference between recruitment and selection and one GD role they will try next time.</aside>
+</section>
+<section id="references">
+<p class="kicker">Sources</p><h2>References</h2>
+<div class="refs">
+<p>Dessler, G., &amp; Varkkey, B. (2018). <i>Human resource management</i> (15th ed.). Pearson India.</p>
+<p>Flippo, E. B. (2007). <i>Personnel management</i> (6th ed.). McGraw-Hill.</p>
+<p>Sackett, P. R., Zhang, C., Berry, C. M., &amp; Lievens, F. (2022). Revisiting meta-analytic estimates of validity in personnel selection. <i>Journal of Applied Psychology, 107</i>(11), 2040–2068.</p>
+<p>American Psychological Association. (2017). <i>Ethical principles of psychologists and code of conduct</i>.</p>
+<p>AERA, APA, &amp; NCME. (2014). <i>Standards for educational and psychological testing</i>.</p>
+<p>British Psychological Society. <i>Qualifications in test use: Occupational</i>. psychtesting.org.uk</p>
+<p>Rehabilitation Council of India. <i>Central Rehabilitation Register</i>. rehabcouncil.nic.in</p>
+<p>Benne, K. D., &amp; Sheats, P. (1948). Functional roles of group members. <i>Journal of Social Issues, 4</i>(2), 41–49.</p>
+<p>Bass, B. M. (1954). The leaderless group discussion. <i>Psychological Bulletin, 51</i>(5), 465–492.</p>
+<p>NCHMCT. (2023). <i>Employability skills</i>, Unit 5: Selection process, group discussions &amp; interview techniques.</p>
+</div><p class="foot">Prepared by Dr. Kiran Mayi Audina &#160;·&#160; Employability Skills: Selection Process</p><p class="pnum"></p>
+
+</section>
+</div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+k+')';}
+function key(x,j){var b=x.getAttribute('data-build-in');if(b===null)return 1000+j;var m=b.match(/\d+/);return m?+m[0]:0;}
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment,[data-build-in]')).map(function(x,j){x._k=key(x,j);return x;});}
+function show(j){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,j));S[i].classList.add('on');n.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){var k=Math.min.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.add('visible')});return;}if(i<S.length-1)show(i+1);}
+function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){var k=Math.max.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.remove('visible')});return;}show(i-1);}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
+document.getElementById('fs').onclick=function(){var e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen());};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev)();x0=null;});
+d.addEventListener('click',function(e){if(!e.target.closest('a'))next();});
+addEventListener('resize',fit);fit();var h=parseInt(location.hash.slice(1));show(h>0?h-1:0);})();</script></body></html>
