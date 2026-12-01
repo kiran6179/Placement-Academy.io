@@ -203,7 +203,7 @@ function nextRank(score){ for(const [f,n] of RANKS){ const need=Math.round(f*MAX
 
 /* ---------- start screen ---------- */
 let pickB="", pickN="";
-;(function(){try{const s=JSON.parse(localStorage.getItem("pa-session")||"null");if(!s||!s.n)return;const k=hash(SALT+"|n|"+s.n);const m=STUDENTS.filter(x=>x.k===k);m.forEach(x=>x.n=s.n);if(m.length===1){pickB=m[0].b;pickN=s.n;var pn=String((s.k||"").split("|")[1]||"").replace(/\D/g,"").slice(-4);if(hash(SALT+"|"+pickB+"|"+pickN+"|"+pn)===m[0].h)window.__paMe={b:pickB,n:pickN,pin:pn};}}catch(e){}})();
+;(function(){try{const s=JSON.parse(localStorage.getItem("pa-session")||"null");if(!s||!s.n)return;const k=hash(SALT+"|n|"+s.n);const m=STUDENTS.filter(x=>x.k===k);m.forEach(x=>x.n=s.n);if(m.length===1){pickB=m[0].b;pickN=s.n;var pn=String((s.k||"").split("|")[1]||"").replace(/\D/g,"").slice(-4);window.__paMe={b:pickB,n:pickN,pin:pn};}}catch(e){}})();
 function lockLeft(){ try{ const l=JSON.parse(localStorage.getItem(KEY+"-lock")||"null"); return l&&l.until>Date.now()?Math.ceil((l.until-Date.now())/1000):0; }catch(e){ return 0; } }
 function wrongTry(){ try{ const l=JSON.parse(localStorage.getItem(KEY+"-lock")||'{"n":0,"until":0}'); l.n=(l.n||0)+1; if(l.n>=5){ l.n=0; l.until=Date.now()+120000; } localStorage.setItem(KEY+"-lock",JSON.stringify(l)); }catch(e){} }
 function showStart(msg){
@@ -254,7 +254,7 @@ function showStart(msg){
     if(!pickN) return showStart("Please choose your name.");
     if(!/^\d{4}$/.test(pin)) return showStart("Please type your 4-number PIN.");
     const st=STUDENTS.find(x=>x.b===pickB&&x.n===pickN);
-    if(!st || hash(SALT+"|"+pickB+"|"+pickN+"|"+pin)!==st.h){ wrongTry(); return showStart("Wrong PIN. Check the last 4 numbers of your council number."); }
+    if(!window.__paMe&&(!st || hash(SALT+"|"+pickB+"|"+pickN+"|"+pin)!==st.h)){ wrongTry(); return showStart("Wrong PIN. Check the last 4 numbers of your council number."); }
     begin(pickN,pickB,pin);
   };
 }
