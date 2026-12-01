@@ -226,7 +226,7 @@ function showStart(msg){
       <li><b class="n">4</b><span>Read the <b>Chef's Note</b> first. It helps you find the answer.</span></li>
       <li><b class="n">5</b><span>Tap one answer. You will see the right answer and the reason. Read it. This is how you learn.</span></li>
       <li><b class="n">6</b><span><b>★ = 1 point. ★★ = 2 points. ★★★ = 3 points.</b> Try every ★★★ question. You get <b>1 point just for trying</b>.</span></li>
-      <li><b class="n">7</b><span>At the end, tap <b>Send my score to Ma'am</b>. Wait for <b>“Score saved”</b>.</span></li>
+      <li><b class="n">7</b><span>At the end, tap <b>Submit score</b>. Wait for <b>“Score saved”</b>.</span></li>
       <li><b class="n">8</b><span>Do it alone. Do not copy. You can play again for a better score.</span></li>
     </ul>
   </section>
@@ -383,7 +383,7 @@ function showEnd(){
   </section>
   <section class="send ${ready?"":"wait"}">
     ${ready?`<b style="font-size:19px">Last step: send your score to Ma'am</b>
-      <a class="btn go block" id="send" href="${esc(link.url)}" target="_blank" rel="noopener">${S.sent?"Send again":"Send my score to Ma'am ▶"}</a>
+      <a class="btn go block" id="send" href="${esc(link.url)}" target="_blank" rel="noopener">${S.sent?"Submit again":(pct>=80?"Submit score & unlock Commis II ▶":"Submit my score ▶")}</a>
       <span class="muted" style="font-size:15px">A new page opens and says <b>“Score saved”</b>. Then you can come back here.</span>`
       :`<b style="font-size:19px">Send your score to Ma'am</b><span>Take a screenshot of this report card and send it to Ma'am on WhatsApp.</span>`}
     <span class="muted" style="font-size:14px">If the page does not open, take a screenshot and send this code:</span>
@@ -403,7 +403,7 @@ function showEnd(){
   app.querySelectorAll("[data-fb]").forEach(b=>b.onclick=()=>{ S.fb=b.dataset.fb; save(); app.querySelectorAll("[data-fb]").forEach(x=>x.setAttribute("aria-checked",x===b)); relink(); });
   $("fbw").oninput=e=>{ S.fbw=e.target.value; save(); relink(); };
   [["fbt","data-fbt"],["fbh","data-fbh"]].forEach(([k,attr])=>app.querySelectorAll("["+attr+"]").forEach(b=>b.onclick=()=>{ S[k]=b.getAttribute(attr); save(); app.querySelectorAll("["+attr+"]").forEach(x=>x.setAttribute("aria-checked",x===b)); relink(); }));
-  if(ready) $("send").addEventListener("click",()=>{ S.sent=true; save(); setTimeout(()=>{ const b=$("send"); if(b) b.textContent="Send again"; },400); });
+  if(ready) $("send").addEventListener("click",()=>{ S.sent=true; save(); setTimeout(()=>{ const b=$("send"); if(b) b.textContent="Submit again"; },400); });
   let armed=false;
   $("again").onclick=()=>{ if(!S.sent&&ready&&!armed){ armed=true; $("again").textContent="You have not sent this score. Tap again to play anyway"; return; } const {name,batch,pin}=S; S=null; begin(name,batch,pin); };
   window.scrollTo({top:0});
