@@ -111,6 +111,19 @@ a.go{font-weight:600;text-decoration:none;padding:10px 18px;border-radius:8px;ba
 a.go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (max-width:480px){.step{grid-template-columns:40px 1fr}.step .num{width:38px;height:38px;font-size:17px}a.go{grid-column:1/-1;text-align:center}}
 @media (max-width:560px){a.row{grid-template-columns:1fr auto;gap:4px 12px}.kind{grid-column:1/-1}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:22px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;position:sticky;top:0;z-index:20}
+html.is-fac .tabs{top:46px}
+.tab{font:inherit;font-family:var(--display);font-weight:600;font-size:16px;line-height:1.2;min-height:48px;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.tab:hover{color:var(--ink);background:var(--accent-soft)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab .tc{font-family:var(--body);font-weight:600;font-size:13px;min-width:24px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:inherit}
+.tab[aria-selected="true"] .tc{background:color-mix(in srgb,var(--on-accent) 22%,transparent)}
+.tc:empty{display:none}
+.tdesc{margin:16px 0 0;color:var(--muted)}
+.tpanel .chips{margin-top:16px}
+.tpanel .path{margin-top:18px}
+@media (max-width:420px){.tab{font-size:15px;flex-direction:column;gap:2px;padding:6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <header class="band"><div class="wrap">
@@ -121,12 +134,9 @@ a.go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </div></header>
 <div class="wrap">
   
-  <div class="tools">
-    <input id="q" class="search" type="search" placeholder="Search this page" aria-label="Search resources">
-    <div class="chips" role="group" aria-label="Filter by subject"><button class="chip" data-subj="all" aria-pressed="true">All</button><button class="chip" data-subj="Front Office" aria-pressed="false">Front Office</button><button class="chip" data-subj="Soft skills" aria-pressed="false">Soft skills</button><button class="chip" data-subj="Placement readiness" aria-pressed="false">Placement readiness</button><button class="chip" data-subj="Daily news" aria-pressed="false">Daily news</button><button class="chip" data-subj="Online courses (NPTEL)" aria-pressed="false">Online courses (NPTEL)</button></div>
-  </div>
+  <div class="tabs" role="tablist" aria-label="Sections of this page"><button type="button" role="tab" class="tab" id="tab-subject" data-track="subject" aria-controls="panel-subject" aria-selected="true"><span class="tl">Subject Content</span><span class="tc" aria-hidden="true"></span></button><button type="button" role="tab" class="tab" id="tab-placement" data-track="placement" aria-controls="panel-placement" aria-selected="false" tabindex="-1"><span class="tl">Placement Readiness</span><span class="tc" aria-hidden="true"></span></button></div><div class="tools"><input id="q" class="search" type="search" placeholder="Search this tab" aria-label="Search resources"></div>
   <main>
-    <section class="subj" data-subj="Front Office"><h2>Front Office <span class="count">13</span></h2><div class="list"><a class="row" href="../m/SaKQSriSWiV4budprmZpqK.html" data-text="unit 4 – guest arrival: textbook companion slides front office"><span class="kind">Slides</span><span class="title">Unit 4 – Guest Arrival: Textbook Companion</span><span class="date">17 Nov 2026</span></a>
+    <div class="tpanel" role="tabpanel" id="panel-subject" data-track="subject" aria-labelledby="tab-subject"><p class="tdesc">Slides, revision quizzes and study material for your syllabus</p><div class="chips" role="group" aria-label="Filter by subject"><button class="chip" data-subj="all" aria-pressed="true">All</button><button class="chip" data-subj="Front Office" aria-pressed="false">Front Office</button><button class="chip" data-subj="Soft skills" aria-pressed="false">Soft skills</button></div><section class="subj" data-subj="Front Office"><h2>Front Office <span class="count">13</span></h2><div class="list"><a class="row" href="../m/SaKQSriSWiV4budprmZpqK.html" data-text="unit 4 – guest arrival: textbook companion slides front office"><span class="kind">Slides</span><span class="title">Unit 4 – Guest Arrival: Textbook Companion</span><span class="date">17 Nov 2026</span></a>
 <a class="row" href="../m/Cnxfb4FQGrToCLcz8PzeK7.html" data-text="unit 3 – reservations slides front office"><span class="kind">Slides</span><span class="title">Unit 3 – Reservations</span><span class="date">5 Nov 2026</span></a>
 <a class="row" href="../m/WSn2MvSLEiBH1qjRodmNF9.html" data-text="unit 4 – guest arrival slides front office"><span class="kind">Slides</span><span class="title">Unit 4 – Guest Arrival</span><span class="date">5 Nov 2026</span></a>
 <a class="row" href="../m/9b1XkMyLcuG78EwBEpsejB.html" data-text="guest arrival quiz quiz front office"><span class="kind">Quiz</span><span class="title">Guest Arrival Quiz</span><span class="date">5 Nov 2026</span></a>
@@ -138,13 +148,12 @@ a.go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <a class="row" href="https://www.canva.com/d/30LCthqYbug3FAs" target="_blank" rel="noopener" data-text="introduction to hospitality and hotel industry (sem 1, unit i) canva front office"><span class="kind">Canva</span><span class="title">Introduction to Hospitality and Hotel Industry (Sem 1, Unit I)</span><span class="date">11 Sep 2025</span></a>
 <a class="row" href="https://gamma.app/docs/Hotel-Classification-Standards-9i2o3mxexx3ndhg" target="_blank" rel="noopener" data-text="hotel classification standards gamma front office"><span class="kind">Gamma</span><span class="title">Hotel Classification Standards</span><span class="date">1 Oct 2024</span></a>
 <a class="row" href="https://gamma.app/docs/Hotel-Classifications-clh40eq4vpm9xxl" target="_blank" rel="noopener" data-text="hotel classifications gamma front office"><span class="kind">Gamma</span><span class="title">Hotel Classifications</span><span class="date">1 Oct 2024</span></a>
-<a class="row" href="https://gamma.app/docs/Hotel-Ownership-Classification-A-Guide-for-Hospitality-Profession-85pnatz1xd29m95" target="_blank" rel="noopener" data-text="hotel ownership classification gamma front office"><span class="kind">Gamma</span><span class="title">Hotel Ownership Classification</span><span class="date">1 Oct 2024</span></a></div></section><section class="subj" data-subj="Soft skills"><h2>Soft skills <span class="count">6</span></h2><div class="list"><a class="row" href="../m/VydtJgYB5SBbP7gmKCwWpx.html" data-text="unit 1: behavioural skills slides soft skills"><span class="kind">Slides</span><span class="title">Unit 1: Behavioural Skills</span><span class="date">20 Nov 2026</span></a>
+<a class="row" href="https://gamma.app/docs/Hotel-Ownership-Classification-A-Guide-for-Hospitality-Profession-85pnatz1xd29m95" target="_blank" rel="noopener" data-text="hotel ownership classification gamma front office"><span class="kind">Gamma</span><span class="title">Hotel Ownership Classification</span><span class="date">1 Oct 2024</span></a></div></section><section class="subj" data-subj="Soft skills"><h2>Soft skills <span class="count">5</span></h2><div class="list"><a class="row" href="../m/VydtJgYB5SBbP7gmKCwWpx.html" data-text="unit 1: behavioural skills slides soft skills"><span class="kind">Slides</span><span class="title">Unit 1: Behavioural Skills</span><span class="date">20 Nov 2026</span></a>
 <a class="row" href="../m/KJvVuJaF5dGyqjGPCRfUB6.html" data-text="unit 4: time management slides soft skills"><span class="kind">Slides</span><span class="title">Unit 4: Time Management</span><span class="date">20 Nov 2026</span></a>
 <a class="row" href="../m/B3U9wNk5uqMc2WjX76AfsW.html" data-text="team skills slides soft skills"><span class="kind">Slides</span><span class="title">Team Skills</span><span class="date">16 Nov 2026</span></a>
 <a class="row" href="../m/UJTybtACLkx1gE8zbfepqZ.html" data-text="unit 3 team skills showdown – quiz game quiz soft skills"><span class="kind">Quiz</span><span class="title">Unit 3 Team Skills Showdown – Quiz Game</span><span class="date">16 Nov 2026</span></a>
-<a class="row" href="../m/HVpbvzwY3VnPQ844Qgp5dx.html" data-text="team skills – read &amp; engage activities slides soft skills"><span class="kind">Slides</span><span class="title">Team Skills – Read &amp; Engage Activities</span><span class="date">2 Nov 2026</span></a>
-<a class="row" href="https://www.canva.com/d/Vg_-LvUklmzzjhN" target="_blank" rel="noopener" data-text="grooming in the hospitality industry canva soft skills"><span class="kind">Canva</span><span class="title">Grooming in the Hospitality Industry</span><span class="date">13 Aug 2025</span></a></div></section><section class="subj" data-subj="Placement readiness"><h2>Placement readiness <span class="count">1</span></h2><div class="list"><a class="row" href="../m/8UYeUGs55UxCWa3bJAsVSY.html" data-text="self-intro studio practice placement readiness"><span class="kind">Practice</span><span class="title">Self-Intro Studio</span><span class="date">30 Nov 2026</span></a></div></section><section class="subj" data-subj="Daily news"><h2>Daily news <span class="count">1</span></h2><div class="list"><a class="row" href="../m/VTwY4YAg9dzeSJFK4FfCuh.html" data-text="ihm shri shakti daily news digest (today&#x27;s edition) news daily news"><span class="kind">News</span><span class="title">IHM Shri Shakti Daily News Digest (today&#x27;s edition)</span><span class="date">Updated daily</span></a></div></section><section class="subj" data-subj="Online courses (NPTEL)"><h2>Online courses (NPTEL) <span class="count">1</span></h2><div class="list"><a class="row conly" href="https://claude.ai/artifact/4UMVqwNkmFs6dW8pj17hmF" target="_blank" rel="noopener" data-text="nptel courses for students &amp; faculty sheet online courses (nptel)"><span class="kind">Sheet</span><span class="title">NPTEL Courses for Students &amp; Faculty</span><span class="date">14 Nov 2026</span></a></div></section>
-    <p id="none" class="empty" hidden>Nothing matches that search.</p>
+<a class="row" href="../m/HVpbvzwY3VnPQ844Qgp5dx.html" data-text="team skills – read &amp; engage activities slides soft skills"><span class="kind">Slides</span><span class="title">Team Skills – Read &amp; Engage Activities</span><span class="date">2 Nov 2026</span></a></div></section><p class="empty tnone" hidden>Nothing here yet. New items will appear as they are added.</p></div><div class="tpanel" role="tabpanel" id="panel-placement" data-track="placement" aria-labelledby="tab-placement" hidden><p class="tdesc">Interview practice, aptitude tests, industry news and job-ready skills</p><div class="chips" role="group" aria-label="Filter by subject"><button class="chip" data-subj="all" aria-pressed="true">All</button><button class="chip" data-subj="Soft skills" aria-pressed="false">Soft skills</button><button class="chip" data-subj="Placement readiness" aria-pressed="false">Placement readiness</button><button class="chip" data-subj="Daily news" aria-pressed="false">Daily news</button><button class="chip" data-subj="Online courses (NPTEL)" aria-pressed="false">Online courses (NPTEL)</button></div><section class="subj" data-subj="Soft skills"><h2>Soft skills <span class="count">1</span></h2><div class="list"><a class="row" href="https://www.canva.com/d/Vg_-LvUklmzzjhN" target="_blank" rel="noopener" data-text="grooming in the hospitality industry canva soft skills"><span class="kind">Canva</span><span class="title">Grooming in the Hospitality Industry</span><span class="date">13 Aug 2025</span></a></div></section><section class="subj" data-subj="Placement readiness"><h2>Placement readiness <span class="count">1</span></h2><div class="list"><a class="row" href="../m/8UYeUGs55UxCWa3bJAsVSY.html" data-text="self-intro studio practice placement readiness"><span class="kind">Practice</span><span class="title">Self-Intro Studio</span><span class="date">30 Nov 2026</span></a></div></section><section class="subj" data-subj="Daily news"><h2>Daily news <span class="count">1</span></h2><div class="list"><a class="row" href="../m/VTwY4YAg9dzeSJFK4FfCuh.html" data-text="ihm shri shakti daily news digest (today&#x27;s edition) news daily news"><span class="kind">News</span><span class="title">IHM Shri Shakti Daily News Digest (today&#x27;s edition)</span><span class="date">Updated daily</span></a></div></section><section class="subj" data-subj="Online courses (NPTEL)"><h2>Online courses (NPTEL) <span class="count">1</span></h2><div class="list"><a class="row conly" href="https://claude.ai/artifact/4UMVqwNkmFs6dW8pj17hmF" target="_blank" rel="noopener" data-text="nptel courses for students &amp; faculty sheet online courses (nptel)"><span class="kind">Sheet</span><span class="title">NPTEL Courses for Students &amp; Faculty</span><span class="date">14 Nov 2026</span></a></div></section><p class="empty tnone" hidden>Nothing here yet. New items will appear as they are added.</p></div>
+    <p id="none" class="empty" hidden>Nothing in this tab matches. The number on each tab shows where the matches are.</p>
     
   </main>
   <footer>IHM Shri Shakti · The Placement Academy · Learning resources by Dr. Kiran Mayi Audina · Open any item to view it in a new tab.</footer>
@@ -152,24 +161,62 @@ a.go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 <script>
 (function(){
-  var q=document.getElementById('q'), chips=[].slice.call(document.querySelectorAll('.chip'));
-  var active='all';
+  var KEY='pa-tab-y1', q=document.getElementById('q');
+  var tabs=[].slice.call(document.querySelectorAll('.tab')), panels=[].slice.call(document.querySelectorAll('.tpanel'));
+  var active={}; panels.forEach(function(p){active[p.dataset.track]='all';});
+  function cur(){for(var i=0;i<tabs.length;i++)if(tabs[i].getAttribute('aria-selected')==='true')return tabs[i].dataset.track;}
   function apply(){
-    var term=(q.value||'').trim().toLowerCase(), shown=0;
-    document.querySelectorAll('section.subj').forEach(function(sec){
-      var n=0, subjOk=active==='all'||sec.dataset.subj===active;
-      sec.querySelectorAll('a.row').forEach(function(r){
-        var ok=subjOk&&(!term||r.dataset.text.indexOf(term)>-1);
-        r.hidden=!ok; if(ok)n++;
+    var term=(q.value||'').trim().toLowerCase();
+    panels.forEach(function(p){
+      var tk=p.dataset.track, shown=0;
+      p.querySelectorAll('section.subj').forEach(function(sec){
+        var n=0, ok1=active[tk]==='all'||sec.dataset.subj===active[tk];
+        sec.querySelectorAll('a.row').forEach(function(r){var ok=ok1&&(!term||r.dataset.text.indexOf(term)>-1);r.hidden=!ok;if(ok)n++;});
+        sec.hidden=n===0; shown+=n;
       });
-      sec.hidden=n===0; shown+=n;
+      var steps=p.querySelectorAll('li.step').length, pa=p.querySelector('section.path');
+      if(pa)pa.hidden=!!term&&pa.textContent.toLowerCase().indexOf(term)<0;
+      if(pa&&!pa.hidden)shown+=steps;
+      var t=document.getElementById('tab-'+tk); if(t)t.querySelector('.tc').textContent=shown;
+      p.dataset.shown=shown;
     });
-    document.getElementById('none').hidden=shown>0;
+    var p=document.getElementById('panel-'+cur());
+    document.getElementById('none').hidden=!(term&&p&&+p.dataset.shown===0);
   }
+  function select(tk,focus){
+    tabs.forEach(function(t){var on=t.dataset.track===tk;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
+    panels.forEach(function(p){p.hidden=p.dataset.track!==tk;});
+    try{localStorage.setItem(KEY,tk);}catch(e){}
+    apply();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t.dataset.track);});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(j===null)return; e.preventDefault(); j=(j+tabs.length)%tabs.length; select(tabs[j].dataset.track,true);
+    });
+  });
+  panels.forEach(function(p){
+    var chips=[].slice.call(p.querySelectorAll('.chips .chip'));
+    chips.forEach(function(c){c.addEventListener('click',function(){
+      active[p.dataset.track]=c.dataset.subj; chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c));}); apply();
+    });});
+  });
   q.addEventListener('input',apply);
-  chips.forEach(function(c){c.addEventListener('click',function(){
-    active=c.dataset.subj; chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c))}); apply();
-  })});
+  function tidy(){
+    panels.forEach(function(p){
+      p.querySelectorAll('.chips .chip').forEach(function(c){
+        if(c.dataset.subj!=='all'&&![].some.call(p.querySelectorAll('section.subj'),function(x){return x.dataset.subj===c.dataset.subj;}))c.remove();
+      });
+      var cs=p.querySelector('.chips'); if(cs&&cs.querySelectorAll('.chip').length<3)cs.remove();
+      p.querySelector('.tnone').hidden=!!p.querySelector('section.subj,li.step');
+    });
+    apply();
+  }
+  var start=(location.hash||'').replace('#','');
+  if(!document.getElementById('panel-'+start)){try{start=localStorage.getItem(KEY)||'';}catch(e){start='';}}
+  if(document.getElementById('panel-'+start))select(start);
+  addEventListener('DOMContentLoaded',tidy); apply();
 })();
 </script>
 </body></html>
