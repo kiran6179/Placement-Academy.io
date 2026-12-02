@@ -131,9 +131,9 @@ input[type=file]{width:100%;min-height:44px;font-size:15px}
     <div class="row"><div class="seg" id="seg" role="group" aria-label="View as">
       <button id="asStudent" aria-pressed="true">Student</button>
       <button id="asFaculty" aria-pressed="false">Faculty</button>
-    </div><button class="btn ghost" id="signout" hidden style="padding:6px 12px">Sign out</button></div>
+    </div><button class="btn ghost" id="signout" hidden data-off="1" style="padding:6px 12px">Sign out</button></div>
   </div>
-  <p class="demo">Prototype. Sign in by choosing a batch and typing any 4 digits: you become a new student in that batch. To see the teacher view, choose <b>Faculty (test login)</b> and type <b>0001</b>. In the real app, only students on your class lists can sign in, and their names come from the list. Everything here stays in this browser only.<br><button class="btn ghost" id="restart" style="margin-top:8px;padding:6px 12px">Start over (clear everything)</button></p>
+  <p class="demo">Signed in with your Placement Academy login. Your drafts are saved on this device only.<br><button class="btn ghost" id="restart" style="margin-top:8px;padding:6px 12px">Start over (clear everything)</button></p>
   <main id="app"></main>
 </div>
 
@@ -289,7 +289,7 @@ let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.students)S=sample();
 const BATCHES=["B.Sc 2026-29 A Batch","B.Sc 2026-29 B Batch","B.Sc 2025-28 A Batch","B.Sc 2025-28 B Batch","B.Sc 2024-27 A Batch","B.Sc 2024-27 B Batch","CCFPP 2026-27 A Batch","CCFPP 2026-27 B Batch"];
 const FAC="Faculty (test login)";
-let auth=null;try{auth=JSON.parse(localStorage.getItem(KEY+"-auth"))}catch(e){}
+let auth=null;(function(){function h(s){var x=0x811c9dc5;var b=new TextEncoder().encode(s);for(var i=0;i<b.length;i++){x^=b[i];x=Math.imul(x,0x01000193)>>>0;}return ("0000000"+x.toString(16)).slice(-8);}var FACH=["00738047", "c4d4b2ea"],s=null;try{s=JSON.parse(localStorage.getItem("pa-session")||"null")}catch(e){}if(!s||!s.k)return;if(FACH.indexOf(h("ihmss-pa-2026"+s.k))>-1){auth={type:"faculty"};return;}var p=s.k.split("|");auth={type:"student",roll:p.slice(1).join("|").toUpperCase(),batch:"",name:s.n||p[0]};})();
 const saveAuth=()=>{try{auth?localStorage.setItem(KEY+"-auth",JSON.stringify(auth)):localStorage.removeItem(KEY+"-auth")}catch(e){}};
 function renderLogin(){
  let last="";try{last=localStorage.getItem(KEY+"-batch")||""}catch(e){}
@@ -335,7 +335,7 @@ function checksHTML(c){return `<div class="meter"><span><b>${c.w}</b> words</spa
 
 function render(){
  if(!auth){$("seg").hidden=true;$("signout").hidden=true;$("wrap").classList.remove("wide");renderLogin();return}
- $("seg").hidden=auth.type!=="faculty";$("signout").hidden=false;if(auth.type!=="faculty")role="student";
+ $("seg").hidden=auth.type!=="faculty";$("signout").hidden=true;if(auth.type!=="faculty")role="student";
  $("asStudent").setAttribute("aria-pressed",role==="student");$("asFaculty").setAttribute("aria-pressed",role==="faculty");
  $("wrap").classList.toggle("wide",role==="faculty");
  role==="student"?renderStudent():renderFaculty();
@@ -478,7 +478,7 @@ function wireFac(s){
  $("ok").onclick=()=>{const m=$("fb").value.trim();s.history.push({at:now(),by:"Faculty",msg:"Approved."+(m?" "+m:"")});s.status="approved";save();render()};
 }
 
-$("restart").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=sample();me=null;sel="HM101";draftScore=null;role="student";auth=null;saveAuth();render();window.scrollTo(0,0)};
+$("restart").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=sample();me=null;sel="HM101";draftScore=null;role="student";render();window.scrollTo(0,0)};
 $("signout").onclick=()=>{auth=null;saveAuth();me=null;role="student";render();window.scrollTo(0,0)};
 $("asStudent").onclick=()=>{role="student";render()};
 $("asFaculty").onclick=()=>{role="faculty";render()};
