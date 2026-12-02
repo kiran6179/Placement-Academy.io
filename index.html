@@ -23,10 +23,10 @@ button:disabled{opacity:.5;cursor:default}
 .err{color:var(--err);font-weight:600}small{color:var(--muted);text-align:center}
 form{display:flex;flex-direction:column;gap:8px}form[hidden]{display:none}
 .combo{position:relative}
-#st{font-size:15px;color:var(--muted);min-height:22px}
+#st{font-size:15px;color:var(--muted)}#st:empty{display:none}
 #st.found{color:#2f7d4f;font-weight:700;font-size:17px}
 #st.miss{color:var(--err);font-weight:600}
-.pickn{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pickn{display:flex;flex-direction:column;gap:6px;margin-top:2px}
 .pickn button{margin:0;padding:12px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font:600 16px 'Source Sans 3',sans-serif;text-align:left}
 .ok{color:#2f7d4f;font-weight:600;font-size:15px}
 .pw{position:relative}.pw input{padding-right:54px}
@@ -41,8 +41,8 @@ form{display:flex;flex-direction:column;gap:8px}form[hidden]{display:none}
   <p id="ns" class="err" hidden></p>
   <form id="fs" hidden>
     <label for="nm">Your name</label>
-    <input id="nm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="Type the first 3 letters of your name" aria-describedby="st">
-    <div id="st" role="status" aria-live="polite">Type at least 3 letters of your name.</div>
+    <input id="nm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" aria-describedby="st">
+    <div id="st" role="status" aria-live="polite"></div>
     <label for="cn">Your complete council number</label>
     <div class="pw"><input id="cn" type="password" inputmode="numeric" autocomplete="current-password" maxlength="20" placeholder="e.g. 2661303001"><button type="button" class="eye" data-for="cn" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="o" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle class="o" cx="12" cy="12" r="3"/><line class="x" x1="3" y1="3" x2="21" y2="21"/></svg></button></div>
     <p id="e1" class="err" hidden></p>
@@ -87,22 +87,23 @@ form{display:flex;flex-direction:column;gap:8px}form[hidden]{display:none}
   function st(cls,html){var e=$("st");e.className=cls;e.innerHTML=html;}
   function esc2(n){return n.replace(/[<&"]/g,"")}
   function choose(n){pick=n;st("found","&#10003; "+esc2(n));$("e1").hidden=true;upd();}
-  function close(){st("","Type at least 3 letters of your name.");}
+  function close(){st("","");}
   $("nm").addEventListener("input",async function(){
     var q=this.value.toUpperCase().replace(/[^A-Z ]/g,"").replace(/\s+/g," ").trim(),b=B;pick="";upd();
-    if(q.replace(/ /g,"").length<3){close();return;}
+    if(!q){close();return;}
     var all=await load(b);if(b!==B)return;
     var ws=q.split(" ");
     LS=all.filter(function(n){var nw=n.split(" ");return ws.every(function(w){return nw.some(function(x){return x.indexOf(w)===0})})});
-    if(LS.length===1){choose(LS[0]);return;}
+    LS.sort(function(a,c){return (c.indexOf(q)===0)-(a.indexOf(q)===0)});
+    if(LS.indexOf(q)>-1){choose(q);return;}
     if(!LS.length){st("miss","No name in "+BN[B]+" starts like that. Check the spelling, or the class you chose.");return;}
-    if(LS.length>4){st("",LS.length+" names match. Keep typing your name.");return;}
-    st("","Tap your name:<div class=pickn>"+LS.map(function(n,i){return '<button type="button" data-i="'+i+'">'+esc2(n)+'</button>'}).join("")+"</div>");
-    [].forEach.call($("st").querySelectorAll("button"),function(x){x.onclick=function(){var n=LS[+x.getAttribute("data-i")];$("nm").value=n;choose(n);}});
+    LS=LS.slice(0,6);
+    st("","<div class=pickn>"+LS.map(function(n,i){return '<button type="button" data-i="'+i+'">'+esc2(n)+'</button>'}).join("")+"</div>");
+    [].forEach.call($("st").querySelectorAll("button"),function(x){x.onclick=function(){var n=LS[+x.getAttribute("data-i")];$("nm").value=n;choose(n);$("cn").focus();}});
   });
   $("cn").addEventListener("input",function(){$("e1").hidden=true;upd();});
   $("fs").addEventListener("submit",function(ev){ev.preventDefault();var c=$("cn").value.replace(/\s+/g,"").toUpperCase();
-    if(!pick){$("e1").textContent="Type your name until it shows with a tick.";$("e1").hidden=false;return;}
+    if(!pick){$("e1").textContent="Tap your name in the list.";$("e1").hidden=false;return;}
     var k=pick+"|"+c,d=dest(k);
     if(!d||d!==B+"/"){$("e1").textContent="That council number does not match "+pick+". Check it, or ask your faculty.";$("e1").hidden=false;return;}
     save(k,pick);location.href=d;});
