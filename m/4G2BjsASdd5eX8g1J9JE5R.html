@@ -14,7 +14,12 @@
 x-shape{display:inline-block;width:48px;height:24px;background:currentColor;flex:none;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
 iframe.xe{border:0;background:transparent;display:block}
 [data-build-in]{transition:opacity .35s,transform .35s}[data-build-in]:not(.visible){opacity:0;transform:scale(.85)}
-img.logo-ph{width:auto!important;height:120px;object-fit:contain}</style><div id="stage"><div id="deck"><section id="cover" data-transition="fade" style="background:linear-gradient(135deg, #FFF8E7 0%, #FBEBC8 100%);color:#14234A;font-family:'Nunito Sans', Arial, sans-serif;padding:96px 128px;display:flex;flex-direction:column;justify-content:center;gap:24px">
+img.logo-ph{width:auto!important;height:120px;object-fit:contain}
+#rot{display:none;position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;top:max(14px,env(safe-area-inset-top));z-index:10;align-items:center;gap:10px;
+ background:rgba(255,255,255,.95);color:#111;font:600 15px/1.3 system-ui,sans-serif;padding:10px 12px 10px 16px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#rot button{border:0;background:#111;color:#fff;border-radius:999px;width:30px;height:30px;font:700 16px system-ui;flex:none;cursor:pointer}
+@media (orientation:portrait) and (max-width:820px){#rot:not(.off){display:flex}}
+@media (max-width:420px){.bar{gap:6px;right:8px}.bar button{padding:10px 13px}.bar span{padding:8px 9px}}</style><div id="stage"><div id="deck"><section id="cover" data-transition="fade" style="background:linear-gradient(135deg, #FFF8E7 0%, #FBEBC8 100%);color:#14234A;font-family:'Nunito Sans', Arial, sans-serif;padding:96px 128px;display:flex;flex-direction:column;justify-content:center;gap:24px">
 <img src="blobs/4G2BjsASdd5eX8g1J9JE5R/9ae29cc8cd45c418881a04061578e19d.jpg" alt="Hospitality Champions quiz poster" style="position:absolute;right:96px;top:64px;width:635px;height:952px;object-fit:cover;border-radius:24px;border:6px solid #F2B705;box-shadow:0 24px 64px rgba(20,35,74,0.35)">
 <div style="width:960px;display:flex;flex-direction:row;align-items:center;gap:28px">
 <img src="blobs/4G2BjsASdd5eX8g1J9JE5R/5338b7ba3a27d639af9461a25f5ef44e.png" alt="IHM Shri Shakti logo" style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #F2B705;box-shadow:0 8px 24px rgba(20,35,74,0.25)">
@@ -681,7 +686,7 @@ img.logo-ph{width:auto!important;height:120px;object-fit:contain}</style><div id
 <p style="position:absolute;left:128px;bottom:64px;width:1400px;font-size:24px;letter-spacing:2px;color:#AFB8D0">IHM SHRI SHAKTI · HOSPITALITY CHAMPIONS – A QUIZ CHALLENGE</p>
 <aside>“Are you ready for the Hospitality Challenge? Let the best team be crowned Hospitality Champions!”</aside>
 </section>
-</div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><a href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
+</div></div><div class="bar"><span id="n"></span><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div><div id="rot" role="note"><span>&#128241;&#8635; Turn your phone sideways to see the slides bigger</span><button type="button" aria-label="Hide tip">&#215;</button></div><a id="paback" href="javascript:history.length>1?history.back():location.replace('../index.html')" style="position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:99999;background:#1b2330;color:#fff;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:.9">&#8592; Back</a><script>(function(){var d=document.getElementById('deck'),S=[].slice.call(d.children),i=0,n=document.getElementById('n');
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+k+')';}
 function key(x,j){var b=x.getAttribute('data-build-in');if(b===null)return 1000+j;var m=b.match(/\d+/);return m?+m[0]:0;}
 function frags(){return [].slice.call(S[i].querySelectorAll('.fragment,[data-build-in]')).map(function(x,j){x._k=key(x,j);return x;});}
@@ -689,7 +694,10 @@ function show(j){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,j)
 function next(){var f=frags().filter(function(x){return !x.classList.contains('visible')});if(f.length){var k=Math.min.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.add('visible')});return;}if(i<S.length-1)show(i+1);}
 function prev(){var f=frags().filter(function(x){return x.classList.contains('visible')});if(f.length){var k=Math.max.apply(0,f.map(function(x){return x._k}));f.forEach(function(x){if(x._k===k)x.classList.remove('visible')});return;}show(i-1);}
 document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;
-document.getElementById('fs').onclick=function(){var e=document.documentElement;document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen&&e.requestFullscreen());};
+var fsb=document.getElementById('fs'),de=document.documentElement;
+if(!de.requestFullscreen)fsb.style.display='none';
+fsb.onclick=function(){if(document.fullscreenElement){document.exitFullscreen();return;}var p=de.requestFullscreen();if(p&&p.then)p.then(function(){try{screen.orientation.lock('landscape').catch(function(){});}catch(e){}}).catch(function(){});};
+var rot=document.getElementById('rot');if(rot)rot.querySelector('button').onclick=function(e){e.stopPropagation();rot.classList.add('off');};
 addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}});
 var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev)();x0=null;});
