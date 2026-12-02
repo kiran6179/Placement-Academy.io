@@ -24,7 +24,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-
 .muted{color:var(--muted)}
 .rd{display:flex;align-items:center;gap:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
 .rd input{width:20px;height:20px;accent-color:var(--plum)}
-.rd b{font-family:var(--display)}.rd span{color:var(--muted);font-size:14px;margin-left:auto}
+.rd b{font-family:var(--display)}.rd span{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+@media (max-width:520px){.logo{width:44px}.brand{flex:1}.brand small{font-size:10.5px}.brand b{font-size:20px}.top .spacer{display:none}.top .tg{padding:6px 10px;font-size:13px}#nx,#start{display:block;margin-left:auto}}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px}
 .chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum)}
@@ -219,7 +220,7 @@ function showQ(){
     <div class="opts">${q.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
     <div id="rev"></div></div>`;
   view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
-  clearInterval(tick);
+  window.scrollTo(0,0); clearInterval(tick);
   if(cfg.timer){ let left=TIME; tick=setInterval(()=>{ left--; const el=$("#secs"); if(!el){clearInterval(tick);return;}
       el.textContent=left; $("#ring").style.strokeDashoffset=276.46*(1-left/TIME);
       $("#timer").className="timer"+(left<=5?" crit":left<=15?" warn":""); sfx.tick(left<=10);
@@ -233,7 +234,7 @@ function answer(k){
   const last=T.i===T.qs.length-1;
   $("#rev").innerHTML=`<div class="rev" style="--rc:${ok?"var(--ok)":"var(--bad)"}"><b>${ok?"Correct!":k===null?"Time's up.":"Not quite."}</b>${ok?"":` The answer is <b style="color:var(--ok)">${"ABCD"[q.a]}. ${esc(q.o[q.a])}</b>.`}<p>${esc(q.e)}</p></div>
     <div style="margin-top:14px"><button class="go" id="nx" type="button">${last?"See my result":"Next question"} &#9654;</button></div>`;
-  $("#nx").onclick=()=>{ if(last) finish(); else { T.i++; showQ(); } }; $("#nx").focus();
+  $("#nx").onclick=()=>{ if(last) finish(); else { T.i++; showQ(); } }; $("#nx").focus({preventScroll:true}); $("#nx").scrollIntoView({block:"center"});
 }
 addEventListener("keydown",e=>{ if(!T||T.done) return; const key=e.key.toLowerCase();
   if(!T.ans[T.i]&&"abcd1234".includes(key)&&key.length===1){ answer("abcd".includes(key)?"abcd".indexOf(key):+key-1); } });
@@ -250,7 +251,7 @@ function finish(){
     <div class="secs">${secs}</div>
     <div class="row"><button class="go" id="again" type="button">Take it again</button><button class="ghost" id="home" type="button">Change settings</button></div></div>
     ${miss.length?`<div class="box"><h2>Review what you missed (${miss.length})</h2><div class="miss">${miss.map(x=>`<div><b>${esc(x.q.q)}</b><br>Answer: <b style="color:var(--ok)">${esc(x.q.o[x.q.a])}</b>${x.a.k!==null?` <small>(you chose ${esc(x.q.o[x.a.k])})</small>`:` <small>(time ran out)</small>`}<p class="muted" style="margin:6px 0 0">${esc(x.q.e)}</p></div>`).join("")}</div></div>`:""}`;
-  $("#again").onclick=start; $("#home").onclick=setup;
+  window.scrollTo(0,0); $("#again").onclick=start; $("#home").onclick=setup;
 }
 setup();
 </script>
